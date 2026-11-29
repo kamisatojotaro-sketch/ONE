@@ -22,6 +22,96 @@ export default function BiologyExamDiagramCard({
   const renderSvg = () => {
     switch (diagramId) {
       // =========================================================================
+      // CHAPTER 9: Polymerase Chain Reaction (PCR) — 3 Steps Diagram
+      // =========================================================================
+      case 'pcr-three-steps':
+        return (
+          <div className="p-4 rounded-xl bg-[#0b1917] border border-white/10 space-y-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <span className="text-xs font-serif font-bold text-[#FBF7EE]">
+                Polymerase Chain Reaction (PCR): 3 Steps &amp; Taq DNA Polymerase (NCERT Fig. 9.6)
+              </span>
+              <span className="text-[10px] font-mono text-emerald-300 px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30">
+                30 Cycles ≈ 1 Billion Copies (2^n)
+              </span>
+            </div>
+            <svg viewBox="0 0 680 215" className="w-full h-auto max-h-[225px] mx-auto overflow-visible">
+              {/* Step 1: Denaturation (94°C) */}
+              <rect x="8" y="10" width="200" height="190" rx="12" fill="#102420" stroke="#f87171" strokeWidth="1.6" />
+              <text x="108" y="32" textAnchor="middle" fill="#fca5a5" fontSize="12" fontWeight="bold">1. Denaturation (~94 °C)</text>
+              <text x="108" y="48" textAnchor="middle" fill="#cbd5e1" fontSize="10">Heat breaks H-bonds of dsDNA</text>
+
+              {/* Original dsDNA */}
+              <text x="26" y="74" fill="#38bdf8" fontSize="10" fontWeight="bold">5&apos;</text>
+              <line x1="40" y1="70" x2="176" y2="70" stroke="#38bdf8" strokeWidth="2.8" />
+              <text x="182" y="74" fill="#38bdf8" fontSize="10" fontWeight="bold">3&apos;</text>
+
+              <text x="26" y="88" fill="#34d399" fontSize="10" fontWeight="bold">3&apos;</text>
+              <line x1="40" y1="84" x2="176" y2="84" stroke="#34d399" strokeWidth="2.8" />
+              <text x="182" y="88" fill="#34d399" fontSize="10" fontWeight="bold">5&apos;</text>
+
+              {/* Down Arrow */}
+              <text x="108" y="110" textAnchor="middle" fill="#f87171" fontSize="11" fontWeight="bold">↓ Heat (94 °C)</text>
+
+              {/* Separated single strands */}
+              <text x="26" y="136" fill="#38bdf8" fontSize="10" fontWeight="bold">5&apos;</text>
+              <line x1="40" y1="132" x2="176" y2="132" stroke="#38bdf8" strokeWidth="2.8" />
+              <text x="182" y="136" fill="#38bdf8" fontSize="10" fontWeight="bold">3&apos;</text>
+
+              <text x="26" y="176" fill="#34d399" fontSize="10" fontWeight="bold">3&apos;</text>
+              <line x1="40" y1="172" x2="176" y2="172" stroke="#34d399" strokeWidth="2.8" />
+              <text x="182" y="176" fill="#34d399" fontSize="10" fontWeight="bold">5&apos;</text>
+
+              {/* Arrow 1 -> 2 */}
+              <text x="224" y="108" textAnchor="middle" fill="#D4AF37" fontSize="18" fontWeight="bold">→</text>
+
+              {/* Step 2: Annealing (54°C) */}
+              <rect x="240" y="10" width="200" height="190" rx="12" fill="#102420" stroke="#fbbf24" strokeWidth="1.6" />
+              <text x="340" y="32" textAnchor="middle" fill="#fde68a" fontSize="12" fontWeight="bold">2. Annealing (~54 °C)</text>
+              <text x="340" y="48" textAnchor="middle" fill="#cbd5e1" fontSize="10">Primers bind to 3&apos; template ends</text>
+
+              {/* Top strand + Primer */}
+              <text x="256" y="88" fill="#38bdf8" fontSize="10" fontWeight="bold">5&apos;</text>
+              <line x1="270" y1="84" x2="408" y2="84" stroke="#38bdf8" strokeWidth="2.8" />
+              <text x="414" y="88" fill="#38bdf8" fontSize="10" fontWeight="bold">3&apos;</text>
+              <line x1="362" y1="96" x2="408" y2="96" stroke="#fbbf24" strokeWidth="3.2" />
+              <text x="385" y="110" textAnchor="middle" fill="#fbbf24" fontSize="9.5" fontWeight="bold">Primer (5&apos;←3&apos;)</text>
+
+              {/* Bottom strand + Primer */}
+              <line x1="270" y1="148" x2="316" y2="148" stroke="#fbbf24" strokeWidth="3.2" />
+              <text x="294" y="141" textAnchor="middle" fill="#fbbf24" fontSize="9.5" fontWeight="bold">Primer (5&apos;→3&apos;)</text>
+              <text x="256" y="164" fill="#34d399" fontSize="10" fontWeight="bold">3&apos;</text>
+              <line x1="270" y1="160" x2="408" y2="160" stroke="#34d399" strokeWidth="2.8" />
+              <text x="414" y="164" fill="#34d399" fontSize="10" fontWeight="bold">5&apos;</text>
+
+              {/* Arrow 2 -> 3 */}
+              <text x="456" y="108" textAnchor="middle" fill="#D4AF37" fontSize="18" fontWeight="bold">→</text>
+
+              {/* Step 3: Extension (72°C, Taq Polymerase) */}
+              <rect x="472" y="10" width="200" height="190" rx="12" fill="#102420" stroke="#34d399" strokeWidth="1.6" />
+              <text x="572" y="32" textAnchor="middle" fill="#6ee7b7" fontSize="12" fontWeight="bold">3. Extension (~72 °C)</text>
+              <text x="572" y="48" textAnchor="middle" fill="#cbd5e1" fontSize="10">Taq Polymerase + dNTPs</text>
+
+              {/* New Duplex 1 */}
+              <text x="488" y="88" fill="#38bdf8" fontSize="10" fontWeight="bold">5&apos;</text>
+              <line x1="502" y1="84" x2="640" y2="84" stroke="#38bdf8" strokeWidth="2.8" />
+              <text x="646" y="88" fill="#38bdf8" fontSize="10" fontWeight="bold">3&apos;</text>
+              <line x1="502" y1="96" x2="640" y2="96" stroke="#fbbf24" strokeWidth="3" strokeDasharray="5,2" />
+              <text x="572" y="112" textAnchor="middle" fill="#6ee7b7" fontSize="9.5" fontWeight="bold">← Newly Synthesised Strand</text>
+
+              {/* New Duplex 2 */}
+              <line x1="502" y1="148" x2="640" y2="148" stroke="#fbbf24" strokeWidth="3" strokeDasharray="5,2" />
+              <text x="572" y="140" textAnchor="middle" fill="#6ee7b7" fontSize="9.5" fontWeight="bold">Newly Synthesised Strand →</text>
+              <text x="488" y="164" fill="#34d399" fontSize="10" fontWeight="bold">3&apos;</text>
+              <line x1="502" y1="160" x2="640" y2="160" stroke="#34d399" strokeWidth="2.8" />
+              <text x="646" y="164" fill="#34d399" fontSize="10" fontWeight="bold">5&apos;</text>
+
+              <text x="572" y="188" textAnchor="middle" fill="#fde68a" fontSize="10" fontWeight="bold">2 Identical dsDNA Copies</text>
+            </svg>
+          </div>
+        );
+
+      // =========================================================================
       // CHAPTER 11: Population Density Flowchart (Fig. 11.2) + Growth Curves (J & S)
       // =========================================================================
       case 'population-density-and-growth-curves':

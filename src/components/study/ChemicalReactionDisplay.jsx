@@ -74,8 +74,9 @@ const ELIMINATED_BYPRODUCT_REGEX = /^([0-9]*\s*)?(H₂O|N₂↑?|CO₂↑?|SO₂
 function parse2DStructuralSpecies(cleanToken, noteText) {
     const compact = cleanToken.replace(/\s+/g, '');
 
-    // Extract leading stoichiometric coefficient if present (e.g., "2 CH₃CHO" -> coeff "2", body "CH₃CHO")
-    const coeffMatch = cleanToken.match(/^(\d+)\s+(.+)$/);
+    // Extract leading stoichiometric coefficient if present (e.g., "2 CH₃CHO" or "2HCHO" -> coeff "2", body "CH₃CHO")
+    // Require uppercase letter or '(' after optional space so "2°" or "2-bromo..." is not split.
+    const coeffMatch = cleanToken.match(/^(\d+)\s*([A-Z(].+)$/);
     const coeff = coeffMatch ? coeffMatch[1] : null;
     const formulaPart = (coeffMatch ? coeffMatch[2] : cleanToken).trim();
     const fCompact = formulaPart.replace(/\s+/g, '');
@@ -627,7 +628,7 @@ export function isChemicalReactionFormula(formula = '') {
 export const ChemicalReactionDisplay = ({ formula = '', equation = '' }) => {
     const sourceFormula = formula || equation || '';
     const rawEquations = String(sourceFormula)
-        .split(/(?:\\quad\s*\|\s*\\quad|\s+\|\s+|;\s+(?=[A-Z0-9\\]))/g)
+        .split(/(?:\r?\n+|\\quad\s*\|\s*\\quad|\s+\|\s+|;\s+(?=[A-Z0-9\\]))/g)
         .map((eq) => eq.trim())
         .filter(Boolean);
 
@@ -636,12 +637,18 @@ export const ChemicalReactionDisplay = ({ formula = '', equation = '' }) => {
             {rawEquations.map((eq, eqIdx) => {
                 const segments = parseReactionSegments(eq);
                 let seenArrow = false;
+                const alreadyLabeled = /^(?:\([ivx]+\)|[0-9]+\.|Step\s+\d)/i.test(eq);
 
                 return (
                     <div
                         key={eqIdx}
                         className="flex flex-wrap items-center gap-y-3 gap-x-1.5 px-3.5 py-3 rounded-xl bg-[#091513]/85 border border-white/[0.08]"
                     >
+                        {rawEquations.length > 1 && !alreadyLabeled && (
+                            <span className="mr-1.5 px-1.5 py-0.5 rounded-md bg-white/[0.06] border border-white/10 font-mono text-[11px] font-semibold text-white/60 select-none">
+                                {eqIdx + 1}.
+                            </span>
+                        )}
                         {segments.map((seg, segIdx) => {
                             if (seg.type === 'arrow') {
                                 seenArrow = true;

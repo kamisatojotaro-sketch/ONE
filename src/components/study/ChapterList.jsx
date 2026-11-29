@@ -294,8 +294,8 @@ export default function ChapterList({
                         </span>
                       )}
                       {selectedSubject === 'biology' && getBiologyImportantQuestionsByChapter(ch.id).length > 0 && (
-                        <span className="text-amber-700 dark:text-amber-300 font-mono font-bold text-[10px] px-1.5 py-0.5 rounded bg-amber-500/15 border border-amber-500/30">
-                          ★ {getBiologyImportantQuestionsByChapter(ch.id).length} Repeated Qs
+                        <span className="text-[var(--accent-primary)] font-mono font-bold text-[10px] px-1.5 py-0.5 rounded bg-[var(--bg-elevated)] border border-[var(--border-subtle)]">
+                          {getBiologyImportantQuestionsByChapter(ch.id).length} Important Qs
                         </span>
                       )}
                     </span>
@@ -343,11 +343,11 @@ export default function ChapterList({
                           e.stopPropagation();
                           onSelectChapter(ch.id, 'IMPORTANT_QUESTIONS');
                         }}
-                        className="flex-1 min-w-[135px] flex items-center justify-center gap-1.5 px-2.5 py-1.5 sm:py-2 rounded-xl text-xs font-semibold bg-amber-600 text-white hover:bg-amber-700 transition-all cursor-pointer shadow-xs"
-                        title={`Open all ${getBiologyImportantQuestionsByChapter(ch.id).length} Important & Repeated Past Board Questions for ${ch.title}`}
+                        className="flex-1 min-w-[135px] flex items-center justify-center gap-1.5 px-2.5 py-1.5 sm:py-2 rounded-xl text-xs font-semibold bg-[var(--accent-primary)] text-white hover:bg-[var(--accent-primary-hover)] transition-all cursor-pointer shadow-xs"
+                        title={`Open all ${getBiologyImportantQuestionsByChapter(ch.id).length} Important & Repeated Questions for ${ch.title}`}
                       >
-                        <Sparkles size={13} className="shrink-0" />
-                        <span className="truncate">Repeated Qs ({getBiologyImportantQuestionsByChapter(ch.id).length})</span>
+                        <BookOpen size={13} className="shrink-0" />
+                        <span className="truncate">Important Qs ({getBiologyImportantQuestionsByChapter(ch.id).length})</span>
                       </button>
                     ) : !isCleanMode && (
                       <button

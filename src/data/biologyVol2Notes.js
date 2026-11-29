@@ -163,7 +163,15 @@ export const BIOLOGY_CHAPTERS_VOL2 = [
         ]
       },
       buildChapterImportantQuestionsSubchapter('bio-ch-9', 9, 6, 'Biotechnology: Principles and Processes', {
-        badge: '★ CBSE Past 10-Year Repeated Questions • EcoRI Palindrome • Gel Electrophoresis • pBR322 & Blue-White Screening • PCR & Taq Polymerase'
+        badge: '★ Chapter 9 Important Questions • 1. Restriction Enzymes (EcoRI) • 2. Cloning Vectors (pBR322 & β-Galactosidase) • 3. PCR & Taq Polymerase',
+        visualDiagrams: [
+          {
+            id: 'pcr-three-steps',
+            subject: 'biology',
+            title: 'Polymerase Chain Reaction (PCR): Denaturation, Annealing & Extension (NCERT Fig. 9.6)',
+            subtitle: 'Heat (94 °C) → Primers (54 °C) → Thermostable Taq DNA Polymerase from Thermus aquaticus (72 °C)'
+          }
+        ]
       })
     ]
   },
@@ -289,7 +297,7 @@ export const BIOLOGY_CHAPTERS_VOL2 = [
         ]
       },
       buildChapterImportantQuestionsSubchapter('bio-ch-10', 10, 6, 'Biotechnology and its Applications', {
-        badge: '★ CBSE Past 10-Year Repeated Questions • Bt Cotton & cry Genes • RNAi (Meloidogyne incognita) • Eli Lilly Humulin (C-Peptide) • ADA Gene Therapy • Rosie & Biopiracy'
+        badge: '★ Chapter 10 Important Questions • 1. Bt Cotton & cry Genes • 2. RNA Interference • 3. Human Insulin (Eli Lilly) & ADA Gene Therapy'
       })
     ]
   },
@@ -392,7 +400,7 @@ export const BIOLOGY_CHAPTERS_VOL2 = [
         ]
       },
       buildChapterImportantQuestionsSubchapter('bio-ch-11', 11, 5, 'Organisms and Populations', {
-        badge: '★ Your Handwritten Growth Curve Notes + Crossed NCERT Pages (Fig. 11.2, Predation, Competition, Parasitism) + CBSE Repeated Questions',
+        badge: '★ Chapter 11 Important Questions • 1. Population Growth Models (J & S-Sigmoid) • 2. Competition (Gause & MacArthur) • 3. Brood Parasitism & Ophrys Sexual Deceit',
         visualDiagrams: [
           {
             id: 'population-density-and-growth-curves',
@@ -513,7 +521,7 @@ export const BIOLOGY_CHAPTERS_VOL2 = [
         ]
       },
       buildChapterImportantQuestionsSubchapter('bio-ch-12', 12, 5, 'Ecosystem', {
-        badge: '★ Your Note: DFC vs GFC Difference & Standing Crop (pg 211) + Crossed Pages 212–214 (Inverted Sea Biomass & Limitations) + CBSE Past Papers',
+        badge: '★ Chapter 12 Important Questions • 1. GFC vs DFC & Standing Crop (pg 211) • 2. Five Steps of Decomposition • 3. Ecological Pyramids & Limitations',
         visualDiagrams: [
           {
             id: 'ecological-pyramids-comparison',
@@ -639,7 +647,7 @@ export const BIOLOGY_CHAPTERS_VOL2 = [
         ]
       },
       buildChapterImportantQuestionsSubchapter('bio-ch-13', 13, 5, 'Biodiversity and Conservation', {
-        badge: '★ Your Crossed Pages 218–223 (Fig. 13.1 Pie Charts, Tropical Richness, Humboldt S = CA^Z Curve & Alien Species Invasions) + CBSE Past Papers',
+        badge: '★ Chapter 13 Important Questions • 1. Patterns of Biodiversity (Tropics & Humboldt S = CA^Z) • 2. Loss of Biodiversity (Evil Quartet) • 3. In-Situ vs Ex-Situ Conservation',
         visualDiagrams: [
           {
             id: 'biodiversity-pie-and-humboldt-graph',

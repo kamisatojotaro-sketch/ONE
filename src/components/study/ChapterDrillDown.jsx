@@ -194,9 +194,11 @@ export default function ChapterDrillDown({
   const [selectedPdfSubtopicIds, setSelectedPdfSubtopicIds] = useState([]);
   const [selectedPdfChapterIds, setSelectedPdfChapterIds] = useState([]);
   const [isPrintingCustomPdf, setIsPrintingCustomPdf] = useState(false);
+  const [importantPdfMode, setImportantPdfMode] = useState(null); // null | 'CHAPTER' | 'ALL'
   const subtopicPrintRef = useRef(null);
   const fullChapterPrintRef = useRef(null);
   const customPdfPrintRef = useRef(null);
+  const importantPdfPrintRef = useRef(null);
 
   if (!subject) return null;
 
@@ -623,6 +625,52 @@ export default function ChapterDrillDown({
     setIsPrintingCustomPdf(true);
   };
 
+  // Important Questions Only PDF (Current Chapter OR All Important Chapters Ch 9–13)
+  const importantPdfItemsToPrint = (() => {
+    if (!importantPdfMode) return [];
+    const targetChapters =
+      importantPdfMode === 'CHAPTER'
+        ? [chapter]
+        : allSubjectChapters;
+
+    const items = [];
+    targetChapters.forEach((ch) => {
+      const impSub = (ch.subchapters || []).find((s) =>
+        s.title.includes('Important & Repeated Past Board Questions')
+      );
+      if (impSub) {
+        items.push({ chapterObj: ch, subObj: impSub });
+      }
+    });
+    return items;
+  })();
+
+  useEffect(() => {
+    if (!importantPdfMode) return;
+    const timer = setTimeout(() => {
+      if (importantPdfPrintRef.current && importantPdfItemsToPrint.length > 0) {
+        const isAll = importantPdfMode === 'ALL';
+        printDomNodeAsPdf(importantPdfPrintRef.current, {
+          docTitle: isAll
+            ? `${subject.name} — All Important Questions PDF (Ch 9–13)`
+            : `${subject.name} — Ch ${chapter.number}: ${chapter.title} (Important Questions Only PDF)`,
+          headerSubtitle: isAll
+            ? `Important Questions Only Handout • ${importantPdfItemsToPrint.length} Chapters (Ch 9–13)`
+            : `Important Questions Only Handout • Chapter ${chapter.number}: ${chapter.title}`,
+          headerMainTitle: isAll
+            ? `${subject.name} — Important Questions (Chapters 9–13)`
+            : `Chapter ${chapter.number}: ${chapter.title} — Important Questions`,
+          subtopicList: importantPdfItemsToPrint.map(
+            (item) => `Ch ${item.chapterObj.number}: ${item.chapterObj.title}`
+          )
+        });
+      }
+      setImportantPdfMode(null);
+    }, 260);
+    return () => clearTimeout(timer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [importantPdfMode]);
+
   useEffect(() => {
     if (!isPrintingCustomPdf) return;
     const timer = setTimeout(() => {
@@ -692,22 +740,22 @@ export default function ChapterDrillDown({
     return (
       <section
         id="chapter-important-questions-section"
-        className="space-y-5 p-4 sm:p-6 md:p-8 rounded-2xl sm:rounded-3xl bg-[var(--bg-surface)] border-2 border-amber-500/40 shadow-sm"
+        className="space-y-5 p-4 sm:p-6 md:p-8 rounded-2xl sm:rounded-3xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-sm"
       >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[var(--border-subtle)] pb-4">
           <div className="space-y-1">
-            <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/35">
-              ★ PAST BOARD PAPERS &amp; YOUR CROSSED TEXTBOOK NOTES
+            <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[var(--bg-elevated)] text-[var(--accent-primary)] border border-[var(--border-subtle)]">
+              Important Questions • Chapter {chapter.number}
             </span>
             <h3 className="font-serif text-xl sm:text-2xl font-bold text-[var(--text-primary)]">
-              Important &amp; Repeated Past Board Questions — Ch {chapter.number}: {chapter.title}
+              Important Questions — Ch {chapter.number}: {chapter.title}
             </h3>
             <p className="text-xs text-[var(--text-secondary)] font-sans">
-              Dedicated chapter section containing all repeated CBSE Past Board Questions (2015–2025) and your crossed/handwritten reference notes in point-wise format.
+              Point-wise board exam answers for Chapter {chapter.number}: {chapter.title}.
             </p>
           </div>
-          <span className="self-start sm:self-auto shrink-0 px-3 py-1.5 rounded-full bg-amber-500/15 text-amber-700 dark:text-amber-300 border border-amber-500/35 text-xs font-mono font-bold">
-            {totalChapterImportantQuestionsCount} Repeated Question{totalChapterImportantQuestionsCount === 1 ? '' : 's'}
+          <span className="self-start sm:self-auto shrink-0 px-3 py-1.5 rounded-full bg-[var(--bg-elevated)] text-[var(--accent-primary)] border border-[var(--border-subtle)] text-xs font-mono font-bold">
+            {totalChapterImportantQuestionsCount} Topic{totalChapterImportantQuestionsCount === 1 ? '' : 's'}
           </span>
         </div>
 
@@ -1072,14 +1120,14 @@ export default function ChapterDrillDown({
         <div className="flex items-center gap-2.5">
           <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
             chapterStudyMode === 'DERIVATIONS'
-              ? 'bg-emerald-600 text-white shadow-xs'
+              ? 'bg-[var(--accent-primary)] text-white shadow-xs'
               : chapterStudyMode === 'IMPORTANT_QUESTIONS'
-              ? 'bg-amber-600 text-white shadow-xs'
+              ? 'bg-[var(--accent-primary)] text-white shadow-xs'
               : chapterStudyMode === 'CHEAT_SHEET'
               ? 'bg-[var(--accent-primary)] text-white shadow-xs'
               : 'bg-[var(--bg-elevated)] text-[var(--accent-primary)] border border-[var(--border-subtle)]'
           }`}>
-            {chapterStudyMode === 'DERIVATIONS' ? <Compass size={16} /> : chapterStudyMode === 'IMPORTANT_QUESTIONS' ? <Sparkles size={16} /> : chapterStudyMode === 'CHEAT_SHEET' ? <Zap size={16} /> : <BookOpen size={16} />}
+            {chapterStudyMode === 'DERIVATIONS' ? <Compass size={16} /> : chapterStudyMode === 'IMPORTANT_QUESTIONS' ? <BookOpen size={16} /> : chapterStudyMode === 'CHEAT_SHEET' ? <Zap size={16} /> : <BookOpen size={16} />}
           </div>
           <div>
             <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--text-muted)] block">
@@ -1130,12 +1178,12 @@ export default function ChapterDrillDown({
               onClick={() => onSetChapterStudyMode?.('IMPORTANT_QUESTIONS')}
               className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 py-2 sm:py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer touch-manipulation min-h-[38px] whitespace-nowrap ${
                 chapterStudyMode === 'IMPORTANT_QUESTIONS'
-                  ? 'bg-amber-600 text-white shadow-xs'
+                  ? 'bg-[var(--accent-primary)] text-white shadow-xs'
                   : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
-              <Sparkles size={13} />
-              <span>Important &amp; Repeated Qs ({totalChapterImportantQuestionsCount})</span>
+              <BookOpen size={13} />
+              <span>Important Questions ({totalChapterImportantQuestionsCount})</span>
             </button>
           )}
           {!isCleanMode && (
@@ -1617,6 +1665,40 @@ export default function ChapterDrillDown({
               <Layers size={15} />
               <span>Custom PDF (Select Topics / Chapters)</span>
             </button>
+
+            {totalChapterImportantQuestionsCount > 0 && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setImportantPdfMode('CHAPTER')}
+                  disabled={Boolean(importantPdfMode)}
+                  className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-3 sm:px-5 sm:py-3 rounded-xl bg-[var(--bg-elevated)] hover:bg-[var(--accent-primary)] text-[var(--accent-primary)] hover:text-white border border-[var(--accent-primary)]/40 hover:border-[var(--accent-primary)] font-sans text-xs sm:text-sm font-bold transition-all shadow-2xs hover:shadow-md cursor-pointer"
+                  title={`Download PDF of Important Questions only for Chapter ${chapter.number}`}
+                >
+                  <FileDown size={15} />
+                  <span>
+                    {importantPdfMode === 'CHAPTER'
+                      ? 'Preparing Important Qs PDF...'
+                      : `Important Questions PDF (Ch ${chapter.number})`}
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setImportantPdfMode('ALL')}
+                  disabled={Boolean(importantPdfMode)}
+                  className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-4 py-3 sm:px-5 sm:py-3 rounded-xl bg-[var(--bg-elevated)] hover:bg-[var(--accent-primary)] text-[var(--text-primary)] hover:text-white border border-[var(--border-default)] hover:border-[var(--accent-primary)] font-sans text-xs sm:text-sm font-bold transition-all shadow-2xs hover:shadow-md cursor-pointer"
+                  title="Download a single combined PDF of Important Questions only for all Chapters 9–13"
+                >
+                  <FileDown size={15} />
+                  <span>
+                    {importantPdfMode === 'ALL'
+                      ? 'Preparing All Important Qs PDF...'
+                      : 'All Important Questions PDF (Ch 9–13)'}
+                  </span>
+                </button>
+              </>
+            )}
           </div>
         </div>
 
@@ -1886,6 +1968,52 @@ export default function ChapterDrillDown({
                   </div>
                 );
               })}
+            </div>
+          ))}
+        </div>
+      )}
+
+      {/* Offscreen Important-Questions-Only Render Container */}
+      {importantPdfMode && importantPdfItemsToPrint.length > 0 && (
+        <div
+          ref={importantPdfPrintRef}
+          id="important-questions-only-printable-area"
+          className="fixed -left-[9999px] top-0 w-[900px] pointer-events-none opacity-0 space-y-8"
+          aria-hidden="true"
+        >
+          {importantPdfItemsToPrint.map(({ chapterObj, subObj }, itemIdx) => (
+            <div
+              key={`${chapterObj.id}-${subObj.id}`}
+              className="space-y-6"
+              style={
+                itemIdx > 0
+                  ? { pageBreakBefore: 'always', breakBefore: 'page' }
+                  : undefined
+              }
+            >
+              <div className="print-subtopic-divider">
+                <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--accent-primary)]">
+                  Important Questions • Chapter {chapterObj.number}: {chapterObj.title}
+                </div>
+                <h2 className="font-serif text-lg font-bold text-[var(--text-primary)] mt-0.5">
+                  {subObj.title}
+                </h2>
+              </div>
+
+              {subObj.sections?.map((section) => (
+                <div
+                  key={section.id}
+                  className="p-5 rounded-2xl border border-[var(--border-default)] bg-[var(--bg-surface)] space-y-5"
+                >
+                  <StructuredSectionView
+                    section={section}
+                    subtopicId={subObj.id}
+                    chapterId={chapterObj.id}
+                    subjectId={selectedSubject}
+                    isCleanMode={isCleanMode}
+                  />
+                </div>
+              ))}
             </div>
           ))}
         </div>
