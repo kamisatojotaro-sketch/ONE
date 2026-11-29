@@ -635,19 +635,30 @@ export const ChemicalReactionDisplay = ({ formula = '', equation = '' }) => {
     return (
         <div className="flex flex-col gap-3 w-full">
             {rawEquations.map((eq, eqIdx) => {
-                const segments = parseReactionSegments(eq);
+                // Extract clean named prefix if present (e.g., "Wurtz:", "Fittig:", "General:", "Example:", "Step 1:")
+                const prefixMatch = eq.match(/^([A-Za-z][A-Za-z0-9\-–—\s]{1,22}):\s+(.+)$/);
+                const rowLabel = prefixMatch ? prefixMatch[1].trim() : null;
+                const cleanEq = prefixMatch ? prefixMatch[2].trim() : eq;
+
+                const segments = parseReactionSegments(cleanEq);
                 let seenArrow = false;
-                const alreadyLabeled = /^(?:\([ivx]+\)|[0-9]+\.|Step\s+\d)/i.test(eq);
+                const alreadyLabeled = Boolean(rowLabel) || /^(?:\([ivx]+\)|[0-9]+\.|Step\s+\d)/i.test(cleanEq);
 
                 return (
                     <div
                         key={eqIdx}
                         className="flex flex-wrap items-center gap-y-3 gap-x-1.5 px-3.5 py-3 rounded-xl bg-[#091513]/85 border border-white/[0.08]"
                     >
-                        {rawEquations.length > 1 && !alreadyLabeled && (
-                            <span className="mr-1.5 px-1.5 py-0.5 rounded-md bg-white/[0.06] border border-white/10 font-mono text-[11px] font-semibold text-white/60 select-none">
-                                {eqIdx + 1}.
+                        {rowLabel ? (
+                            <span className="mr-1.5 px-2 py-0.5 rounded-md bg-white/[0.07] border border-white/12 font-mono text-[11px] font-semibold text-white/75 select-none">
+                                {rowLabel}
                             </span>
+                        ) : (
+                            rawEquations.length > 1 && !alreadyLabeled && (
+                                <span className="mr-1.5 px-1.5 py-0.5 rounded-md bg-white/[0.06] border border-white/10 font-mono text-[11px] font-semibold text-white/60 select-none">
+                                    {eqIdx + 1}.
+                                </span>
+                            )
                         )}
                         {segments.map((seg, segIdx) => {
                             if (seg.type === 'arrow') {

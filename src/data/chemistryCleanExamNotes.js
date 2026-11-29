@@ -969,7 +969,7 @@ export const CLEAN_CHEMISTRY_VOL2_CHAPTERS = [
                   badge: 'Ether Synthesis (SN2)',
                   question: '3. Williamson Ether Synthesis',
                   answer: 'An alkyl halide (must be primary 1° for best yield) reacts with a sodium alkoxide (R′–ONa) via SN2 mechanism to form symmetrical or unsymmetrical ethers.',
-                  equation: 'R–X (1°) + R′–ONa  ──►  R–O–R′ + NaX   (e.g., CH₃Cl + CH₃ONa → CH₃OCH₃ + NaCl)'
+                  equation: 'General: R–X (1°) + R′–ONa  ──►  R–O–R′ + NaX\nExample: CH₃Cl + CH₃ONa  ──►  CH₃–O–CH₃ (Methoxymethane) + NaCl'
                 }
               ]
             }
@@ -1207,7 +1207,7 @@ export const CLEAN_CHEMISTRY_VOL2_CHAPTERS = [
                   badge: 'α-Halogenation of Acids',
                   question: '12. Hell-Volhard-Zelinsky (HVZ) Reaction',
                   answer: 'Carboxylic acids having an α-hydrogen are halogenated at the α-position on treatment with chlorine or bromine in the presence of a small amount of red phosphorus to give α-halocarboxylic acids.',
-                  equation: 'R–CH₂–COOH  ──((i) X₂ / Red Phosphorus  (ii) H₂O)──►  R–CH(X)–COOH  (where X = Cl, Br)'
+                  equation: 'R–CH₂–COOH  ──(1. X₂ / Red Phosphorus, 2. H₂O)──►  R–CH(X)–COOH  (where X = Cl, Br)'
                 },
                 {
                   number: 'Aldol',
@@ -1481,14 +1481,14 @@ export const CLEAN_CHEMISTRY_VOL2_CHAPTERS = [
                   badge: 'Cu₂X₂ / HX',
                   question: '16. Sandmeyer’s Reaction',
                   answer: 'Cl⁻, Br⁻, and CN⁻ nucleophiles can easily be introduced into the benzene ring by treating freshly prepared benzene diazonium salt with cuprous chloride (Cu₂Cl₂/HCl), cuprous bromide (Cu₂Br₂/HBr), or cuprous cyanide (CuCN/KCN).',
-                  equation: 'C₆H₅–N₂⁺Cl⁻  ──(Cu₂Cl₂/HCl or Cu₂Br₂/HBr or CuCN/KCN)──►  C₆H₅–Cl / C₆H₅–Br / C₆H₅–CN + N₂'
+                  equation: 'C₆H₅–N₂⁺Cl⁻  ──(Cu₂Cl₂ / HCl)──►  C₆H₅–Cl (Chlorobenzene) + N₂↑\nC₆H₅–N₂⁺Cl⁻  ──(Cu₂Br₂ / HBr)──►  C₆H₅–Br (Bromobenzene) + N₂↑\nC₆H₅–N₂⁺Cl⁻  ──(CuCN / KCN)──►  C₆H₅–CN (Benzonitrile) + N₂↑'
                 },
                 {
                   number: 'Rxn 17',
                   badge: 'Cu Powder / HX',
                   question: '17. Gatterman Reaction',
                   answer: 'Chlorine or bromine can be introduced into the benzene ring by treating benzene diazonium salt solution with the corresponding halogen acid (HCl or HBr) in the presence of copper powder (Cu).',
-                  equation: 'C₆H₅–N₂⁺Cl⁻  ──(Cu / HCl or Cu / HBr)──►  C₆H₅–Cl or C₆H₅–Br + N₂ + CuX'
+                  equation: 'C₆H₅–N₂⁺Cl⁻  ──(Cu / HCl)──►  C₆H₅–Cl (Chlorobenzene) + N₂↑ + CuCl\nC₆H₅–N₂⁺Cl⁻  ──(Cu / HBr)──►  C₆H₅–Br (Bromobenzene) + N₂↑ + CuBr'
                 },
                 {
                   number: 'Rxn 18',

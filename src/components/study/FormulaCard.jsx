@@ -371,14 +371,14 @@ function normalizeChemicalReactionString(raw) {
     .replace(/\\implies/g, '  ──►  ')
     .replace(/\^+/g, '⁺')
     .replace(/->\[([^\]]+)\]/g, (_, reagent) => `  ──(${reagent.trim()})──►  `)
-    .replace(/\s*->\s*/g, '  ──►  ')
+    .replace(/[ \t]*->[ \t]*/g, '  ──►  ')
     .replace(/_([0-9n]+)/g, (_, digits) =>
       digits
         .split('')
         .map((d) => SUBSCRIPT_DIGITS[d] || d)
         .join('')
     )
-    .replace(/\s{3,}/g, '  ')
+    .replace(/[ \t]{3,}/g, '  ')
     .trim();
 }
 
