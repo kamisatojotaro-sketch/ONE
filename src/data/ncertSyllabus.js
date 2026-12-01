@@ -9,6 +9,7 @@ import { MATHS_CHAPTERS_VOL1, MATHS_CHAPTERS_VOL2 } from './mathsNotes.js';
 import { APPLIED_MATHS_CHAPTERS_VOL1, APPLIED_MATHS_CHAPTERS_VOL2 } from './appliedMathsNotes.js';
 import { ENGLISH_CHAPTERS_FLAMINGO, ENGLISH_CHAPTERS_VISTAS, ENGLISH_CHAPTERS_WRITING } from './englishNotes.js';
 import { CLEAN_CHEMISTRY_SYLLABUS } from './chemistryCleanExamNotes.js';
+import { CLEAN_PHYSICS_SYLLABUS } from './physicsCleanExamNotes.js';
 
 export const EXAM_PORTIONS = {
   physics: [
@@ -201,7 +202,10 @@ export function getSubjectSyllabus(subjectId, isCleanMode = false) {
   if (isCleanMode && subjectId === 'chemistry') {
     return CLEAN_CHEMISTRY_SYLLABUS;
   }
+  if (isCleanMode && subjectId === 'physics') {
+    return CLEAN_PHYSICS_SYLLABUS;
+  }
   return NCERT_SYLLABUS[subjectId] || null;
 }
 
-export { CLEAN_CHEMISTRY_SYLLABUS };
+export { CLEAN_CHEMISTRY_SYLLABUS, CLEAN_PHYSICS_SYLLABUS };
