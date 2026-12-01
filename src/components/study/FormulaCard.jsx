@@ -462,9 +462,10 @@ export default function FormulaCard({
   const allFormulasDone = sectionId && formulaTopicIds.length > 0 && completedCount === formulaTopicIds.length;
 
   return (
-    <div className="rounded-2xl sm:rounded-3xl border border-[var(--border-default)] bg-[var(--bg-elevated)] p-3.5 sm:p-6 md:p-7 shadow-xs space-y-3.5 sm:space-y-5 transition-all">
+    <div data-pdf-unwrap="true" className="rounded-2xl sm:rounded-3xl border border-[var(--border-default)] bg-[var(--bg-elevated)]/65 p-3.5 sm:p-6 md:p-7 space-y-3.5 sm:space-y-5 transition-all">
       {/* Pinterest-inspired Editorial Header (Collapsible Dropdown + Group Tick) */}
       <div
+        data-pdf-section-header="true"
         className={`flex items-center justify-between gap-2 ${
           !isMinimized ? 'border-b border-[var(--border-subtle)] pb-3 sm:pb-4' : ''
         }`}
@@ -475,14 +476,14 @@ export default function FormulaCard({
           className="text-left flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1 cursor-pointer group"
           aria-expanded={!isMinimized}
         >
-          <div className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-[var(--text-accent)]/15 border border-[var(--text-accent)]/30 flex items-center justify-center text-[var(--text-accent)] shrink-0">
+          <div data-no-print="true" className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-[var(--text-accent)]/15 border border-[var(--text-accent)]/30 flex items-center justify-center text-[var(--text-accent)] shrink-0">
             <Sparkles size={15} />
           </div>
           <div className="min-w-0 flex-1">
             <h5 className="font-serif text-base sm:text-lg font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors">
-              Core Formulas & Variable Meanings ({formulaList.length})
+              Core Formulas &amp; Variable Meanings ({formulaList.length})
             </h5>
-            <span className="text-[11px] sm:text-xs font-cursive text-[var(--text-muted)] block">
+            <span data-no-print="true" className="text-[11px] sm:text-xs font-cursive text-[var(--text-muted)] block">
               key mathematical relations with variable definitions
             </span>
           </div>
@@ -526,6 +527,8 @@ export default function FormulaCard({
           return (
             <div
               key={idx}
+              data-pdf-keep="true"
+              data-pdf-card="true"
               className={`p-3.5 sm:p-5 md:p-6 rounded-xl sm:rounded-2xl bg-[var(--bg-surface)] border shadow-xs space-y-3 sm:space-y-4 transition-all ${
                 isEqDone
                   ? 'border-[var(--accent-primary)] shadow-sm'
@@ -611,7 +614,7 @@ export default function FormulaCard({
 
       {/* Mathematical Proof / Derivations Card if present */}
       {derivations && (
-        <div className="p-3.5 sm:p-5 rounded-xl sm:rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] space-y-2 shadow-xs">
+        <div data-pdf-keep="true" data-pdf-card="true" className="p-3.5 sm:p-5 rounded-xl sm:rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] space-y-2 shadow-xs">
           <div className="flex items-center gap-2 text-xs font-mono font-bold text-[var(--accent-primary)] uppercase tracking-wider">
             <BookOpen size={14} />
             <span>Derivation Steps & Mathematical Notes</span>

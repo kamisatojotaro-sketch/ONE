@@ -10,6 +10,13 @@ import { APPLIED_MATHS_CHAPTERS_VOL1, APPLIED_MATHS_CHAPTERS_VOL2 } from './appl
 import { ENGLISH_CHAPTERS_FLAMINGO, ENGLISH_CHAPTERS_VISTAS, ENGLISH_CHAPTERS_WRITING } from './englishNotes.js';
 import { CLEAN_CHEMISTRY_SYLLABUS } from './chemistryCleanExamNotes.js';
 import { CLEAN_PHYSICS_SYLLABUS } from './physicsCleanExamNotes.js';
+import { CLEAN_PSYCHOLOGY_SYLLABUS } from './psychologyCleanExamNotes.js';
+import { CLEAN_BIOLOGY_SYLLABUS } from './biologyCleanExamNotes.js';
+import {
+  CLEAN_STANDARD_MATHS_SYLLABUS,
+  CLEAN_APPLIED_MATHS_SYLLABUS
+} from './mathsCleanExamNotes.js';
+import { CLEAN_ENGLISH_SYLLABUS } from './englishCleanExamNotes.js';
 
 export const EXAM_PORTIONS = {
   physics: [
@@ -199,13 +206,35 @@ export const NCERT_SYLLABUS = {
 
 export function getSubjectSyllabus(subjectId, isCleanMode = false) {
   if (!subjectId) return null;
-  if (isCleanMode && subjectId === 'chemistry') {
-    return CLEAN_CHEMISTRY_SYLLABUS;
-  }
-  if (isCleanMode && subjectId === 'physics') {
-    return CLEAN_PHYSICS_SYLLABUS;
+  if (isCleanMode) {
+    switch (subjectId) {
+      case 'chemistry':
+        return CLEAN_CHEMISTRY_SYLLABUS;
+      case 'physics':
+        return CLEAN_PHYSICS_SYLLABUS;
+      case 'psychology':
+        return CLEAN_PSYCHOLOGY_SYLLABUS;
+      case 'biology':
+        return CLEAN_BIOLOGY_SYLLABUS;
+      case 'standard_maths':
+        return CLEAN_STANDARD_MATHS_SYLLABUS;
+      case 'applied_maths':
+        return CLEAN_APPLIED_MATHS_SYLLABUS;
+      case 'english':
+        return CLEAN_ENGLISH_SYLLABUS;
+      default:
+        break;
+    }
   }
   return NCERT_SYLLABUS[subjectId] || null;
 }
 
-export { CLEAN_CHEMISTRY_SYLLABUS, CLEAN_PHYSICS_SYLLABUS };
+export {
+  CLEAN_CHEMISTRY_SYLLABUS,
+  CLEAN_PHYSICS_SYLLABUS,
+  CLEAN_PSYCHOLOGY_SYLLABUS,
+  CLEAN_BIOLOGY_SYLLABUS,
+  CLEAN_STANDARD_MATHS_SYLLABUS,
+  CLEAN_APPLIED_MATHS_SYLLABUS,
+  CLEAN_ENGLISH_SYLLABUS
+};

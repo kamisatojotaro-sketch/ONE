@@ -70,7 +70,7 @@ export function SingleReactionDiagram({ rxn, isCleanMode = false }) {
   const [showMechanism, setShowMechanism] = useState(false);
 
   return (
-    <div className="border border-[var(--border-default)] rounded-2xl bg-[var(--bg-surface)] p-4 sm:p-5 space-y-4 shadow-sm hover:border-[var(--accent-primary)]/50 transition-all">
+    <div data-pdf-keep="true" data-pdf-card="true" className="border border-[var(--border-default)] rounded-2xl bg-[var(--bg-surface)] p-4 sm:p-5 space-y-4 shadow-sm hover:border-[var(--accent-primary)]/50 transition-all">
       {/* Header Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[var(--border-subtle)] pb-3">
         <div>
@@ -1387,7 +1387,7 @@ export function SingleReactionDiagram({ rxn, isCleanMode = false }) {
 
       {/* Mechanism Walkthrough Accordion */}
       {rxn.mechanismSteps && rxn.mechanismSteps.length > 0 && (
-        <div className="border border-[var(--border-subtle)] rounded-xl overflow-hidden bg-[var(--bg-base)]">
+        <div data-no-print={!showMechanism ? 'true' : undefined} className="border border-[var(--border-subtle)] rounded-xl overflow-hidden bg-[var(--bg-base)]">
           <button
             onClick={() => setShowMechanism(!showMechanism)}
             className="w-full px-3.5 py-2.5 flex items-center justify-between text-xs font-mono font-bold text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"

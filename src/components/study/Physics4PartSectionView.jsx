@@ -5,6 +5,7 @@ import {
 } from 'lucide-react';
 import { getPhysicsSectionEnrichment } from '../../data/physicsSectionEnrichments';
 import { getDerivationsBySubtopic } from '../../data/physicsDerivationsReference';
+import { getPhysicsRepeatedQuestions, getSubtopicExamAngle } from '../../data/physicsCleanExamNotes';
 import { STRUCTURED_NOTES_DATA } from '../../data/structuredNotesData';
 import PhysicsDiagramCard from './PhysicsDiagramCard';
 import FormulaCard, { formatMathString } from './FormulaCard';
@@ -106,8 +107,10 @@ export default function Physics4PartSectionView({
     ? matchedQ.keyPointsAndKeywords
     : (section.keyFormulas || []);
 
-  // 5. Terms Glossary
+  // 5. Terms Glossary & Repeated Exam Questions / Subtle Exam Angles
   const termsGlossary = matchedQ?.termsGlossary || [];
+  const repeatedQuestions = getPhysicsRepeatedQuestions(subtopicId);
+  const examAngleHint = getSubtopicExamAngle(subtopicId);
 
   // 6. Oswaal Structured Notes (Definitions, Mnemonic, Common Errors, Assertion-Reason)
   const structuredData = STRUCTURED_NOTES_DATA[subtopicId] || null;
@@ -120,10 +123,10 @@ export default function Physics4PartSectionView({
   return (
     <div className="space-y-6">
       {/* ==================================================================== */}
-      {/* EXPLICIT DERIVATION INDICATOR BANNER */}
+      {/* EXPLICIT DERIVATION INDICATOR BANNER (Full mode only; hidden in PDF & D-mode) */}
       {/* ==================================================================== */}
-      {hasAnyDerivation && (
-        <div className="p-3.5 sm:p-4 rounded-2xl bg-emerald-500/10 border-2 border-emerald-500/40 shadow-xs flex items-start gap-3">
+      {!isCleanMode && hasAnyDerivation && (
+        <div data-no-print="true" className="p-3.5 sm:p-4 rounded-2xl bg-emerald-500/10 border-2 border-emerald-500/40 shadow-xs flex items-start gap-3">
           <div className="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 font-bold text-base">
             📐
           </div>
@@ -170,15 +173,15 @@ export default function Physics4PartSectionView({
         const isTblDone = tblTopicId ? isTopicCompleted(tblTopicId, secId, completedSections) : false;
 
         return (
-          <div className="p-4 sm:p-6 rounded-2xl bg-[var(--bg-elevated)] border border-[var(--border-default)] shadow-xs space-y-3.5">
-            <div className={`flex flex-wrap items-center justify-between gap-2 ${!minimizedBlocks.theory ? 'border-b border-[var(--border-subtle)] pb-2.5' : ''}`}>
+          <div data-pdf-unwrap="true" className="p-4 sm:p-6 rounded-2xl bg-[var(--bg-elevated)]/60 border border-[var(--border-default)] space-y-3.5">
+            <div data-pdf-section-header="true" className={`flex flex-wrap items-center justify-between gap-2 ${!minimizedBlocks.theory ? 'border-b border-[var(--border-subtle)] pb-2.5' : ''}`}>
               <button
                 type="button"
                 onClick={() => toggleBlock('theory')}
                 className="text-left flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[var(--accent-primary)] cursor-pointer group"
                 aria-expanded={!minimizedBlocks.theory}
               >
-                <BookMarked size={16} />
+                <BookMarked size={15} data-no-print="true" />
                 <span className="group-hover:underline">
                   {isCleanMode ? 'Theory & Core Principles' : 'Part 1: Theory & Physical Principle'} ({theoryPoints.length})
                 </span>
@@ -213,7 +216,7 @@ export default function Physics4PartSectionView({
             </div>
 
             <div data-print-expand="true" className={`${minimizedBlocks.theory ? 'hidden' : 'block'} space-y-3`}>
-              <div className="space-y-2.5">
+              <div className="divide-y divide-[var(--border-subtle)]">
                 {theoryPoints.map((pt, idx) => {
                   const ptTopicId = secId ? `${secId}::phy-theory-${idx}` : null;
                   const isPtDone = ptTopicId ? isTopicCompleted(ptTopicId, secId, completedSections) : false;
@@ -221,11 +224,9 @@ export default function Physics4PartSectionView({
                   return (
                     <div
                       key={idx}
-                      className={`flex items-start justify-between gap-2.5 p-2.5 rounded-xl border text-xs sm:text-sm text-[var(--text-primary)] leading-relaxed transition-all ${
-                        isPtDone
-                          ? 'bg-[var(--bg-surface)] border-[var(--accent-primary)]'
-                          : 'bg-[var(--bg-surface)]/50 border-[var(--border-subtle)]'
-                      }`}
+                      data-pdf-keep="true"
+                      data-pdf-item="true"
+                      className="flex items-start justify-between gap-2.5 py-2.5 first:pt-0.5 last:pb-0 text-xs sm:text-sm text-[var(--text-primary)] leading-relaxed transition-colors"
                     >
                       <div className="flex items-start gap-2.5 min-w-0 flex-1">
                         <span className="px-1.5 py-0.5 rounded bg-[var(--bg-elevated)] border border-[var(--border-subtle)] font-mono text-[10px] font-bold text-[var(--accent-primary)] shrink-0 mt-0.5">
@@ -257,10 +258,22 @@ export default function Physics4PartSectionView({
                 })}
               </div>
 
+              {examAngleHint && (
+                <div
+                  data-pdf-keep="true"
+                  className="pt-2.5 border-t border-[var(--border-subtle)] pl-3 border-l-2 border-l-[var(--accent-primary)]/45 text-xs text-[var(--text-secondary)] leading-relaxed"
+                >
+                  <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--accent-primary)] mr-1.5">
+                    Often asked as:
+                  </span>
+                  <span dangerouslySetInnerHTML={{ __html: formatMathString(examAngleHint) }} />
+                </div>
+              )}
+
               {comparisonTable && comparisonTable.rows && (
-                <div className="mt-4 pt-3 border-t border-[var(--border-subtle)] space-y-2">
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="text-xs font-mono font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">
+                <div data-pdf-table-card="true" data-pdf-keep="true" className="mt-4 pt-3 border-t border-[var(--border-subtle)] space-y-2">
+                  <div data-pdf-section-header="true" className="flex items-center justify-between gap-2">
+                    <div className="text-xs font-mono font-bold uppercase tracking-wider text-[var(--accent-primary)]">
                       {comparisonTable.title}
                     </div>
                     {tblTopicId && onToggleTopic && (
@@ -327,15 +340,22 @@ export default function Physics4PartSectionView({
         const allDrvDone = secId && drvTopicIds.length > 0 && drvDoneCount === drvTopicIds.length;
 
         return (
-          <div className="p-4 sm:p-6 rounded-2xl bg-[var(--bg-surface)] border-2 border-emerald-500/35 shadow-xs space-y-4">
-            <div className={`flex items-center justify-between flex-wrap gap-2 ${!minimizedBlocks.derivation ? 'border-b border-[var(--border-subtle)] pb-2.5' : ''}`}>
+          <div
+            data-pdf-unwrap="true"
+            className={`p-4 sm:p-6 rounded-2xl bg-[var(--bg-surface)] space-y-4 ${
+              isCleanMode ? 'border border-[var(--border-default)]' : 'border-2 border-emerald-500/35 shadow-xs'
+            }`}
+          >
+            <div data-pdf-section-header="true" className={`flex items-center justify-between flex-wrap gap-2 ${!minimizedBlocks.derivation ? 'border-b border-[var(--border-subtle)] pb-2.5' : ''}`}>
               <button
                 type="button"
                 onClick={() => toggleBlock('derivation')}
-                className="text-left flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 cursor-pointer group"
+                className={`text-left flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider cursor-pointer group ${
+                  isCleanMode ? 'text-[var(--accent-primary)]' : 'text-emerald-600 dark:text-emerald-400'
+                }`}
                 aria-expanded={!minimizedBlocks.derivation}
               >
-                <Calculator size={16} />
+                <Calculator size={15} data-no-print="true" />
                 <span className="group-hover:underline">
                   {isCleanMode ? 'Derivation — Step-by-Step Mathematical Proof' : 'Part 2: Derivation — Step-by-Step Mathematical Proof'}
                 </span>
@@ -383,9 +403,13 @@ export default function Physics4PartSectionView({
 
                     return (
                       <div key={d.id || dIdx} className="pt-4 first:pt-0 space-y-3.5">
-                        <div className="flex items-center justify-between gap-2 flex-wrap">
+                        <div data-pdf-section-header="true" className="flex items-center justify-between gap-2 flex-wrap">
                           <div className="flex items-center gap-2 flex-wrap">
-                            <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/40 shrink-0">
+                            <span className={`text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border shrink-0 ${
+                              isCleanMode
+                                ? 'bg-[var(--bg-elevated)] text-[var(--accent-primary)] border-[var(--border-default)]'
+                                : 'bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border-emerald-500/40'
+                            }`}>
                               DERIVATION {dIdx + 1}
                             </span>
                             {!isCleanMode && d.importance && (
@@ -415,13 +439,14 @@ export default function Physics4PartSectionView({
                           )}
                         </div>
                         {d.setup && (
-                          <div 
+                          <div
+                            data-pdf-keep="true"
                             className="p-3 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-xs sm:text-sm text-[var(--text-secondary)] italic leading-relaxed"
                             dangerouslySetInnerHTML={{ __html: formatMathString(d.setup) }}
                           />
                         )}
                         {showInlineDiagram && (
-                          <div className="py-1">
+                          <div data-pdf-keep="true" className="py-1">
                             <PhysicsDiagramCard
                               diagramId={cardDiagramId}
                               subMode={cardDiagramSubMode}
@@ -432,7 +457,7 @@ export default function Physics4PartSectionView({
                         {d.steps && d.steps.length > 0 && (
                           <div className="space-y-3">
                             {d.steps.map((st, sIdx) => (
-                              <div key={sIdx} className="p-3 sm:p-4 rounded-xl bg-[var(--bg-base)]/50 border border-[var(--border-subtle)] space-y-2">
+                              <div key={sIdx} data-pdf-keep="true" data-pdf-card="true" className="p-3 sm:p-4 rounded-xl bg-[var(--bg-base)]/50 border border-[var(--border-subtle)] space-y-2">
                                 <div className="flex items-start gap-2">
                                   <span className="text-xs font-mono font-bold text-[var(--text-muted)] shrink-0">
                                     Step {sIdx + 1}:
@@ -453,12 +478,12 @@ export default function Physics4PartSectionView({
                         )}
                         {d.specialCases && d.specialCases.length > 0 && (
                           <div className="space-y-2 pt-1">
-                            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[var(--accent-primary)] block">
+                            <span data-pdf-section-header="true" className="text-[11px] font-mono font-bold uppercase tracking-wider text-[var(--accent-primary)] block">
                               Special Cases &amp; Graph Variation:
                             </span>
                             <div className="grid grid-cols-1 gap-2">
                               {d.specialCases.map((sc, scIdx) => (
-                                <div key={scIdx} className="p-3 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] space-y-1.5">
+                                <div key={scIdx} data-pdf-keep="true" data-pdf-card="true" className="p-3 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] space-y-1.5">
                                   <span className="text-xs font-serif font-bold text-[var(--text-primary)] block">
                                     {sc.title}
                                   </span>
@@ -477,8 +502,18 @@ export default function Physics4PartSectionView({
                           </div>
                         )}
                         {d.finalFormula && (
-                          <div className="p-3.5 rounded-xl bg-emerald-500/10 border-2 border-emerald-500/40 text-center space-y-1">
-                            <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-700 dark:text-emerald-300 font-bold block">
+                          <div
+                            data-pdf-keep="true"
+                            data-pdf-boxed-formula="true"
+                            className={`p-3.5 rounded-xl text-center space-y-1 ${
+                              isCleanMode
+                                ? 'bg-[var(--bg-elevated)] border border-[var(--accent-primary)]/50'
+                                : 'bg-emerald-500/10 border-2 border-emerald-500/40'
+                            }`}
+                          >
+                            <span className={`text-[10px] font-mono uppercase tracking-wider font-bold block ${
+                              isCleanMode ? 'text-[var(--accent-primary)]' : 'text-emerald-700 dark:text-emerald-300'
+                            }`}>
                               Final Boxed Formula:
                             </span>
                             <div className="overflow-x-auto scrollbar-none py-1">
@@ -534,8 +569,8 @@ export default function Physics4PartSectionView({
         const isDiagDone = diagTopicId ? isTopicCompleted(diagTopicId, secId, completedSections) : false;
 
         return (
-          <div className="p-4 sm:p-6 rounded-2xl bg-[var(--bg-elevated)] border border-[var(--border-default)] shadow-xs space-y-4">
-            <div className={`flex items-center justify-between gap-2 ${!minimizedBlocks.diagram ? 'border-b border-[var(--border-subtle)] pb-2.5' : ''}`}>
+          <div data-pdf-keep="true" data-pdf-card="true" className="p-4 sm:p-6 rounded-2xl bg-[var(--bg-elevated)]/60 border border-[var(--border-default)] space-y-4">
+            <div data-pdf-section-header="true" className={`flex items-center justify-between gap-2 ${!minimizedBlocks.diagram ? 'border-b border-[var(--border-subtle)] pb-2.5' : ''}`}>
               <button
                 type="button"
                 onClick={() => toggleBlock('diagram')}
@@ -704,8 +739,8 @@ export default function Physics4PartSectionView({
         const allTermsDone = secId && termTopicIds.length > 0 && termDoneCount === termTopicIds.length;
 
         return (
-          <div className="p-4 sm:p-6 rounded-2xl bg-[var(--bg-elevated)] border border-[var(--border-default)] shadow-xs space-y-3.5">
-            <div className={`flex flex-wrap items-center justify-between gap-2 ${!minimizedBlocks.terms ? 'border-b border-[var(--border-subtle)] pb-2.5' : ''}`}>
+          <div data-pdf-unwrap="true" className="p-4 sm:p-6 rounded-2xl bg-[var(--bg-elevated)]/60 border border-[var(--border-default)] space-y-3.5">
+            <div data-pdf-section-header="true" className={`flex flex-wrap items-center justify-between gap-2 ${!minimizedBlocks.terms ? 'border-b border-[var(--border-subtle)] pb-2.5' : ''}`}>
               <button
                 type="button"
                 onClick={() => toggleBlock('terms')}
@@ -757,6 +792,8 @@ export default function Physics4PartSectionView({
                 return (
                   <div 
                     key={idx}
+                    data-pdf-keep="true"
+                    data-pdf-card="true"
                     className={`p-3 rounded-xl bg-[var(--bg-surface)] border flex items-start justify-between gap-2.5 transition-all ${
                       isTermDone ? 'border-[var(--accent-primary)]' : 'border-[var(--border-subtle)]'
                     }`}
@@ -811,6 +848,130 @@ export default function Physics4PartSectionView({
           allSectionTopicIds={allSectionTopicIds}
         />
       )}
+
+      {/* ==================================================================== */}
+      {/* REPEATED BOARD QUESTIONS (Clean Point-Wise Q&As — D & Full Mode)     */}
+      {/* ==================================================================== */}
+      {repeatedQuestions && repeatedQuestions.length > 0 && (() => {
+        const qaTopicIds = secId ? repeatedQuestions.map((_, idx) => `${secId}::phy-qa-${idx}`) : [];
+        const qaDoneCount = secId
+          ? qaTopicIds.filter((tId) => isTopicCompleted(tId, secId, completedSections)).length
+          : 0;
+        const allQaDone = secId && qaTopicIds.length > 0 && qaDoneCount === repeatedQuestions.length;
+
+        return (
+          <div data-pdf-unwrap="true" className="space-y-3">
+            <div
+              data-pdf-section-header="true"
+              className="flex items-center justify-between gap-2 pb-2 border-b border-[var(--border-subtle)]"
+            >
+              <button
+                type="button"
+                onClick={() => toggleBlock('repeatedQa')}
+                className="text-left flex items-center gap-2 min-w-0 flex-1 text-xs font-mono font-bold uppercase tracking-wider text-[var(--text-primary)] hover:text-[var(--accent-primary)] transition-colors cursor-pointer"
+                aria-expanded={!minimizedBlocks.repeatedQa}
+              >
+                <HelpCircle size={15} data-no-print="true" className="text-[var(--accent-primary)] shrink-0" />
+                <span>Repeated Board Questions ({repeatedQuestions.length})</span>
+              </button>
+
+              <div className="flex items-center gap-2 shrink-0" data-no-print="true">
+                {secId && onToggleTopicGroup && qaTopicIds.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => onToggleTopicGroup(qaTopicIds, secId, allSectionTopicIds)}
+                    className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-[10px] font-mono font-bold transition-all cursor-pointer ${
+                      allQaDone
+                        ? 'bg-[var(--accent-primary)] text-white border-[var(--accent-primary)]'
+                        : 'bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--accent-primary)] border-[var(--border-default)] hover:border-[var(--accent-primary)]'
+                    }`}
+                    title={allQaDone ? 'Untick all questions' : 'Tick all questions completed'}
+                  >
+                    {allQaDone ? <CheckCircle2 size={13} /> : <Circle size={13} />}
+                    <span>{qaDoneCount}/{repeatedQuestions.length}</span>
+                  </button>
+                )}
+
+                <button
+                  type="button"
+                  onClick={() => toggleBlock('repeatedQa')}
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--bg-elevated)] hover:bg-[var(--accent-primary)]/15 border border-[var(--border-default)] text-[10px] font-mono font-bold text-[var(--accent-primary)] transition-colors cursor-pointer"
+                >
+                  <span>{minimizedBlocks.repeatedQa ? 'Expand' : 'Minimize'}</span>
+                  {minimizedBlocks.repeatedQa ? <ChevronDown size={13} /> : <ChevronUp size={13} />}
+                </button>
+              </div>
+            </div>
+
+            <div
+              data-print-expand="true"
+              className={`${minimizedBlocks.repeatedQa ? 'hidden' : 'block'} space-y-3`}
+            >
+              {repeatedQuestions.map((qa, qIdx) => {
+                const qaTopicId = secId ? `${secId}::phy-qa-${qIdx}` : null;
+                const isQaDone = qaTopicId ? isTopicCompleted(qaTopicId, secId, completedSections) : false;
+
+                return (
+                  <div
+                    key={qIdx}
+                    data-pdf-keep="true"
+                    data-pdf-card="true"
+                    className={`p-4 sm:p-5 rounded-xl sm:rounded-2xl bg-[var(--bg-elevated)]/55 border space-y-2 transition-all ${
+                      isQaDone ? 'border-[var(--accent-primary)]' : 'border-[var(--border-default)]'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="px-2 py-0.5 rounded-md bg-[var(--bg-surface)] border border-[var(--border-subtle)] font-mono text-[10px] font-bold text-[var(--accent-primary)]">
+                          Q{qIdx + 1}
+                        </span>
+                        {qa.badge && (
+                          <span className="px-2.5 py-0.5 rounded-full bg-[var(--bg-surface)] border border-[var(--border-subtle)] font-mono text-[10px] font-semibold text-[var(--text-muted)]">
+                            {qa.badge}
+                          </span>
+                        )}
+                      </div>
+
+                      {qaTopicId && onToggleTopic && (
+                        <button
+                          type="button"
+                          data-no-print="true"
+                          onClick={() => onToggleTopic(qaTopicId, secId, allSectionTopicIds)}
+                          className={`p-1 rounded-full transition-all cursor-pointer flex items-center justify-center shrink-0 ${
+                            isQaDone
+                              ? 'bg-[var(--accent-primary)] text-white shadow-2xs scale-105'
+                              : 'border border-[var(--border-default)] text-[var(--text-muted)] hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]'
+                          }`}
+                          title={isQaDone ? `Mark Q${qIdx + 1} incomplete` : `Mark Q${qIdx + 1} completed`}
+                        >
+                          {isQaDone ? <CheckCircle2 size={15} /> : <Circle size={15} />}
+                        </button>
+                      )}
+                    </div>
+
+                    <h5
+                      className="font-serif text-sm sm:text-base font-bold text-[var(--text-primary)] leading-snug"
+                      dangerouslySetInnerHTML={{ __html: formatMathString(qa.question) }}
+                    />
+
+                    <ul className="space-y-1.5 pl-3 border-l-2 border-[var(--accent-primary)]/40">
+                      {(qa.points || []).map((pt, pIdx) => (
+                        <li
+                          key={pIdx}
+                          className="flex items-start gap-2 font-sans text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed"
+                        >
+                          <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[var(--accent-primary)] shrink-0" />
+                          <span dangerouslySetInnerHTML={{ __html: formatMathString(pt) }} />
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        );
+      })()}
 
       {/* ==================================================================== */}
       {/* OSWAAL STRUCTURED DEFINITIONS, MEMORY BOOSTER & COMMONLY MADE ERRORS */}

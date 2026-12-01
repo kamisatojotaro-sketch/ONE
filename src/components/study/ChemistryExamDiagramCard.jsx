@@ -1039,7 +1039,7 @@ export default function ChemistryExamDiagramCard({
 
       case 'diazonium-reaction-map':
         return (
-          <div className="p-3.5 sm:p-4 rounded-xl bg-[var(--bg-base)] border border-[var(--border-subtle)] space-y-3">
+          <div data-pdf-unwrap="true" className="p-3.5 sm:p-4 rounded-xl bg-[var(--bg-base)] border border-[var(--border-subtle)] space-y-3">
             {[
               { num: '1', tag: 'Sandmeyer Reaction (Chlorobenzene / Bromobenzene)', eq: 'C₆H₅N₂⁺Cl⁻ ->[Cu₂Cl₂ / HCl] C₆H₅Cl (Chlorobenzene) + N₂↑' },
               { num: '2', tag: 'Gatterman Reaction (Copper Powder Catalyst)', eq: 'C₆H₅N₂⁺Cl⁻ ->[Cu / HCl] C₆H₅Cl (Chlorobenzene) + N₂↑ + CuX' },
@@ -1051,7 +1051,7 @@ export default function ChemistryExamDiagramCard({
               { num: '8', tag: 'Hydrolysis to Phenol (Warming to 283 K)', eq: 'C₆H₅N₂⁺Cl⁻ + H₂O ->[283 K (Warm)] C₆H₅OH (Phenol) + N₂↑ + HCl' },
               { num: '9', tag: 'Azo Coupling Reaction (Orange & Yellow Azo Dyes)', eq: 'C₆H₅N₂⁺Cl⁻ + C₆H₅OH ->[OH⁻ (pH 9–10)] C₆H₅–N=N–C₆H₄OH (p-Hydroxyazobenzene, Orange Dye) + HCl' }
             ].map((item) => (
-              <div key={item.num} className="p-3 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-2">
+              <div key={item.num} data-pdf-keep="true" data-pdf-card="true" className="p-3 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-2">
                 <div className="flex items-center justify-between gap-2">
                   <span className="font-mono text-[11px] font-bold text-[var(--accent-primary)] uppercase">
                     #{item.num} • {item.tag}
@@ -1066,7 +1066,7 @@ export default function ChemistryExamDiagramCard({
 
       case 'glucose-five-reactions':
         return (
-          <div className="p-3.5 sm:p-4 rounded-xl bg-[var(--bg-base)] border border-[var(--border-subtle)] space-y-3">
+          <div data-pdf-unwrap="true" className="p-3.5 sm:p-4 rounded-xl bg-[var(--bg-base)] border border-[var(--border-subtle)] space-y-3">
             {[
               {
                 num: '1',
@@ -1130,6 +1130,8 @@ export default function ChemistryExamDiagramCard({
               return (
               <div
                 key={rxn.num}
+                data-pdf-keep="true"
+                data-pdf-card="true"
                 className={`p-3.5 sm:p-4 rounded-xl bg-[var(--bg-surface)] border space-y-3 transition-all ${
                   isRxnDone
                     ? 'border-[var(--accent-primary)] shadow-2xs'
@@ -1281,8 +1283,13 @@ export default function ChemistryExamDiagramCard({
   const content = renderDiagram();
   if (!content) return null;
 
+  const isTallMultiDiagram = diagramId === 'diazonium-reaction-map' || diagramId === 'glucose-five-reactions';
+
   return (
     <div
+      data-pdf-unwrap={isTallMultiDiagram ? 'true' : undefined}
+      data-pdf-keep={!isTallMultiDiagram ? 'true' : undefined}
+      data-pdf-card={!isTallMultiDiagram ? 'true' : undefined}
       className={`p-4 sm:p-5 rounded-2xl bg-[var(--bg-surface)] border shadow-2xs space-y-3 transition-all ${
         isSchemeAllDone
           ? 'border-[var(--accent-primary)] shadow-xs'
@@ -1290,6 +1297,7 @@ export default function ChemistryExamDiagramCard({
       }`}
     >
       <div
+        data-pdf-section-header="true"
         className={`flex flex-wrap items-center justify-between gap-2 ${
           !isMinimized ? 'border-b border-[var(--border-subtle)] pb-2.5' : ''
         }`}

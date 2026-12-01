@@ -301,6 +301,13 @@ export default function ChapterDrillDown({
     // 1. Remove interactive-only UI controls (checkbox circles, add/edit note buttons, closed practice toggles)
     clonedNode.querySelectorAll('[data-no-print="true"]').forEach((el) => el.remove());
 
+    // 1b. Remove interactive multi-tab switcher bars inside diagram cards (e.g., Axial | Equatorial, Wire | Sheet | Shell)
+    clonedNode.querySelectorAll('div').forEach((div) => {
+      if (div.children.length >= 2 && Array.from(div.children).every((ch) => ch.tagName === 'BUTTON')) {
+        div.remove();
+      }
+    });
+
     // 2. Reveal any collapsed textbook reference or print-expanded sections so nothing is omitted
     clonedNode.querySelectorAll('[data-print-expand="true"]').forEach((el) => {
       el.classList.remove('hidden');
@@ -321,17 +328,24 @@ export default function ChapterDrillDown({
       .map((node) => node.outerHTML)
       .join('\n');
 
-    const versionBadge = isCleanMode ? 'D Version • Exam-Focused Clean Notes' : 'Complete NCERT Study Notes';
+    const versionBadge = isCleanMode ? 'Exam-Focused Notes' : 'Complete NCERT Study Notes';
     const volumeLabel = resolvedVolume?.title || `${subject.name} Syllabus`;
+    const escapeCssContent = (str = '') =>
+      String(str).replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\n/g, ' ');
+    const safeRunningLeft = escapeCssContent(
+      `${subject.name}${subject.code ? ` (${subject.code})` : ''} • Ch ${chapter.number}: ${chapter.title}`
+    );
+    const safeRunningRight = escapeCssContent(versionBadge);
+
     const subtopicsTocHtml =
       Array.isArray(subtopicList) && subtopicList.length > 0
-        ? `<div class="print-chapter-toc">
-            <div class="print-chapter-toc-label">Included Subtopics (${subtopicList.length}):</div>
-            <div class="print-chapter-toc-pills">
+        ? `<div class="pdf-masthead-toc">
+            <span class="pdf-masthead-toc-label">Contents (${subtopicList.length}):</span>
+            <span class="pdf-masthead-toc-items">
               ${subtopicList
-                .map((st, idx) => `<span class="print-chapter-toc-pill">${idx + 1}. ${st}</span>`)
-                .join('')}
-            </div>
+                .map((st, idx) => `<span class="pdf-masthead-toc-item"><strong>${idx + 1}.</strong> ${st}</span>`)
+                .join('<span class="pdf-masthead-toc-sep">•</span>')}
+            </span>
           </div>`
         : '';
 
@@ -344,14 +358,14 @@ export default function ChapterDrillDown({
   <style>
     :root, html, body, [data-theme="dark"], [data-theme="light"], .dark {
       --bg-base: #ffffff !important;
-      --bg-surface: #f8faf9 !important;
-      --bg-elevated: #f1f5f3 !important;
+      --bg-surface: #ffffff !important;
+      --bg-elevated: #f8fafc !important;
       --text-primary: #0f172a !important;
-      --text-secondary: #334155 !important;
-      --text-muted: #64748b !important;
-      --accent-primary: #166534 !important;
-      --accent-primary-hover: #14532d !important;
-      --text-accent: #166534 !important;
+      --text-secondary: #1e293b !important;
+      --text-muted: #475569 !important;
+      --accent-primary: #1e293b !important;
+      --accent-primary-hover: #0f172a !important;
+      --text-accent: #1e293b !important;
       --border-default: #cbd5e1 !important;
       --border-subtle: #e2e8f0 !important;
       background-color: #ffffff !important;
@@ -359,120 +373,339 @@ export default function ChapterDrillDown({
       -webkit-print-color-adjust: exact !important;
       print-color-adjust: exact !important;
     }
+
+    /* Clean A4 page geometry + custom running header/footer (replaces browser URL & timestamp) */
     @page {
       size: A4 portrait;
-      margin: 12mm;
+      margin: 15mm 15mm 16mm 15mm;
+      @top-left {
+        content: "${safeRunningLeft}";
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        font-size: 7.5pt;
+        font-weight: 600;
+        color: #64748b;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+      @top-right {
+        content: "${safeRunningRight}";
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        font-size: 7.5pt;
+        font-weight: 500;
+        color: #64748b;
+      }
+      @bottom-left { content: ""; }
+      @bottom-center {
+        content: "Page " counter(page) " of " counter(pages);
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        font-size: 8pt;
+        font-weight: 500;
+        color: #64748b;
+      }
+      @bottom-right { content: ""; }
     }
-    body {
-      margin: 0;
-      padding: 0;
+    @page :first {
+      @top-left { content: ""; }
+      @top-right { content: ""; }
+    }
+
+    html, body {
+      margin: 0 !important;
+      padding: 0 !important;
       background: #ffffff !important;
       color: #0f172a !important;
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-size: 10pt;
+      line-height: 1.5;
     }
-    .print-sheet-wrapper {
+
+    .pdf-handout-root {
+      width: 100%;
       max-width: 100%;
       margin: 0 auto;
-      padding: 4px 0 16px 0;
+      padding: 0;
+      display: block !important;
     }
-    .print-header-banner {
-      border: 1.5px solid #cbd5e1;
-      border-left: 5px solid #166534;
-      background: #f8faf9;
-      border-radius: 14px;
-      padding: 14px 18px;
-      margin-bottom: 18px;
+
+    /* Editorial Handout Masthead (Page 1) */
+    .pdf-masthead {
+      padding: 0 0 10pt 0;
+      margin: 0 0 14pt 0;
+      border-bottom: 2px solid #0f172a;
+      break-inside: avoid !important;
+      page-break-inside: avoid !important;
     }
-    .print-header-meta {
+    .pdf-masthead-eyebrow {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
       font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
+      font-size: 8pt;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      color: #166534;
-      margin-bottom: 6px;
-    }
-    .print-header-chapter {
-      font-size: 12px;
-      font-weight: 600;
       color: #475569;
-      margin-bottom: 2px;
+      margin-bottom: 4pt;
     }
-    .print-header-subtopic {
+    .pdf-masthead-subtitle {
+      font-size: 9.5pt;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 2pt;
+    }
+    .pdf-masthead-title {
       font-family: 'Playfair Display', Georgia, serif;
-      font-size: 20px;
+      font-size: 18pt;
       font-weight: 700;
       color: #0f172a;
       margin: 0;
-      line-height: 1.25;
+      line-height: 1.22;
     }
-    .print-chapter-toc {
-      margin-top: 10px;
-      padding-top: 10px;
+    .pdf-masthead-toc {
+      margin-top: 8pt;
+      padding-top: 7pt;
       border-top: 1px solid #cbd5e1;
+      font-size: 8.5pt;
+      line-height: 1.55;
+      color: #334155;
     }
-    .print-chapter-toc-label {
+    .pdf-masthead-toc-label {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
+      font-size: 7.5pt;
       font-weight: 700;
       text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #0f172a;
+      margin-right: 6px;
+    }
+    .pdf-masthead-toc-sep {
+      margin: 0 6px;
+      color: #94a3b8;
+    }
+
+    /* Subtopic section headers in multi-subtopic PDFs */
+    .pdf-subtopic-block + .pdf-subtopic-block {
+      margin-top: 18pt;
+      padding-top: 14pt;
+      border-top: 1.5px solid #94a3b8;
+    }
+    .pdf-subtopic-heading {
+      margin: 0 0 10pt 0;
+      padding: 0 0 5pt 0;
+      border-bottom: 1.5px solid #0f172a;
+      break-after: avoid !important;
+      page-break-after: avoid !important;
+      break-inside: avoid !important;
+      page-break-inside: avoid !important;
+    }
+    .pdf-subtopic-eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 7.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
       color: #475569;
-      margin-bottom: 6px;
+      margin-bottom: 2pt;
     }
-    .print-chapter-toc-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
+    .pdf-subtopic-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 13.5pt;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 0;
+      line-height: 1.28;
     }
-    .print-chapter-toc-pill {
-      font-size: 11px;
-      font-weight: 600;
-      color: #166534;
-      background: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 3px 8px;
-    }
-    .print-subtopic-divider {
-      border: 1.5px solid #cbd5e1;
-      border-left: 4px solid #166534;
-      background: #f1f5f3;
-      border-radius: 12px;
-      padding: 10px 14px;
-      margin: 18px 0 12px 0;
-    }
-    /* Ensure horizontal scroll containers & SVGs fit cleanly on A4 paper without clipping */
-    .overflow-x-auto {
+
+    /* Dissolve nested multi-item website wrappers so outer borders NEVER slice across pages */
+    .pdf-handout-root [data-pdf-unwrap="true"],
+    .pdf-handout-root [data-print-expand="true"] {
+      display: block !important;
+      background: transparent !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      padding: 0 !important;
       overflow: visible !important;
     }
-    svg {
-      max-width: 100% !important;
-      height: auto !important;
+    .pdf-handout-root [data-pdf-unwrap="true"] {
+      margin-bottom: 12pt !important;
     }
-    table {
+
+    /* Convert flex-col stacks into standard block flow so Chromium strictly honors break-inside: avoid */
+    .pdf-handout-root .space-y-8,
+    .pdf-handout-root .space-y-6,
+    .pdf-handout-root .space-y-5,
+    .pdf-handout-root .space-y-4,
+    .pdf-handout-root .space-y-3\.5,
+    .pdf-handout-root .space-y-3 {
+      display: block !important;
+      overflow: visible !important;
+    }
+
+    /* Section subheadings (Definitions, Key Points, Exam Questions, Derivations, Formulas) */
+    .pdf-handout-root [data-pdf-section-header="true"] {
+      background: transparent !important;
+      border: none !important;
+      border-bottom: 1px solid #334155 !important;
+      border-radius: 0 !important;
+      padding: 0 0 3.5pt 0 !important;
+      margin: 11pt 0 7pt 0 !important;
+      break-after: avoid !important;
+      page-break-after: avoid !important;
+      break-inside: avoid !important;
+      page-break-inside: avoid !important;
+    }
+
+    /* Atomic Question / Formula / Derivation-Step / Diagram Cards — NEVER split across pages */
+    .pdf-handout-root [data-pdf-card="true"] {
+      display: block !important;
+      background: #ffffff !important;
+      border: 1px solid #cbd5e1 !important;
+      border-left: 3px solid #1e293b !important;
+      border-radius: 5px !important;
+      box-shadow: none !important;
+      padding: 9pt 11pt !important;
+      margin: 0 0 8pt 0 !important;
+      overflow: visible !important;
+      break-inside: avoid !important;
+      page-break-inside: avoid !important;
+    }
+
+    /* Atomic Definition / Key Point / Theory items — clean typographic rows, NEVER split across pages */
+    .pdf-handout-root [data-pdf-item="true"] {
+      background: #ffffff !important;
+      border: none !important;
+      border-bottom: 1px solid #e2e8f0 !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      padding: 6.5pt 1pt !important;
+      margin: 0 !important;
+      break-inside: avoid !important;
+      page-break-inside: avoid !important;
+    }
+    .pdf-handout-root [data-pdf-item="true"]:last-child {
+      border-bottom: none !important;
+    }
+
+    .pdf-handout-root [data-pdf-boxed-formula="true"] {
+      background: #f8fafc !important;
+      border: 1.5px solid #0f172a !important;
+      border-radius: 5px !important;
+      padding: 8pt 10pt !important;
+      margin: 7pt 0 !important;
+      break-inside: avoid !important;
+      page-break-inside: avoid !important;
+    }
+
+    /* Strict pagination protection on all atomic elements, headings, equations, SVGs, and table rows */
+    .pdf-handout-root [data-pdf-keep="true"],
+    .pdf-handout-root tr,
+    .pdf-handout-root svg,
+    .pdf-handout-root .katex-display,
+    .pdf-handout-root .katex-render,
+    .pdf-handout-root .chem-rxn-row {
+      break-inside: avoid !important;
+      page-break-inside: avoid !important;
+    }
+    .pdf-handout-root h1,
+    .pdf-handout-root h2,
+    .pdf-handout-root h3,
+    .pdf-handout-root h4,
+    .pdf-handout-root h5 {
+      break-after: avoid !important;
+      page-break-after: avoid !important;
+    }
+
+    /* Clean Academic Ruled Tables (Distinguish / Comparison Tables) */
+    .pdf-handout-root [data-pdf-table-card="true"] {
+      background: #ffffff !important;
+      border: none !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+      padding: 0 !important;
+      margin: 10pt 0 12pt 0 !important;
+      overflow: visible !important;
+    }
+    .pdf-handout-root .overflow-x-auto {
+      overflow: visible !important;
+    }
+    .pdf-handout-root table {
       width: 100% !important;
       border-collapse: collapse !important;
+      border: 1px solid #64748b !important;
+      font-size: 9pt !important;
     }
-    tr, svg, .katex-render {
-      break-inside: avoid;
-      page-break-inside: avoid;
+    .pdf-handout-root thead {
+      display: table-header-group !important;
+    }
+    .pdf-handout-root th {
+      background: #f1f5f9 !important;
+      color: #0f172a !important;
+      border: 1px solid #94a3b8 !important;
+      padding: 5.5pt 7pt !important;
+      font-size: 8pt !important;
+      font-weight: 700 !important;
+      white-space: normal !important;
+    }
+    .pdf-handout-root td {
+      background: #ffffff !important;
+      color: #1e293b !important;
+      border: 1px solid #cbd5e1 !important;
+      padding: 5.5pt 7pt !important;
+      min-width: 0 !important;
+      vertical-align: top !important;
+    }
+
+    /* Convert dark-mode ChemicalReactionDisplay cards into crisp white-paper textbook equations */
+    .pdf-handout-root .chem-rxn-row {
+      background: #f8fafc !important;
+      border: 1px solid #cbd5e1 !important;
+      border-radius: 6px !important;
+      padding: 7pt 9pt !important;
+      color: #0f172a !important;
+    }
+    .pdf-handout-root .chem-rxn-row div,
+    .pdf-handout-root .chem-rxn-row span {
+      color: #0f172a !important;
+      border-color: #94a3b8 !important;
+    }
+    .pdf-handout-root .chem-rxn-row [class*="rounded-"] {
+      background: #ffffff !important;
+    }
+    .pdf-handout-root .chem-rxn-row .chem-rxn-arrow-line {
+      background: #1e293b !important;
+      height: 1.5px !important;
+    }
+    .pdf-handout-root .chem-rxn-row svg polygon {
+      fill: #f1f5f9 !important;
+      stroke: #0f172a !important;
+    }
+    .pdf-handout-root .chem-rxn-row svg circle {
+      stroke: #334155 !important;
+    }
+
+    .pdf-handout-root .katex-display {
+      margin: 5pt 0 !important;
+      font-size: 9.5pt !important;
+      overflow: visible !important;
+    }
+    .pdf-handout-root svg {
+      max-width: 100% !important;
+      height: auto !important;
     }
   </style>
 </head>
 <body>
-  <div class="print-sheet-wrapper">
-    <div class="print-header-banner">
-      <div class="print-header-meta">
-        <span>${subject.name} (${subject.code || 'NCERT Class 12'}) • ${volumeLabel}</span>
+  <div class="pdf-handout-root">
+    <div class="pdf-masthead">
+      <div class="pdf-masthead-eyebrow">
+        <span>${subject.name}${subject.code ? ` (${subject.code})` : ''} • ${volumeLabel}</span>
         <span>${versionBadge}</span>
       </div>
-      <div class="print-header-chapter">${headerSubtitle}</div>
-      <h1 class="print-header-subtopic">${headerMainTitle}</h1>
+      <div class="pdf-masthead-subtitle">${headerSubtitle}</div>
+      <h1 class="pdf-masthead-title">${headerMainTitle}</h1>
       ${subtopicsTocHtml}
     </div>
     ${clonedNode.innerHTML}
@@ -522,8 +755,19 @@ export default function ChapterDrillDown({
       }
     };
 
-    // Wait briefly for external stylesheet / font rules in iframe to settle
-    setTimeout(triggerPrint, 450);
+    // Wait for fonts & stylesheet rules in iframe to settle before paginating
+    let didPrint = false;
+    const runOnce = () => {
+      if (didPrint) return;
+      didPrint = true;
+      triggerPrint();
+    };
+    if (iframeDoc.fonts && typeof iframeDoc.fonts.ready?.then === 'function') {
+      iframeDoc.fonts.ready.then(() => setTimeout(runOnce, 180)).catch(() => setTimeout(runOnce, 450));
+      setTimeout(runOnce, 900);
+    } else {
+      setTimeout(runOnce, 450);
+    }
   };
 
   // Print / Save Complete Subtopic as PDF
@@ -1342,32 +1586,47 @@ export default function ChapterDrillDown({
           const isSectionMinimized = Boolean(minimizedSections[section.id]);
           const sectionHasDerivation = currentSubDrvCount > 0 || Boolean(section.derivations);
 
+          const isSingleSectionSubtopic = (currentSubchapter.sections?.length || 0) <= 1;
+
           return (
             <div
               key={section.id}
-              className={`p-4 sm:p-6 md:p-8 rounded-2xl sm:rounded-3xl border transition-all duration-300 relative space-y-4 sm:space-y-6 shadow-sm ${
+              data-pdf-unwrap="true"
+              className={`p-4 sm:p-6 md:p-7 rounded-2xl sm:rounded-3xl border transition-all duration-300 relative space-y-4 sm:space-y-6 ${
                 isDone
-                  ? 'bg-[var(--bg-surface)] border-[var(--accent-primary)] shadow-md'
-                  : 'bg-[var(--bg-surface)] border-[var(--border-default)] hover:border-[var(--border-default)]'
+                  ? 'bg-[var(--bg-surface)] border-[var(--accent-primary)] shadow-sm'
+                  : 'bg-[var(--bg-surface)] border-[var(--border-default)]'
               }`}
             >
               {/* Section Header with Minimize Dropdown Toggle & Clickable Circle Completion Tracker */}
-              <div className={`flex items-start justify-between gap-3 sm:gap-4 ${!isSectionMinimized ? 'border-b border-[var(--border-subtle)] pb-4 sm:pb-5' : ''}`}>
+              <div
+                data-no-print={isSingleSectionSubtopic ? 'true' : undefined}
+                data-pdf-section-header={!isSingleSectionSubtopic ? 'true' : undefined}
+                className={`flex items-start justify-between gap-3 sm:gap-4 ${!isSectionMinimized ? 'border-b border-[var(--border-subtle)] pb-3.5 sm:pb-4' : ''}`}
+              >
                 <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-2 flex-wrap mb-1.5 sm:mb-2">
-                    <div className="inline-flex max-w-full items-center gap-2 px-2.5 py-0.5 rounded-full bg-[var(--bg-elevated)] text-[10px] sm:text-[11px] font-mono text-[var(--text-accent)] font-semibold uppercase tracking-wider">
-                      <span className="truncate">{currentSubchapter.title}</span>
-                    </div>
+                  <div className="flex items-center gap-2 flex-wrap mb-1.5" data-no-print="true">
+                    {!isSingleSectionSubtopic && (
+                      <div className="inline-flex max-w-full items-center gap-2 px-2.5 py-0.5 rounded-full bg-[var(--bg-elevated)] text-[10px] sm:text-[11px] font-mono text-[var(--text-accent)] font-semibold uppercase tracking-wider">
+                        <span className="truncate">{currentSubchapter.title}</span>
+                      </div>
+                    )}
                     <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[10px] font-mono font-bold text-[var(--accent-primary)]">
                       {sectionDoneCount} / {sectionTopicIds.length} Topics Done
                     </span>
                     {sectionHasDerivation && (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35 text-[10px] font-mono font-bold uppercase tracking-wider">
-                        📐 DERIVATION
+                      <span
+                        className={`inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full border text-[10px] font-mono font-bold uppercase tracking-wider ${
+                          isCleanMode
+                            ? 'bg-[var(--bg-elevated)] text-[var(--accent-primary)] border-[var(--border-default)]'
+                            : 'bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border-emerald-500/35'
+                        }`}
+                      >
+                        {isCleanMode ? 'Derivation' : '📐 DERIVATION'}
                       </span>
                     )}
                   </div>
-                  <h4 className="font-serif text-lg sm:text-2xl font-bold text-[var(--text-primary)] leading-snug">
+                  <h4 className="font-serif text-lg sm:text-xl font-bold text-[var(--text-primary)] leading-snug">
                     {section.title}
                   </h4>
                 </div>
@@ -1492,8 +1751,9 @@ export default function ChapterDrillDown({
 
               {/* 4. Detailed Textbook Reference (Editorial Collapsible Box) */}
               {section.textbookRef && (
-                <div className="border border-[var(--border-subtle)] rounded-xl sm:rounded-2xl overflow-hidden bg-[var(--bg-base)] shadow-xs">
+                <div data-pdf-unwrap="true" className="border border-[var(--border-subtle)] rounded-xl sm:rounded-2xl overflow-hidden bg-[var(--bg-base)] shadow-xs">
                   <button
+                    data-pdf-section-header="true"
                     onClick={() => toggleReference(section.id)}
                     className="w-full px-4 py-2.5 sm:px-5 sm:py-3 bg-[var(--bg-elevated)] flex items-center justify-between text-xs font-mono font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
                   >
@@ -1743,21 +2003,18 @@ export default function ChapterDrillDown({
           className="fixed -left-[9999px] top-0 w-[900px] pointer-events-none opacity-0 space-y-8"
           aria-hidden="true"
         >
-          {chapter.subchapters.map((sub, subIdx) => (
+          {chapter.subchapters.map((sub, subIdx) => {
+            const multiSec = (sub.sections?.length || 0) > 1;
+            return (
             <div
               key={sub.id}
-              className="space-y-6"
-              style={
-                subIdx > 0
-                  ? { pageBreakBefore: 'always', breakBefore: 'page' }
-                  : undefined
-              }
+              className="pdf-subtopic-block"
             >
-              <div className="print-subtopic-divider">
-                <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--accent-primary)]">
-                  Subtopic {subIdx + 1} of {chapter.subchapters.length} • Chapter {chapter.number}: {chapter.title}
+              <div className="pdf-subtopic-heading">
+                <div className="pdf-subtopic-eyebrow">
+                  Subtopic {subIdx + 1} of {chapter.subchapters.length}
                 </div>
-                <h2 className="font-serif text-lg font-bold text-[var(--text-primary)] mt-0.5">
+                <h2 className="pdf-subtopic-title">
                   {sub.title}
                 </h2>
               </div>
@@ -1767,16 +2024,16 @@ export default function ChapterDrillDown({
                 return (
                   <div
                     key={section.id}
-                    className="p-5 rounded-2xl border border-[var(--border-default)] bg-[var(--bg-surface)] space-y-5"
+                    data-pdf-unwrap="true"
+                    className="space-y-5"
                   >
-                    <div className="border-b border-[var(--border-subtle)] pb-3">
-                      <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[var(--text-accent)] block mb-1">
-                        {sub.title}
-                      </span>
-                      <h3 className="font-serif text-xl font-bold text-[var(--text-primary)]">
-                        {section.title}
-                      </h3>
-                    </div>
+                    {multiSec && (
+                      <div data-pdf-section-header="true">
+                        <h3 className="font-serif text-base font-bold text-[var(--text-primary)]">
+                          {section.title}
+                        </h3>
+                      </div>
+                    )}
 
                     {selectedSubject === 'physics' ? (
                       <Physics4PartSectionView
@@ -1834,8 +2091,8 @@ export default function ChapterDrillDown({
                     )}
 
                     {section.textbookRef && (
-                      <div className="border border-[var(--border-subtle)] rounded-xl overflow-hidden bg-[var(--bg-base)]">
-                        <div className="px-4 py-2 bg-[var(--bg-elevated)] text-xs font-mono font-semibold text-[var(--text-secondary)]">
+                      <div data-pdf-unwrap="true" className="border border-[var(--border-subtle)] rounded-xl overflow-hidden bg-[var(--bg-base)]">
+                        <div data-pdf-section-header="true" className="px-4 py-2 bg-[var(--bg-elevated)] text-xs font-mono font-semibold text-[var(--text-secondary)]">
                           Detailed NCERT Textbook Reference
                         </div>
                         <div
@@ -1846,7 +2103,7 @@ export default function ChapterDrillDown({
                     )}
 
                     {hasCustomNote && (
-                      <div className="pt-3 border-t border-[var(--border-subtle)] text-xs">
+                      <div data-pdf-keep="true" className="pt-3 border-t border-[var(--border-subtle)] text-xs">
                         <span className="font-semibold text-[var(--text-primary)] block mb-0.5">
                           Your Personal Study Note:
                         </span>
@@ -1859,7 +2116,8 @@ export default function ChapterDrillDown({
                 );
               })}
             </div>
-          ))}
+            );
+          })}
 
           {!isCleanMode && totalChapterDerivationsCount > 0 && (
             <div style={{ pageBreakBefore: 'always', breakBefore: 'page' }}>
@@ -1877,21 +2135,25 @@ export default function ChapterDrillDown({
           className="fixed -left-[9999px] top-0 w-[900px] pointer-events-none opacity-0 space-y-8"
           aria-hidden="true"
         >
-          {customPdfItemsToPrint.map(({ chapterObj, subObj }, itemIdx) => (
+          {customPdfItemsToPrint.map(({ chapterObj, subObj }, itemIdx) => {
+            const prevChapterId = itemIdx > 0 ? customPdfItemsToPrint[itemIdx - 1].chapterObj.id : null;
+            const isNewChapter = itemIdx > 0 && prevChapterId !== chapterObj.id;
+            const multiSec = (subObj.sections?.length || 0) > 1;
+            return (
             <div
               key={`${chapterObj.id}-${subObj.id}`}
-              className="space-y-6"
+              className="pdf-subtopic-block"
               style={
-                itemIdx > 0
+                isNewChapter
                   ? { pageBreakBefore: 'always', breakBefore: 'page' }
                   : undefined
               }
             >
-              <div className="print-subtopic-divider">
-                <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--accent-primary)]">
-                  Item {itemIdx + 1} of {customPdfItemsToPrint.length} • Chapter {chapterObj.number}: {chapterObj.title}
+              <div className="pdf-subtopic-heading">
+                <div className="pdf-subtopic-eyebrow">
+                  Chapter {chapterObj.number}: {chapterObj.title} • Topic {itemIdx + 1} of {customPdfItemsToPrint.length}
                 </div>
-                <h2 className="font-serif text-lg font-bold text-[var(--text-primary)] mt-0.5">
+                <h2 className="pdf-subtopic-title">
                   {subObj.title}
                 </h2>
               </div>
@@ -1901,16 +2163,16 @@ export default function ChapterDrillDown({
                 return (
                   <div
                     key={section.id}
-                    className="p-5 rounded-2xl border border-[var(--border-default)] bg-[var(--bg-surface)] space-y-5"
+                    data-pdf-unwrap="true"
+                    className="space-y-5"
                   >
-                    <div className="border-b border-[var(--border-subtle)] pb-3">
-                      <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-[var(--text-accent)] block mb-1">
-                        Chapter {chapterObj.number}: {chapterObj.title} • {subObj.title}
-                      </span>
-                      <h3 className="font-serif text-xl font-bold text-[var(--text-primary)]">
-                        {section.title}
-                      </h3>
-                    </div>
+                    {multiSec && (
+                      <div data-pdf-section-header="true">
+                        <h3 className="font-serif text-base font-bold text-[var(--text-primary)]">
+                          {section.title}
+                        </h3>
+                      </div>
+                    )}
 
                     {selectedSubject === 'physics' ? (
                       <Physics4PartSectionView
@@ -1956,7 +2218,7 @@ export default function ChapterDrillDown({
                     )}
 
                     {hasCustomNote && (
-                      <div className="pt-3 border-t border-[var(--border-subtle)] text-xs">
+                      <div data-pdf-keep="true" className="pt-3 border-t border-[var(--border-subtle)] text-xs">
                         <span className="font-semibold text-[var(--text-primary)] block mb-0.5">
                           Your Personal Study Note:
                         </span>
@@ -1969,7 +2231,8 @@ export default function ChapterDrillDown({
                 );
               })}
             </div>
-          ))}
+            );
+          })}
         </div>
       )}
 
@@ -1981,21 +2244,24 @@ export default function ChapterDrillDown({
           className="fixed -left-[9999px] top-0 w-[900px] pointer-events-none opacity-0 space-y-8"
           aria-hidden="true"
         >
-          {importantPdfItemsToPrint.map(({ chapterObj, subObj }, itemIdx) => (
+          {importantPdfItemsToPrint.map(({ chapterObj, subObj }, itemIdx) => {
+            const prevChapterId = itemIdx > 0 ? importantPdfItemsToPrint[itemIdx - 1].chapterObj.id : null;
+            const isNewChapter = itemIdx > 0 && prevChapterId !== chapterObj.id;
+            return (
             <div
               key={`${chapterObj.id}-${subObj.id}`}
-              className="space-y-6"
+              className="pdf-subtopic-block"
               style={
-                itemIdx > 0
+                isNewChapter
                   ? { pageBreakBefore: 'always', breakBefore: 'page' }
                   : undefined
               }
             >
-              <div className="print-subtopic-divider">
-                <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--accent-primary)]">
+              <div className="pdf-subtopic-heading">
+                <div className="pdf-subtopic-eyebrow">
                   Important Questions • Chapter {chapterObj.number}: {chapterObj.title}
                 </div>
-                <h2 className="font-serif text-lg font-bold text-[var(--text-primary)] mt-0.5">
+                <h2 className="pdf-subtopic-title">
                   {subObj.title}
                 </h2>
               </div>
@@ -2003,7 +2269,8 @@ export default function ChapterDrillDown({
               {subObj.sections?.map((section) => (
                 <div
                   key={section.id}
-                  className="p-5 rounded-2xl border border-[var(--border-default)] bg-[var(--bg-surface)] space-y-5"
+                  data-pdf-unwrap="true"
+                  className="space-y-5"
                 >
                   <StructuredSectionView
                     section={section}
@@ -2015,7 +2282,8 @@ export default function ChapterDrillDown({
                 </div>
               ))}
             </div>
-          ))}
+            );
+          })}
         </div>
       )}
 

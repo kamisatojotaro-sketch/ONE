@@ -12,6 +12,7 @@ import ChemistryExamDiagramCard from './ChemistryExamDiagramCard';
 import BiologyExamDiagramCard from './BiologyExamDiagramCard';
 import ChemicalReactionDisplay from './ChemicalReactionDisplay';
 import { isTopicCompleted } from '../../utils/studyTopicTicks';
+import { getSubtopicExamAngle } from '../../data/physicsCleanExamNotes';
 
 /**
  * Splits a multi-sentence or multi-line definition / Q&A answer into clean bullet points
@@ -39,7 +40,10 @@ function splitIntoBulletPoints(rawText = '') {
     if (sentences.length > 1) {
       let buffer = '';
       sentences.forEach((s) => {
-        if (buffer && /(?:\b(?:e\.g|i\.e|vs|Fig|Eq|Dr|Mr|No|conc|dil|aq|at|mol|wt|sp|var)\.|^[0-9]+\.)$/i.test(buffer)) {
+        if (
+          buffer &&
+          /(?:\b(?:e\.g|i\.e|vs|Fig|Eq|Dr|Mr|Mrs|Ms|St|Prof|No|Ch|Sec|Vol|pp|conc|dil|aq|at|mol|wt|sp|var)\.|(?:\b[A-Z]\.)+|^[0-9]+\.)$/i.test(buffer)
+        ) {
           buffer = `${buffer} ${s}`;
         } else {
           if (buffer) points.push(buffer);
@@ -197,15 +201,32 @@ export default function StructuredSectionView({
     examTrend
   } = structuredData;
 
+  const examAngleHint = getSubtopicExamAngle(subtopicId);
+
   return (
     <div className="space-y-6 animate-in fade-in duration-200">
       {/* ==================================================================== */}
       {/* 0. TEACHER EXAM FOCUS BADGE & VISUAL DIAGRAMS */}
       {/* ==================================================================== */}
-      {examBlueprintBadge && (
-        <div className="px-3.5 py-2.5 sm:px-4 sm:py-3 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-default)] flex items-center gap-2.5 text-xs sm:text-sm text-[var(--text-primary)] font-medium">
-          <BookMarked size={15} className="text-[var(--accent-primary)] shrink-0" />
+      {examBlueprintBadge && examBlueprintBadge.trim().toLowerCase() !== (section?.title || '').trim().toLowerCase() && (
+        <div
+          data-no-print="true"
+          className="flex items-center gap-2 text-xs font-mono text-[var(--text-muted)] px-0.5"
+        >
+          <BookMarked size={13} className="text-[var(--accent-primary)] shrink-0" />
           <span>{examBlueprintBadge}</span>
+        </div>
+      )}
+
+      {examAngleHint && (
+        <div
+          data-pdf-keep="true"
+          className="pl-3 border-l-2 border-l-[var(--accent-primary)]/45 py-0.5 text-xs text-[var(--text-secondary)] leading-relaxed"
+        >
+          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--accent-primary)] mr-1.5">
+            Often asked as:
+          </span>
+          <span dangerouslySetInnerHTML={{ __html: formatMathString(examAngleHint) }} />
         </div>
       )}
 
@@ -250,15 +271,23 @@ export default function StructuredSectionView({
         const allDefsDone = secId && defTopicIds.length > 0 && defDoneCount === defTopicIds.length;
 
         return (
-          <div className="p-4 sm:p-5 rounded-2xl bg-[var(--bg-elevated)] border border-[var(--border-default)] shadow-xs space-y-3 transition-all">
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[var(--accent-primary)]">
+          <div
+            data-pdf-unwrap="true"
+            className="p-4 sm:p-5 rounded-2xl bg-[var(--bg-elevated)]/65 border border-[var(--border-default)] space-y-3 transition-all"
+          >
+            <div
+              data-pdf-section-header="true"
+              className={`flex flex-wrap items-center justify-between gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[var(--accent-primary)] ${
+                !minimizedBlocks.definitions ? 'border-b border-[var(--border-subtle)] pb-2.5' : ''
+              }`}
+            >
               <button
                 type="button"
                 onClick={() => toggleBlock('definitions')}
                 className="text-left flex items-center gap-2 min-w-0 flex-1 cursor-pointer group"
                 aria-expanded={!minimizedBlocks.definitions}
               >
-                <BookMarked size={16} />
+                <BookMarked size={15} data-no-print="true" />
                 <span className="group-hover:underline">Definitions ({definitions.length})</span>
               </button>
 
@@ -294,14 +323,19 @@ export default function StructuredSectionView({
 
             <div
               data-print-expand="true"
-              className={`${minimizedBlocks.definitions ? 'hidden' : 'block'} divide-y divide-[var(--border-subtle)] space-y-2`}
+              className={`${minimizedBlocks.definitions ? 'hidden' : 'block'} divide-y divide-[var(--border-subtle)]`}
             >
               {definitions.map((def, idx) => {
                 const defTopicId = secId ? `${secId}::def-${idx}` : null;
                 const isDefDone = defTopicId ? isTopicCompleted(defTopicId, secId, completedSections) : false;
 
                 return (
-                  <div key={idx} className="pt-2.5 first:pt-0 space-y-1">
+                  <div
+                    key={idx}
+                    data-pdf-keep="true"
+                    data-pdf-item="true"
+                    className="py-3 first:pt-0.5 last:pb-0 space-y-1.5"
+                  >
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex items-start gap-2 min-w-0 flex-1">
                         <span className="px-1.5 py-0.5 rounded bg-[var(--bg-surface)] border border-[var(--border-subtle)] font-mono text-[10px] font-bold text-[var(--accent-primary)] shrink-0 mt-0.5">
@@ -359,15 +393,23 @@ export default function StructuredSectionView({
         const allKpDone = secId && kpTopicIds.length > 0 && kpDoneCount === kpTopicIds.length;
 
         return (
-          <div className="p-4 sm:p-5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-xs space-y-3 transition-all">
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[var(--text-primary)]">
+          <div
+            data-pdf-unwrap="true"
+            className="p-4 sm:p-5 rounded-2xl bg-[var(--bg-elevated)]/50 border border-[var(--border-default)] space-y-3 transition-all"
+          >
+            <div
+              data-pdf-section-header="true"
+              className={`flex flex-wrap items-center justify-between gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[var(--text-primary)] ${
+                !minimizedBlocks.keyPoints ? 'border-b border-[var(--border-subtle)] pb-2.5' : ''
+              }`}
+            >
               <button
                 type="button"
                 onClick={() => toggleBlock('keyPoints')}
                 className="text-left flex items-center gap-2 min-w-0 flex-1 cursor-pointer group"
                 aria-expanded={!minimizedBlocks.keyPoints}
               >
-                <ListChecks size={16} className="text-emerald-600 dark:text-emerald-400" />
+                <ListChecks size={15} data-no-print="true" className="text-[var(--accent-primary)]" />
                 <span className="group-hover:text-[var(--accent-primary)] transition-colors">Key Points ({keyPoints.length})</span>
               </button>
 
@@ -403,7 +445,7 @@ export default function StructuredSectionView({
 
             <ul
               data-print-expand="true"
-              className={`${minimizedBlocks.keyPoints ? 'hidden' : 'block'} space-y-2.5`}
+              className={`${minimizedBlocks.keyPoints ? 'hidden' : 'block'} divide-y divide-[var(--border-subtle)]`}
             >
               {keyPoints.map((pt, idx) => {
                 const formattedPt = formatMathString(pt);
@@ -413,10 +455,10 @@ export default function StructuredSectionView({
                 return (
                   <li
                     key={idx}
-                    className={`flex items-start justify-between gap-2.5 p-2.5 rounded-xl border text-xs sm:text-sm text-[var(--text-primary)] leading-relaxed transition-all ${
-                      isKpDone
-                        ? 'bg-[var(--bg-elevated)]/70 border-[var(--accent-primary)]'
-                        : 'bg-[var(--bg-elevated)]/35 border-[var(--border-subtle)]'
+                    data-pdf-keep="true"
+                    data-pdf-item="true"
+                    className={`flex items-start justify-between gap-2.5 py-2.5 first:pt-0.5 last:pb-0 text-xs sm:text-sm text-[var(--text-primary)] leading-relaxed transition-colors ${
+                      isKpDone ? 'text-[var(--text-primary)]' : ''
                     }`}
                   >
                     <div className="flex items-start gap-2.5 min-w-0 flex-1">
@@ -466,12 +508,15 @@ export default function StructuredSectionView({
             return (
               <div
                 key={tIdx}
+                data-pdf-table-card="true"
+                data-pdf-keep={(tbl.rows?.length || 0) <= 8 ? 'true' : undefined}
                 className={`rounded-2xl bg-[var(--bg-surface)] border shadow-xs overflow-hidden transition-all ${
                   isTblDone ? 'border-[var(--accent-primary)]' : 'border-[var(--border-default)]'
                 }`}
               >
                 <div
-                  className={`px-4 py-3 sm:px-5 sm:py-3.5 bg-[var(--bg-elevated)] flex items-center justify-between gap-2 ${
+                  data-pdf-section-header="true"
+                  className={`px-4 py-3 sm:px-5 sm:py-3.5 bg-[var(--bg-elevated)]/70 flex items-center justify-between gap-2 ${
                     !isTblMinimized ? 'border-b border-[var(--border-subtle)]' : ''
                   }`}
                 >
@@ -481,13 +526,13 @@ export default function StructuredSectionView({
                     className="text-left flex items-center gap-2 min-w-0 flex-1 cursor-pointer group"
                     aria-expanded={!isTblMinimized}
                   >
-                    <Scale size={15} className="text-[var(--accent-primary)] shrink-0" />
+                    <Scale size={15} data-no-print="true" className="text-[var(--accent-primary)] shrink-0" />
                     <h5 className="font-serif text-sm sm:text-base font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors">
                       {tbl.title}
                     </h5>
                   </button>
 
-                  <div className="flex items-center gap-2 shrink-0">
+                  <div className="flex items-center gap-2 shrink-0" data-no-print="true">
                     <span className="hidden sm:inline text-[10px] font-mono px-2 py-0.5 rounded-full bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[var(--text-muted)]">
                       Distinguish Table
                     </span>
@@ -571,15 +616,18 @@ export default function StructuredSectionView({
         const allQaDone = secId && qaTopicIds.length > 0 && qaDoneCount === qaTopicIds.length;
 
         return (
-          <div className="p-4 sm:p-5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-xs space-y-3.5 transition-all">
-            <div className="flex items-center justify-between gap-2">
+          <div data-pdf-unwrap="true" className="space-y-3.5">
+            <div
+              data-pdf-section-header="true"
+              className="flex items-center justify-between gap-2 pb-2 border-b border-[var(--border-subtle)]"
+            >
               <button
                 type="button"
                 onClick={() => toggleBlock('qaPairs')}
                 className="text-left flex items-center gap-2 min-w-0 flex-1 text-xs font-mono font-bold uppercase tracking-wider text-[var(--text-primary)] hover:text-[var(--accent-primary)] transition-colors cursor-pointer"
                 aria-expanded={!minimizedBlocks.qaPairs}
               >
-                <ListChecks size={16} className="text-[var(--accent-primary)] shrink-0" />
+                <ListChecks size={15} data-no-print="true" className="text-[var(--accent-primary)] shrink-0" />
                 <span>Exam Questions, Give Reasons &amp; Reactions ({qaPairs.length})</span>
               </button>
 
@@ -622,7 +670,9 @@ export default function StructuredSectionView({
                 return (
                   <div
                     key={qIdx}
-                    className={`p-4 sm:p-5 rounded-2xl bg-[var(--bg-elevated)] border space-y-2.5 transition-all ${
+                    data-pdf-keep="true"
+                    data-pdf-card="true"
+                    className={`p-4 sm:p-5 rounded-xl sm:rounded-2xl bg-[var(--bg-elevated)]/60 border space-y-2.5 transition-all ${
                       isQaDone ? 'border-[var(--accent-primary)] shadow-2xs' : 'border-[var(--border-default)]'
                     }`}
                   >
@@ -767,26 +817,28 @@ export default function StructuredSectionView({
       {/* 5. REACTIONS & NAMED REACTIONS (With simplified description & diagrams) */}
       {/* ==================================================================== */}
       {reactions && reactions.length > 0 && (
-        <div className="space-y-4 pt-1">
-          <div className="flex items-center gap-2 px-1">
-            <FlaskConical size={18} className="text-amber-500 shrink-0" />
+        <div data-pdf-unwrap="true" className="space-y-4 pt-1">
+          <div data-pdf-section-header="true" className="flex items-center gap-2 px-0.5 pb-2 border-b border-[var(--border-subtle)]">
+            <FlaskConical size={16} data-no-print="true" className="text-[var(--accent-primary)] shrink-0" />
             <h4 className="font-serif text-base sm:text-lg font-bold text-[var(--text-primary)]">
-              Reactions & Named Reactions
+              Reactions &amp; Named Reactions
             </h4>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--text-muted)] font-semibold ml-auto">
+            <span data-no-print="true" className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--text-muted)] font-semibold ml-auto">
               {reactions.length} Reaction{reactions.length > 1 ? 's' : ''}
             </span>
           </div>
 
-          <div className="space-y-5">
+          <div className="space-y-4">
             {reactions.map((rxn, idx) => {
               const rxnTopicId = secId ? `${secId}::rxn-${idx}` : null;
               const isRxnDone = rxnTopicId ? isTopicCompleted(rxnTopicId, secId, completedSections) : false;
 
               return (
               <div 
-                key={idx} 
-                className={`p-4 sm:p-5 rounded-2xl bg-[var(--bg-surface)] border shadow-xs space-y-3.5 transition-all ${
+                key={idx}
+                data-pdf-keep="true"
+                data-pdf-card="true"
+                className={`p-4 sm:p-5 rounded-xl sm:rounded-2xl bg-[var(--bg-elevated)]/55 border space-y-3.5 transition-all ${
                   isRxnDone
                     ? 'border-[var(--accent-primary)] shadow-sm'
                     : 'border-[var(--border-default)] hover:border-[var(--accent-primary)]/50'

@@ -400,11 +400,13 @@ export default function BiologyExamDiagramCard({
 
   return (
     <div
-      className={`p-4 sm:p-5 rounded-2xl bg-[var(--bg-elevated)] border shadow-xs space-y-3 transition-all ${
+      data-pdf-keep="true"
+      data-pdf-card="true"
+      className={`bio-exam-diagram p-4 sm:p-5 rounded-2xl bg-[var(--bg-elevated)] border shadow-xs space-y-3 transition-all ${
         isDone ? 'border-[var(--accent-primary)]' : 'border-[var(--border-default)]'
       }`}
     >
-      <div className="flex items-center justify-between gap-2">
+      <div data-pdf-section-header="true" className="flex items-center justify-between gap-2">
         <button
           type="button"
           onClick={() => setIsMinimized((p) => !p)}

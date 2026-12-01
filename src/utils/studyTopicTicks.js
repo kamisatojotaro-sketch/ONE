@@ -2,6 +2,7 @@ import { STRUCTURED_NOTES_DATA } from '../data/structuredNotesData';
 import { REACTION_DIAGRAMS } from '../data/reactionDiagramsData';
 import { getPhysicsSectionEnrichment } from '../data/physicsSectionEnrichments';
 import { getDerivationsBySubtopic } from '../data/physicsDerivationsReference';
+import { getPhysicsRepeatedQuestions } from '../data/physicsCleanExamNotes';
 
 export const PHYSICS_SUBTOPIC_DIAGRAMS = {
   // Chapter 1: Electric Charges and Fields
@@ -384,6 +385,14 @@ export function getSectionTopicIds(section, subtopicId, chapterId, subjectId, is
     if (Array.isArray(section.keyFormulas)) {
       section.keyFormulas.forEach((_, idx) => {
         ids.push(`${secId}::eq-${idx}`);
+      });
+    }
+
+    // 6B. Repeated Board Questions (curated + PYQ)
+    const repeatedQa = getPhysicsRepeatedQuestions(subtopicId);
+    if (Array.isArray(repeatedQa) && repeatedQa.length > 0) {
+      repeatedQa.forEach((_, idx) => {
+        ids.push(`${secId}::phy-qa-${idx}`);
       });
     }
 

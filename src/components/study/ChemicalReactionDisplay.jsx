@@ -582,7 +582,7 @@ const ReactionArrow = ({ above, below, symbol = '→' }) => {
                 <span className="h-3" />
             )}
             <div className="w-full flex items-center">
-                <div className={`h-[2px] flex-1 ${isElimination ? 'bg-amber-400/75' : 'bg-[#D4AF37]/75'}`} />
+                <div className={`chem-rxn-arrow-line h-[2px] flex-1 ${isElimination ? 'bg-amber-400/75' : 'bg-[#D4AF37]/75'}`} />
                 <span className="text-[#D4AF37] text-sm font-bold leading-none -ml-0.5">
                     {symbol === '⇌' ? '⇌' : '▸'}
                 </span>
@@ -647,7 +647,8 @@ export const ChemicalReactionDisplay = ({ formula = '', equation = '' }) => {
                 return (
                     <div
                         key={eqIdx}
-                        className="flex flex-wrap items-center gap-y-3 gap-x-1.5 px-3.5 py-3 rounded-xl bg-[#091513]/85 border border-white/[0.08]"
+                        data-pdf-keep="true"
+                        className="chem-rxn-row flex flex-wrap items-center gap-y-3 gap-x-1.5 px-3.5 py-3 rounded-xl bg-[#091513]/85 border border-white/[0.08]"
                     >
                         {rowLabel ? (
                             <span className="mr-1.5 px-2 py-0.5 rounded-md bg-white/[0.07] border border-white/12 font-mono text-[11px] font-semibold text-white/75 select-none">

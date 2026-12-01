@@ -1,4 +1,8 @@
 import { NCERT_SYLLABUS, CLEAN_CHEMISTRY_SYLLABUS } from '../data/ncertSyllabus.js';
+import { PHYSICS_D_IMPORTANT_TOPICS } from '../data/physicsCleanExamNotes.js';
+import { PSYCHOLOGY_D_IMPORTANT_TOPICS } from '../data/psychologyCleanExamNotes.js';
+import { BIOLOGY_D_CH1_TO_8_TOPICS } from '../data/biologyCleanExamNotes.js';
+import { ENGLISH_D_IMPORTANT_TOPICS } from '../data/englishCleanExamNotes.js';
 import { STRUCTURED_NOTES_DATA } from '../data/structuredNotesData.js';
 import { REACTION_DIAGRAMS } from '../data/reactionDiagramsData.js';
 import { MCQ_DATABASE } from '../data/mcqData.js';
@@ -731,6 +735,23 @@ export function searchStudyContent({
       if (item.subjectId === 'chemistry' && !item.cleanChemistryOnly) {
         continue;
       }
+      if (item.subjectId === 'physics' && item.subchapterId && !PHYSICS_D_IMPORTANT_TOPICS[item.subchapterId]) {
+        continue;
+      }
+      if (item.subjectId === 'psychology' && item.subchapterId && !PSYCHOLOGY_D_IMPORTANT_TOPICS[item.subchapterId]) {
+        continue;
+      }
+      if (
+        item.subjectId === 'biology' &&
+        item.subchapterId &&
+        /^bio-sub-[1-8]-/.test(item.subchapterId) &&
+        !BIOLOGY_D_CH1_TO_8_TOPICS[item.subchapterId]
+      ) {
+        continue;
+      }
+      if (item.subjectId === 'english' && item.subchapterId && !ENGLISH_D_IMPORTANT_TOPICS[item.subchapterId]) {
+        continue;
+      }
       if (
         item.type === 'question' ||
         item.type === 'mnemonic' ||
@@ -830,7 +851,7 @@ export const POPULAR_SEARCH_SUGGESTIONS = {
   physics: [
     { label: "Faraday's Induction", query: "Faraday", type: "Physics" },
     { label: "Gauss's Law & Flux", query: "Gauss flux", type: "Physics" },
-    { label: "Coulomb's Vector Law", query: "Coulomb", type: "Physics" },
+    { label: "Dipole Axial & Equatorial", query: "Dipole axial", type: "Physics" },
     { label: "Lenz's Law & Energy", query: "Lenz", type: "Physics" },
     { label: "Capacitance & Dielectrics", query: "Capacitor dielectric", type: "Physics" },
     { label: "Drift Velocity & Mobility", query: "Drift velocity", type: "Physics" },
