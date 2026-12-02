@@ -64,13 +64,18 @@ export function enrichSectionWithQa(section, subId, extraQaPairs = []) {
     number: qa.number || `Q${idx + 1}`
   }));
 
+  const hasQa = mergedQa.length > 0;
+  const trimmedDefs = (base.definitions || []).slice(0, hasQa ? 3 : 5);
+  const trimmedKeyPoints = (base.keyPoints || []).slice(0, hasQa ? 4 : 6);
+
   return {
     ...section,
+    textbookRef: null,
     structuredData: {
       ...(base.examBlueprintBadge ? { examBlueprintBadge: base.examBlueprintBadge } : {}),
       ...(base.visualDiagrams ? { visualDiagrams: base.visualDiagrams } : {}),
-      definitions: base.definitions || [],
-      keyPoints: base.keyPoints || [],
+      definitions: trimmedDefs,
+      keyPoints: trimmedKeyPoints,
       comparisonTables: base.comparisonTables || [],
       qaPairs: mergedQa
     }

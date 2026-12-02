@@ -4,7 +4,7 @@ import {
   Layers, CheckCircle2, Circle, ChevronDown, ChevronUp, Award, Zap, Compass, Brain, AlertTriangle
 } from 'lucide-react';
 import { getPhysicsSectionEnrichment } from '../../data/physicsSectionEnrichments';
-import { getDerivationsBySubtopic } from '../../data/physicsDerivationsReference';
+import { getDerivationsBySubtopic, getDerivationsByIds } from '../../data/physicsDerivationsReference';
 import { getPhysicsRepeatedQuestions, getSubtopicExamAngle } from '../../data/physicsCleanExamNotes';
 import { STRUCTURED_NOTES_DATA } from '../../data/structuredNotesData';
 import PhysicsDiagramCard from './PhysicsDiagramCard';
@@ -42,16 +42,27 @@ export default function Physics4PartSectionView({
   };
 
   const matchedQ = getPhysicsSectionEnrichment(subtopicId);
-  const comparisonTable = matchedQ?.comparisonTable || null;
+  const comparisonTables = Array.isArray(section?.comparisonTables)
+    ? section.comparisonTables.filter((t) => t && Array.isArray(t.rows) && t.rows.length > 0)
+    : matchedQ?.comparisonTable?.rows
+    ? [matchedQ.comparisonTable]
+    : [];
 
-  // 1. Resolve Part 1: Theory
-  const theoryPoints = matchedQ?.theory && matchedQ.theory.length > 0 
-    ? matchedQ.theory 
-    : (section.explanation ? [section.explanation] : []);
+  // 1. Resolve Part 1: Theory (explicit array on section overrides enrichment/explanation; [] hides card)
+  const theoryPoints = Array.isArray(section?.theoryPoints)
+    ? section.theoryPoints
+    : matchedQ?.theory && matchedQ.theory.length > 0
+    ? matchedQ.theory
+    : section?.explanation
+    ? [section.explanation]
+    : [];
 
-  // 2. Resolve Part 2: Derivations (merge curations from physicsDerivationsReference & physicsSectionEnrichments)
-  const refDerivations = getDerivationsBySubtopic(subtopicId) || [];
-  const enrichDerivations = matchedQ?.derivations || [];
+  // 2. Resolve Part 2: Derivations (explicit section.derivationIds picks ONLY curated MLL derivations)
+  const hasExplicitDrvIds = Array.isArray(section?.derivationIds);
+  const refDerivations = hasExplicitDrvIds
+    ? getDerivationsByIds(section.derivationIds)
+    : getDerivationsBySubtopic(subtopicId) || [];
+  const enrichDerivations = hasExplicitDrvIds ? [] : matchedQ?.derivations || [];
   const mappedRefDerivations = refDerivations.map((d) => ({
     id: d.id,
     name: d.title,
@@ -98,8 +109,9 @@ export default function Physics4PartSectionView({
   const hasAnyDerivation = hasCuratedDerivation || Boolean(sectionDerivationText);
 
   // 3. Resolve Part 3: Diagram
-  const resolvedDiagramId = diagramId || matchedQ?.diagram?.diagramId || null;
-  const resolvedDiagramSubMode = diagramSubMode || matchedQ?.diagram?.subMode || undefined;
+  const resolvedDiagramId = section?.diagramId || diagramId || matchedQ?.diagram?.diagramId || null;
+  const resolvedDiagramSubMode =
+    section?.diagramSubMode || diagramSubMode || matchedQ?.diagram?.subMode || undefined;
   const examDrawingGuide = matchedQ?.diagram?.examDrawingGuide || [];
 
   // 4. Resolve Part 4: Key Points & Blueprint
@@ -109,7 +121,9 @@ export default function Physics4PartSectionView({
 
   // 5. Terms Glossary & Repeated Exam Questions / Subtle Exam Angles
   const termsGlossary = matchedQ?.termsGlossary || [];
-  const repeatedQuestions = getPhysicsRepeatedQuestions(subtopicId);
+  const repeatedQuestions = Array.isArray(section?.repeatedQuestions)
+    ? section.repeatedQuestions
+    : getPhysicsRepeatedQuestions(subtopicId);
   const examAngleHint = getSubtopicExamAngle(subtopicId);
 
   // 6. Oswaal Structured Notes (Definitions, Mnemonic, Common Errors, Assertion-Reason)
@@ -163,14 +177,12 @@ export default function Physics4PartSectionView({
       {/* ==================================================================== */}
       {/* PART 1: THEORY (Concise Physical Principles & Microscopic Mechanism) */}
       {/* ==================================================================== */}
-      {(() => {
+      {(theoryPoints.length > 0 || comparisonTables.length > 0) && (() => {
         const theoryTopicIds = secId ? theoryPoints.map((_, idx) => `${secId}::phy-theory-${idx}`) : [];
         const theoryDoneCount = secId
           ? theoryTopicIds.filter((tId) => isTopicCompleted(tId, secId, completedSections)).length
           : 0;
         const allTheoryDone = secId && theoryTopicIds.length > 0 && theoryDoneCount === theoryTopicIds.length;
-        const tblTopicId = secId && comparisonTable?.rows ? `${secId}::phy-tbl-0` : null;
-        const isTblDone = tblTopicId ? isTopicCompleted(tblTopicId, secId, completedSections) : false;
 
         return (
           <div data-pdf-unwrap="true" className="p-4 sm:p-6 rounded-2xl bg-[var(--bg-elevated)]/60 border border-[var(--border-default)] space-y-3.5">
@@ -183,7 +195,9 @@ export default function Physics4PartSectionView({
               >
                 <BookMarked size={15} data-no-print="true" />
                 <span className="group-hover:underline">
-                  {isCleanMode ? 'Theory & Core Principles' : 'Part 1: Theory & Physical Principle'} ({theoryPoints.length})
+                  {theoryPoints.length > 0
+                    ? `${isCleanMode ? 'Theory & Core Principles' : 'Part 1: Theory & Physical Principle'} (${theoryPoints.length})`
+                    : `Key Comparison Table${comparisonTables.length > 1 ? 's' : ''} (${comparisonTables.length})`}
                 </span>
               </button>
 
@@ -216,47 +230,49 @@ export default function Physics4PartSectionView({
             </div>
 
             <div data-print-expand="true" className={`${minimizedBlocks.theory ? 'hidden' : 'block'} space-y-3`}>
-              <div className="divide-y divide-[var(--border-subtle)]">
-                {theoryPoints.map((pt, idx) => {
-                  const ptTopicId = secId ? `${secId}::phy-theory-${idx}` : null;
-                  const isPtDone = ptTopicId ? isTopicCompleted(ptTopicId, secId, completedSections) : false;
+              {theoryPoints.length > 0 && (
+                <div className="divide-y divide-[var(--border-subtle)]">
+                  {theoryPoints.map((pt, idx) => {
+                    const ptTopicId = secId ? `${secId}::phy-theory-${idx}` : null;
+                    const isPtDone = ptTopicId ? isTopicCompleted(ptTopicId, secId, completedSections) : false;
 
-                  return (
-                    <div
-                      key={idx}
-                      data-pdf-keep="true"
-                      data-pdf-item="true"
-                      className="flex items-start justify-between gap-2.5 py-2.5 first:pt-0.5 last:pb-0 text-xs sm:text-sm text-[var(--text-primary)] leading-relaxed transition-colors"
-                    >
-                      <div className="flex items-start gap-2.5 min-w-0 flex-1">
-                        <span className="px-1.5 py-0.5 rounded bg-[var(--bg-elevated)] border border-[var(--border-subtle)] font-mono text-[10px] font-bold text-[var(--accent-primary)] shrink-0 mt-0.5">
-                          #{idx + 1}
-                        </span>
-                        <div 
-                          className="flex-1 font-medium leading-relaxed"
-                          dangerouslySetInnerHTML={{ __html: formatMathString(pt) }}
-                        />
+                    return (
+                      <div
+                        key={idx}
+                        data-pdf-keep="true"
+                        data-pdf-item="true"
+                        className="flex items-start justify-between gap-2.5 py-2.5 first:pt-0.5 last:pb-0 text-xs sm:text-sm text-[var(--text-primary)] leading-relaxed transition-colors"
+                      >
+                        <div className="flex items-start gap-2.5 min-w-0 flex-1">
+                          <span className="px-1.5 py-0.5 rounded bg-[var(--bg-elevated)] border border-[var(--border-subtle)] font-mono text-[10px] font-bold text-[var(--accent-primary)] shrink-0 mt-0.5">
+                            #{idx + 1}
+                          </span>
+                          <div 
+                            className="flex-1 font-medium leading-relaxed"
+                            dangerouslySetInnerHTML={{ __html: formatMathString(pt) }}
+                          />
+                        </div>
+
+                        {ptTopicId && onToggleTopic && (
+                          <button
+                            type="button"
+                            data-no-print="true"
+                            onClick={() => onToggleTopic(ptTopicId, secId, allSectionTopicIds)}
+                            className={`p-1 rounded-full transition-all cursor-pointer flex items-center justify-center shrink-0 mt-0.5 ${
+                              isPtDone
+                                ? 'bg-[var(--accent-primary)] text-white shadow-2xs scale-105'
+                                : 'border border-[var(--border-default)] text-[var(--text-muted)] hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]'
+                            }`}
+                            title={isPtDone ? `Mark Theory Point #${idx + 1} incomplete` : `Mark Theory Point #${idx + 1} completed`}
+                          >
+                            {isPtDone ? <CheckCircle2 size={15} /> : <Circle size={15} />}
+                          </button>
+                        )}
                       </div>
-
-                      {ptTopicId && onToggleTopic && (
-                        <button
-                          type="button"
-                          data-no-print="true"
-                          onClick={() => onToggleTopic(ptTopicId, secId, allSectionTopicIds)}
-                          className={`p-1 rounded-full transition-all cursor-pointer flex items-center justify-center shrink-0 mt-0.5 ${
-                            isPtDone
-                              ? 'bg-[var(--accent-primary)] text-white shadow-2xs scale-105'
-                              : 'border border-[var(--border-default)] text-[var(--text-muted)] hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]'
-                          }`}
-                          title={isPtDone ? `Mark Theory Point #${idx + 1} incomplete` : `Mark Theory Point #${idx + 1} completed`}
-                        >
-                          {isPtDone ? <CheckCircle2 size={15} /> : <Circle size={15} />}
-                        </button>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
+                    );
+                  })}
+                </div>
+              )}
 
               {examAngleHint && (
                 <div
@@ -270,56 +286,61 @@ export default function Physics4PartSectionView({
                 </div>
               )}
 
-              {comparisonTable && comparisonTable.rows && (
-                <div data-pdf-table-card="true" data-pdf-keep="true" className="mt-4 pt-3 border-t border-[var(--border-subtle)] space-y-2">
-                  <div data-pdf-section-header="true" className="flex items-center justify-between gap-2">
-                    <div className="text-xs font-mono font-bold uppercase tracking-wider text-[var(--accent-primary)]">
-                      {comparisonTable.title}
+              {comparisonTables.map((tbl, tIdx) => {
+                const tblTopicId = secId ? `${secId}::phy-tbl-${tIdx}` : null;
+                const isTblDone = tblTopicId ? isTopicCompleted(tblTopicId, secId, completedSections) : false;
+
+                return (
+                  <div key={tIdx} data-pdf-table-card="true" data-pdf-keep="true" className="mt-4 pt-3 border-t border-[var(--border-subtle)] space-y-2 first:mt-0 first:pt-0 first:border-t-0">
+                    <div data-pdf-section-header="true" className="flex items-center justify-between gap-2">
+                      <div className="text-xs font-mono font-bold uppercase tracking-wider text-[var(--accent-primary)]">
+                        {tbl.title}
+                      </div>
+                      {tblTopicId && onToggleTopic && (
+                        <button
+                          type="button"
+                          data-no-print="true"
+                          onClick={() => onToggleTopic(tblTopicId, secId, allSectionTopicIds)}
+                          className={`p-1 rounded-full transition-all cursor-pointer flex items-center justify-center shrink-0 ${
+                            isTblDone
+                              ? 'bg-[var(--accent-primary)] text-white shadow-2xs scale-105'
+                              : 'border border-[var(--border-default)] text-[var(--text-muted)] hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]'
+                          }`}
+                          title={isTblDone ? 'Mark comparison table incomplete' : 'Mark comparison table completed'}
+                        >
+                          {isTblDone ? <CheckCircle2 size={15} /> : <Circle size={15} />}
+                        </button>
+                      )}
                     </div>
-                    {tblTopicId && onToggleTopic && (
-                      <button
-                        type="button"
-                        data-no-print="true"
-                        onClick={() => onToggleTopic(tblTopicId, secId, allSectionTopicIds)}
-                        className={`p-1 rounded-full transition-all cursor-pointer flex items-center justify-center shrink-0 ${
-                          isTblDone
-                            ? 'bg-[var(--accent-primary)] text-white shadow-2xs scale-105'
-                            : 'border border-[var(--border-default)] text-[var(--text-muted)] hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]'
-                        }`}
-                        title={isTblDone ? 'Mark comparison table incomplete' : 'Mark comparison table completed'}
-                      >
-                        {isTblDone ? <CheckCircle2 size={15} /> : <Circle size={15} />}
-                      </button>
-                    )}
-                  </div>
-                  <div className="overflow-x-auto rounded-xl border border-[var(--border-subtle)]">
-                    <table className="w-full text-left border-collapse text-xs">
-                      <thead>
-                        <tr className="bg-[var(--bg-surface)] border-b border-[var(--border-subtle)]">
-                          {comparisonTable.headers.map((h, hIdx) => (
-                            <th key={hIdx} className="p-2.5 font-bold text-[var(--text-primary)] whitespace-nowrap">
-                              {h}
-                            </th>
-                          ))}
-                        </tr>
-                      </thead>
-                      <tbody className="divide-y divide-[var(--border-subtle)]">
-                        {comparisonTable.rows.map((row, rIdx) => (
-                          <tr key={rIdx} className="hover:bg-[var(--bg-surface)]/50">
-                            {row.map((cell, cIdx) => (
-                              <td
-                                key={cIdx}
-                                className={`p-2.5 text-[var(--text-secondary)] ${cIdx === 0 ? 'font-semibold text-[var(--text-primary)]' : ''}`}
-                                dangerouslySetInnerHTML={{ __html: formatMathString(cell) }}
-                              />
+                    <div className="overflow-x-auto rounded-xl border border-[var(--border-subtle)]">
+                      <table className="w-full text-left border-collapse text-xs">
+                        <thead>
+                          <tr className="bg-[var(--bg-surface)] border-b border-[var(--border-subtle)]">
+                            {tbl.headers.map((h, hIdx) => (
+                              <th key={hIdx} className="p-2.5 font-bold text-[var(--text-primary)] whitespace-nowrap">
+                                {h}
+                              </th>
                             ))}
                           </tr>
-                        ))}
-                      </tbody>
-                    </table>
+                        </thead>
+                        <tbody className="divide-y divide-[var(--border-subtle)]">
+                          {tbl.rows.map((row, rIdx) => (
+                            <tr key={rIdx} className="hover:bg-[var(--bg-surface)]/50">
+                              {row.map((cell, cIdx) => (
+                                <td
+                                  key={cIdx}
+                                  className={`p-2.5 text-[var(--text-secondary)] ${cIdx === 0 ? 'font-semibold text-[var(--text-primary)]' : ''}`}
+                                  dangerouslySetInnerHTML={{ __html: formatMathString(cell) }}
+                                />
+                              ))}
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
                   </div>
-                </div>
-              )}
+                );
+              })}
             </div>
           </div>
         );
@@ -368,7 +389,11 @@ export default function Physics4PartSectionView({
                     onClick={() => onToggleTopicGroup(drvTopicIds, secId, allSectionTopicIds)}
                     className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border text-[10px] font-mono font-bold transition-all cursor-pointer ${
                       allDrvDone
-                        ? 'bg-emerald-600 text-white border-emerald-600'
+                        ? isCleanMode
+                          ? 'bg-[var(--accent-primary)] text-white border-[var(--accent-primary)]'
+                          : 'bg-emerald-600 text-white border-emerald-600'
+                        : isCleanMode
+                        ? 'bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-[var(--accent-primary)] border-[var(--border-default)] hover:border-[var(--accent-primary)]'
                         : 'bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:text-emerald-600 border-[var(--border-default)] hover:border-emerald-500'
                     }`}
                     title={allDrvDone ? 'Untick derivations' : 'Tick all derivations completed'}
@@ -381,7 +406,11 @@ export default function Physics4PartSectionView({
                 <button
                   type="button"
                   onClick={() => toggleBlock('derivation')}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--bg-elevated)] hover:bg-emerald-500/15 border border-[var(--border-default)] text-[10px] font-mono font-bold text-emerald-600 dark:text-emerald-400 transition-colors cursor-pointer"
+                  className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-default)] text-[10px] font-mono font-bold transition-colors cursor-pointer ${
+                    isCleanMode
+                      ? 'hover:bg-[var(--accent-primary)]/15 text-[var(--accent-primary)]'
+                      : 'hover:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400'
+                  }`}
                 >
                   <span>{minimizedBlocks.derivation ? 'Expand' : 'Minimize'}</span>
                   {minimizedBlocks.derivation ? <ChevronDown size={13} /> : <ChevronUp size={13} />}
@@ -429,7 +458,11 @@ export default function Physics4PartSectionView({
                               onClick={() => onToggleTopic(dTopicId, secId, allSectionTopicIds)}
                               className={`p-1 rounded-full transition-all cursor-pointer flex items-center justify-center shrink-0 ${
                                 isDrvDone
-                                  ? 'bg-emerald-600 text-white shadow-2xs scale-105'
+                                  ? isCleanMode
+                                    ? 'bg-[var(--accent-primary)] text-white shadow-2xs scale-105'
+                                    : 'bg-emerald-600 text-white shadow-2xs scale-105'
+                                  : isCleanMode
+                                  ? 'border border-[var(--border-default)] text-[var(--text-muted)] hover:border-[var(--accent-primary)] hover:text-[var(--accent-primary)]'
                                   : 'border border-[var(--border-default)] text-[var(--text-muted)] hover:border-emerald-500 hover:text-emerald-600'
                               }`}
                               title={isDrvDone ? `Mark Derivation ${dIdx + 1} incomplete` : `Mark Derivation ${dIdx + 1} completed`}
@@ -729,9 +762,9 @@ export default function Physics4PartSectionView({
       })()}
 
       {/* ==================================================================== */}
-      {/* DEDICATED TERMS & VARIABLES GLOSSARY (Shunt, Epsilon, Phi, etc.) */}
+      {/* DEDICATED TERMS & VARIABLES GLOSSARY (Full NCERT mode only)          */}
       {/* ==================================================================== */}
-      {termsGlossary && termsGlossary.length > 0 && (() => {
+      {!isCleanMode && termsGlossary && termsGlossary.length > 0 && (() => {
         const termTopicIds = secId ? termsGlossary.map((_, idx) => `${secId}::phy-term-${idx}`) : [];
         const termDoneCount = secId
           ? termTopicIds.filter((tId) => isTopicCompleted(tId, secId, completedSections)).length
@@ -1115,6 +1148,18 @@ export default function Physics4PartSectionView({
           {assertionReason.explanation && (
             <div className="text-xs text-[var(--text-secondary)] italic pt-1 border-t border-amber-500/20" dangerouslySetInnerHTML={{ __html: formatMathString(assertionReason.explanation) }} />
           )}
+        </div>
+      )}
+
+      {examAngleHint && theoryPoints.length === 0 && comparisonTables.length === 0 && (
+        <div
+          data-pdf-keep="true"
+          className="pt-2.5 border-t border-[var(--border-subtle)] pl-3 border-l-2 border-l-[var(--accent-primary)]/45 text-xs text-[var(--text-secondary)] leading-relaxed"
+        >
+          <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--accent-primary)] mr-1.5">
+            Often asked as:
+          </span>
+          <span dangerouslySetInnerHTML={{ __html: formatMathString(examAngleHint) }} />
         </div>
       )}
     </div>

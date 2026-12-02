@@ -402,7 +402,7 @@ export function useStudySession() {
 
   // Compute Active Subchapter Progress (based on independent topics 1, 2, 3...)
   const activeSubchapterStats = useMemo(() => {
-    if (!sessionState.selectedSubject || !sessionState.selectedChapter || !sessionState.selectedSubchapter) {
+    if (!sessionState.selectedSubject || !sessionState.selectedChapter) {
       return { total: 0, completed: 0, percentage: 0, isAllCompleted: false };
     }
 
@@ -413,8 +413,8 @@ export function useStudySession() {
     let foundSub = null;
     for (const vol of subject.volumes) {
       const ch = vol.chapters.find(c => c.id === sessionState.selectedChapter);
-      if (ch && ch.subchapters) {
-        foundSub = ch.subchapters.find(s => s.id === sessionState.selectedSubchapter);
+      if (ch && ch.subchapters && ch.subchapters.length > 0) {
+        foundSub = ch.subchapters.find(s => s.id === sessionState.selectedSubchapter) || ch.subchapters[0];
         if (foundSub) break;
       }
     }

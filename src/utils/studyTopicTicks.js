@@ -1,7 +1,7 @@
 import { STRUCTURED_NOTES_DATA } from '../data/structuredNotesData';
 import { REACTION_DIAGRAMS } from '../data/reactionDiagramsData';
 import { getPhysicsSectionEnrichment } from '../data/physicsSectionEnrichments';
-import { getDerivationsBySubtopic } from '../data/physicsDerivationsReference';
+import { getDerivationsBySubtopic, getDerivationsByIds } from '../data/physicsDerivationsReference';
 import { getPhysicsRepeatedQuestions } from '../data/physicsCleanExamNotes';
 
 export const PHYSICS_SUBTOPIC_DIAGRAMS = {
@@ -245,17 +245,25 @@ const normalizeDerivationTitle = (str = '') =>
 
 export function resolvePhysicsSectionData(section, subtopicId, diagramId = null, diagramSubMode = null) {
   const matchedQ = getPhysicsSectionEnrichment(subtopicId);
-  const comparisonTable = matchedQ?.comparisonTable || null;
+  const comparisonTables = Array.isArray(section?.comparisonTables)
+    ? section.comparisonTables.filter((t) => t && Array.isArray(t.rows) && t.rows.length > 0)
+    : matchedQ?.comparisonTable?.rows
+    ? [matchedQ.comparisonTable]
+    : [];
 
-  const theoryPoints =
-    matchedQ?.theory && matchedQ.theory.length > 0
-      ? matchedQ.theory
-      : section?.explanation
-      ? [section.explanation]
-      : [];
+  const theoryPoints = Array.isArray(section?.theoryPoints)
+    ? section.theoryPoints
+    : matchedQ?.theory && matchedQ.theory.length > 0
+    ? matchedQ.theory
+    : section?.explanation
+    ? [section.explanation]
+    : [];
 
-  const refDerivations = getDerivationsBySubtopic(subtopicId) || [];
-  const enrichDerivations = matchedQ?.derivations || [];
+  const hasExplicitDrvIds = Array.isArray(section?.derivationIds);
+  const refDerivations = hasExplicitDrvIds
+    ? getDerivationsByIds(section.derivationIds)
+    : getDerivationsBySubtopic(subtopicId) || [];
+  const enrichDerivations = hasExplicitDrvIds ? [] : matchedQ?.derivations || [];
   const mappedRefDerivations = refDerivations.map((d) => ({
     id: d.id,
     name: d.title,
@@ -301,8 +309,10 @@ export function resolvePhysicsSectionData(section, subtopicId, diagramId = null,
   const sectionDerivationText = section?.derivations || null;
   const hasAnyDerivation = hasCuratedDerivation || Boolean(sectionDerivationText);
 
-  const resolvedDiagramId = diagramId || PHYSICS_SUBTOPIC_DIAGRAMS[subtopicId] || matchedQ?.diagram?.diagramId || null;
-  const resolvedDiagramSubMode = diagramSubMode || PHYSICS_SUBTOPIC_SUBMODES[subtopicId] || matchedQ?.diagram?.subMode || undefined;
+  const resolvedDiagramId =
+    section?.diagramId || diagramId || PHYSICS_SUBTOPIC_DIAGRAMS[subtopicId] || matchedQ?.diagram?.diagramId || null;
+  const resolvedDiagramSubMode =
+    section?.diagramSubMode || diagramSubMode || PHYSICS_SUBTOPIC_SUBMODES[subtopicId] || matchedQ?.diagram?.subMode || undefined;
   const examDrawingGuide = matchedQ?.diagram?.examDrawingGuide || [];
 
   const keyPoints =
@@ -321,7 +331,7 @@ export function resolvePhysicsSectionData(section, subtopicId, diagramId = null,
 
   return {
     matchedQ,
-    comparisonTable,
+    comparisonTables,
     theoryPoints,
     combinedDerivations,
     hasCuratedDerivation,
@@ -357,9 +367,11 @@ export function getSectionTopicIds(section, subtopicId, chapterId, subjectId, is
       ids.push(`${secId}::phy-theory-${idx}`);
     });
 
-    // 2. Comparison Table if present
-    if (pData.comparisonTable && pData.comparisonTable.rows) {
-      ids.push(`${secId}::phy-tbl-0`);
+    // 2. Comparison Tables if present
+    if (Array.isArray(pData.comparisonTables)) {
+      pData.comparisonTables.forEach((_, idx) => {
+        ids.push(`${secId}::phy-tbl-${idx}`);
+      });
     }
 
     // 3. Derivations
@@ -376,10 +388,12 @@ export function getSectionTopicIds(section, subtopicId, chapterId, subjectId, is
       ids.push(`${secId}::phy-diag`);
     }
 
-    // 5. Terms Glossary
-    pData.termsGlossary.forEach((_, idx) => {
-      ids.push(`${secId}::phy-term-${idx}`);
-    });
+    // 5. Terms Glossary (Full mode only)
+    if (!isCleanMode) {
+      pData.termsGlossary.forEach((_, idx) => {
+        ids.push(`${secId}::phy-term-${idx}`);
+      });
+    }
 
     // 6. Key Formulas
     if (Array.isArray(section.keyFormulas)) {
@@ -388,8 +402,10 @@ export function getSectionTopicIds(section, subtopicId, chapterId, subjectId, is
       });
     }
 
-    // 6B. Repeated Board Questions (curated + PYQ)
-    const repeatedQa = getPhysicsRepeatedQuestions(subtopicId);
+    // 6B. Repeated Board Questions (inline SSM Qs or curated + PYQ)
+    const repeatedQa = Array.isArray(section.repeatedQuestions)
+      ? section.repeatedQuestions
+      : getPhysicsRepeatedQuestions(subtopicId);
     if (Array.isArray(repeatedQa) && repeatedQa.length > 0) {
       repeatedQa.forEach((_, idx) => {
         ids.push(`${secId}::phy-qa-${idx}`);

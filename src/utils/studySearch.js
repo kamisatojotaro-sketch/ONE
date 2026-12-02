@@ -1,5 +1,4 @@
-import { NCERT_SYLLABUS, CLEAN_CHEMISTRY_SYLLABUS } from '../data/ncertSyllabus.js';
-import { PHYSICS_D_IMPORTANT_TOPICS } from '../data/physicsCleanExamNotes.js';
+import { NCERT_SYLLABUS, CLEAN_CHEMISTRY_SYLLABUS, CLEAN_PHYSICS_SYLLABUS } from '../data/ncertSyllabus.js';
 import { PSYCHOLOGY_D_IMPORTANT_TOPICS } from '../data/psychologyCleanExamNotes.js';
 import { BIOLOGY_D_CH1_TO_8_TOPICS } from '../data/biologyCleanExamNotes.js';
 import { ENGLISH_D_IMPORTANT_TOPICS } from '../data/englishCleanExamNotes.js';
@@ -664,6 +663,124 @@ export function buildStudySearchIndex() {
     });
   }
 
+  // Index D-Version (Clean UI) Exam-Focused Physics Syllabus (MLL & SSM 2026–27)
+  if (CLEAN_PHYSICS_SYLLABUS?.volumes) {
+    CLEAN_PHYSICS_SYLLABUS.volumes.forEach((vol) => {
+      vol.chapters.forEach((ch) => {
+        items.push({
+          id: `clean-phy-ch-${ch.id}`,
+          subjectId: 'physics',
+          subjectName: 'Physics',
+          volumeId: vol.id,
+          volumeTitle: vol.title,
+          chapterId: ch.id,
+          chapterTitle: ch.title,
+          chapterNumber: ch.number,
+          subchapterId: ch.subchapters?.[0]?.id || null,
+          subchapterTitle: ch.subchapters?.[0]?.title || null,
+          type: 'topic',
+          typeLabel: 'Chapter',
+          title: `Ch ${ch.number}: ${ch.title}`,
+          content: `${ch.description || ''} ${ch.tag || ''}`,
+          tab: 'NOTES',
+          cleanPhysicsOnly: true,
+          rawItem: ch
+        });
+
+        ch.subchapters?.forEach((sub) => {
+          items.push({
+            id: `clean-phy-sub-${sub.id}`,
+            subjectId: 'physics',
+            subjectName: 'Physics',
+            volumeId: vol.id,
+            volumeTitle: vol.title,
+            chapterId: ch.id,
+            chapterTitle: ch.title,
+            chapterNumber: ch.number,
+            subchapterId: sub.id,
+            subchapterTitle: sub.title,
+            type: 'topic',
+            typeLabel: 'MLL Topic',
+            title: sub.title,
+            content: `${sub.examTag || ''} ${ch.title}`,
+            tab: 'NOTES',
+            cleanPhysicsOnly: true,
+            rawItem: sub
+          });
+
+          sub.sections?.forEach((sec) => {
+            items.push({
+              id: `clean-phy-sec-${sec.id}`,
+              subjectId: 'physics',
+              subjectName: 'Physics',
+              volumeId: vol.id,
+              volumeTitle: vol.title,
+              chapterId: ch.id,
+              chapterTitle: ch.title,
+              chapterNumber: ch.number,
+              subchapterId: sub.id,
+              subchapterTitle: sub.title,
+              sectionId: sec.id,
+              type: 'key_point',
+              typeLabel: 'MLL Summary',
+              title: sec.title,
+              content: `${stripHtml(sec.explanation || '')} ${(sec.theoryPoints || []).map(stripHtml).join(' ')}`,
+              tab: 'NOTES',
+              cleanPhysicsOnly: true,
+              rawItem: sec
+            });
+
+            (sec.keyFormulas || []).forEach((kf, kfIdx) => {
+              items.push({
+                id: `clean-phy-kf-${sec.id}-${kfIdx}`,
+                subjectId: 'physics',
+                subjectName: 'Physics',
+                volumeId: vol.id,
+                volumeTitle: vol.title,
+                chapterId: ch.id,
+                chapterTitle: ch.title,
+                chapterNumber: ch.number,
+                subchapterId: sub.id,
+                subchapterTitle: sub.title,
+                sectionId: sec.id,
+                type: 'formula',
+                typeLabel: 'Formula',
+                title: kf.name || kf.formula || 'Formula',
+                content: `${kf.formula || ''} ${kf.description || ''}`,
+                tab: 'NOTES',
+                cleanPhysicsOnly: true,
+                rawItem: kf
+              });
+            });
+
+            (sec.repeatedQuestions || []).forEach((qa, qIdx) => {
+              items.push({
+                id: `clean-phy-qa-${sec.id}-${qIdx}`,
+                subjectId: 'physics',
+                subjectName: 'Physics',
+                volumeId: vol.id,
+                volumeTitle: vol.title,
+                chapterId: ch.id,
+                chapterTitle: ch.title,
+                chapterNumber: ch.number,
+                subchapterId: sub.id,
+                subchapterTitle: sub.title,
+                sectionId: sec.id,
+                type: 'key_point',
+                typeLabel: qa.badge || 'SSM 2026–27',
+                title: stripHtml(qa.question),
+                content: (qa.points || []).map(stripHtml).join(' '),
+                tab: 'NOTES',
+                cleanPhysicsOnly: true,
+                rawItem: qa
+              });
+            });
+          });
+        });
+      });
+    });
+  }
+
   // Pre-calculate lowercased searchable text for every item
   items.forEach((item) => {
     item.searchableText = `${item.title} ${item.content} ${item.chapterTitle || ''} ${item.subchapterTitle || ''} ${item.subjectName}`.toLowerCase();
@@ -735,7 +852,7 @@ export function searchStudyContent({
       if (item.subjectId === 'chemistry' && !item.cleanChemistryOnly) {
         continue;
       }
-      if (item.subjectId === 'physics' && item.subchapterId && !PHYSICS_D_IMPORTANT_TOPICS[item.subchapterId]) {
+      if (item.subjectId === 'physics' && !item.cleanPhysicsOnly) {
         continue;
       }
       if (item.subjectId === 'psychology' && item.subchapterId && !PSYCHOLOGY_D_IMPORTANT_TOPICS[item.subchapterId]) {
@@ -760,7 +877,7 @@ export function searchStudyContent({
       ) {
         continue;
       }
-    } else if (item.cleanChemistryOnly) {
+    } else if (item.cleanChemistryOnly || item.cleanPhysicsOnly) {
       continue;
     }
 

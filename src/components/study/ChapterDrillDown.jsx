@@ -11,7 +11,7 @@ import StructuredSectionView from './StructuredSectionView';
 import PriorityBadge from './PriorityBadge';
 import Physics4PartSectionView from './Physics4PartSectionView';
 import CustomSelect from '../shared/CustomSelect';
-import { getDerivationsByChapter, getDerivationsBySubtopic } from '../../data/physicsDerivationsReference';
+import { getDerivationsByChapter, getDerivationsBySubtopic, getDerivationsByIds } from '../../data/physicsDerivationsReference';
 import { getPhysicsSectionEnrichment } from '../../data/physicsSectionEnrichments';
 import { getBiologyImportantQuestionsByChapter } from '../../data/biologyImportantQuestionsData';
 import BiologyExamDiagramCard from './BiologyExamDiagramCard';
@@ -946,6 +946,11 @@ export default function ChapterDrillDown({
   const getSubtopicDerivationCount = (sub) => {
     if (!sub) return 0;
     if (selectedSubject === 'physics') {
+      const explicitIdsCount = (sub.sections || []).reduce(
+        (acc, s) => acc + (Array.isArray(s.derivationIds) ? s.derivationIds.length : 0),
+        0
+      );
+      if (explicitIdsCount > 0) return explicitIdsCount;
       return Math.max(
         getDerivationsBySubtopic(sub.id).length,
         getPhysicsSectionEnrichment(sub.id)?.derivations?.length || 0,
@@ -955,7 +960,25 @@ export default function ChapterDrillDown({
     return sub.sections?.filter((s) => Boolean(s.derivations)).length || 0;
   };
 
-  const chapterDerivations = selectedSubject === 'physics' ? getDerivationsByChapter(chapter.id) : [];
+  const chapterDerivations = (() => {
+    if (selectedSubject !== 'physics') return [];
+    if (isCleanMode) {
+      const seen = new Set();
+      const ids = [];
+      (chapter.subchapters || []).forEach((sub) => {
+        (sub.sections || []).forEach((sec) => {
+          (sec.derivationIds || []).forEach((id) => {
+            if (!seen.has(id)) {
+              seen.add(id);
+              ids.push(id);
+            }
+          });
+        });
+      });
+      if (ids.length > 0) return getDerivationsByIds(ids);
+    }
+    return getDerivationsByChapter(chapter.id);
+  })();
   const chapterSectionDerivations = chapter.subchapters.flatMap((sub) =>
     (sub.sections || [])
       .filter((sec) => Boolean(sec.derivations))
@@ -1077,7 +1100,11 @@ export default function ChapterDrillDown({
         <div className="space-y-5">
           {selectedSubject === 'physics'
             ? chapterDerivations.map((drv, idx) => {
-                const subtopicObj = chapter.subchapters.find((s) => s.id === drv.subtopicId);
+                const subtopicObj =
+                  chapter.subchapters.find((s) =>
+                    s.sections?.some((sec) => Array.isArray(sec.derivationIds) && sec.derivationIds.includes(drv.id))
+                  ) || chapter.subchapters.find((s) => s.id === drv.subtopicId);
+                const resolvedSubtopicId = subtopicObj?.id || drv.subtopicId;
                 const resolvedDiagId = drv.diagramId || PHYSICS_SUBTOPIC_DIAGRAMS[drv.subtopicId];
                 const resolvedSubMode = drv.diagramSubMode || drv.subMode || PHYSICS_SUBTOPIC_SUBMODES[drv.subtopicId];
                 return (
@@ -1107,10 +1134,10 @@ export default function ChapterDrillDown({
                           {drv.title}
                         </h4>
                       </div>
-                      {drv.subtopicId && (
+                      {resolvedSubtopicId && (
                         <button
                           onClick={() => {
-                            onSelectSubchapter(drv.subtopicId);
+                            onSelectSubchapter(resolvedSubtopicId);
                             onSetChapterStudyMode?.('GENERAL');
                             window.scrollTo({ top: 0, behavior: 'smooth' });
                           }}
@@ -1749,8 +1776,8 @@ export default function ChapterDrillDown({
                 </>
               )}
 
-              {/* 4. Detailed Textbook Reference (Editorial Collapsible Box) */}
-              {section.textbookRef && (
+              {/* 4. Detailed Textbook Reference (Full NCERT mode only; omitted in lean D-mode) */}
+              {!isCleanMode && section.textbookRef && (
                 <div data-pdf-unwrap="true" className="border border-[var(--border-subtle)] rounded-xl sm:rounded-2xl overflow-hidden bg-[var(--bg-base)] shadow-xs">
                   <button
                     data-pdf-section-header="true"
@@ -2090,7 +2117,7 @@ export default function ChapterDrillDown({
                       </>
                     )}
 
-                    {section.textbookRef && (
+                    {!isCleanMode && section.textbookRef && (
                       <div data-pdf-unwrap="true" className="border border-[var(--border-subtle)] rounded-xl overflow-hidden bg-[var(--bg-base)]">
                         <div data-pdf-section-header="true" className="px-4 py-2 bg-[var(--bg-elevated)] text-xs font-mono font-semibold text-[var(--text-secondary)]">
                           Detailed NCERT Textbook Reference

@@ -1692,3 +1692,9 @@ export const getDerivationsByChapter = (chapterId) =>
 
 export const getDerivationsBySubtopic = (subtopicId) =>
   PHYSICS_DERIVATIONS_REFERENCE.filter((d) => d.subtopicId === subtopicId);
+
+export const getDerivationsByIds = (ids = []) => {
+  if (!Array.isArray(ids) || ids.length === 0) return [];
+  const byId = new Map(PHYSICS_DERIVATIONS_REFERENCE.map((d) => [d.id, d]));
+  return ids.map((id) => byId.get(id)).filter(Boolean);
+};
