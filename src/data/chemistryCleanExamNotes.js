@@ -32,17 +32,32 @@ export const CLEAN_CHEMISTRY_VOL1_CHAPTERS = [
               {
                 name: '1. Molarity (M) vs Molality (m)',
                 formula: 'M = \\frac{n_{\\text{solute}}}{V_{\\text{solution (L)}}} \\text{ (Temp. dependent)} \\quad | \\quad m = \\frac{n_{\\text{solute}}}{W_{\\text{solvent (kg)}}} \\text{ (Temp. independent)}',
-                description: 'Molality (m) is independent of temperature because mass does not change with temperature, whereas Molarity (M) changes with temperature due to volume expansion.'
+                description: 'Molality (m) is independent of temperature because mass does not change with temperature, whereas Molarity (M) changes with temperature due to volume expansion.',
+                variables: [
+                  { sym: 'n_solute', desc: 'Number of moles of solute (given mass / molar mass)' },
+                  { sym: 'V_solution', desc: 'Total volume of solution in Litres (changes with temperature)' },
+                  { sym: 'W_solvent', desc: 'Mass of pure solvent in kg (remains constant with temperature)' }
+                ]
               },
               {
                 name: '2. Henry’s Law (Solubility of a Gas in a Liquid)',
                 formula: 'p = K_H \\cdot x',
-                description: 'The partial pressure of the gas in vapour phase (p) is directly proportional to the mole fraction of the gas (x) in the solution. Higher K_H = Lower solubility.'
+                description: 'The partial pressure of the gas in vapour phase (p) is directly proportional to the mole fraction of the gas (x) in the solution. Higher K_H = Lower solubility.',
+                variables: [
+                  { sym: 'p', desc: 'Partial pressure of the gas above the liquid surface' },
+                  { sym: 'K_H', desc: 'Henry\'s law constant (depends on gas & temp; higher K_H = lower solubility)' },
+                  { sym: 'x', desc: 'Mole fraction (amount) of dissolved gas in the liquid' }
+                ]
               },
               {
                 name: '3. Raoult’s Law for Volatile Components',
                 formula: 'p_A = p_A^\\circ x_A, \\quad p_B = p_B^\\circ x_B \\quad \\Rightarrow \\quad P_{\\text{total}} = p_A + p_B = p_A^\\circ x_A + p_B^\\circ x_B',
-                description: 'For a solution of volatile liquids, the partial vapour pressure of each component in the solution is directly proportional to its mole fraction.'
+                description: 'For a solution of volatile liquids, the partial vapour pressure of each component in the solution is directly proportional to its mole fraction.',
+                variables: [
+                  { sym: 'p_A, p_B', desc: 'Partial vapour pressures of components A and B above the mixture' },
+                  { sym: 'p°_A, p°_B', desc: 'Vapour pressures of pure liquid A and pure liquid B at that temperature' },
+                  { sym: 'x_A, x_B', desc: 'Mole fractions of A and B in the liquid solution (x_A + x_B = 1)' }
+                ]
               }
             ],
             structuredData: {
@@ -98,17 +113,34 @@ export const CLEAN_CHEMISTRY_VOL1_CHAPTERS = [
               {
                 name: '1. Relative Lowering of Vapour Pressure (RLVP)',
                 formula: '\\frac{p_1^\\circ - p_1}{p_1^\\circ} = x_2 = \\frac{w_2 \\times M_1}{M_2 \\times w_1}',
-                description: 'Equal to the mole fraction (x₂) of the non-volatile solute.'
+                description: 'Equal to the mole fraction (x₂) of the non-volatile solute.',
+                variables: [
+                  { sym: 'p₁°, p₁', desc: 'Vapour pressure of pure solvent (p₁°) vs solution (p₁)' },
+                  { sym: 'x₂', desc: 'Mole fraction of non-volatile solute in the solution' },
+                  { sym: 'w₂, M₂', desc: 'Mass and molar mass of solute (w₁, M₁ = mass and molar mass of solvent)' }
+                ]
               },
               {
                 name: '2. Elevation of Boiling Point (ΔT_b) & Depression of Freezing Point (ΔT_f)',
                 formula: '\\Delta T_b = i \\cdot K_b \\cdot m = i \\cdot K_b \\frac{w_2 \\times 1000}{M_2 \\times w_1} \\quad | \\quad \\Delta T_f = i \\cdot K_f \\cdot m = i \\cdot K_f \\frac{w_2 \\times 1000}{M_2 \\times w_1}',
-                description: 'K_b = Molal elevation constant; K_f = Molal depression constant.'
+                description: 'K_b = Molal elevation constant; K_f = Molal depression constant.',
+                variables: [
+                  { sym: 'ΔT_b, ΔT_f', desc: 'Rise in boiling point (ΔT_b) and drop in freezing point (ΔT_f) of solution' },
+                  { sym: 'i', desc: 'Van’t Hoff factor (accounts for solute dissociation or association; 1 for non-electrolytes)' },
+                  { sym: 'K_b, K_f', desc: 'Molal elevation constant (ebullioscopic) and molal depression constant (cryoscopic)' },
+                  { sym: 'm', desc: 'Molality of the solution (moles of solute per kg of solvent)' }
+                ]
               },
               {
                 name: '3. Osmotic Pressure (π) & Van’t Hoff Factor (i)',
                 formula: '\\pi = i \\cdot C R T = i \\frac{n_2}{V} R T \\quad | \\quad i = \\frac{\\text{Observed Colligative Property}}{\\text{Calculated Colligative Property}} = \\frac{\\text{Normal Molar Mass}}{\\text{Abnormal Molar Mass}}',
-                description: 'For dissociation (NaCl → i=2, MgCl₂ → i=3, K₄[Fe(CN)₆] → i=5), i > 1. For association (dimerisation in benzene → i=1/2), i < 1.'
+                description: 'For dissociation (NaCl → i=2, MgCl₂ → i=3, K₄[Fe(CN)₆] → i=5), i > 1. For association (dimerisation in benzene → i=1/2), i < 1.',
+                variables: [
+                  { sym: 'π', desc: 'Osmotic pressure required to just stop solvent flow across semi-permeable membrane' },
+                  { sym: 'C, n₂, V', desc: 'Molar concentration = moles of solute (n₂) / volume of solution in Litres (V)' },
+                  { sym: 'R, T', desc: 'Universal gas constant (0.0821 L·atm K⁻¹ mol⁻¹) and temperature in Kelvin' },
+                  { sym: 'i', desc: 'Van’t Hoff factor = actual particle count ratio (>1 dissociation, <1 association)' }
+                ]
               }
             ],
             structuredData: {
@@ -168,17 +200,33 @@ export const CLEAN_CHEMISTRY_VOL1_CHAPTERS = [
               {
                 name: '1. Molar Conductivity (Λ_m) & Degree of Dissociation (α)',
                 formula: '\\Lambda_m = \\frac{\\kappa \\times 1000}{M} \\ (\\text{S cm}^2\\text{mol}^{-1}) \\quad | \\quad \\alpha = \\frac{\\Lambda_m}{\\Lambda_m^\\circ} \\quad | \\quad K_a = \\frac{C\\alpha^2}{1 - \\alpha}',
-                description: 'κ (conductivity) always DECREASES with dilution (fewer ions per unit cm³), whereas Λ_m always INCREASES with dilution.'
+                description: 'κ (conductivity) always DECREASES with dilution (fewer ions per unit cm³), whereas Λ_m always INCREASES with dilution.',
+                variables: [
+                  { sym: 'Λ_m, Λ°_m', desc: 'Molar conductivity at concentration M vs limiting molar conductivity at infinite dilution' },
+                  { sym: 'κ, M', desc: 'Conductivity (specific conductance in S cm⁻¹) and molarity (mol/L)' },
+                  { sym: 'α, K_a', desc: 'Degree of ionisation (α = Λ_m / Λ°_m) and weak acid dissociation constant (K_a)' }
+                ]
               },
               {
                 name: '2. Nernst Equation at 298 K & Equilibrium Constant (K_c)',
                 formula: 'E_{\\text{cell}} = E_{\\text{cell}}^\\circ - \\frac{0.059}{n}\\log\\frac{[\\text{Product}]}{[\\text{Reactant}]} \\quad | \\quad E_{\\text{cell}}^\\circ = \\frac{0.059}{n}\\log K_c',
-                description: 'At equilibrium, E_cell = 0 and Q = K_c.'
+                description: 'At equilibrium, E_cell = 0 and Q = K_c.',
+                variables: [
+                  { sym: 'E_cell, E°_cell', desc: 'Cell EMF under given concentrations vs standard cell EMF (E°_cathode − E°_anode)' },
+                  { sym: 'n', desc: 'Total number of moles of electrons transferred in balanced cell reaction' },
+                  { sym: 'K_c', desc: 'Equilibrium constant of cell reaction (at equilibrium, E_cell = 0)' }
+                ]
               },
               {
                 name: '3. Gibbs Free Energy (Δ_rG°) & Faraday’s First Law of Electrolysis',
                 formula: '\\Delta_r G^\\circ = -n F E_{\\text{cell}}^\\circ = -2.303 R T \\log K_c \\quad | \\quad w = Z \\cdot I \\cdot t = \\frac{M \\cdot I \\cdot t}{n \\cdot F}',
-                description: 'F = 96500 C mol⁻¹; w is mass deposited at electrode in grams.'
+                description: 'F = 96500 C mol⁻¹; w is mass deposited at electrode in grams.',
+                variables: [
+                  { sym: 'Δ_rG°', desc: 'Standard Gibbs free energy change (must be negative for spontaneous cell)' },
+                  { sym: 'F', desc: 'Faraday constant = charge of 1 mole of electrons = 96500 C mol⁻¹' },
+                  { sym: 'w, I, t', desc: 'Mass deposited (g), current (Amperes), and time (seconds; Q = I·t)' },
+                  { sym: 'Z, M, n', desc: 'Electrochemical equivalent (M / nF), atomic molar mass, and ion valency/electrons' }
+                ]
               }
             ],
             structuredData: {
@@ -297,22 +345,40 @@ export const CLEAN_CHEMISTRY_VOL1_CHAPTERS = [
               {
                 name: '1. Rate of a Reaction (Average & Instantaneous Rate)',
                 formula: '\\text{Rate} = -\\frac{\\Delta [R]}{\\Delta t} = +\\frac{\\Delta [P]}{\\Delta t} \\quad \\Big| \\quad r_{\\text{inst}} = -\\frac{1}{a}\\frac{d[A]}{dt} = -\\frac{1}{b}\\frac{d[B]}{dt} = +\\frac{1}{c}\\frac{d[C]}{dt}',
-                description: 'For N₂ + 3H₂ → 2NH₃: Rate = −d[N₂]/dt = −(1/3)d[H₂]/dt = +(1/2)d[NH₃]/dt  |  SI Unit: mol L⁻¹ s⁻¹ (or atm s⁻¹ for gases).'
+                description: 'For N₂ + 3H₂ → 2NH₃: Rate = −d[N₂]/dt = −(1/3)d[H₂]/dt = +(1/2)d[NH₃]/dt  |  SI Unit: mol L⁻¹ s⁻¹ (or atm s⁻¹ for gases).',
+                variables: [
+                  { sym: '[R], [P]', desc: 'Molar concentrations of reactant (decreases → −) and product (increases → +)' },
+                  { sym: 'a, b, c', desc: 'Stoichiometric balancing numbers in aA + bB → cC (divide rate by them)' },
+                  { sym: 'Δt, dt', desc: 'Finite time interval (average rate) or vanishingly small instant (instantaneous rate)' }
+                ]
               },
               {
                 name: '2. Rate Law & Order of Reaction (n = x + y)',
                 formula: '\\text{Rate} = k[A]^x[B]^y \\quad \\Rightarrow \\quad \\text{Order } (n) = x + y',
-                description: 'x and y are experimentally determined powers of reactant concentrations; k is the rate constant.'
+                description: 'x and y are experimentally determined powers of reactant concentrations; k is the rate constant.',
+                variables: [
+                  { sym: 'k', desc: 'Specific rate constant (matches reaction rate when [A] = [B] = 1 mol L⁻¹)' },
+                  { sym: 'x, y', desc: 'Experimentally measured powers of [A] and [B] (need NOT match equation coefficients)' },
+                  { sym: 'n', desc: 'Overall order of reaction = x + y (can be 0, integer, or fraction)' }
+                ]
               },
               {
                 name: '3. General Unit of Rate Constant (k) for Order n',
                 formula: '\\text{Unit of } k = (\\text{mol L}^{-1})^{1-n}\\text{s}^{-1}',
-                description: 'Zero Order (n=0): mol L⁻¹ s⁻¹  |  First Order (n=1): s⁻¹  |  Second Order (n=2): mol⁻¹ L s⁻¹'
+                description: 'Zero Order (n=0): mol L⁻¹ s⁻¹  |  First Order (n=1): s⁻¹  |  Second Order (n=2): mol⁻¹ L s⁻¹',
+                variables: [
+                  { sym: 'k', desc: 'Rate constant whose SI/concentration unit identifies the order' },
+                  { sym: 'n', desc: 'Overall order of the reaction (0 → mol L⁻¹ s⁻¹; 1 → s⁻¹; 2 → mol⁻¹ L s⁻¹)' }
+                ]
               },
               {
                 name: '4. Pseudo-First-Order Reaction Formula (Acid Hydrolysis of Ester)',
                 reaction: 'CH₃COOC₂H₅ (Ethyl acetate) + H₂O (Excess) ->[H⁺] CH₃COOH (Acetic acid) + C₂H₅OH (Ethanol)',
-                description: 'Since water is present in large excess, [H₂O] remains practically constant: Rate = k′[CH₃COOC₂H₅][H₂O] = k[CH₃COOC₂H₅] (Order = 1, Molecularity = 2).'
+                description: 'Since water is present in large excess, [H₂O] remains practically constant: Rate = k′[CH₃COOC₂H₅][H₂O] = k[CH₃COOC₂H₅] (Order = 1, Molecularity = 2).',
+                variables: [
+                  { sym: 'H₂O (Excess)', desc: 'Large excess solvent whose concentration barely changes during hydrolysis' },
+                  { sym: 'k′', desc: 'True second-order constant merged into k = k′[H₂O], making observed order = 1' }
+                ]
               }
             ],
             structuredData: {
@@ -376,17 +442,33 @@ export const CLEAN_CHEMISTRY_VOL1_CHAPTERS = [
               {
                 name: '1. Zero Order Integrated Rate Constant & Half-Life',
                 formula: 'k = \\frac{[R]_0 - [R]}{t} \\quad \\text{and} \\quad t_{1/2} = \\frac{[R]_0}{2k}',
-                description: 'For a zero-order reaction, t₁/₂ is directly proportional to initial concentration [R]₀. Plot of [R] vs t has Slope = -k.'
+                description: 'For a zero-order reaction, t₁/₂ is directly proportional to initial concentration [R]₀. Plot of [R] vs t has Slope = -k.',
+                variables: [
+                  { sym: '[R]₀, [R]', desc: 'Initial reactant concentration (at t = 0) and concentration left at time t' },
+                  { sym: 'k', desc: 'Zero-order rate constant (equal to negative slope of [R] vs t graph)' },
+                  { sym: 't₁/₂', desc: 'Half-life (time to drop to half; directly proportional to [R]₀)' }
+                ]
               },
               {
                 name: '2. First Order Integrated Rate Constant & Half-Life',
                 formula: 'k = \\frac{2.303}{t}\\log\\frac{[R]_0}{[R]} = \\frac{2.303}{t}\\log\\left(\\frac{a}{a - x}\\right) \\quad \\text{and} \\quad t_{1/2} = \\frac{0.693}{k}',
-                description: 'For a first-order reaction, half-life t₁/₂ = 0.693/k is independent of initial concentration [R]₀. Plot of log[R] vs t has Slope = -k/2.303.'
+                description: 'For a first-order reaction, half-life t₁/₂ = 0.693/k is independent of initial concentration [R]₀. Plot of log[R] vs t has Slope = -k/2.303.',
+                variables: [
+                  { sym: '[R]₀, [R]', desc: 'Initial concentration (or a) and remaining concentration after time t (a − x)' },
+                  { sym: 't₁/₂', desc: 'Half-life = 0.693 / k (stays completely constant regardless of starting amount [R]₀)' },
+                  { sym: 'k', desc: 'First-order rate constant (unit: s⁻¹ or min⁻¹)' }
+                ]
               },
               {
                 name: '3. Arrhenius Equation (Effect of Temperature on Rate Constant)',
                 formula: 'k = A e^{-E_a / RT} \\quad \\Rightarrow \\quad \\log\\left(\\frac{k_2}{k_1}\\right) = \\frac{E_a}{2.303 R}\\left[\\frac{T_2 - T_1}{T_1 T_2}\\right]',
-                description: 'Convert °C to Kelvin (T = t°C + 273). Use R = 8.314 J mol⁻¹ K⁻¹ (so 2.303 × R = 19.15 J mol⁻¹ K⁻¹).'
+                description: 'Convert °C to Kelvin (T = t°C + 273). Use R = 8.314 J mol⁻¹ K⁻¹ (so 2.303 × R = 19.15 J mol⁻¹ K⁻¹).',
+                variables: [
+                  { sym: 'E_a', desc: 'Activation energy (minimum extra energy collision must clear to react)' },
+                  { sym: 'A', desc: 'Arrhenius pre-exponential / frequency factor (collision rate with right orientation)' },
+                  { sym: 'k₁, k₂', desc: 'Rate constants measured at Kelvin temperatures T₁ and T₂ (K = °C + 273)' },
+                  { sym: 'R', desc: 'Universal gas constant = 8.314 J mol⁻¹ K⁻¹' }
+                ]
               }
             ],
             structuredData: {

@@ -20,6 +20,7 @@ import PhysicsDerivationsReferencePanel from './PhysicsDerivationsReferencePanel
 import BiologyDiagramCard from './BiologyDiagramCard';
 import BiologyPdfGuideViewer from './BiologyPdfGuideViewer';
 import { FormattedLatex, MathBlock } from './LatexView';
+import { formatMathString } from './FormulaCard';
 
 const STORAGE_KEY_MASTERED_PHYSICS = 'one_mastered_imp_physics_q';
 const STORAGE_KEY_MASTERED_CHEMISTRY = 'one_mastered_imp_chem_q';
@@ -1057,9 +1058,10 @@ export default function ImportantQuestionsTabContent({
                         )}
                       </div>
 
-                      <h3 className="text-sm sm:text-base font-bold text-[var(--text-primary)] leading-snug">
-                        {q.title}
-                      </h3>
+                      <h3
+                        className="text-sm sm:text-base font-bold text-[var(--text-primary)] leading-snug"
+                        dangerouslySetInnerHTML={{ __html: formatMathString(q.title) }}
+                      />
                     </div>
                   </div>
 
@@ -1196,9 +1198,10 @@ export default function ImportantQuestionsTabContent({
                             return (
                               <div key={dIdx} className="p-4 sm:p-5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] space-y-3.5">
                                 <div className="flex items-center justify-between gap-2 border-b border-[var(--border-subtle)]/60 pb-2.5">
-                                  <h5 className="text-xs sm:text-sm font-bold text-emerald-600 dark:text-emerald-400 tracking-wide">
-                                    • {d.name}
-                                  </h5>
+                                  <h5
+                                    className="text-xs sm:text-sm font-bold text-emerald-600 dark:text-emerald-400 tracking-wide"
+                                    dangerouslySetInnerHTML={{ __html: formatMathString(`• ${d.name}`) }}
+                                  />
 
                                   {derivDiag && (
                                     <button
@@ -1248,7 +1251,9 @@ export default function ImportantQuestionsTabContent({
                                   <div className="pt-2">
                                     <div className="text-[11px] font-bold text-[var(--text-muted)] mb-1.5 flex items-center gap-1.5 uppercase tracking-wide">
                                       <Layers size={12} className="text-purple-400" />
-                                      <span>Labelled Derivation Schematic ({derivDiag.title})</span>
+                                      <span
+                                        dangerouslySetInnerHTML={{ __html: formatMathString(`Labelled Derivation Schematic (${derivDiag.title})`) }}
+                                      />
                                     </div>
                                     <PhysicsDiagramCard 
                                       diagramId={derivDiag.diagramId} 
@@ -1265,7 +1270,10 @@ export default function ImportantQuestionsTabContent({
                                     </span>
                                     {d.specialCases.map((sc, scIdx) => (
                                       <div key={scIdx} className="space-y-1 text-xs text-[var(--text-secondary)]">
-                                        <div className="font-semibold text-[var(--text-primary)]">{sc.title}</div>
+                                        <div
+                                          className="font-semibold text-[var(--text-primary)]"
+                                          dangerouslySetInnerHTML={{ __html: formatMathString(sc.title) }}
+                                        />
                                         {sc.text && <FormattedLatex content={sc.text} />}
                                         {sc.equation && (
                                           <div className="py-1">

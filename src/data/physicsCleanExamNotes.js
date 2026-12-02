@@ -265,22 +265,46 @@ export const CLEAN_PHYSICS_VOL1_CHAPTERS = [
               {
                 name: "Coulomb's Law & Vector Form",
                 formula: '\\vec{F}_{12} = \\frac{1}{4\\pi\\varepsilon_0}\\frac{q_1 q_2}{r_{12}^2}\\hat{r}_{12} = -\\vec{F}_{21}',
-                description: 'k = 1/(4πε₀) = 9 × 10⁹ N·m²/C²; F_med = F_vac / K.'
+                description: 'k = 1/(4πε₀) = 9 × 10⁹ N·m²/C²; F_med = F_vac / K.',
+                variables: [
+                  { sym: 'q₁, q₂', desc: 'Magnitudes of the two electric point charges (Coulombs)' },
+                  { sym: 'r_12', desc: 'Distance separating the two charges (direction vector r_12 from q₁ to q₂)' },
+                  { sym: 'ε₀', desc: 'Permittivity of free space (8.85 × 10⁻¹² C² N⁻¹ m⁻²)' },
+                  { sym: 'K', desc: 'Dielectric constant of medium (reduces force: F_med = F_vac / K)' }
+                ]
               },
               {
                 name: 'Electric Dipole Field (Axial vs Equatorial, r ≫ a)',
                 formula: 'E_{\\text{ax}} = \\frac{2kp}{r^3} \\;(\\parallel \\vec{p}), \\qquad E_{\\text{eq}} = \\frac{kp}{r^3} \\;(-\\vec{p})',
-                description: 'Dipole moment p = q(2a) from −q to +q (unit: C·m); E_ax : E_eq = 2 : 1.'
+                description: 'Dipole moment p = q(2a) from −q to +q (unit: C·m); E_ax : E_eq = 2 : 1.',
+                variables: [
+                  { sym: 'p', desc: 'Electric dipole moment = q × 2a (directed from −q to +q)' },
+                  { sym: 'r', desc: 'Distance from centre of dipole to observation point (for r ≫ a)' },
+                  { sym: 'E_ax', desc: 'Field on the line joining charges (points in same direction as p)' },
+                  { sym: 'E_eq', desc: 'Field on perpendicular bisector (half of E_ax, points opposite to p)' }
+                ]
               },
               {
                 name: 'Torque & Gauss Theorem',
                 formula: '\\tau = pE\\sin\\theta, \\qquad \\Phi_E = \\oint \\vec{E}\\cdot d\\vec{A} = \\frac{q_{\\text{enclosed}}}{\\varepsilon_0}',
-                description: 'ε₀ = 8.85 × 10⁻¹² C² N⁻¹ m⁻²; dipole inside closed surface gives Φ = 0.'
+                description: 'ε₀ = 8.85 × 10⁻¹² C² N⁻¹ m⁻²; dipole inside closed surface gives Φ = 0.',
+                variables: [
+                  { sym: 'τ', desc: 'Turning torque twisting the dipole in uniform field E' },
+                  { sym: 'θ', desc: 'Angle between dipole moment p and electric field E' },
+                  { sym: 'Φ_E', desc: 'Total electric flux (field lines) crossing the closed Gaussian surface' },
+                  { sym: 'q_enclosed', desc: 'Net total electric charge trapped inside the closed surface' }
+                ]
               },
               {
                 name: 'Gauss Applications (Wire, Sheet, Spherical Shell)',
                 formula: 'E_{\\text{wire}} = \\frac{\\lambda}{2\\pi\\varepsilon_0 r}, \\qquad E_{\\text{sheet}} = \\frac{\\sigma}{2\\varepsilon_0}, \\qquad E_{\\text{shell}} = \\begin{cases} 0 & r < R \\\\ \\frac{Q}{4\\pi\\varepsilon_0 r^2} & r \\ge R \\end{cases}',
-                description: 'Plane sheet field is independent of distance r; inside shell E = 0.'
+                description: 'Plane sheet field is independent of distance r; inside shell E = 0.',
+                variables: [
+                  { sym: 'λ', desc: 'Linear charge density = charge per unit length (C/m) of wire' },
+                  { sym: 'σ', desc: 'Surface charge density = charge per unit area (C/m²) of sheet' },
+                  { sym: 'r', desc: 'Perpendicular/radial distance from wire or centre of spherical shell' },
+                  { sym: 'Q, R', desc: 'Total charge on spherical shell and its radius (E = 0 everywhere inside)' }
+                ]
               }
             ]
           }
@@ -401,17 +425,33 @@ export const CLEAN_PHYSICS_VOL1_CHAPTERS = [
               {
                 name: 'Potential, Field Gradient & Dipole Potential',
                 formula: 'V = \\frac{kq}{r}, \\qquad E = -\\frac{dV}{dr}, \\qquad V_{\\text{dipole}} = \\frac{kp\\cos\\theta}{r^2}',
-                description: 'V varies as 1/r while E varies as 1/r² for a point charge.'
+                description: 'V varies as 1/r while E varies as 1/r² for a point charge.',
+                variables: [
+                  { sym: 'V', desc: 'Electric potential (work done per unit test charge, in Volts)' },
+                  { sym: 'E', desc: 'Electric field (equals minus the slope/steepness dV/dr of potential)' },
+                  { sym: 'V_dipole', desc: 'Potential at distance r and angle θ from dipole axis (varies as 1/r²)' }
+                ]
               },
               {
                 name: 'Potential Energy (2 Charges & Dipole)',
                 formula: 'U_{\\text{sys}} = \\frac{kq_1 q_2}{r}, \\qquad U_{\\text{dipole}} = -\\vec{p}\\cdot\\vec{E} = -pE\\cos\\theta',
-                description: 'Stable at θ = 0° (U = −pE); Unstable at θ = 180° (U = +pE); U = 0 at θ = 90°.'
+                description: 'Stable at θ = 0° (U = −pE); Unstable at θ = 180° (U = +pE); U = 0 at θ = 90°.',
+                variables: [
+                  { sym: 'U_sys', desc: 'Electrostatic potential energy stored by the pair q₁ and q₂ at spacing r' },
+                  { sym: 'U_dipole', desc: 'Orientation energy of dipole p in external field E (−pE cos θ)' },
+                  { sym: 'θ', desc: 'Angle between p and E (0° = most stable; 180° = most unstable)' }
+                ]
               },
               {
                 name: 'Parallel-Plate Capacitor (Air, Full & Partial Dielectric)',
                 formula: 'C_0 = \\frac{\\varepsilon_0 A}{d}, \\qquad C_{\\text{slab}} = \\frac{\\varepsilon_0 A}{d - t + t/K}, \\qquad U = \\frac{1}{2}CV^2 = \\frac{Q^2}{2C}',
-                description: 'Isolated sphere capacitance: C = 4πε₀R.'
+                description: 'Isolated sphere capacitance: C = 4πε₀R.',
+                variables: [
+                  { sym: 'C₀', desc: 'Air-filled capacitance (A = plate area, d = spacing between plates)' },
+                  { sym: 'C_slab', desc: 'New capacitance after inserting a dielectric slab of thickness t' },
+                  { sym: 'K', desc: 'Dielectric constant of inserted material (full slab multiplies C₀ by K)' },
+                  { sym: 'U', desc: 'Electrostatic energy stored between plates (Q = charge, V = voltage)' }
+                ]
               }
             ]
           }
@@ -529,17 +569,35 @@ export const CLEAN_PHYSICS_VOL1_CHAPTERS = [
               {
                 name: 'Drift Velocity, Current & Mobility',
                 formula: 'v_d = \\frac{eE\\tau}{m} = \\mu E, \\qquad I = n e A v_d, \\qquad \\mu = \\frac{v_d}{E} = \\frac{e\\tau}{m}',
-                description: 'n = free electron number density, A = cross-section area.'
+                description: 'n = free electron number density, A = cross-section area.',
+                variables: [
+                  { sym: 'v_d', desc: 'Average drift speed of free electrons opposite to electric field E' },
+                  { sym: 'τ', desc: 'Relaxation time (average time between two electron-ion collisions)' },
+                  { sym: 'n, A', desc: 'Free electron density per m³ and wire cross-sectional area' },
+                  { sym: 'μ', desc: 'Electron mobility = drift speed gained per unit electric field (v_d / E)' }
+                ]
               },
               {
                 name: "Microscopic Ohm's Law & Resistivity",
                 formula: '\\vec{J} = \\sigma \\vec{E}, \\qquad \\rho = \\frac{m}{n e^2 \\tau} = \\frac{1}{\\sigma}, \\qquad R_T = R_0(1 + \\alpha\\Delta T)',
-                description: 'Resistivity depends on material & temperature, not length or area.'
+                description: 'Resistivity depends on material & temperature, not length or area.',
+                variables: [
+                  { sym: 'J', desc: 'Current density = current flowing per unit cross-section area (I / A)' },
+                  { sym: 'σ, ρ', desc: 'Electrical conductivity (σ) and resistivity (ρ = 1/σ, material property)' },
+                  { sym: 'R_T, R₀', desc: 'Resistance at temperature T and reference temperature T₀' },
+                  { sym: 'α', desc: 'Temperature coefficient of resistance (positive for metals)' }
+                ]
               },
               {
                 name: 'Cells (Series, Parallel) & Wheatstone Bridge',
                 formula: 'V = E - Ir, \\quad E_{\\text{eq,ser}} = E_1 + E_2, \\quad \\frac{E_{\\text{eq}}}{r_{\\text{eq}}} = \\frac{E_1}{r_1} + \\frac{E_2}{r_2}, \\quad \\frac{P}{Q} = \\frac{R}{S}',
-                description: 'Parallel r_eq = r₁r₂/(r₁ + r₂); balanced bridge has zero galvanometer current.'
+                description: 'Parallel r_eq = r₁r₂/(r₁ + r₂); balanced bridge has zero galvanometer current.',
+                variables: [
+                  { sym: 'E, r', desc: 'Cell EMF (max open-circuit voltage) and its internal resistance' },
+                  { sym: 'V', desc: 'Terminal voltage across external circuit while drawing current I' },
+                  { sym: 'E_eq, r_eq', desc: 'Combined equivalent EMF and internal resistance of connected cells' },
+                  { sym: 'P, Q, R, S', desc: 'Four bridge arm resistances (zero galvanometer current when P/Q = R/S)' }
+                ]
               }
             ]
           }
@@ -624,17 +682,35 @@ export const CLEAN_PHYSICS_VOL1_CHAPTERS = [
               {
                 name: 'Biot–Savart Law, Loop & Solenoid',
                 formula: 'B_{\\text{axis}} = \\frac{\\mu_0 I a^2}{2(a^2 + x^2)^{3/2}}, \\qquad B_{\\text{solenoid}} = \\mu_0 n I, \\qquad \\oint \\vec{B}\\cdot d\\vec{l} = \\mu_0 I_{\\text{enc}}',
-                description: 'At coil centre (x = 0): B = μ₀I / (2a); semicircle gives μ₀I / (4a).'
+                description: 'At coil centre (x = 0): B = μ₀I / (2a); semicircle gives μ₀I / (4a).',
+                variables: [
+                  { sym: 'B_axis', desc: 'Magnetic field on axis at distance x from centre of circular coil of radius a' },
+                  { sym: 'I, a', desc: 'Current in circular loop (A) and radius of the circular loop (m)' },
+                  { sym: 'n', desc: 'Number of solenoid turns per unit length (n = N / L)' },
+                  { sym: 'I_enc', desc: 'Net electric current passing through the Amperian loop' }
+                ]
               },
               {
                 name: 'Lorentz Force, Circular Radius & Parallel Conductors',
                 formula: 'r = \\frac{mv}{qB} = \\frac{\\sqrt{2mK}}{qB}, \\qquad F = IlB\\sin\\theta, \\qquad \\frac{F}{l} = \\frac{\\mu_0 I_1 I_2}{2\\pi d}',
-                description: 'Time period T = 2πm / (qB) and frequency f = qB / (2πm) are independent of v.'
+                description: 'Time period T = 2πm / (qB) and frequency f = qB / (2πm) are independent of v.',
+                variables: [
+                  { sym: 'r', desc: 'Radius of circular path bent by perpendicular magnetic field B' },
+                  { sym: 'q, m, v, K', desc: 'Particle charge, mass, speed, and kinetic energy (½mv²)' },
+                  { sym: 'F, l', desc: 'Magnetic force on wire length l carrying current I at angle θ to B' },
+                  { sym: 'I₁, I₂, d', desc: 'Parallel currents separated by distance d (same direction attracts)' }
+                ]
               },
               {
                 name: 'Torque, Sensitivities & Galvanometer Conversion',
                 formula: 'I_s = \\frac{NAB}{k}, \\quad V_s = \\frac{NAB}{kR}, \\quad S = \\frac{I_g G}{I - I_g} \\;(\\text{parallel}), \\quad R = \\frac{V}{I_g} - G \\;(\\text{series})',
-                description: 'Torque on loop τ = NIAB sin θ (θ = angle between area normal and B).'
+                description: 'Torque on loop τ = NIAB sin θ (θ = angle between area normal and B).',
+                variables: [
+                  { sym: 'N, A, B', desc: 'Coil turns, loop area, and radial magnetic field strength' },
+                  { sym: 'k', desc: 'Torsional restoring constant of spring (torque per radian twist)' },
+                  { sym: 'I_s, V_s', desc: 'Current sensitivity (div/A) and voltage sensitivity (div/V)' },
+                  { sym: 'S, R, I_g, G', desc: 'Low shunt S (for ammeter), high series R (for voltmeter), coil current I_g, coil resistance G' }
+                ]
               }
             ]
           }
@@ -754,12 +830,23 @@ export const CLEAN_PHYSICS_VOL1_CHAPTERS = [
               {
                 name: 'Magnetic Dipole Torque & Potential Energy',
                 formula: '\\tau = mB\\sin\\theta, \\qquad U = -mB\\cos\\theta, \\qquad W_{\\theta_1 \\to \\theta_2} = mB(\\cos\\theta_1 - \\cos\\theta_2)',
-                description: 'Equivalent magnetic moment of a current loop: m = NIA (SI unit: A·m² or J/T).'
+                description: 'Equivalent magnetic moment of a current loop: m = NIA (SI unit: A·m² or J/T).',
+                variables: [
+                  { sym: 'm', desc: 'Magnetic dipole moment (for coil loop: m = N·I·A)' },
+                  { sym: 'B', desc: 'External uniform magnetic field strength (Tesla)' },
+                  { sym: 'θ', desc: 'Angle between dipole moment m and magnetic field B' },
+                  { sym: 'W', desc: 'External work done in rotating the dipole from angle θ₁ to θ₂' }
+                ]
               },
               {
                 name: 'Susceptibility, Permeability & Curie Law',
                 formula: '\\mu_r = 1 + \\chi, \\qquad \\chi_{\\text{para}} = \\frac{C}{T}, \\qquad \\oint \\vec{B}\\cdot d\\vec{A} = 0',
-                description: 'No magnetic monopoles; B_axial = 2 B_equatorial for a short bar magnet.'
+                description: 'No magnetic monopoles; B_axial = 2 B_equatorial for a short bar magnet.',
+                variables: [
+                  { sym: 'χ', desc: 'Magnetic susceptibility (measures how easily material magnetises)' },
+                  { sym: 'μ_r', desc: 'Relative permeability = 1 + χ (<1 diamagnetic, >1 paramagnetic, ≫1 ferro)' },
+                  { sym: 'C, T', desc: 'Curie constant and absolute temperature in Kelvin (T)' }
+                ]
               }
             ]
           }
@@ -844,17 +931,33 @@ export const CLEAN_PHYSICS_VOL1_CHAPTERS = [
               {
                 name: 'Faraday Law & Total Induced Charge',
                 formula: '\\varepsilon = -N\\frac{d\\Phi_B}{dt}, \\qquad |\\Delta q| = \\frac{N|\\Delta\\Phi_B|}{R}',
-                description: 'Total induced charge Δq depends only on net flux change and R, NOT on speed.'
+                description: 'Total induced charge Δq depends only on net flux change and R, NOT on speed.',
+                variables: [
+                  { sym: 'ε', desc: 'Induced EMF (voltage) generated by changing magnetic flux' },
+                  { sym: 'N', desc: 'Number of turns in the coil' },
+                  { sym: 'dΦ_B / dt', desc: 'Rate of change of magnetic flux with time' },
+                  { sym: 'Δq, R', desc: 'Total induced charge circulated and total circuit resistance' }
+                ]
               },
               {
                 name: 'Motional EMF & AC Generator',
                 formula: '\\varepsilon_{\\text{slide}} = Blv, \\qquad \\varepsilon_{\\text{rot}} = \\frac{1}{2}B\\omega l^2, \\qquad \\varepsilon_{\\text{AC}} = NBA\\omega\\sin\\omega t',
-                description: 'Max AC generator EMF ε₀ = NBAω occurs when coil plane is parallel to B.'
+                description: 'Max AC generator EMF ε₀ = NBAω occurs when coil plane is parallel to B.',
+                variables: [
+                  { sym: 'ε_slide', desc: 'Voltage induced across straight rod of length l moving at speed v across B' },
+                  { sym: 'ε_rot', desc: 'Voltage induced between centre and rim of rod rotating at angular speed ω' },
+                  { sym: 'N, B, A, ω', desc: 'Coil turns, field strength, area, and rotation speed (rad/s) of AC generator' }
+                ]
               },
               {
                 name: 'Self & Mutual Inductance and Stored Energy',
                 formula: 'L = \\frac{\\mu_0 N^2 A}{l} = \\mu_0 n^2 A l, \\qquad M_{12} = \\mu_0\\pi n_1 n_2 l r_1^2, \\qquad U_B = \\frac{1}{2}LI^2',
-                description: 'Magnetic energy density u_B = B² / (2μ₀).'
+                description: 'Magnetic energy density u_B = B² / (2μ₀).',
+                variables: [
+                  { sym: 'L', desc: 'Self-inductance of solenoid (turns N, length l, area A, n = N/l)' },
+                  { sym: 'M_12', desc: 'Mutual inductance between outer solenoid (n₁) and inner coaxial coil (n₂, radius r₁)' },
+                  { sym: 'U_B, I', desc: 'Magnetic energy stored in inductor coil carrying steady current I' }
+                ]
               }
             ]
           }
@@ -972,17 +1075,34 @@ export const CLEAN_PHYSICS_VOL1_CHAPTERS = [
               {
                 name: 'RMS Value & Reactances',
                 formula: 'I_{\\text{rms}} = \\frac{I_0}{\\sqrt{2}} \\approx 0.707\\,I_0, \\qquad X_L = \\omega L = 2\\pi f L, \\qquad X_C = \\frac{1}{\\omega C} = \\frac{1}{2\\pi f C}',
-                description: 'Inductor blocks high-frequency AC; capacitor blocks steady DC (f = 0).'
+                description: 'Inductor blocks high-frequency AC; capacitor blocks steady DC (f = 0).',
+                variables: [
+                  { sym: 'I_rms, I₀', desc: 'Effective DC-equivalent (RMS) AC current and peak current amplitude' },
+                  { sym: 'X_L', desc: 'Inductive reactance (opposition by inductor L, increases linearly with f)' },
+                  { sym: 'X_C', desc: 'Capacitive reactance (opposition by capacitor C, decreases as 1/f)' },
+                  { sym: 'ω, f', desc: 'Angular frequency (ω = 2πf) and AC frequency in Hertz' }
+                ]
               },
               {
                 name: 'Series LCR Impedance, Resonance & Q-Factor',
                 formula: 'Z = \\sqrt{R^2 + (X_L - X_C)^2}, \\qquad \\omega_0 = \\frac{1}{\\sqrt{LC}}, \\qquad Q = \\frac{1}{R}\\sqrt{\\frac{L}{C}}',
-                description: 'Phase tan φ = (X_L − X_C)/R; smaller R gives higher Q (sharper resonance).'
+                description: 'Phase tan φ = (X_L − X_C)/R; smaller R gives higher Q (sharper resonance).',
+                variables: [
+                  { sym: 'Z', desc: 'Total net opposition (impedance in Ω) of series R, L, and C' },
+                  { sym: 'ω₀', desc: 'Resonant angular frequency where X_L = X_C and current peaks' },
+                  { sym: 'Q', desc: 'Quality factor (sharpness of resonance peak; higher Q = narrower bandwidth)' }
+                ]
               },
               {
                 name: 'AC Power Factor & Ideal Transformer Ratio',
                 formula: 'P = V_{\\text{rms}} I_{\\text{rms}} \\cos\\phi \\;(\\cos\\phi = \\tfrac{R}{Z}), \\qquad \\frac{V_s}{V_p} = \\frac{N_s}{N_p} = \\frac{I_p}{I_s}',
-                description: 'Step-up increases voltage and steps down current proportionally.'
+                description: 'Step-up increases voltage and steps down current proportionally.',
+                variables: [
+                  { sym: 'P', desc: 'Average real power consumed in the AC circuit (Watts)' },
+                  { sym: 'cos φ', desc: 'Power factor = R / Z (0 in pure L or C → wattless current)' },
+                  { sym: 'V_p, V_s', desc: 'Primary input and secondary output voltages' },
+                  { sym: 'N_p, N_s, I_p, I_s', desc: 'Primary/secondary coil turns and currents' }
+                ]
               }
             ]
           }
@@ -1104,12 +1224,23 @@ export const CLEAN_PHYSICS_VOL1_CHAPTERS = [
               {
                 name: 'Displacement Current & Ampere–Maxwell Law',
                 formula: 'I_d = \\varepsilon_0\\frac{d\\Phi_E}{dt}, \\qquad \\oint \\vec{B}\\cdot d\\vec{l} = \\mu_0\\left(I_c + \\varepsilon_0\\frac{d\\Phi_E}{dt}\\right)',
-                description: 'Between charging capacitor plates, I_c = 0 and I_d = I.'
+                description: 'Between charging capacitor plates, I_c = 0 and I_d = I.',
+                variables: [
+                  { sym: 'I_d', desc: 'Displacement current inside capacitor gap produced by changing electric flux' },
+                  { sym: 'I_c', desc: 'Ordinary conduction current flowing through the metal wires' },
+                  { sym: 'dΦ_E / dt', desc: 'Rate at which electric flux changes between capacitor plates' }
+                ]
               },
               {
                 name: 'EM Wave Speed, Field Ratio & Average Energy Density',
                 formula: 'c = \\frac{1}{\\sqrt{\\mu_0\\varepsilon_0}} = \\frac{E_0}{B_0} = \\frac{\\omega}{k}, \\qquad u_{\\text{av}} = \\frac{1}{2}\\varepsilon_0 E_0^2 = \\frac{B_0^2}{2\\mu_0}',
-                description: 'Speed in medium of permittivity ε and permeability μ is v = 1/√(με).'
+                description: 'Speed in medium of permittivity ε and permeability μ is v = 1/√(με).',
+                variables: [
+                  { sym: 'c', desc: 'Speed of EM waves in vacuum (3 × 10⁸ m/s)' },
+                  { sym: 'E₀, B₀', desc: 'Peak electric field amplitude and peak magnetic field amplitude (E₀ = c B₀)' },
+                  { sym: 'ω, k', desc: 'Angular frequency (rad/s) and propagation constant (2π / λ)' },
+                  { sym: 'u_av', desc: 'Total average EM energy density (50% electric + 50% magnetic)' }
+                ]
               }
             ]
           }
@@ -1197,17 +1328,35 @@ export const CLEAN_PHYSICS_VOL2_CHAPTERS = [
               {
                 name: 'Mirror, Apparent Depth & Critical Angle',
                 formula: '\\frac{1}{v} + \\frac{1}{u} = \\frac{1}{f} \\;\\left(f = \\frac{R}{2}\\right), \\qquad \\sin i_c = \\frac{1}{n_{21}}, \\qquad d_{\\text{app}} = \\frac{d_{\\text{real}}}{n}',
-                description: 'Snell’s law: n₁ sin i = n₂ sin r.'
+                description: 'Snell’s law: n₁ sin i = n₂ sin r.',
+                variables: [
+                  { sym: 'i_c', desc: 'Critical angle (incidence angle in denser medium where refracted ray grazes along boundary at 90°)' },
+                  { sym: 'n_21', desc: 'Refractive index of denser medium (2) relative to lighter/rarer medium (1)' },
+                  { sym: 'u, v, f', desc: 'Object distance, image distance, and mirror focal length (f = R/2)' },
+                  { sym: 'd_app, d_real', desc: 'Apparent depth (how shallow an object appears) and its real depth in medium of index n' }
+                ]
               },
               {
                 name: "Lens Maker's Formula & Prism Minimum Deviation",
                 formula: '\\frac{1}{f} = \\left(\\frac{n_2}{n_1} - 1\\right)\\!\\left(\\frac{1}{R_1} - \\frac{1}{R_2}\\right), \\qquad n = \\frac{\\sin[(A + \\delta_m)/2]}{\\sin(A/2)}',
-                description: 'Thin lenses in contact: 1/F = 1/f₁ + 1/f₂.'
+                description: 'Thin lenses in contact: 1/F = 1/f₁ + 1/f₂.',
+                variables: [
+                  { sym: 'n₂, n₁', desc: 'Refractive index of lens glass (n₂) and surrounding medium (n₁)' },
+                  { sym: 'R₁, R₂', desc: 'Radii of curvature of first and second lens faces' },
+                  { sym: 'A', desc: 'Angle of the prism (angle between the two refracting faces)' },
+                  { sym: 'δ_m', desc: 'Minimum deviation angle (occurs when ray passes symmetrically: i = e)' }
+                ]
               },
               {
                 name: 'Compound Microscope & Astronomical Telescope Magnifying Power',
                 formula: 'm_{\\text{micro}} = \\frac{L}{f_o}\\left(1 + \\frac{D}{f_e}\\right) \\;\\left(\\text{at }\\infty:\\; \\frac{L}{f_o}\\frac{D}{f_e}\\right), \\qquad M_{\\text{tel}} = \\frac{f_o}{f_e} \\;\\left(\\text{at }D:\\; \\frac{f_o}{f_e}\\left(1 + \\frac{f_e}{D}\\right)\\right)',
-                description: 'Length of telescope in normal adjustment L = f_o + f_e.'
+                description: 'Length of telescope in normal adjustment L = f_o + f_e.',
+                variables: [
+                  { sym: 'f_o, f_e', desc: 'Focal lengths of the objective (front) lens and eyepiece (eye-side) lens' },
+                  { sym: 'L', desc: 'Optical tube length between lenses (Telescope at normal adjustment: L = f_o + f_e)' },
+                  { sym: 'D', desc: 'Least distance of distinct vision (near point = 25 cm for normal eye)' },
+                  { sym: 'm_micro, M_tel', desc: 'Angular magnifying power when final image is at D (max zoom) or ∞ (relaxed eye)' }
+                ]
               }
             ]
           }
@@ -1327,12 +1476,22 @@ export const CLEAN_PHYSICS_VOL2_CHAPTERS = [
               {
                 name: 'Resultant Intensity & YDSE Maxima / Minima',
                 formula: 'I = 4I_0\\cos^2\\!\\left(\\frac{\\phi}{2}\\right), \\qquad \\Delta x_{\\text{bright}} = n\\lambda, \\qquad \\Delta x_{\\text{dark}} = \\left(n - \\frac{1}{2}\\right)\\!\\lambda',
-                description: 'Maxima ratio: I_max / I_min = (√I₁ + √I₂)² / (√I₁ − √I₂)².'
+                description: 'Maxima ratio: I_max / I_min = (√I₁ + √I₂)² / (√I₁ − √I₂)².',
+                variables: [
+                  { sym: 'I, I₀', desc: 'Resultant screen intensity and single-slit wave intensity (max = 4I₀)' },
+                  { sym: 'φ', desc: 'Phase difference between the two interfering light waves' },
+                  { sym: 'Δx', desc: 'Path difference between rays from slits S₁ and S₂ (n = 0, 1, 2, …)' }
+                ]
               },
               {
                 name: 'YDSE Fringe Width & Single-Slit Diffraction Width',
                 formula: '\\beta = \\frac{\\lambda D}{d}, \\qquad \\theta_{\\text{fringe}} = \\frac{\\lambda}{d}, \\qquad W_{\\text{central}} = \\frac{2\\lambda D}{a} \\;(a\\sin\\theta_{\\text{min}} = n\\lambda)',
-                description: 'In medium of refractive index μ, wavelength and fringe width shrink by factor μ.'
+                description: 'In medium of refractive index μ, wavelength and fringe width shrink by factor μ.',
+                variables: [
+                  { sym: 'β', desc: 'Fringe width (spacing between two adjacent bright or dark YDSE bands)' },
+                  { sym: 'λ, D, d', desc: 'Light wavelength (λ), slit-to-screen distance (D), and spacing between slits (d)' },
+                  { sym: 'W_central', desc: 'Full linear width of central bright diffraction peak (slit width = a)' }
+                ]
               }
             ]
           }
@@ -1418,12 +1577,23 @@ export const CLEAN_PHYSICS_VOL2_CHAPTERS = [
               {
                 name: "Einstein's Photoelectric Equation",
                 formula: 'K_{\\max} = eV_0 = h\\nu - \\phi_0 = h(\\nu - \\nu_0) = \\frac{hc}{\\lambda} - \\frac{hc}{\\lambda_0}',
-                description: 'Slope of V₀ vs ν graph is universal constant h/e; y-intercept = −φ₀/e.'
+                description: 'Slope of V₀ vs ν graph is universal constant h/e; y-intercept = −φ₀/e.',
+                variables: [
+                  { sym: 'K_max', desc: 'Maximum kinetic energy of fastest emitted photoelectrons' },
+                  { sym: 'V₀', desc: 'Stopping potential (negative voltage that halts all electrons)' },
+                  { sym: 'φ₀', desc: 'Work function (minimum energy needed to free an electron from metal)' },
+                  { sym: 'ν₀, λ₀', desc: 'Threshold frequency and threshold wavelength for emission to start' }
+                ]
               },
               {
                 name: 'de Broglie Wavelength & Electron Shortcut',
                 formula: '\\lambda = \\frac{h}{p} = \\frac{h}{mv} = \\frac{h}{\\sqrt{2mK}} = \\frac{h}{\\sqrt{2mqV}}, \\qquad \\lambda_{e^-} = \\frac{1.227}{\\sqrt{V}}\\text{ nm}',
-                description: 'Useful numerical constant: hc = 1240 eV·nm.'
+                description: 'Useful numerical constant: hc = 1240 eV·nm.',
+                variables: [
+                  { sym: 'λ', desc: 'Matter-wave (de Broglie) wavelength attached to moving particle' },
+                  { sym: 'h, p', desc: 'Planck\'s constant (6.63 × 10⁻³⁴ J·s) and linear momentum p = mv' },
+                  { sym: 'K, q, V', desc: 'Kinetic energy (K), particle charge (q), and accelerating voltage (V)' }
+                ]
               }
             ]
           }
@@ -1521,12 +1691,22 @@ export const CLEAN_PHYSICS_VOL2_CHAPTERS = [
               {
                 name: 'Closest Approach & Bohr Orbit Radius / Velocity',
                 formula: 'r_0 = \\frac{2kZe^2}{K}, \\qquad r_n = 0.529\\,n^2\\text{ \\AA} \\;(\\propto n^2), \\qquad v_n \\propto \\frac{1}{n}',
-                description: 'Ratio of ground to 1st excited orbit radius: r₁ : r₂ = 1 : 4.'
+                description: 'Ratio of ground to 1st excited orbit radius: r₁ : r₂ = 1 : 4.',
+                variables: [
+                  { sym: 'r₀', desc: 'Distance of closest approach where α-particle (charge 2e) stops before nucleus (Ze)' },
+                  { sym: 'Z', desc: 'Atomic number (number of protons in target nucleus)' },
+                  { sym: 'r_n, v_n', desc: 'Radius and speed of electron in nth stationary Bohr orbit (n = 1, 2, 3…)' }
+                ]
               },
               {
                 name: 'Bohr Energy & Rydberg Formula',
                 formula: 'E_n = -\\frac{13.6}{n^2}\\text{ eV} \\;(K = -E_n,\\; U = 2E_n), \\qquad \\frac{1}{\\lambda} = R\\left(\\frac{1}{n_1^2} - \\frac{1}{n_2^2}\\right)',
-                description: 'Ground state n = 1 has E₁ = −13.6 eV, n = 2 has −3.4 eV, n = 3 has −1.51 eV.'
+                description: 'Ground state n = 1 has E₁ = −13.6 eV, n = 2 has −3.4 eV, n = 3 has −1.51 eV.',
+                variables: [
+                  { sym: 'E_n', desc: 'Total bound energy of electron in nth hydrogen orbit (K = −E_n, U = 2E_n)' },
+                  { sym: 'R', desc: 'Rydberg constant (1.097 × 10⁷ m⁻¹) for hydrogen spectral lines' },
+                  { sym: 'n₁, n₂', desc: 'Lower final orbit (n₁) and higher starting orbit (n₂ > n₁) of transition' }
+                ]
               }
             ]
           }
@@ -1536,7 +1716,7 @@ export const CLEAN_PHYSICS_VOL2_CHAPTERS = [
         id: 'phy-d-sub-12-2',
         title: '12.2 MLL Derivations & SSM Important Questions',
         isImportant: true,
-        examTag: '3 MLL Derivations (r_n, v_n, E_n, Spectra) + SSM Rydberg & Energy Qs',
+        examTag: '3 MLL Derivations (rₙ, vₙ, Eₙ, Spectra) + SSM Rydberg & Energy Qs',
         sections: [
           {
             id: 'phy-d-sec-12-2-1',
@@ -1609,7 +1789,7 @@ export const CLEAN_PHYSICS_VOL2_CHAPTERS = [
             ],
             comparisonTables: [
               {
-                title: 'Nuclear Fusion vs Nuclear Fission (MLL_2026 Comparison Table)',
+                title: 'Nuclear Fusion vs Nuclear Fission (MLL 2026 Comparison Table)',
                 headers: ['Basis', 'Nuclear Fusion', 'Nuclear Fission'],
                 rows: [
                   ['Process & Reaction', 'Two light nuclei combine into a heavier nucleus: ²₁H + ²₁H → ⁴₂He + ~24 MeV', 'Heavy nucleus splits on neutron capture: ¹₀n + ²³⁵₉₂U → ¹⁴¹₅₆Ba + ⁹²₃₆Kr + 3 ¹₀n + ~200 MeV'],
@@ -1624,7 +1804,13 @@ export const CLEAN_PHYSICS_VOL2_CHAPTERS = [
               {
                 name: 'Nuclear Radius, Density & Binding Energy',
                 formula: 'R = R_0 A^{1/3}, \\qquad \\rho = \\frac{3m}{4\\pi R_0^3} \\;(\\text{indep. of } A), \\qquad BE = \\Delta M\\,c^2 = \\Delta M \\times 931.5\\text{ MeV}',
-                description: 'Mass defect ΔM = [Z m_p + (A − Z)m_n] − M_nucleus.'
+                description: 'Mass defect ΔM = [Z m_p + (A − Z)m_n] − M_nucleus.',
+                variables: [
+                  { sym: 'R, R₀', desc: 'Nuclear radius and empirical constant R₀ ≈ 1.2 fm (10⁻¹⁵ m)' },
+                  { sym: 'A', desc: 'Mass number = total count of nucleons (protons + neutrons)' },
+                  { sym: 'ρ', desc: 'Nuclear mass density (~2.3 × 10¹⁷ kg/m³, same for all nuclei)' },
+                  { sym: 'BE, ΔM', desc: 'Binding energy holding nucleons together from mass defect ΔM (1 u ≡ 931.5 MeV)' }
+                ]
               }
             ]
           }
@@ -1731,7 +1917,13 @@ export const CLEAN_PHYSICS_VOL2_CHAPTERS = [
               {
                 name: 'Mass-Action Law, Junction Resistance & Rectifier Ripple Frequency',
                 formula: 'n_e\\,n_h = n_i^2, \\qquad r_d = \\frac{\\Delta V}{\\Delta I}, \\qquad f_{\\text{HWR}} = f_{\\text{in}}, \\qquad f_{\\text{FWR}} = 2f_{\\text{in}}',
-                description: 'Barrier potential: ~0.7 V for Si diode, ~0.3 V for Ge diode; detector requires hν ≥ E_g.'
+                description: 'Barrier potential: ~0.7 V for Si diode, ~0.3 V for Ge diode; detector requires hν ≥ E_g.',
+                variables: [
+                  { sym: 'n_e, n_h', desc: 'Number density of free electrons and holes in semiconductor' },
+                  { sym: 'n_i', desc: 'Intrinsic carrier concentration (pure Si/Ge; n_e·n_h = n_i² stays constant)' },
+                  { sym: 'r_d', desc: 'Dynamic resistance (ΔV/ΔI) of forward-biased p–n diode' },
+                  { sym: 'f_HWR, f_FWR', desc: 'Output DC ripple frequencies for half-wave (f_in) vs full-wave (2f_in) rectifier' }
+                ]
               }
             ]
           }

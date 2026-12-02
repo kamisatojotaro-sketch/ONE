@@ -1,9 +1,8 @@
 import { useState, useMemo } from 'react';
-import { CheckCircle2, ChevronRight, AlertCircle, Sparkles, BookOpen, Target, ArrowDownUp, Filter, Flame, Compass, FileDown } from 'lucide-react';
+import { CheckCircle2, ChevronRight, AlertCircle, Sparkles, BookOpen, Target, ArrowDownUp, Filter, Flame, FileDown } from 'lucide-react';
 import { getSubjectSyllabus } from '../../data/ncertSyllabus';
 import PriorityBadge from './PriorityBadge';
 import { getDefaultPriority } from '../../data/priorityData';
-import { getDerivationsByChapter } from '../../data/physicsDerivationsReference';
 import { getBiologyImportantQuestionsByChapter } from '../../data/biologyImportantQuestionsData';
 import PhysicsDerivationsReferencePanel from './PhysicsDerivationsReferencePanel';
 import CustomSelect from '../shared/CustomSelect';
@@ -288,11 +287,6 @@ export default function ChapterList({
                   <div className="flex items-center justify-between text-xs">
                     <span className="text-[var(--text-muted)] flex items-center gap-1.5 flex-wrap">
                       <span>{ch.subchapters?.length || 0} Topics • {stats.total} Sections</span>
-                      {selectedSubject === 'physics' && getDerivationsByChapter(ch.id).length > 0 && (
-                        <span className="text-emerald-700 dark:text-emerald-300 font-mono font-bold text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30">
-                          📐 {getDerivationsByChapter(ch.id).length} Derivations
-                        </span>
-                      )}
                       {selectedSubject === 'biology' && getBiologyImportantQuestionsByChapter(ch.id).length > 0 && (
                         <span className="text-[var(--accent-primary)] font-mono font-bold text-[10px] px-1.5 py-0.5 rounded bg-[var(--bg-elevated)] border border-[var(--border-subtle)]">
                           {getBiologyImportantQuestionsByChapter(ch.id).length} Important Qs
@@ -325,19 +319,7 @@ export default function ChapterList({
                       <span className="truncate">{isCleanMode ? 'Read Notes' : 'General Study'}</span>
                     </button>
 
-                    {selectedSubject === 'physics' && getDerivationsByChapter(ch.id).length > 0 ? (
-                      <button
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onSelectChapter(ch.id, 'DERIVATIONS');
-                        }}
-                        className="flex-1 min-w-[125px] flex items-center justify-center gap-1.5 px-2.5 py-1.5 sm:py-2 rounded-xl text-xs font-semibold bg-emerald-600 text-white hover:bg-emerald-700 transition-all cursor-pointer shadow-xs"
-                        title={`View all ${getDerivationsByChapter(ch.id).length} derivations of ${ch.title}`}
-                      >
-                        <Compass size={13} className="shrink-0" />
-                        <span className="truncate">Derivations ({getDerivationsByChapter(ch.id).length})</span>
-                      </button>
-                    ) : selectedSubject === 'biology' && getBiologyImportantQuestionsByChapter(ch.id).length > 0 ? (
+                    {selectedSubject === 'biology' && getBiologyImportantQuestionsByChapter(ch.id).length > 0 ? (
                       <button
                         onClick={(e) => {
                           e.stopPropagation();

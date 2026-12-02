@@ -6,6 +6,37 @@ const SUP_MAP = { '0': '⁰', '1': '¹', '2': '²', '3': '³', '4': '⁴', '5': 
 const toSub = (str) => String(str).split('').map((c) => SUB_MAP[c] || c).join('');
 const toSup = (str) => String(str).split('').map((c) => SUP_MAP[c] || c).join('');
 
+function renderChemSubscripts(text) {
+    if (!text || typeof text !== 'string') return text;
+    const regex = /([A-Za-z0-9α-ωΑ-ΩΦΔΛπμεσρλντχδ°)\]]+)_([A-Za-z0-9α-ωΑ-Ω°+−]+)/g;
+    const nodes = [];
+    let lastIdx = 0;
+    let match;
+
+    while ((match = regex.exec(text)) !== null) {
+        const [full, base, sub] = match;
+        if (/^[a-z]{3,}$/.test(base) && /^[a-z0-9]{3,}$/.test(sub)) continue;
+        if (/^(?:MLL|SQP|CBSE)_/i.test(full)) continue;
+
+        if (match.index > lastIdx) {
+            nodes.push(text.slice(lastIdx, match.index));
+        }
+        nodes.push(
+            <React.Fragment key={`chem-sub-${match.index}`}>
+                {base}
+                <sub>{sub}</sub>
+            </React.Fragment>
+        );
+        lastIdx = regex.lastIndex;
+    }
+
+    if (nodes.length === 0) return text;
+    if (lastIdx < text.length) {
+        nodes.push(text.slice(lastIdx));
+    }
+    return nodes;
+}
+
 /**
  * Known vertical multi-tier structural species (Glucose, Gluconic acid, Saccharic acid, etc.)
  */
@@ -513,7 +544,7 @@ const SpeciesPill = ({ token, isProduct = false }) => {
                 </div>
                 {struct2D.caption && (
                     <span className="mt-1 text-[10px] font-medium text-white/55 tracking-wide">
-                        {struct2D.caption}
+                        {renderChemSubscripts(struct2D.caption)}
                     </span>
                 )}
             </div>
@@ -527,13 +558,13 @@ const SpeciesPill = ({ token, isProduct = false }) => {
                     {struct2D.coeff && (
                         <span className="mr-1 text-amber-300 font-bold">{struct2D.coeff}</span>
                     )}
-                    <span className="font-semibold text-emerald-300">{struct2D.left}</span>
+                    <span className="font-semibold text-emerald-300">{renderChemSubscripts(struct2D.left)}</span>
                     <span className="text-amber-400/80 font-bold">—</span>
-                    <span className="font-bold text-sky-300">{struct2D.right}</span>
+                    <span className="font-bold text-sky-300">{renderChemSubscripts(struct2D.right)}</span>
                 </div>
                 {struct2D.caption && (
                     <span className="mt-1 text-[10px] font-medium text-white/55 tracking-wide">
-                        {struct2D.caption}
+                        {renderChemSubscripts(struct2D.caption)}
                     </span>
                 )}
             </div>
@@ -550,11 +581,11 @@ const SpeciesPill = ({ token, isProduct = false }) => {
                         : 'bg-white/[0.04] border-white/12 text-white/90'
                 }`}
             >
-                {mainToken}
+                {renderChemSubscripts(mainToken)}
             </span>
             {noteText && (
                 <span className="mt-1 text-[10px] font-medium text-white/55 tracking-wide">
-                    {noteText}
+                    {renderChemSubscripts(noteText)}
                 </span>
             )}
         </div>
@@ -576,7 +607,7 @@ const ReactionArrow = ({ above, below, symbol = '→' }) => {
                             : 'bg-[#D4AF37]/15 border border-[#D4AF37]/35 text-[#f5e3a6]'
                     }`}
                 >
-                    {above}
+                    {renderChemSubscripts(above)}
                 </span>
             ) : (
                 <span className="h-3" />
@@ -595,7 +626,7 @@ const ReactionArrow = ({ above, below, symbol = '→' }) => {
                             : 'text-white/65'
                     }`}
                 >
-                    {below}
+                    {renderChemSubscripts(below)}
                 </span>
             ) : (
                 <span className="h-2" />
@@ -628,6 +659,7 @@ export function isChemicalReactionFormula(formula = '') {
 export const ChemicalReactionDisplay = ({ formula = '', equation = '' }) => {
     const sourceFormula = formula || equation || '';
     const rawEquations = String(sourceFormula)
+        .replace(/&nbsp;/gi, ' ')
         .split(/(?:\r?\n+|\\quad\s*\|\s*\\quad|\s+\|\s+|;\s+(?=[A-Z0-9\\]))/g)
         .map((eq) => eq.trim())
         .filter(Boolean);
@@ -652,7 +684,7 @@ export const ChemicalReactionDisplay = ({ formula = '', equation = '' }) => {
                     >
                         {rowLabel ? (
                             <span className="mr-1.5 px-2 py-0.5 rounded-md bg-white/[0.07] border border-white/12 font-mono text-[11px] font-semibold text-white/75 select-none">
-                                {rowLabel}
+                                {renderChemSubscripts(rowLabel)}
                             </span>
                         ) : (
                             rawEquations.length > 1 && !alreadyLabeled && (

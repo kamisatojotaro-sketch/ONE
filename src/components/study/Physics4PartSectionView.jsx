@@ -161,7 +161,7 @@ export default function Physics4PartSectionView({
                     className="inline-flex items-center gap-1 text-[11px] font-sans font-semibold px-2.5 py-0.5 rounded-lg bg-[var(--bg-surface)] border border-emerald-500/25 text-[var(--text-primary)]"
                   >
                     <span className="font-mono text-emerald-600 dark:text-emerald-400 font-bold">#{idx + 1}</span>
-                    {drv.name}
+                    <span dangerouslySetInnerHTML={{ __html: formatMathString(drv.name) }} />
                   </span>
                 ))}
               </div>
@@ -293,9 +293,10 @@ export default function Physics4PartSectionView({
                 return (
                   <div key={tIdx} data-pdf-table-card="true" data-pdf-keep="true" className="mt-4 pt-3 border-t border-[var(--border-subtle)] space-y-2 first:mt-0 first:pt-0 first:border-t-0">
                     <div data-pdf-section-header="true" className="flex items-center justify-between gap-2">
-                      <div className="text-xs font-mono font-bold uppercase tracking-wider text-[var(--accent-primary)]">
-                        {tbl.title}
-                      </div>
+                      <div
+                        className="text-xs font-mono font-bold uppercase tracking-wider text-[var(--accent-primary)]"
+                        dangerouslySetInnerHTML={{ __html: formatMathString(tbl.title) }}
+                      />
                       {tblTopicId && onToggleTopic && (
                         <button
                           type="button"
@@ -317,9 +318,11 @@ export default function Physics4PartSectionView({
                         <thead>
                           <tr className="bg-[var(--bg-surface)] border-b border-[var(--border-subtle)]">
                             {tbl.headers.map((h, hIdx) => (
-                              <th key={hIdx} className="p-2.5 font-bold text-[var(--text-primary)] whitespace-nowrap">
-                                {h}
-                              </th>
+                              <th
+                                key={hIdx}
+                                className="p-2.5 font-bold text-[var(--text-primary)] whitespace-nowrap"
+                                dangerouslySetInnerHTML={{ __html: formatMathString(h) }}
+                              />
                             ))}
                           </tr>
                         </thead>
@@ -446,9 +449,10 @@ export default function Physics4PartSectionView({
                                 {d.importance}
                               </span>
                             )}
-                            <h4 className="font-serif text-sm sm:text-base font-bold text-[var(--text-primary)]">
-                              {d.name}
-                            </h4>
+                            <h4
+                              className="font-serif text-sm sm:text-base font-bold text-[var(--text-primary)]"
+                              dangerouslySetInnerHTML={{ __html: formatMathString(d.name) }}
+                            />
                           </div>
 
                           {dTopicId && onToggleTopic && (
@@ -517,9 +521,10 @@ export default function Physics4PartSectionView({
                             <div className="grid grid-cols-1 gap-2">
                               {d.specialCases.map((sc, scIdx) => (
                                 <div key={scIdx} data-pdf-keep="true" data-pdf-card="true" className="p-3 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] space-y-1.5">
-                                  <span className="text-xs font-serif font-bold text-[var(--text-primary)] block">
-                                    {sc.title}
-                                  </span>
+                                  <span
+                                    className="text-xs font-serif font-bold text-[var(--text-primary)] block"
+                                    dangerouslySetInnerHTML={{ __html: formatMathString(sc.title) }}
+                                  />
                                   <div 
                                     className="font-sans text-xs text-[var(--text-secondary)] leading-relaxed"
                                     dangerouslySetInnerHTML={{ __html: formatMathString(sc.text) }}
@@ -723,7 +728,10 @@ export default function Physics4PartSectionView({
                     <span className="px-1.5 py-0.5 rounded bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[10px] font-bold text-[var(--accent-primary)] shrink-0">
                       #{idx + 1}
                     </span>
-                    <span className="truncate">{kw}</span>
+                    <span
+                      className="truncate"
+                      dangerouslySetInnerHTML={{ __html: formatMathString(kw) }}
+                    />
                   </div>
                   {kwTopicId && onToggleTopic && (
                     <button
@@ -836,9 +844,10 @@ export default function Physics4PartSectionView({
                         <FormattedLatex content={`$${item.symbol}$`} />
                       </div>
                       <div className="space-y-0.5 min-w-0 flex-1">
-                        <div className="font-sans text-xs font-bold text-[var(--text-primary)]">
-                          {item.term}
-                        </div>
+                        <div
+                          className="font-sans text-xs font-bold text-[var(--text-primary)]"
+                          dangerouslySetInnerHTML={{ __html: formatMathString(item.term) }}
+                        />
                         <div 
                           className="font-sans text-[11px] text-[var(--text-secondary)] leading-snug"
                           dangerouslySetInnerHTML={{ __html: formatMathString(item.definition) }}
@@ -1059,9 +1068,10 @@ export default function Physics4PartSectionView({
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-serif font-bold text-[var(--accent-primary)] block">
-                        #{idx + 1}. {def.term}
-                      </span>
+                      <span
+                        className="text-xs font-serif font-bold text-[var(--accent-primary)] block"
+                        dangerouslySetInnerHTML={{ __html: formatMathString(`#${idx + 1}. ${def.term}`) }}
+                      />
                       {odefTopicId && onToggleTopic && (
                         <button
                           type="button"

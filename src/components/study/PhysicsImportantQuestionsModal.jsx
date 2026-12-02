@@ -14,6 +14,7 @@ import {
 import { IMPORTANT_PHYSICS_QUESTIONS } from '../../data/importantQuestionsData';
 import PhysicsDiagramCard from './PhysicsDiagramCard';
 import { FormattedLatex, MathBlock } from './LatexView';
+import { formatMathString } from './FormulaCard';
 import CustomSelect from '../shared/CustomSelect';
 
 // Exact per-question diagramId + subMode mapping matching PhysicsDiagramCard
@@ -353,9 +354,10 @@ export default function PhysicsImportantQuestionsModal({
                         )}
                       </div>
 
-                      <h3 className="font-serif text-sm sm:text-base font-bold text-[var(--text-primary)] leading-snug break-words">
-                        {q.title}
-                      </h3>
+                      <h3
+                        className="font-serif text-sm sm:text-base font-bold text-[var(--text-primary)] leading-snug break-words"
+                        dangerouslySetInnerHTML={{ __html: formatMathString(q.title) }}
+                      />
                     </div>
 
                     <div className="w-7 h-7 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-subtle)] flex items-center justify-center text-[var(--text-secondary)] shrink-0 mt-0.5">
@@ -430,9 +432,10 @@ export default function PhysicsImportantQuestionsModal({
                               className="p-3 sm:p-4 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-default)] space-y-2.5 sm:space-y-3"
                             >
                               <div className="flex items-center justify-between gap-2">
-                                <span className="font-serif text-xs sm:text-sm font-bold text-[var(--text-primary)] min-w-0 break-words">
-                                  {deriv.name || `Derivation ${dIdx + 1}`}
-                                </span>
+                                <span
+                                  className="font-serif text-xs sm:text-sm font-bold text-[var(--text-primary)] min-w-0 break-words"
+                                  dangerouslySetInnerHTML={{ __html: formatMathString(deriv.name || `Derivation ${dIdx + 1}`) }}
+                                />
                                 <span className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold uppercase tracking-wider bg-[var(--bg-surface)] text-[var(--text-secondary)] border border-[var(--border-subtle)] shrink-0">
                                   Derivation
                                 </span>
@@ -498,9 +501,10 @@ export default function PhysicsImportantQuestionsModal({
                                           {isScObj ? (
                                             <>
                                               {sc.title && (
-                                                <div className="font-semibold text-[var(--text-primary)]">
-                                                  {sc.title}
-                                                </div>
+                                                <div
+                                                  className="font-semibold text-[var(--text-primary)]"
+                                                  dangerouslySetInnerHTML={{ __html: formatMathString(sc.title) }}
+                                                />
                                               )}
                                               {sc.text && <FormattedLatex content={sc.text} />}
                                               {sc.equation && (
@@ -528,10 +532,9 @@ export default function PhysicsImportantQuestionsModal({
                         <div className="space-y-2">
                           <h4 className="text-[11px] font-mono font-bold uppercase tracking-wider text-[var(--text-secondary)] flex items-center gap-1.5">
                             <Layers className="w-3.5 h-3.5 text-[var(--accent-primary)]" />
-                            <span>
-                              Labelled Diagram
-                              {diagramCfg?.title ? ` — ${diagramCfg.title}` : ''}
-                            </span>
+                            <span
+                              dangerouslySetInnerHTML={{ __html: formatMathString(`Labelled Diagram${diagramCfg?.title ? ` — ${diagramCfg.title}` : ''}`) }}
+                            />
                           </h4>
                           <PhysicsDiagramCard
                             diagramId={diagramIdToRender}
@@ -553,16 +556,21 @@ export default function PhysicsImportantQuestionsModal({
                                 key={tIdx}
                                 className="p-2.5 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-xs flex items-start gap-2 min-w-0"
                               >
-                                {t.symbol && (
-                                  <span className="font-mono font-bold text-[var(--accent-primary)] shrink-0">
-                                    <FormattedLatex content={String(t.symbol)} />
-                                  </span>
-                                )}
+                                {t.symbol && (() => {
+                                  const symStr = String(t.symbol);
+                                  const symMath = symStr.includes('$') ? symStr : (/[\\_^]/.test(symStr) ? `$${symStr}$` : symStr);
+                                  return (
+                                    <span className="font-mono font-bold text-[var(--accent-primary)] shrink-0">
+                                      <FormattedLatex content={symMath} />
+                                    </span>
+                                  );
+                                })()}
                                 <div className="text-[var(--text-secondary)] min-w-0 overflow-x-auto">
                                   {(t.term || t.name) && (
-                                    <strong className="text-[var(--text-primary)]">
-                                      {t.term || t.name}:{' '}
-                                    </strong>
+                                    <strong
+                                      className="text-[var(--text-primary)]"
+                                      dangerouslySetInnerHTML={{ __html: formatMathString(`${t.term || t.name}: `) }}
+                                    />
                                   )}
                                   <FormattedLatex content={String(t.definition || t.meaning || '')} />
                                 </div>

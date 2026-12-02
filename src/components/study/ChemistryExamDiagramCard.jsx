@@ -97,8 +97,8 @@ export default function ChemistryExamDiagramCard({
                 <g transform="translate(325, 48)">
                   <rect x="0" y="0" width="16" height="18" fill="none" stroke="var(--accent-primary)" strokeWidth="1.6" />
                   <rect x="16" y="0" width="16" height="18" fill="none" stroke="var(--accent-primary)" strokeWidth="1.6" />
-                  <text x="42" y="13" fontSize="11" fontWeight="bold" fill="var(--accent-primary)">e_g</text>
-                  <text x="16" y="-6" fontSize="9" fill="currentColor" textAnchor="middle">d_(x²-y²), d_(z²)</text>
+                  <text x="42" y="13" fontSize="11" fontWeight="bold" fill="var(--accent-primary)">e<tspan dy="2.5" fontSize="75%">g</tspan></text>
+                  <text x="16" y="-6" fontSize="9" fill="currentColor" textAnchor="middle">d<tspan dy="2.5" fontSize="75%">x</tspan><tspan dy="-2.5">²−y², </tspan>d<tspan dy="2.5" fontSize="75%">z</tspan><tspan dy="-2.5">²</tspan></text>
                 </g>
 
                 {/* t2g orbitals (dxy, dyz, dzx) */}
@@ -106,8 +106,8 @@ export default function ChemistryExamDiagramCard({
                   <rect x="0" y="0" width="16" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" />
                   <rect x="16" y="0" width="16" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" />
                   <rect x="32" y="0" width="16" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" />
-                  <text x="56" y="13" fontSize="11" fontWeight="bold" fill="currentColor">t_2g</text>
-                  <text x="24" y="32" fontSize="9" fill="currentColor" textAnchor="middle">d_xy, d_yz, d_zx</text>
+                  <text x="56" y="13" fontSize="11" fontWeight="bold" fill="currentColor">t<tspan dy="2.5" fontSize="75%">2g</tspan></text>
+                  <text x="24" y="32" fontSize="9" fill="currentColor" textAnchor="middle">d<tspan dy="2.5" fontSize="75%">xy</tspan><tspan dy="-2.5">, </tspan>d<tspan dy="2.5" fontSize="75%">yz</tspan><tspan dy="-2.5">, </tspan>d<tspan dy="2.5" fontSize="75%">zx</tspan></text>
                 </g>
 
                 {/* +3/5 Δo and -2/5 Δo arrows */}
@@ -175,7 +175,7 @@ export default function ChemistryExamDiagramCard({
                   <rect x="16" y="0" width="16" height="18" fill="none" stroke="var(--accent-primary)" strokeWidth="1.6" />
                   <rect x="32" y="0" width="16" height="18" fill="none" stroke="var(--accent-primary)" strokeWidth="1.6" />
                   <text x="56" y="13" fontSize="11" fontWeight="bold" fill="var(--accent-primary)">t₂</text>
-                  <text x="24" y="-6" fontSize="9" fill="currentColor" textAnchor="middle">d_xy, d_yz, d_zx</text>
+                  <text x="24" y="-6" fontSize="9" fill="currentColor" textAnchor="middle">d<tspan dy="2.5" fontSize="75%">xy</tspan><tspan dy="-2.5">, </tspan>d<tspan dy="2.5" fontSize="75%">yz</tspan><tspan dy="-2.5">, </tspan>d<tspan dy="2.5" fontSize="75%">zx</tspan></text>
                 </g>
 
                 {/* e orbitals at bottom (dx2-y2, dz2) */}
@@ -183,7 +183,7 @@ export default function ChemistryExamDiagramCard({
                   <rect x="0" y="0" width="16" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" />
                   <rect x="16" y="0" width="16" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" />
                   <text x="42" y="13" fontSize="11" fontWeight="bold" fill="currentColor">e</text>
-                  <text x="16" y="32" fontSize="9" fill="currentColor" textAnchor="middle">d_(x²-y²), d_(z²)</text>
+                  <text x="16" y="32" fontSize="9" fill="currentColor" textAnchor="middle">d<tspan dy="2.5" fontSize="75%">x</tspan><tspan dy="-2.5">²−y², </tspan>d<tspan dy="2.5" fontSize="75%">z</tspan><tspan dy="-2.5">²</tspan></text>
                 </g>
 
                 {/* +2/5 Δt and -3/5 Δt arrows */}
@@ -211,7 +211,7 @@ export default function ChemistryExamDiagramCard({
                   Case 1: d⁴ when Δ₀ &gt; P (Strong Field Ligand)
                 </span>
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[var(--bg-elevated)] text-[var(--accent-primary)] font-bold">
-                  t₂g⁴ e_g⁰ (Low Spin)
+                  t<sub>2g</sub><sup>4</sup> e<sub>g</sub><sup>0</sup> (Low Spin)
                 </span>
               </div>
               <svg viewBox="0 0 320 155" className="w-full h-auto text-[var(--text-primary)]">
@@ -230,7 +230,7 @@ export default function ChemistryExamDiagramCard({
                 <g transform="translate(185, 18)">
                   <rect x="0" y="0" width="22" height="24" fill="none" stroke="currentColor" strokeWidth="1.5" />
                   <rect x="22" y="0" width="22" height="24" fill="none" stroke="currentColor" strokeWidth="1.5" />
-                  <text x="54" y="16" fontSize="11" fontWeight="bold" fill="currentColor">e_g⁰</text>
+                  <text x="54" y="16" fontSize="11" fontWeight="bold" fill="currentColor">e<tspan dy="2.5" fontSize="75%">g</tspan><tspan dy="-2.5">⁰</tspan></text>
                 </g>
 
                 {/* t2g 4 electrons (1 paired, 2 unpaired) */}
@@ -246,8 +246,8 @@ export default function ChemistryExamDiagramCard({
                   <text x="76" y="16" fontSize="11" fontWeight="bold" fill="var(--accent-primary)">t₂g⁴</text>
                 </g>
                 <text x="160" y="146" fontSize="10" fontWeight="bold" fill="var(--accent-primary)" textAnchor="middle">
-                  Pairing occurs in t₂g → Configuration: t₂g⁴ e_g⁰ (n = 2)
-                </text>
+                  Pairing occurs in t₂g → Configuration: t₂g⁴ e<tspan dy="2.5" fontSize="75%">g</tspan><tspan dy="-2.5">⁰ (n = 2)
+                </tspan></text>
               </svg>
             </div>
 
@@ -258,7 +258,7 @@ export default function ChemistryExamDiagramCard({
                   Case 2: d⁴ when Δ₀ &lt; P (Weak Field Ligand)
                 </span>
                 <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[var(--bg-elevated)] text-[var(--accent-primary)] font-bold">
-                  t₂g³ e_g¹ (High Spin)
+                  t<sub>2g</sub><sup>3</sup> e<sub>g</sub><sup>1</sup> (High Spin)
                 </span>
               </div>
               <svg viewBox="0 0 320 155" className="w-full h-auto text-[var(--text-primary)]">
@@ -278,7 +278,7 @@ export default function ChemistryExamDiagramCard({
                   <rect x="0" y="0" width="22" height="24" fill="none" stroke="var(--accent-primary)" strokeWidth="1.6" />
                   <rect x="22" y="0" width="22" height="24" fill="none" stroke="currentColor" strokeWidth="1.5" />
                   <text x="11" y="17" fontSize="13" fontWeight="bold" fill="var(--accent-primary)" textAnchor="middle">↑</text>
-                  <text x="54" y="16" fontSize="11" fontWeight="bold" fill="var(--accent-primary)">e_g¹</text>
+                  <text x="54" y="16" fontSize="11" fontWeight="bold" fill="var(--accent-primary)">e<tspan dy="2.5" fontSize="75%">g</tspan><tspan dy="-2.5">¹</tspan></text>
                 </g>
 
                 {/* t2g 3 unpaired electrons */}
@@ -292,8 +292,8 @@ export default function ChemistryExamDiagramCard({
                   <text x="76" y="16" fontSize="11" fontWeight="bold" fill="var(--accent-primary)">t₂g³</text>
                 </g>
                 <text x="160" y="146" fontSize="10" fontWeight="bold" fill="var(--accent-primary)" textAnchor="middle">
-                  4th e⁻ enters e_g → Configuration: t₂g³ e_g¹ (n = 4)
-                </text>
+                  4th e⁻ enters e<tspan dy="2.5" fontSize="75%">g</tspan><tspan dy="-2.5"> → Configuration: t₂g³ </tspan>e<tspan dy="2.5" fontSize="75%">g</tspan><tspan dy="-2.5">¹ (n = 4)
+                </tspan></text>
               </svg>
             </div>
           </div>

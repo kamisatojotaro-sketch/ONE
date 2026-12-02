@@ -41,20 +41,56 @@ export function MathBlock({ math, display = false, className = '' }) {
   );
 }
 
+function renderInlineSubscripts(str) {
+  if (!str || typeof str !== 'string') return str;
+  const normalized = str
+    .replace(/\\\\delta_m/g, 'δ_m')
+    .replace(/\\delta_m/g, 'δ_m')
+    .replace(/\\\\delta/g, 'δ')
+    .replace(/\\delta(?![a-zA-Z])/g, 'δ');
+  const regex = /([A-Za-z0-9α-ωΑ-ΩΦΔΛπμεσρλντχδ°)\]]+)_([A-Za-z0-9α-ωΑ-Ω°+−]+)/g;
+  const nodes = [];
+  let lastIdx = 0;
+  let match;
+
+  while ((match = regex.exec(normalized)) !== null) {
+    const [full, base, sub] = match;
+    if (/^[a-z]{3,}$/.test(base) && /^[a-z0-9]{3,}$/.test(sub)) continue;
+    if (/^(?:MLL|SQP|CBSE)_/i.test(full)) continue;
+
+    if (match.index > lastIdx) {
+      nodes.push(normalized.slice(lastIdx, match.index));
+    }
+    nodes.push(
+      <React.Fragment key={`sub-${match.index}`}>
+        {base}
+        <sub>{sub}</sub>
+      </React.Fragment>
+    );
+    lastIdx = regex.lastIndex;
+  }
+
+  if (nodes.length === 0) return normalized;
+  if (lastIdx < normalized.length) {
+    nodes.push(normalized.slice(lastIdx));
+  }
+  return nodes;
+}
+
 function renderTextWithBold(text) {
   if (!text) return null;
-  if (!text.includes('**')) return text;
+  if (!text.includes('**')) return renderInlineSubscripts(text);
 
   const parts = text.split(/(\*\*.*?\*\*)/g);
   return parts.map((part, idx) => {
     if (part.startsWith('**') && part.endsWith('**')) {
       return (
         <strong key={idx} className="font-bold text-[var(--text-primary)]">
-          {part.slice(2, -2)}
+          {renderInlineSubscripts(part.slice(2, -2))}
         </strong>
       );
     }
-    return part;
+    return <React.Fragment key={idx}>{renderInlineSubscripts(part)}</React.Fragment>;
   });
 }
 

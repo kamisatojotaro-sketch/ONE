@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { BookOpen, ChevronDown, ChevronUp, Search, Sparkles, Eye, Layers, ArrowRight } from 'lucide-react';
 import { PHYSICS_DERIVATIONS_REFERENCE } from '../../data/physicsDerivationsReference';
 import { FormattedLatex, MathBlock } from './LatexView';
+import { formatMathString } from './FormulaCard';
 import PhysicsDiagramCard from './PhysicsDiagramCard';
 
 /**
@@ -216,9 +217,10 @@ export default function PhysicsDerivationsReferencePanel({
                             </span>
                           )}
                         </div>
-                        <h4 className="text-sm sm:text-base font-bold text-[var(--text-primary)]">
-                          {drv.title}
-                        </h4>
+                        <h4
+                          className="text-sm sm:text-base font-bold text-[var(--text-primary)]"
+                          dangerouslySetInnerHTML={{ __html: formatMathString(drv.title) }}
+                        />
                       </div>
                       <span className="p-1.5 rounded-lg bg-[var(--bg-surface)] text-[var(--text-muted)] shrink-0">
                         {expanded ? <ChevronUp size={16} /> : <ChevronDown size={16} />}

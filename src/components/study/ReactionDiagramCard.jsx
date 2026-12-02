@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Sparkles, ArrowRight, BookOpen, Layers, CheckCircle2, AlertCircle, Info, ChevronDown, ChevronUp, Zap, Scale } from 'lucide-react';
 import { REACTION_DIAGRAMS } from '../../data/reactionDiagramsData';
 import ChemicalReactionDisplay from './ChemicalReactionDisplay';
+import { formatMathString } from './FormulaCard';
 
 // Reusable SVG Chemical Structure Drawings
 function SvgBenzene({ label = '', sub = '', color = 'var(--text-primary)' }) {
@@ -82,13 +83,15 @@ export function SingleReactionDiagram({ rxn, isCleanMode = false }) {
               {isCleanMode ? 'NCERT Class 12' : 'NCERT CBSE Class 12'}
             </span>
           </div>
-          <h4 className="font-serif text-base sm:text-lg font-bold text-[var(--text-primary)] mt-1">
-            {rxn.title}
-          </h4>
+          <h4
+            className="font-serif text-base sm:text-lg font-bold text-[var(--text-primary)] mt-1"
+            dangerouslySetInnerHTML={{ __html: formatMathString(rxn.title) }}
+          />
           {rxn.subtitle && (
-            <p className="text-xs text-[var(--text-secondary)] mt-0.5">
-              {rxn.subtitle}
-            </p>
+            <p
+              className="text-xs text-[var(--text-secondary)] mt-0.5"
+              dangerouslySetInnerHTML={{ __html: formatMathString(rxn.subtitle) }}
+            />
           )}
         </div>
       </div>
@@ -1289,7 +1292,7 @@ export function SingleReactionDiagram({ rxn, isCleanMode = false }) {
                 </div>
 
                 <div className="font-mono text-xs space-y-1">
-                  <div><strong>Magnetic Flux:</strong> Φ_B INCREASES (dΦ/dt &gt; 0)</div>
+                  <div><strong>Magnetic Flux:</strong> Φ<sub>B</sub> INCREASES (dΦ/dt &gt; 0)</div>
                   <div><strong>Lenz’s Law Opposing Face:</strong> <strong>North Pole</strong> (repels approach)</div>
                   <div><strong>Induced Current Direction:</strong> Counter-Clockwise (↺ Anticlockwise)</div>
                   <div><strong>Galvanometer:</strong> Deflects to the RIGHT (+ deflection)</div>
@@ -1320,7 +1323,7 @@ export function SingleReactionDiagram({ rxn, isCleanMode = false }) {
                 </div>
 
                 <div className="font-mono text-xs space-y-1">
-                  <div><strong>Magnetic Flux:</strong> Φ_B DECREASES (dΦ/dt &lt; 0)</div>
+                  <div><strong>Magnetic Flux:</strong> Φ<sub>B</sub> DECREASES (dΦ/dt &lt; 0)</div>
                   <div><strong>Lenz’s Law Opposing Face:</strong> <strong>South Pole</strong> (attracts, resists retreat)</div>
                   <div><strong>Induced Current Direction:</strong> Clockwise (↻ Clockwise)</div>
                   <div><strong>Galvanometer:</strong> Deflects to the LEFT (− deflection)</div>
@@ -1363,9 +1366,17 @@ export function SingleReactionDiagram({ rxn, isCleanMode = false }) {
               <div className="grid grid-cols-1 gap-3 pt-1">
                 {rxn.reactions.map((r, idx) => (
                   <div key={idx} className="p-3.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-2">
-                    <span className="text-xs font-mono font-bold text-[var(--accent-primary)] block">{r.name}</span>
+                    <span
+                      className="text-xs font-mono font-bold text-[var(--accent-primary)] block"
+                      dangerouslySetInnerHTML={{ __html: formatMathString(r.name) }}
+                    />
                     <ChemicalReactionDisplay formula={r.equation} />
-                    {r.note && <p className="text-[11px] text-[var(--text-secondary)]">{r.note}</p>}
+                    {r.note && (
+                      <p
+                        className="text-[11px] text-[var(--text-secondary)]"
+                        dangerouslySetInnerHTML={{ __html: formatMathString(r.note) }}
+                      />
+                    )}
                   </div>
                 ))}
               </div>
@@ -1374,9 +1385,17 @@ export function SingleReactionDiagram({ rxn, isCleanMode = false }) {
               <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5 pt-1">
                 {rxn.classes.map((cls, idx) => (
                   <div key={idx} className="p-3 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-2">
-                    <span className="text-xs font-mono font-bold text-[var(--text-primary)] block">{cls.class}</span>
+                    <span
+                      className="text-xs font-mono font-bold text-[var(--text-primary)] block"
+                      dangerouslySetInnerHTML={{ __html: formatMathString(cls.class) }}
+                    />
                     <ChemicalReactionDisplay formula={cls.example} />
-                    <p className="text-xs text-[var(--text-secondary)] leading-snug">{cls.observation}</p>
+                    {cls.observation && (
+                      <p
+                        className="text-xs text-[var(--text-secondary)] leading-snug"
+                        dangerouslySetInnerHTML={{ __html: formatMathString(cls.observation) }}
+                      />
+                    )}
                   </div>
                 ))}
               </div>
@@ -1403,7 +1422,7 @@ export function SingleReactionDiagram({ rxn, isCleanMode = false }) {
               {rxn.mechanismSteps.map((step, idx) => (
                 <div key={idx} className="flex items-start gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-primary)] mt-1.5 shrink-0" />
-                  <span>{step}</span>
+                  <span dangerouslySetInnerHTML={{ __html: formatMathString(step) }} />
                 </div>
               ))}
             </div>
@@ -1416,7 +1435,8 @@ export function SingleReactionDiagram({ rxn, isCleanMode = false }) {
         <div className="flex items-start gap-2.5 p-3 rounded-xl bg-[var(--badge-recommended-bg)]/15 border border-[var(--badge-recommended-bg)]/30 text-xs text-[var(--text-accent)] font-medium">
           <Info size={15} className="shrink-0 mt-0.5 text-[var(--text-accent)]" />
           <span>
-            <strong>CBSE Board Examiner Key:</strong> {rxn.boardTip || rxn.boardNote}
+            <strong>CBSE Board Examiner Key:</strong>{' '}
+            <span dangerouslySetInnerHTML={{ __html: formatMathString(rxn.boardTip || rxn.boardNote) }} />
           </span>
         </div>
       )}

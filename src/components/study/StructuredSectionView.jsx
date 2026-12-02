@@ -214,7 +214,7 @@ export default function StructuredSectionView({
           className="flex items-center gap-2 text-xs font-mono text-[var(--text-muted)] px-0.5"
         >
           <BookMarked size={13} className="text-[var(--accent-primary)] shrink-0" />
-          <span>{examBlueprintBadge}</span>
+          <span dangerouslySetInnerHTML={{ __html: formatMathString(examBlueprintBadge) }} />
         </div>
       )}
 
@@ -527,9 +527,10 @@ export default function StructuredSectionView({
                     aria-expanded={!isTblMinimized}
                   >
                     <Scale size={15} data-no-print="true" className="text-[var(--accent-primary)] shrink-0" />
-                    <h5 className="font-serif text-sm sm:text-base font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors">
-                      {tbl.title}
-                    </h5>
+                    <h5
+                      className="font-serif text-sm sm:text-base font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors"
+                      dangerouslySetInnerHTML={{ __html: formatMathString(tbl.title) }}
+                    />
                   </button>
 
                   <div className="flex items-center gap-2 shrink-0" data-no-print="true">
@@ -574,9 +575,8 @@ export default function StructuredSectionView({
                           <th
                             key={hIdx}
                             className="px-3.5 py-2.5 sm:px-4 sm:py-3 font-mono text-[11px] sm:text-xs font-bold uppercase tracking-wider text-[var(--text-secondary)] border-r last:border-r-0 border-[var(--border-subtle)]"
-                          >
-                            {h}
-                          </th>
+                            dangerouslySetInnerHTML={{ __html: formatMathString(h) }}
+                          />
                         ))}
                       </tr>
                     </thead>
@@ -748,9 +748,10 @@ export default function StructuredSectionView({
             </span>
           </div>
           <div className="space-y-2">
-            <h5 className="font-serif text-sm sm:text-base font-bold text-[var(--text-primary)]">
-              {oswaalMnemonic.title}
-            </h5>
+            <h5
+              className="font-serif text-sm sm:text-base font-bold text-[var(--text-primary)]"
+              dangerouslySetInnerHTML={{ __html: formatMathString(oswaalMnemonic.title) }}
+            />
             <div 
               className="font-mono text-xs sm:text-sm font-bold p-3 rounded-xl bg-[var(--bg-elevated)] border border-purple-500/30 text-purple-700 dark:text-purple-300 leading-relaxed whitespace-pre-wrap"
               dangerouslySetInnerHTML={{ __html: formatMathString(oswaalMnemonic.phrase) }}
@@ -850,9 +851,10 @@ export default function StructuredSectionView({
                     <span className="px-1.5 py-0.5 rounded bg-[var(--bg-elevated)] border border-[var(--border-subtle)] font-mono text-[10px] font-bold text-[var(--accent-primary)]">
                       #{idx + 1}
                     </span>
-                    <span className="font-serif text-base sm:text-lg font-bold text-[var(--text-primary)]">
-                      {rxn.name}
-                    </span>
+                    <span
+                      className="font-serif text-base sm:text-lg font-bold text-[var(--text-primary)]"
+                      dangerouslySetInnerHTML={{ __html: formatMathString(rxn.name) }}
+                    />
                     {rxn.isNamedReaction && (
                       <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30">
                         Named Reaction
@@ -949,9 +951,10 @@ export default function StructuredSectionView({
                     dangerouslySetInnerHTML={{ __html: formatMathString(item.error) }}
                   />
                   {item.penalty && (
-                    <span className="inline-block text-[10px] font-mono font-bold text-rose-500 bg-rose-500/15 px-2 py-0.5 rounded">
-                      Penalty: {item.penalty}
-                    </span>
+                    <span
+                      className="inline-block text-[10px] font-mono font-bold text-rose-500 bg-rose-500/15 px-2 py-0.5 rounded"
+                      dangerouslySetInnerHTML={{ __html: formatMathString(`Penalty: ${item.penalty}`) }}
+                    />
                   )}
                 </div>
 

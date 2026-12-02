@@ -124,7 +124,7 @@ export default function BiologyExamDiagramCard({
                   1. Population Density Fluctuation Flowchart (NCERT Fig. 11.2)
                 </span>
                 <span className="text-[10px] font-mono text-emerald-300 px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/30">
-                  N_(t+1) = N_t + [(B + I) − (D + E)]
+                  N<sub>t+1</sub> = N<sub>t</sub> + [(B + I) − (D + E)]
                 </span>
               </div>
               <svg viewBox="0 0 420 265" className="w-full h-auto max-h-[250px] mx-auto overflow-visible">

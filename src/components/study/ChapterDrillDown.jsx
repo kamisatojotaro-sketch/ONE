@@ -1,4 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { ArrowLeft, CheckCircle2, Circle, ChevronDown, Check, PenLine, Sparkles, BookOpen, AlertCircle, HelpCircle, BookMarked, ChevronUp, Target, Calculator, Zap, Brain, AlertTriangle, Compass, ArrowRight, Printer, FileDown, Layers } from 'lucide-react';
 import { getSubjectSyllabus } from '../../data/ncertSyllabus';
 import { STRUCTURED_NOTES_DATA } from '../../data/structuredNotesData';
@@ -1100,7 +1101,10 @@ export default function ChapterDrillDown({
               className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] hover:border-emerald-500/50 text-[11px] font-sans font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
             >
               <span className="font-mono font-bold text-emerald-600 dark:text-emerald-400">#{idx + 1}</span>
-              <span className="truncate max-w-[240px]">{drv.title}</span>
+              <span
+                className="truncate max-w-[240px]"
+                dangerouslySetInnerHTML={{ __html: formatMathString(drv.title) }}
+              />
             </a>
           ))}
         </div>
@@ -1129,9 +1133,10 @@ export default function ChapterDrillDown({
                             📐 DERIVATION {idx + 1}
                           </span>
                           {subtopicObj && (
-                            <span className="px-2 py-0.5 rounded-full bg-[var(--bg-surface)] text-[var(--text-secondary)] border border-[var(--border-subtle)] text-[10px] font-mono font-semibold">
-                              {subtopicObj.title}
-                            </span>
+                            <span
+                              className="px-2 py-0.5 rounded-full bg-[var(--bg-surface)] text-[var(--text-secondary)] border border-[var(--border-subtle)] text-[10px] font-mono font-semibold"
+                              dangerouslySetInnerHTML={{ __html: formatMathString(subtopicObj.title) }}
+                            />
                           )}
                           {!isCleanMode && drv.importance && (
                             <span className="px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 border border-indigo-500/25 text-[10px] font-mono font-bold">
@@ -1139,9 +1144,10 @@ export default function ChapterDrillDown({
                             </span>
                           )}
                         </div>
-                        <h4 className="font-serif text-base sm:text-lg font-bold text-[var(--text-primary)] leading-snug">
-                          {drv.title}
-                        </h4>
+                        <h4
+                          className="font-serif text-base sm:text-lg font-bold text-[var(--text-primary)] leading-snug"
+                          dangerouslySetInnerHTML={{ __html: formatMathString(drv.title) }}
+                        />
                       </div>
                       {resolvedSubtopicId && (
                         <button
@@ -1244,7 +1250,10 @@ export default function ChapterDrillDown({
                       <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-500/40 text-[10px] font-mono font-bold uppercase">
                         📐 DERIVATION {idx + 1}
                       </span>
-                      <h4 className="font-serif text-base font-bold text-[var(--text-primary)]">{secDrv.title}</h4>
+                      <h4
+                        className="font-serif text-base font-bold text-[var(--text-primary)]"
+                        dangerouslySetInnerHTML={{ __html: formatMathString(secDrv.title) }}
+                      />
                     </div>
                     <button
                       onClick={() => {
@@ -1372,9 +1381,10 @@ export default function ChapterDrillDown({
                 />
               )}
             </div>
-            <h3 className="font-serif text-sm sm:text-lg md:text-xl font-bold text-[var(--text-primary)] leading-snug break-words">
-              {currentSubchapter.title}
-            </h3>
+            <h3
+              className="font-serif text-sm sm:text-lg md:text-xl font-bold text-[var(--text-primary)] leading-snug break-words"
+              dangerouslySetInnerHTML={{ __html: formatMathString(currentSubchapter.title) }}
+            />
           </div>
         </div>
         <div className="flex items-center gap-2 self-start sm:self-auto shrink-0">
@@ -1525,9 +1535,10 @@ export default function ChapterDrillDown({
                       <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--text-muted)] block">
                         Subtopic Rapid Summary
                       </span>
-                      <h4 className="font-serif text-base sm:text-lg font-bold text-[var(--text-primary)]">
-                        {sub.title}
-                      </h4>
+                      <h4
+                        className="font-serif text-base sm:text-lg font-bold text-[var(--text-primary)]"
+                        dangerouslySetInnerHTML={{ __html: formatMathString(sub.title) }}
+                      />
                     </div>
                     <button
                       onClick={() => {
@@ -1662,9 +1673,10 @@ export default function ChapterDrillDown({
                       </span>
                     )}
                   </div>
-                  <h4 className="font-serif text-lg sm:text-xl font-bold text-[var(--text-primary)] leading-snug">
-                    {section.title}
-                  </h4>
+                  <h4
+                    className="font-serif text-lg sm:text-xl font-bold text-[var(--text-primary)] leading-snug"
+                    dangerouslySetInnerHTML={{ __html: formatMathString(section.title) }}
+                  />
                 </div>
 
                 <div className="flex items-center gap-2 shrink-0" data-no-print="true">
@@ -2050,9 +2062,10 @@ export default function ChapterDrillDown({
                 <div className="pdf-subtopic-eyebrow">
                   Subtopic {subIdx + 1} of {chapter.subchapters.length}
                 </div>
-                <h2 className="pdf-subtopic-title">
-                  {sub.title}
-                </h2>
+                <h2
+                  className="pdf-subtopic-title"
+                  dangerouslySetInnerHTML={{ __html: formatMathString(sub.title) }}
+                />
               </div>
 
               {sub.sections?.map((section) => {
@@ -2065,9 +2078,10 @@ export default function ChapterDrillDown({
                   >
                     {multiSec && (
                       <div data-pdf-section-header="true">
-                        <h3 className="font-serif text-base font-bold text-[var(--text-primary)]">
-                          {section.title}
-                        </h3>
+                        <h3
+                          className="font-serif text-base font-bold text-[var(--text-primary)]"
+                          dangerouslySetInnerHTML={{ __html: formatMathString(section.title) }}
+                        />
                       </div>
                     )}
 
@@ -2189,9 +2203,10 @@ export default function ChapterDrillDown({
                 <div className="pdf-subtopic-eyebrow">
                   Chapter {chapterObj.number}: {chapterObj.title} • Topic {itemIdx + 1} of {customPdfItemsToPrint.length}
                 </div>
-                <h2 className="pdf-subtopic-title">
-                  {subObj.title}
-                </h2>
+                <h2
+                  className="pdf-subtopic-title"
+                  dangerouslySetInnerHTML={{ __html: formatMathString(subObj.title) }}
+                />
               </div>
 
               {subObj.sections?.map((section) => {
@@ -2204,9 +2219,10 @@ export default function ChapterDrillDown({
                   >
                     {multiSec && (
                       <div data-pdf-section-header="true">
-                        <h3 className="font-serif text-base font-bold text-[var(--text-primary)]">
-                          {section.title}
-                        </h3>
+                        <h3
+                          className="font-serif text-base font-bold text-[var(--text-primary)]"
+                          dangerouslySetInnerHTML={{ __html: formatMathString(section.title) }}
+                        />
                       </div>
                     )}
 
@@ -2297,9 +2313,10 @@ export default function ChapterDrillDown({
                 <div className="pdf-subtopic-eyebrow">
                   Important Questions • Chapter {chapterObj.number}: {chapterObj.title}
                 </div>
-                <h2 className="pdf-subtopic-title">
-                  {subObj.title}
-                </h2>
+                <h2
+                  className="pdf-subtopic-title"
+                  dangerouslySetInnerHTML={{ __html: formatMathString(subObj.title) }}
+                />
               </div>
 
               {subObj.sections?.map((section) => (
@@ -2324,9 +2341,9 @@ export default function ChapterDrillDown({
       )}
 
       {/* Custom PDF Selection Modal (Select Specific Subtopics in Chapter OR Specific Chapters in Subject) */}
-      {isCustomPdfModalOpen && (
+      {isCustomPdfModalOpen && typeof document !== 'undefined' && createPortal(
         <div
-          className="fixed inset-0 z-[110] flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200"
+          className="fixed inset-0 !m-0 z-[110] flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-sm animate-in fade-in duration-200"
           role="dialog"
           aria-modal="true"
           onClick={() => setIsCustomPdfModalOpen(false)}
@@ -2549,16 +2566,18 @@ export default function ChapterDrillDown({
               </div>
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
 
       {/* Fixed Viewport Bottom Progress Bar (Elevated above mobile nav on small screens) */}
       <div className="fixed bottom-14 md:bottom-0 left-0 right-0 z-40 bg-[var(--bg-surface)]/95 backdrop-blur-md border-t border-[var(--border-default)] py-2 sm:py-2.5 px-3.5 sm:px-6 shadow-xl">
         <div className="max-w-7xl mx-auto flex items-center justify-between gap-2.5 sm:gap-4">
           <div className="flex items-center gap-2 sm:gap-3 text-xs font-medium text-[var(--text-secondary)] min-w-0 flex-1">
-            <span className="font-bold text-[var(--text-primary)] truncate max-w-[130px] xs:max-w-[180px] sm:max-w-xs md:max-w-md">
-              {currentSubchapter.title}
-            </span>
+            <span
+              className="font-bold text-[var(--text-primary)] truncate max-w-[130px] xs:max-w-[180px] sm:max-w-xs md:max-w-md"
+              dangerouslySetInnerHTML={{ __html: formatMathString(currentSubchapter.title) }}
+            />
             <span>•</span>
             <span className="font-mono text-[var(--accent-primary)] shrink-0">
               {activeSubchapterStats.percentage}% Complete
@@ -2584,7 +2603,7 @@ export default function ChapterDrillDown({
               title={`Download / Print Entire Chapter ${chapter.number} as PDF`}
             >
               <FileDown size={12} />
-              <span className="hidden xs:inline">Chapter PDF</span>
+              <span className="hidden sm:inline">Chapter PDF</span>
             </button>
 
             <button

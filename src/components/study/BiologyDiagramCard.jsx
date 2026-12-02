@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { 
   Layers, CheckCircle2, AlertCircle, Info, 
   Sparkles, Eye, ZoomIn, X, BookOpen, PenTool, Award
@@ -591,8 +592,8 @@ export default function BiologyDiagramCard({ diagramId, subMode, inline = false 
       </div>
 
       {/* 4. Fullscreen Zoom Modal */}
-      {isZoomOpen && (
-        <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+      {isZoomOpen && typeof document !== 'undefined' && createPortal(
+        <div className="fixed inset-0 !m-0 z-[110] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
           <div className="relative max-w-4xl w-full bg-white rounded-2xl p-4 sm:p-6 shadow-2xl flex flex-col items-center">
             <div className="w-full flex items-center justify-between pb-3 border-b border-neutral-200">
               <div className="flex items-center gap-2">
@@ -624,7 +625,8 @@ export default function BiologyDiagramCard({ diagramId, subMode, inline = false 
               {diagram.caption}
             </div>
           </div>
-        </div>
+        </div>,
+        document.body
       )}
     </div>
   );
