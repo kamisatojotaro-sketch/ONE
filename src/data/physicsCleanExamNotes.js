@@ -23,9 +23,9 @@ import { ENGLISH_EXAM_ANGLES } from './englishCleanExamNotes.js';
 export const SUBTOPIC_EXAM_ANGLES = {
   // Compact Physics D-Mode (phy-d-sub-*)
   'phy-d-sub-1-1': 'Two charged conducting spheres of radii a and b joined by a wire come to the same potential (qₐ/q_b = a/b), so surface charge density is σₐ/σ_b = b/a.',
-  'phy-d-sub-1-2': 'Check |E_axial| : |E_eq| = 2 : 1 (antiparallel, 180°); sketch E vs r for a line charge (∝ 1/r) and spherical shell (0 inside, ∝ 1/r² outside).',
-  'phy-d-sub-1-3': 'In a non-uniform electric field, a dipole experiences BOTH a net force and a torque (unless p ∥ E, where τ = 0 but net force ≠ 0).',
-  'phy-d-sub-2-1': 'No work is done moving a charge along an equipotential surface; two surfaces never cross because E cannot have two directions at one point.',
+  'phy-d-sub-1-2': 'Check |E_axial| : |E_eq| = 2 : 1 (points in opposite direction, 180°); sketch E vs r for a line charge (∝ 1/r) and spherical shell (0 inside, ∝ 1/r² outside).',
+  'phy-d-sub-1-3': 'In a non-uniform (uneven) electric field, a dipole feels BOTH a net push/pull force and a turning torque (unless p ∥ E, where τ = 0 but net force ≠ 0).',
+  'phy-d-sub-2-1': 'Zero work is needed to slide a charge along a constant-voltage (equipotential) surface; two surfaces never cross because E cannot point two ways at one spot.',
   'phy-d-sub-2-2': 'Distinguish PE of a dipole (−p·E) from PE of two charges in an external field [q₁V(r₁) + q₂V(r₂) + kq₁q₂/r₁₂].',
   'phy-d-sub-2-3': 'When two identical capacitors (one charged to V, one uncharged) are connected in parallel, half the initial energy is lost as heat (U_f : U_i = 1 : 2).',
   'phy-d-sub-3-1': 'Alloys (Manganin, Constantan, Nichrome) have high ρ and negligibly small α, so standard resistors hardly change resistance with temperature.',
@@ -33,8 +33,8 @@ export const SUBTOPIC_EXAM_ANGLES = {
   'phy-d-sub-4-1': 'Increasing galvanometer turns N increases current sensitivity I_s = NAB/k, NOT voltage sensitivity V_s = I_s/R, because coil resistance R scales with N.',
   'phy-d-sub-4-2': 'For proton vs α-particle entering perpendicular B: compare r = mv/(qB) = √(2mK)/(qB) = √(2mV/q)/B carefully for equal v, K, or V.',
   'phy-d-sub-4-3': 'A curved current-carrying wire in uniform B feels the same force F = I(L_eff × B) as the straight chord from its start point to end point.',
-  'phy-d-sub-5-1': 'Soft iron (narrow hysteresis loop, high μ_r, low coercivity) suits electromagnet/transformer cores; steel (high retentivity & coercivity) suits permanent magnets.',
-  'phy-d-sub-5-2': 'Net magnetic flux through ANY closed Gaussian surface is zero (∮ B·dA = 0) because magnetic monopoles do not exist.',
+  'phy-d-sub-5-1': 'Soft iron (thin hysteresis loop = low heat waste, high μ_r, easy to magnetise/erase) suits electromagnets & transformer cores; steel (keeps magnetism strongly) suits permanent magnets.',
+  'phy-d-sub-5-2': 'Net magnetic flux leaving any closed surface is zero (∮ B·dA = 0) because isolated single poles (monopoles — N alone or S alone) do not exist.',
   'phy-d-sub-6-1': 'Pushing a bar magnet faster gives larger induced EMF ε = −dΦ/dt, but total induced charge Δq = ΔΦ/R depends only on flux change, not speed.',
   'phy-d-sub-6-2': 'Inserting a soft-iron core of relative permeability μ_r inside a solenoid multiplies both self-inductance L and mutual inductance M by μ_r.',
   'phy-d-sub-6-3': 'At the instant a switch closes, an inductor offers high back EMF (branch lights later than a resistive branch); in an AC coil, EMF is maximum when plane ∥ B.',
@@ -45,17 +45,17 @@ export const SUBTOPIC_EXAM_ANGLES = {
   'phy-d-sub-8-2': 'Given E_y = E₀ sin(kx − ωt), find λ = 2π/k, ν = ω/(2π), B₀ = E₀/c, and write B_z using the right-hand rule (E × B ∥ v).',
   'phy-d-sub-9-1': 'Total internal reflection requires (1) denser → rarer medium and (2) i > i_c; diamonds sparkle (i_c ≈ 24.4°) and 45°–90°–45° prisms replace silvered mirrors.',
   'phy-d-sub-9-2': 'Watch liquid immersion: glass lens (n = 1.5) in water (n = 4/3) has f_w = +4f, whereas in denser liquid (n = 1.65) f becomes negative (diverges).',
-  'phy-d-sub-9-3': 'Microscope needs short f_o and short f_e (with f_o < f_e); telescope needs large f_o and large aperture to maximise magnifying power f_o/f_e and light gathering.',
-  'phy-d-sub-10-1': 'Sustained interference requires coherent sources (same ν, zero/constant phase difference); two independent sodium lamps are incoherent.',
+  'phy-d-sub-9-3': 'Microscope needs short f_o and short f_e (with f_o < f_e); telescope needs large f_o and wide front lens opening (aperture) to gather more light and maximise zoom f_o/f_e.',
+  'phy-d-sub-10-1': 'Steady interference fringes need coherent sources (same frequency & fixed phase step); two ordinary separate bulbs are out-of-sync (incoherent).',
   'phy-d-sub-10-2': 'In YDSE, immersing in water (μ) shrinks β′ = β/μ; angular width θ = λ/d is independent of screen distance D; white light gives a white centre with coloured edges.',
   'phy-d-sub-11-1': 'On V₀ vs ν graph, all metals give parallel lines of slope h/e; larger threshold intercept ν₀ indicates higher work function φ₀ = hν₀.',
   'phy-d-sub-11-2': 'de Broglie ratio trick for proton vs α-particle: for same accelerating V, λ_p : λ_α = 2√2 : 1; for same KE, λ_p : λ_α = 2 : 1.',
   'phy-d-sub-12-1': 'In any Bohr orbit, K = −E and U = 2E (so for n = 2, E = −3.4 eV gives K = +3.4 eV and U = −6.8 eV); r_n ∝ n² so r₁ : r₂ = 1 : 4.',
   'phy-d-sub-12-2': 'Shortest wavelength (series limit) occurs for n₂ = ∞ → n₁ (Balmer limit = 4/R ≈ 364.6 nm; H_α uses 3 → 2).',
-  'phy-d-sub-13-1': 'BE/A stays near ~8 MeV across 30 < A < 170 due to short-range saturation of nuclear force; minimum of U(r) at r₀ ≈ 0.8 fm separates repulsion from attraction.',
-  'phy-d-sub-13-2': 'Both fission (²³⁵U) and fusion (²H) release energy because daughter nuclei move upward on the BE/A curve toward higher binding energy per nucleon.',
-  'phy-d-sub-14-1': 'C (E_g ≈ 5.4 eV) is an insulator while Si (1.1 eV) and Ge (0.72 eV) are semiconductors; in extrinsic semiconductors, n_e·n_h = n_i² always holds.',
-  'phy-d-sub-14-2': 'For 50 Hz AC input, half-wave rectifier output ripple is 50 Hz whereas full-wave rectifier ripple is 100 Hz; a parallel capacitor filter smooths ripples.',
+  'phy-d-sub-13-1': 'Binding energy per nucleon (BE/A) stays flat around ~8 MeV for 30 < A < 170 because the nuclear force only pulls nearest neighbours (saturation); below r₀ ≈ 0.8 fm it strongly repels.',
+  'phy-d-sub-13-2': 'Both splitting heavy atoms (fission of ²³⁵U) and joining light atoms (fusion of ²H) release energy because products land higher up on the BE/A stability curve.',
+  'phy-d-sub-14-1': 'Diamond (band gap E_g ≈ 5.4 eV) is an insulator while Si (1.1 eV) and Ge (0.72 eV) are semiconductors; in doped semiconductors, n_e·n_h = n_i² always holds.',
+  'phy-d-sub-14-2': 'For 50 Hz AC mains, half-wave rectifier pulses arrive at 50 Hz whereas full-wave rectifier pulses arrive at 100 Hz; a parallel capacitor smooths those wavy pulses (ripples) into flat DC.',
 
   // Legacy Non-D Physics subtopic angles (preserved for Non-D mode)
   'phy-sub-1-4': 'Sketching field lines inside a conductor or forming closed loops is a standard give-reason trap.',
@@ -255,11 +255,11 @@ export const CLEAN_PHYSICS_VOL1_CHAPTERS = [
             explanation: 'Essential Ch 1 MLL concepts: quantisation, Coulomb’s law, electric field lines, dipole equilibrium, flux & Gauss’s theorem.',
             diagramId: 'dipole-fields',
             theoryPoints: [
-              '<strong>Quantisation & Conservation:</strong> Free charge exists in integral multiples of $e = 1.6 \\times 10^{-19}\\text{ C}$ ($q = \\pm ne$); total charge of an isolated system stays conserved.',
-              '<strong>Coulomb’s Law & Medium Effect:</strong> $F = \\frac{1}{4\\pi\\varepsilon_0}\\frac{|q_1 q_2|}{r^2}$, with $\\vec{F}_{12} = -\\vec{F}_{21}$. In a dielectric of constant $K$, force drops to $F_{\\text{med}} = F_{\\text{vac}}/K$.',
-              '<strong>Electric Field Lines:</strong> Originate on $+q$ and end on $-q$ (never closed loops); tangent gives $\\vec{E}$ direction; lines never cross; absent inside an electrostatic conductor.',
-              '<strong>Dipole in Uniform $\\vec{E}$:</strong> Net force is zero; torque $\\vec{\\tau} = \\vec{p} \\times \\vec{E}$ ($\\tau = pE\\sin\\theta$). Stable equilibrium at $\\theta = 0^\\circ$ ($U = -pE$); unstable at $\\theta = 180^\\circ$ ($U = +pE$).',
-              '<strong>Electric Flux & Gauss’s Law:</strong> Scalar $\\Phi_E = \\vec{E}\\cdot\\vec{A} = EA\\cos\\theta$ (SI: $\\text{N m}^2\\text{ C}^{-1}$ or $\\text{V m}$). Total flux through any closed surface is $\\Phi = \\oint \\vec{E}\\cdot d\\vec{A} = q_{\\text{in}}/\\varepsilon_0$.'
+              '<strong>Quantisation (Fixed Packets) &amp; Conservation:</strong> Electric charge always comes in whole steps of $e = 1.6 \\times 10^{-19}\\text{ C}$ ($q = \\pm ne$, never fractional like $0.5e$); total charge in an isolated system never changes.',
+              '<strong>Coulomb’s Law &amp; Medium Effect:</strong> $F = \\frac{1}{4\\pi\\varepsilon_0}\\frac{|q_1 q_2|}{r^2}$, with $\\vec{F}_{12} = -\\vec{F}_{21}$ (equal &amp; opposite pull/push). Placing an insulator (dielectric of constant $K$) between charges weakens force $K$ times: $F_{\\text{med}} = F_{\\text{vac}}/K$.',
+              '<strong>Electric Field Lines:</strong> Start at $+q$ and end at $-q$ (never form closed loops); arrow tangent shows push direction on $+1\\text{ C}$; lines never cross; zero field inside a metal conductor.',
+              '<strong>Dipole in Uniform Field $\\vec{E}$:</strong> Equal and opposite pushes cancel (net force $= 0$), leaving only a turning twist (torque) $\\vec{\\tau} = \\vec{p} \\times \\vec{E}$ ($\\tau = pE\\sin\\theta$). Stable at $\\theta = 0^\\circ$ ($U = -pE$); unstable at $\\theta = 180^\\circ$ ($U = +pE$).',
+              '<strong>Electric Flux &amp; Gauss’s Law:</strong> Flux counts field lines passing through area $A$: $\\Phi_E = EA\\cos\\theta$ (SI: $\\text{N m}^2\\text{ C}^{-1}$ or $\\text{V m}$). Total outward flux from any closed box depends only on enclosed charge: $\\Phi = q_{\\text{in}}/\\varepsilon_0$.'
             ],
             keyFormulas: [
               {
@@ -378,11 +378,11 @@ export const CLEAN_PHYSICS_VOL1_CHAPTERS = [
             explanation: 'Essential Ch 2 MLL points, capacitor equations, and battery-connected vs disconnected dielectric table.',
             diagramId: 'equipotential-surfaces',
             theoryPoints: [
-              '<strong>Electric Potential ($V$) & Gradient:</strong> $V = W_{\\text{ext}}/q$ (scalar, unit: Volt or $\\text{J C}^{-1}$). $\\vec{E} = -dV/dr$ points in the direction of steepest potential drop.',
-              '<strong>Dipole Potential:</strong> $V(r,\\theta) = \\frac{kp\\cos\\theta}{r^2}$ ($r \\gg a$). On axial line ($\\theta = 0^\\circ$), $V = kp/r^2$; on equatorial plane ($\\theta = 90^\\circ$), $V = 0$ even though $E \\ne 0$.',
-              '<strong>Equipotential Surfaces (4 MLL Properties):</strong> (i) Potential is identical everywhere, (ii) work done moving a charge on it is zero, (iii) $\\vec{E}$ is always perpendicular to the surface, and (iv) two surfaces never intersect.',
-              '<strong>Capacitor & Dielectric Slab:</strong> Air plate $C_0 = \\varepsilon_0 A/d$; completely filled $C = K C_0$; partially filled slab thickness $t$: $C = \\frac{\\varepsilon_0 A}{d - t + t/K}$.',
-              '<strong>Energy & Combinations:</strong> $U = \\frac{1}{2}CV^2 = \\frac{Q^2}{2C} = \\frac{1}{2}QV$; energy density $u = \\frac{1}{2}\\varepsilon_0 E^2$. Series: $1/C_s = \\sum 1/C_i$; Parallel: $C_p = \\sum C_i$.'
+              '<strong>Electric Potential ($V$) &amp; Gradient:</strong> $V = W_{\\text{ext}}/q$ is work done per unit $+1\\text{ C}$ brought slowly from $\\infty$ (unit: Volt or $\\text{J C}^{-1}$). $\\vec{E} = -dV/dr$ means field points toward falling voltage.',
+              '<strong>Dipole Potential:</strong> $V(r,\\theta) = \\frac{kp\\cos\\theta}{r^2}$ ($r \\gg a$). On axial line ($\\theta = 0^\\circ$), $V = kp/r^2$; along the middle perpendicular plane ($\\theta = 90^\\circ$, equator), $V = 0$ even though $E \\ne 0$.',
+              '<strong>Equipotential Surfaces (Constant-Voltage Surfaces — 4 Properties):</strong> (i) Voltage $V$ is same at every point, (ii) zero work to move a charge on it, (iii) $\\vec{E}$ always hits the surface at $90^\\circ$, and (iv) two surfaces never cross.',
+              '<strong>Capacitor &amp; Insulating (Dielectric) Slab:</strong> Air plate $C_0 = \\varepsilon_0 A/d$; completely filled with dielectric $K$: $C = K C_0$ (stores $K\\times$ more charge per volt); slab of thickness $t$: $C = \\frac{\\varepsilon_0 A}{d - t + t/K}$.',
+              '<strong>Energy &amp; Combinations:</strong> $U = \\frac{1}{2}CV^2 = \\frac{Q^2}{2C} = \\frac{1}{2}QV$; energy density $u = \\frac{1}{2}\\varepsilon_0 E^2$. Series: $1/C_s = \\sum 1/C_i$; Parallel: $C_p = \\sum C_i$.'
             ],
             comparisonTables: [
               {
@@ -508,11 +508,11 @@ export const CLEAN_PHYSICS_VOL1_CHAPTERS = [
             explanation: 'Core Ch 3 MLL formulas, temperature dependence of resistivity, cells, and circuit laws.',
             diagramId: 'wheatstone-bridge',
             theoryPoints: [
-              '<strong>Drift Velocity ($v_d$) & Relaxation Time ($\\tau$):</strong> Average drift speed toward positive terminal: $v_d = eE\\tau/m = e\\tau V/(ml)$, independent of cross-sectional area; $\\tau$ decreases with rising temperature.',
-              '<strong>Mobility & Standard Resistors:</strong> Mobility $\\mu = v_d/E = e\\tau/m$. Alloys like <strong>Manganin, Constantan & Nichrome</strong> are used in standard resistors because their $\\alpha$ is nearly zero and $\\rho$ is high.',
-              '<strong>Variation of $\\rho$ with $T$:</strong> In <strong>metals (Cu)</strong>, $\\tau$ falls on heating so $\\rho$ increases. In <strong>semiconductors (Si/Ge)</strong>, carrier density $n$ grows exponentially with $T$, so $\\rho$ decreases sharply.',
-              '<strong>Cell EMF & Terminal Voltage:</strong> $E$ is open-circuit PD ($I = 0$). On discharging, $V = E - Ir$ ($V < E$); during charging, $V = E + Ir$ ($V > E$).',
-              '<strong>Kirchhoff’s Rules:</strong> Junction rule ($\\sum I = 0$) expresses conservation of charge; Loop rule ($\\sum \\Delta V = 0$) expresses conservation of energy. Balanced Wheatstone bridge ($I_g = 0$): $P/Q = R/S$.'
+              '<strong>Drift Velocity ($v_d$) &amp; Relaxation Time ($\\tau$):</strong> $v_d$ is the slow average speed electrons drift toward the $+$ end ($v_d = eE\\tau/m = e\\tau V/(ml)$, independent of wire thickness). $\\tau$ is average time between electron bumps; heating makes electrons collide faster, so $\\tau$ drops.',
+              '<strong>Mobility ($\\mu$) &amp; Standard Resistors:</strong> Mobility $\\mu = v_d/E = e\\tau/m$ (how easily carriers move per unit field). Alloys like <strong>Manganin, Constantan &amp; Nichrome</strong> are used for standard resistors because heating barely changes their resistance ($\\alpha \\approx 0$).',
+              '<strong>How Temperature Changes Resistivity ($\\rho$):</strong> In <strong>metals (Cu)</strong>, $\\tau$ falls on heating so $\\rho$ rises. In <strong>semiconductors (Si/Ge)</strong>, heating frees far more charge carriers ($n$ jumps), so $\\rho$ drops sharply.',
+              '<strong>Cell EMF &amp; Terminal Voltage:</strong> $E$ is open-circuit battery voltage ($I = 0$). While supplying current (discharging), $V = E - Ir$ ($V < E$); while recharging, $V = E + Ir$ ($V > E$).',
+              '<strong>Kirchhoff’s Rules:</strong> Junction rule (total current in $=$ out, conservation of charge); Loop rule (voltage rises $-$ drops $= 0$ around any closed loop, conservation of energy). Balanced Wheatstone bridge ($I_g = 0$): $P/Q = R/S$.'
             ],
             comparisonTables: [
               {
@@ -614,11 +614,11 @@ export const CLEAN_PHYSICS_VOL1_CHAPTERS = [
             explanation: 'Essential Ch 4 MLL laws, formulas, sensitivities & galvanometer conversion.',
             diagramId: 'galvanometer-conversion',
             theoryPoints: [
-              '<strong>Biot–Savart Law & Loops:</strong> $d\\vec{B} = \\frac{\\mu_0}{4\\pi}\\frac{I(d\\vec{l}\\times\\hat{r})}{r^2}$. At loop centre, $B = \\mu_0 I/(2a)$; on axis, $B = \\frac{\\mu_0 I a^2}{2(a^2+x^2)^{3/2}}$.',
-              '<strong>Ampere’s Circuital Law & Solenoid:</strong> $\\oint \\vec{B}\\cdot d\\vec{l} = \\mu_0 I_{\\text{enc}}$. Straight wire: $B = \\mu_0 I/(2\\pi r)$; inside long solenoid: $B = \\mu_0 n I$ ($n = N/l$).',
-              '<strong>Lorentz Magnetic Force ($\\vec{F}_B = q(\\vec{v}\\times\\vec{B})$):</strong> Always $\\perp \\vec{v}$, so it does <strong>zero work</strong> ($K$ and speed stay constant). At $\\theta = 90^\\circ$, particle moves in a circle ($r = mv/qB$, period $T = 2\\pi m/qB$ independent of $v$).',
-              '<strong>Parallel Wires & Definition of 1 Ampere:</strong> Force per unit length $f = \\frac{\\mu_0 I_1 I_2}{2\\pi d}$ (parallel currents attract; antiparallel repel). $1\\text{ A}$ produces $2\\times 10^{-7}\\text{ N m}^{-1}$ at $1\\text{ m}$ in vacuum.',
-              '<strong>Moving Coil Galvanometer (MCG):</strong> Radial field ensures coil stays $\\parallel \\vec{B}$, giving $\\tau = NIAB$ and linear deflection $\\phi = (NAB/k)I$. Convert to <strong>Ammeter</strong> with parallel low shunt $S \\ll G$; to <strong>Voltmeter</strong> with series high $R \\gg G$.'
+              '<strong>Biot–Savart Law &amp; Loops:</strong> $d\\vec{B} = \\frac{\\mu_0}{4\\pi}\\frac{I(d\\vec{l}\\times\\hat{r})}{r^2}$. At loop centre, $B = \\mu_0 I/(2a)$; on loop axis, $B = \\frac{\\mu_0 I a^2}{2(a^2+x^2)^{3/2}}$.',
+              '<strong>Ampere’s Circuital Law &amp; Solenoid:</strong> $\\oint \\vec{B}\\cdot d\\vec{l} = \\mu_0 I_{\\text{enc}}$. Straight wire: $B = \\mu_0 I/(2\\pi r)$; inside a long coil (solenoid): $B = \\mu_0 n I$ ($n =$ turns per metre $= N/l$).',
+              '<strong>Lorentz Magnetic Force ($\\vec{F}_B = q(\\vec{v}\\times\\vec{B})$):</strong> Sideways push always $\\perp \\vec{v}$, so it does <strong>zero work</strong> (kinetic energy &amp; speed never change). At $90^\\circ$, particle goes in a circle ($r = mv/qB$, period $T = 2\\pi m/qB$ same for slow or fast particles).',
+              '<strong>Parallel Wires &amp; Definition of 1 Ampere:</strong> Same-way currents attract; opposite currents repel with force/length $f = \\frac{\\mu_0 I_1 I_2}{2\\pi d}$. $1\\text{ A}$ produces $2\\times 10^{-7}\\text{ N/m}$ at $1\\text{ m}$ apart in vacuum.',
+              '<strong>Moving Coil Galvanometer (MCG):</strong> Curved magnet poles make a <strong>radial field</strong> (coil stays aligned with $B$, giving even scale $\\tau = NIAB$). Convert to <strong>Ammeter</strong> with tiny parallel bypass wire (<strong>shunt</strong> $S \\ll G$); to <strong>Voltmeter</strong> with large series resistor $R \\gg G$.'
             ],
             keyFormulas: [
               {
@@ -731,10 +731,10 @@ export const CLEAN_PHYSICS_VOL1_CHAPTERS = [
             explanation: 'Essential Ch 5 MLL formulas and Diamagnetic vs Paramagnetic vs Ferromagnetic table.',
             diagramId: 'magnetic-materials',
             theoryPoints: [
-              '<strong>Bar Magnet in Uniform $\\vec{B}$:</strong> Torque $\\vec{\\tau} = \\vec{m}\\times\\vec{B}$ ($\\tau = mB\\sin\\theta$). Potential energy $U = -\\vec{m}\\cdot\\vec{B} = -mB\\cos\\theta$ (stable at $\\theta = 0^\\circ$, unstable at $\\theta = 180^\\circ$).',
-              '<strong>Gauss’s Law for Magnetism:</strong> $\\oint \\vec{B}\\cdot d\\vec{A} = 0$ — magnetic monopoles do not exist; magnetic field lines always form closed continuous loops.',
-              '<strong>Magnetisation ($I$ or $M$) & Susceptibility ($\\chi$):</strong> $I = m/V$ ($\\text{A m}^{-1}$), magnetising intensity $H$ ($\\text{A m}^{-1}$), $\\chi = I/H$ (dimensionless), and relative permeability $\\mu_r = 1 + \\chi$.',
-              '<strong>Soft Iron vs Steel:</strong> <strong>Soft iron</strong> has low coercivity and a narrow hysteresis loop (minimum AC heat loss → electromagnet & transformer cores); <strong>Steel</strong> has high coercivity & retentivity → permanent magnets.'
+              '<strong>Bar Magnet in Uniform $\\vec{B}$:</strong> Turning twist (torque) $\\tau = mB\\sin\\theta$; potential energy $U = -mB\\cos\\theta$ (stable when aligned $\\theta = 0^\\circ$, unstable when flipped $180^\\circ$).',
+              '<strong>Gauss’s Law for Magnetism:</strong> $\\oint \\vec{B}\\cdot d\\vec{A} = 0$ — single magnetic poles (monopoles — N alone or S alone) do not exist; magnetic field lines always form closed loops.',
+              '<strong>Magnetisation ($I$), Susceptibility ($\\chi$) &amp; Permeability ($\\mu_r$):</strong> $I = m/V$ = magnetism gained per unit volume; $\\chi = I/H$ = how easily a material magnetises; $\\mu_r = 1 + \\chi$ = how well it conducts field lines inside.',
+              '<strong>Soft Iron vs Steel (Hysteresis = lagging behind):</strong> <strong>Soft iron</strong> magnetises &amp; resets easily (low coercivity, narrow loop = little AC heat waste → transformer &amp; electromagnet cores); <strong>Steel</strong> stays strongly magnetised (high retentivity &amp; coercivity → permanent magnets).'
             ],
             comparisonTables: [
               {
@@ -834,11 +834,11 @@ export const CLEAN_PHYSICS_VOL1_CHAPTERS = [
             explanation: 'Core Ch 6 MLL definitions, inductance formulas, energy & AC generator.',
             diagramId: 'faraday-lenz',
             theoryPoints: [
-              '<strong>Magnetic Flux & Faraday’s Laws:</strong> $\\Phi_B = \\vec{B}\\cdot\\vec{A} = BA\\cos\\theta$ (SI: Weber, $1\\text{ Wb} = 10^8\\text{ Maxwell}$). Induced EMF exists only while $\\Phi_B$ changes: $\\varepsilon = -N\\frac{d\\Phi_B}{dt}$.',
-              '<strong>Lenz’s Law (Energy Conservation):</strong> Induced current opposes the change in flux that creates it — mechanical work done against this opposition converts into electrical energy.',
-              '<strong>Motional EMF:</strong> Conductor sliding $\\perp B$: $\\varepsilon = Blv$; rod rotating at $\\omega$ about one end $\\perp B$: $\\varepsilon = \\frac{1}{2}B\\omega l^2$.',
-              '<strong>Self & Mutual Induction:</strong> Induced EMF opposes current change ($\\varepsilon = -L\\,dI/dt$, $\\varepsilon_2 = -M\\,dI_1/dt$; unit: Henry). Coaxial long solenoids satisfy $M_{12} = M_{21} = \\mu_0\\pi n_1 n_2 l r_1^2$.',
-              '<strong>AC Generator:</strong> Converts mechanical energy into AC using $\\Phi = NBA\\cos\\omega t \\implies \\varepsilon = NBA\\omega\\sin\\omega t = \\varepsilon_0\\sin\\omega t$.'
+              '<strong>Magnetic Flux &amp; Faraday’s Laws:</strong> Flux measures magnetic lines passing through area $A$: $\\Phi_B = BA\\cos\\theta$ (SI: Weber). Induced voltage (EMF) appears only while flux is changing: $\\varepsilon = -N\\frac{d\\Phi_B}{dt}$.',
+              '<strong>Lenz’s Law (Energy Conservation):</strong> Induced current always opposes whatever change produced it — the mechanical push you do against this resistance becomes electrical energy.',
+              '<strong>Motional EMF:</strong> Straight rod sliding across field $B$: $\\varepsilon = Blv$; rod spinning like a clock hand at $\\omega$ across $B$: $\\varepsilon = \\frac{1}{2}B\\omega l^2$.',
+              '<strong>Self &amp; Mutual Induction:</strong> A coil fights changes in its own current ($\\varepsilon = -L\\,dI/dt$) or a neighbour coil’s current ($\\varepsilon_2 = -M\\,dI_1/dt$; unit: Henry). Two coaxial solenoids share equal $M_{12} = M_{21} = \\mu_0\\pi n_1 n_2 l r_1^2$.',
+              '<strong>AC Generator:</strong> Spinning a coil in uniform $B$ turns mechanical motion into alternating voltage: $\\varepsilon = NBA\\omega\\sin\\omega t = \\varepsilon_0\\sin\\omega t$.'
             ],
             keyFormulas: [
               {
@@ -951,10 +951,10 @@ export const CLEAN_PHYSICS_VOL1_CHAPTERS = [
             explanation: 'Essential Ch 7 MLL formulas and Pure R, L, C circuit comparison.',
             diagramId: 'lcr-circuit',
             theoryPoints: [
-              '<strong>AC Mean vs RMS Values:</strong> $I = I_0\\sin\\omega t$. Mean over full cycle $= 0$; over half cycle $I_{\\text{av}} = 2I_0/\\pi$. Effective/RMS value $I_{\\text{rms}} = I_0/\\sqrt{2} = 0.707\\,I_0$.',
-              '<strong>Series LCR Impedance & Resonance:</strong> $Z = \\sqrt{R^2 + (X_L - X_C)^2}$ with $\\tan\\phi = (X_L - X_C)/R$. At resonance ($X_L = X_C$), $f_r = \\frac{1}{2\\pi\\sqrt{LC}}$, $Z = R$ (minimum), $I$ is maximum, and $\\cos\\phi = 1$.',
-              '<strong>Power & Wattless Current:</strong> $P_{\\text{av}} = V_{\\text{rms}} I_{\\text{rms}} \\cos\\phi$ where $\\cos\\phi = R/Z$. In pure $L$ or $C$, $\\phi = \\pm 90^\\circ \\implies P = 0$ (wattless current).',
-              '<strong>Transformer:</strong> Mutual induction converts AC voltages: $V_s/V_p = N_s/N_p = I_p/I_s$ (ideal efficiency 100%). Step-up: $N_s > N_p$; step-down: $N_s < N_p$. Works only on AC.'
+              '<strong>AC Mean vs RMS (Effective) Values:</strong> $I = I_0\\sin\\omega t$. Full-cycle average $= 0$ ($+$ and $-$ halves cancel); half-cycle average $= 2I_0/\\pi$. Effective heating value (RMS) $I_{\\text{rms}} = I_0/\\sqrt{2} \\approx 0.707\\,I_0$.',
+              '<strong>Series LCR Impedance ($Z$ = total opposition) &amp; Resonance:</strong> $Z = \\sqrt{R^2 + (X_L - X_C)^2}$. At resonance ($X_L = X_C$), $f_r = \\frac{1}{2\\pi\\sqrt{LC}}$, $Z$ drops to its lowest ($Z = R$), current peaks, and $\\cos\\phi = 1$.',
+              '<strong>AC Power &amp; Wattless Current:</strong> True power $P_{\\text{av}} = V_{\\text{rms}} I_{\\text{rms}} \\cos\\phi$ (power factor $\\cos\\phi = R/Z$). In an ideal coil $L$ or capacitor $C$, voltage and current are $90^\\circ$ out of step, so $P = 0$ — current flows with zero heat waste (<strong>wattless current</strong>).',
+              '<strong>Transformer:</strong> Steps AC voltage up or down via mutual induction: $V_s/V_p = N_s/N_p = I_p/I_s$. Step-up has more secondary turns ($N_s > N_p$); works only on AC, never DC.'
             ],
             comparisonTables: [
               {
@@ -1080,10 +1080,10 @@ export const CLEAN_PHYSICS_VOL1_CHAPTERS = [
             explanation: 'Essential Ch 8 MLL points, wave equations, and full electromagnetic spectrum table.',
             diagramId: 'em-wave-structure',
             theoryPoints: [
-              '<strong>Source & Displacement Current:</strong> Oscillating/accelerated charges radiate EM waves. A time-varying electric flux produces displacement current $I_d = \\varepsilon_0 \\frac{d\\Phi_E}{dt}$, modifying Ampere’s law to $\\oint \\vec{B}\\cdot d\\vec{l} = \\mu_0(I_c + I_d)$.',
-              '<strong>6 MLL Properties of EM Waves:</strong> (1) Transverse ($\\vec{E} \\perp \\vec{B} \\perp \\vec{v}$, not deflected by $\\vec{E}/\\vec{B}$); (2) $\\vec{E}$ and $\\vec{B}$ oscillate in same phase; (3) Speed in vacuum $c = 1/\\sqrt{\\mu_0\\varepsilon_0} = 3\\times 10^8\\text{ m/s}$ (in medium $v = c/n$).',
-              '<strong>Energy & Propagation:</strong> (4) Total energy is shared equally on average ($u_E = u_B = \\frac{1}{4}\\varepsilon_0 E_0^2$); (5) Amplitude ratio $E_0/B_0 = c$; (6) Direction of propagation is along $\\vec{E}\\times\\vec{B}$.',
-              '<strong>Standard Wave Equations ($+x$ propagation):</strong> $E_y = E_0\\sin(kx - \\omega t)$ and $B_z = B_0\\sin(kx - \\omega t)$, where $k = 2\\pi/\\lambda$, $\\omega = 2\\pi\\nu$, and $\\omega/k = c$.'
+              '<strong>Source &amp; Displacement Current:</strong> Vibrating/accelerating charges radiate EM waves. Changing electric field inside a charging capacitor gap acts like a current called displacement current $I_d = \\varepsilon_0 \\frac{d\\Phi_E}{dt}$.',
+              '<strong>6 Properties of EM Waves:</strong> (1) <strong>Transverse</strong> ($\\vec{E}, \\vec{B}$ wiggle sideways at $90^\\circ$ to travel direction; not bent by electric/magnetic fields); (2) $\\vec{E}$ and $\\vec{B}$ peak together (same phase); (3) Vacuum speed $c = 1/\\sqrt{\\mu_0\\varepsilon_0} = 3\\times 10^8\\text{ m/s}$ ($v = c/n$ in glass/water).',
+              '<strong>Energy &amp; Direction:</strong> (4) Energy splits 50–50 between electric and magnetic fields ($u_E = u_B$); (5) Field ratio $E_0/B_0 = c$; (6) Travel direction follows $\\vec{E}\\times\\vec{B}$ (right-hand rule).',
+              '<strong>Wave Equations ($+x$ direction):</strong> $E_y = E_0\\sin(kx - \\omega t)$ and $B_z = B_0\\sin(kx - \\omega t)$, with $k = 2\\pi/\\lambda$, $\\omega = 2\\pi\\nu$, and $\\omega/k = c$.'
             ],
             comparisonTables: [
               {
@@ -1187,11 +1187,11 @@ export const CLEAN_PHYSICS_VOL2_CHAPTERS = [
             diagramId: 'ray-optics-instruments',
             diagramSubMode: 'lens-maker',
             theoryPoints: [
-              '<strong>Total Internal Reflection (TIR):</strong> Occurs only when light travels from <strong>denser → rarer</strong> medium at incidence angle $i > i_c$, where $\\sin i_c = 1/n_{21}$. Powers optical fibres (endoscopy/telecom), $45^\\circ\\text{–}90^\\circ\\text{–}45^\\circ$ prisms, and diamond brilliance.',
-              '<strong>Spherical Surface & Lens Maker:</strong> Rarer → denser refraction: $\\frac{n_2}{v} - \\frac{n_1}{u} = \\frac{n_2 - n_1}{R}$. Thin lens in medium $n_1$: $\\frac{1}{f} = (\\frac{n_2}{n_1} - 1)(\\frac{1}{R_1} - \\frac{1}{R_2})$; convex $f > 0$, concave $f < 0$.',
-              '<strong>Power & Thin Lenses in Contact:</strong> $P = 1/f(\\text{m})$ (Dioptre, $\\text{D}$). In contact: $1/F = 1/f_1 + 1/f_2$ and $P = P_1 + P_2$; combined magnification $m = m_1 \\cdot m_2$.',
-              '<strong>Refraction Through Prism:</strong> $A = r_1 + r_2$ and $A + \\delta = i + e$. At minimum deviation ($\\delta = \\delta_m$), $i = e$ and $r_1 = r_2 = A/2$.',
-              '<strong>Microscope & Telescope:</strong> Compound microscope uses small $f_o, f_e$; Telescope uses large $f_o$ and small $f_e$. Reflecting (Cassegrain) telescope eliminates chromatic aberration and spherical aberration.'
+              '<strong>Total Internal Reflection (TIR):</strong> Happens ONLY when light goes from a <strong>denser → lighter (rarer)</strong> medium at angle $i > i_c$ (critical angle, $\\sin i_c = 1/n_{21}$) — 100% bounces back! Used in optical fibres, $45^\\circ\\text{–}90^\\circ\\text{–}45^\\circ$ prisms, and explains why diamonds sparkle.',
+              '<strong>Curved Surface &amp; Lens Maker Formula:</strong> Lighter → denser bending: $\\frac{n_2}{v} - \\frac{n_1}{u} = \\frac{n_2 - n_1}{R}$. Lens focal length in surrounding medium $n_1$: $\\frac{1}{f} = (\\frac{n_2}{n_1} - 1)(\\frac{1}{R_1} - \\frac{1}{R_2})$; convex $f > 0$, concave $f < 0$.',
+              '<strong>Lens Power &amp; Touching Lenses:</strong> Power $P = 1/f(\\text{in metres})$ in Dioptres ($\\text{D}$). Lenses touching together: $1/F = 1/f_1 + 1/f_2$, $P = P_1 + P_2$, total zoom $m = m_1 \\cdot m_2$.',
+              '<strong>Prism Bending:</strong> $A = r_1 + r_2$ and $A + \\delta = i + e$. At minimum bending ($\\delta = \\delta_m$), the ray passes symmetrically ($i = e$, $r_1 = r_2 = A/2$).',
+              '<strong>Microscope &amp; Telescope:</strong> Microscope uses small $f_o, f_e$; Telescope uses large $f_o$ and small $f_e$. Reflecting (Cassegrain) telescopes use mirrors instead of lenses — avoiding colour-fringe blur (<strong>chromatic aberration</strong>) and edge-focus blur (<strong>spherical aberration</strong>).'
             ],
             keyFormulas: [
               {
@@ -1306,10 +1306,10 @@ export const CLEAN_PHYSICS_VOL2_CHAPTERS = [
             diagramId: 'ydse-wave-optics',
             diagramSubMode: 'ydse-geometry',
             theoryPoints: [
-              '<strong>Wavefront & Huygens’ Principle:</strong> Locus of all medium points oscillating in the same phase (point source → spherical; slit → cylindrical; distant source → plane). Each point acts as a source of forward secondary wavelets.',
-              '<strong>Coherent Sources & Sustained Interference:</strong> Two sources having identical frequency and zero/constant phase difference. For sustained pattern: coherent monochromatic sources, close slit spacing $d$, equal wave amplitudes, same direction.',
-              '<strong>Superposition Intensity:</strong> $I = I_1 + I_2 + 2\\sqrt{I_1 I_2}\\cos\\phi$; for equal slits ($I_0$), $I = 4I_0\\cos^2(\\phi/2)$ ($I_{\\max} = 4I_0$, $I_{\\min} = 0$). Energy is conserved (redistributed from dark to bright fringes).',
-              '<strong>YDSE vs Single-Slit Diffraction:</strong> YDSE fringe width $\\beta = \\lambda D/d$ is uniform; in single-slit diffraction of width $a$, minima sit at $a\\sin\\theta = n\\lambda$ ($n = 1,2,\\dots$) and central maximum width is $W = 2\\lambda D/a$.'
+              '<strong>Wavefront &amp; Huygens’ Principle:</strong> A <strong>wavefront</strong> is the surface connecting all wave crests moving in step (point bulb → sphere; slit → cylinder; far star → flat plane). Each point sends out tiny new wavelets forward.',
+              '<strong>Coherent Sources &amp; Steady Interference:</strong> <strong>Coherent</strong> = same frequency and fixed phase step (stay in sync). Steady pattern needs coherent single-colour (<strong>monochromatic</strong>) sources, close slits $d$, and nearly equal wave brightness.',
+              '<strong>Adding Waves (Superposition):</strong> $I = I_1 + I_2 + 2\\sqrt{I_1 I_2}\\cos\\phi$; for equal slits ($I_0$), $I = 4I_0\\cos^2(\\phi/2)$ ($I_{\\max} = 4I_0$, $I_{\\min} = 0$). No energy is lost — light just shifts from dark bands to bright bands.',
+              '<strong>Double-Slit (YDSE) vs Single-Slit Bending (Diffraction):</strong> YDSE makes equal-width stripes ($\\beta = \\lambda D/d$); single slit of width $a$ has dark spots at $a\\sin\\theta = n\\lambda$ ($n = 1,2,\\dots$) and a wide central band $W = 2\\lambda D/a$.'
             ],
             comparisonTables: [
               {
@@ -1409,10 +1409,10 @@ export const CLEAN_PHYSICS_VOL2_CHAPTERS = [
             diagramId: 'photoelectric-graphs',
             diagramSubMode: 'einstein-slope',
             theoryPoints: [
-              '<strong>Key Definitions:</strong> <strong>Work function ($\\phi_0 = h\\nu_0$)</strong> is minimum energy needed to eject an electron from a metal surface. <strong>Threshold frequency ($\\nu_0$)</strong> is minimum frequency for emission. <strong>Stopping potential ($V_0$)</strong> is minimum negative anode potential halting fastest photoelectrons ($K_{\\max} = eV_0$).',
-              '<strong>Experimental Photoelectric Laws:</strong> (i) Photocurrent $\\propto$ incident intensity (for $\\nu > \\nu_0$); (ii) $V_0$ and $K_{\\max}$ increase linearly with frequency $\\nu$ and are independent of intensity; (iii) Emission is instantaneous ($< 10^{-9}\\text{ s}$).',
-              '<strong>Failure of Wave Theory:</strong> Wave theory predicts emission at any frequency if intensity is high enough, energy depends on intensity rather than frequency, and expects noticeable time lag — all contradicted by experiments.',
-              '<strong>Photon Picture:</strong> Each photon carries energy $E = h\\nu = hc/\\lambda$ and momentum $p = h/\\lambda$, travels at $c$, has zero rest mass, and is electrically neutral.'
+              '<strong>3 Key Terms:</strong> <strong>Work function ($\\phi_0 = h\\nu_0$)</strong> = minimum energy to free an electron from a metal. <strong>Threshold frequency ($\\nu_0$)</strong> = lowest light frequency that can eject electrons. <strong>Stopping potential ($V_0$)</strong> = reverse voltage needed to just stop the fastest electrons ($K_{\\max} = eV_0$).',
+              '<strong>Photoelectric Rules:</strong> (i) More light brightness (intensity) ejects more electrons per second (current $\\propto$ intensity when $\\nu > \\nu_0$); (ii) higher frequency raises electron energy ($V_0$ &amp; $K_{\\max}$), while brightness does NOT; (iii) electrons pop out instantly ($< 10^{-9}\\text{ s}$).',
+              '<strong>Why Wave Theory Fails:</strong> Waves predict even low-frequency light should work if bright enough, brightness should speed up electrons, and emission should take time — experiments prove all three wrong (light hits as energy packets/photons!).',
+              '<strong>Photon Picture:</strong> Light comes in packets (photons) with energy $E = h\\nu = hc/\\lambda$, momentum $p = h/\\lambda$, speed $c$, zero rest mass, and zero charge.'
             ],
             keyFormulas: [
               {
@@ -1499,10 +1499,10 @@ export const CLEAN_PHYSICS_VOL2_CHAPTERS = [
             diagramId: 'bohr-atom-spectra',
             diagramSubMode: 'spectral-series',
             theoryPoints: [
-              '<strong>Rutherford $\\alpha$-Scattering & Limitations:</strong> Most $\\alpha$-particles pass straight (atom mostly empty); ~1 in 8000 rebounds $180^\\circ$ (dense central $+Ze$ nucleus). Distance of closest approach $r_0 = \\frac{2kZe^2}{K}$. Fails to explain (i) atomic stability and (ii) discrete line spectra.',
-              '<strong>Impact Parameter ($b$):</strong> Perpendicular distance of initial velocity vector from nucleus. Large $b \\implies \\theta \\approx 0^\\circ$; head-on $b = 0 \\implies \\theta = 180^\\circ$.',
-              '<strong>Bohr’s 3 Postulates:</strong> (i) Non-radiating stationary orbits; (ii) Quantised angular momentum $L = mvr = \\frac{nh}{2\\pi}$ (justified by de Broglie standing waves $2\\pi r = n\\lambda$); (iii) Photon emission/absorption $h\\nu = E_i - E_f$.',
-              '<strong>Energy & Limitations:</strong> In $n^{\\text{th}}$ Bohr orbit, $E_n = -13.6/n^2\\text{ eV}$ (negative sign = bound electron), with $K = -E_n$ and $U = 2E_n$. Bohr model fails for multi-electron atoms and line intensities/fine splitting.'
+              '<strong>Rutherford $\\alpha$-Scattering &amp; Limits:</strong> Most $\\alpha$-particles pass straight (atom is mostly empty); ~1 in 8000 bounce back $180^\\circ$ (tiny heavy $+Ze$ nucleus). Closest approach distance $r_0 = \\frac{2kZe^2}{K}$. Fails to explain why atoms don’t collapse and why they emit sharp colour lines.',
+              '<strong>Impact Parameter ($b$):</strong> Sideways aim offset of the incoming $\\alpha$-particle from the nucleus centre. Large $b$ → passes almost straight; head-on $b = 0$ → bounces straight back ($180^\\circ$).',
+              '<strong>Bohr’s 3 Rules:</strong> (i) Electrons circle in fixed stable orbits without losing energy; (ii) Only orbits with $L = mvr = \\frac{nh}{2\\pi}$ are allowed (whole number $n$ of de Broglie wavelengths $2\\pi r = n\\lambda$ fit around the circle); (iii) Jumping down emits a photon $h\\nu = E_i - E_f$.',
+              '<strong>Energy &amp; Limits:</strong> $E_n = -13.6/n^2\\text{ eV}$ (minus sign means electron is trapped/bound), with $K = -E_n$ and $U = 2E_n$. Bohr’s model works only for 1-electron atoms (like H) and cannot explain split lines.'
             ],
             comparisonTables: [
               {
@@ -1602,10 +1602,10 @@ export const CLEAN_PHYSICS_VOL2_CHAPTERS = [
             diagramId: 'nuclei-binding-force',
             diagramSubMode: 'be-curve',
             theoryPoints: [
-              '<strong>Nuclear Size & Constant Density:</strong> Radius $R = R_0 A^{1/3}$ ($R_0 \\approx 1.2\\times 10^{-15}\\text{ m} = 1.2\\text{ fm}$). Density $\\rho = M/V = 3m/(4\\pi R_0^3) \\approx 2.3\\times 10^{17}\\text{ kg m}^{-3}$ is constant and <strong>independent of mass number $A$</strong>.',
-              '<strong>Mass Defect & Binding Energy:</strong> $\\Delta M = [Z m_p + (A - Z)m_n] - M$; $1\\text{ amu } (1\\text{ u}) = 1.66\\times 10^{-27}\\text{ kg} \\equiv 931.5\\text{ MeV}$. Binding energy $BE = \\Delta M \\cdot 931.5\\text{ MeV}$.',
-              '<strong>BE/A Curve Insights:</strong> $BE/A$ stays nearly constant (~8 MeV) for $30 < A < 170$ (saturation of short-range nuclear force) and peaks at $^{56}_{26}\\text{Fe}$ ($\\approx 8.75\\text{ MeV}$). Both heavy-nucleus fission and light-nucleus fusion raise $BE/A$, releasing energy.',
-              '<strong>Nuclear Force (5 MLL Properties):</strong> Strongest fundamental force ($F_g : F_e : F_n \\approx 1 : 10^{36} : 10^{38}$), short-ranged (drops to zero beyond a few fm), charge-independent ($n\\text{–}n \\approx p\\text{–}p \\approx n\\text{–}p$), non-central/saturation, and attractive for $r > 0.8\\text{ fm}$ but strongly repulsive for $r < 0.8\\text{ fm}$.'
+              '<strong>Nuclear Size &amp; Constant Density:</strong> Radius $R = R_0 A^{1/3}$ ($R_0 \\approx 1.2\\text{ fm}$). Every nucleus has the same huge density $\\rho = 3m/(4\\pi R_0^3) \\approx 2.3\\times 10^{17}\\text{ kg m}^{-3}$ — <strong>same for light H or heavy U (independent of $A$)</strong>.',
+              '<strong>Mass Defect &amp; Binding Energy:</strong> A nucleus weighs slightly less than its separate protons + neutrons; that missing mass (<strong>mass defect</strong> $\\Delta M = [Z m_p + (A - Z)m_n] - M$) turns into glue energy ($1\\text{ u} \\equiv 931.5\\text{ MeV}$, $BE = \\Delta M \\cdot 931.5\\text{ MeV}$).',
+              '<strong>BE/A Stability Curve:</strong> Binding energy per nucleon stays steady (~8 MeV) for $30 < A < 170$ (each nucleon pulls only nearby neighbours = <strong>saturation</strong>) and peaks at $^{56}_{26}\\text{Fe}$ (~8.75 MeV). Both splitting U (fission) and joining H (fusion) climb toward higher $BE/A$, releasing huge energy.',
+              '<strong>Nuclear Force (5 Properties):</strong> Strongest force in nature, ultra-short range (few fm), same for $p\\text{–}p$, $n\\text{–}n$, $n\\text{–}p$ (charge-independent), saturates at neighbours, and pulls for $r > 0.8\\text{ fm}$ but pushes hard for $r < 0.8\\text{ fm}$ (preventing collapse).'
             ],
             comparisonTables: [
               {
@@ -1700,11 +1700,11 @@ export const CLEAN_PHYSICS_VOL2_CHAPTERS = [
             diagramId: 'pn-junction-rectifier',
             diagramSubMode: 'energy-bands',
             theoryPoints: [
-              '<strong>Valence & Conduction Bands:</strong> Valence band holds valence electrons; conduction band holds free electrons able to move and conduct. Their separation is the forbidden energy gap $E_g$.',
-              '<strong>Intrinsic vs Extrinsic:</strong> Pure Si/Ge has $n_e = n_h = n_i$ (at 0 K behaves as insulator). Doping creates extrinsic semiconductors obeying the mass-action law $n_e \\cdot n_h = n_i^2$.',
-              '<strong>p-n Junction Formation:</strong> Two processes act at contact: (1) <strong>Diffusion</strong> of majority carriers across junction leaves behind immobile ion-cores (depletion layer), creating barrier potential $V_B$ ($\\approx 0.7\\text{ V}$ Si, $\\approx 0.3\\text{ V}$ Ge); (2) <strong>Drift</strong> of minority carriers balances diffusion at equilibrium.',
-              '<strong>Forward vs Reverse Bias:</strong> Forward bias ($p \\to +$, $n \\to -$) narrows depletion layer & lowers $V_B$ → large mA current after knee voltage. Reverse bias ($p \\to -$, $n \\to +$) widens depletion & raises $V_B$ → tiny $\\mu\\text{A}$ saturation current.',
-              '<strong>Half-Wave vs Full-Wave Rectifier:</strong> HWR uses 1 diode (output ripple $f = f_{\\text{in}}$); Centre-tap FWR uses 2 diodes ($f = 2 f_{\\text{in}}$). A capacitor $C$ in parallel across $R_L$ filters ripples.'
+              '<strong>Valence vs Conduction Band:</strong> Electrons sit packed in the lower <strong>valence band</strong>; electrons that jump up into the <strong>conduction band</strong> are free to move as electric current. The energy jump needed between them is the <strong>forbidden energy gap</strong> $E_g$.',
+              '<strong>Pure (Intrinsic) vs Doped (Extrinsic):</strong> Pure Si/Ge has equal electrons and holes ($n_e = n_h = n_i$). Adding small impurities (doping) boosts conductivity while always keeping $n_e \\cdot n_h = n_i^2$.',
+              '<strong>p-n Junction Formation:</strong> (1) <strong>Diffusion</strong> (majority carriers wander across to the other side) leaves behind fixed charged atoms — a carrier-free <strong>depletion layer</strong> with built-in barrier voltage $V_B$ ($\\approx 0.7\\text{ V}$ Si, $\\approx 0.3\\text{ V}$ Ge); (2) <strong>Drift</strong> (barrier pulls minority carriers back) balances diffusion.',
+              '<strong>Forward vs Reverse Bias:</strong> Forward bias ($p \\to +$, $n \\to -$) shrinks the depletion wall and lowers $V_B$ → big mA current after knee voltage. Reverse bias ($p \\to -$, $n \\to +$) widens the wall → blocks current (only tiny $\\mu\\text{A}$ leak).',
+              '<strong>Half-Wave vs Full-Wave Rectifier (AC → DC):</strong> HWR uses 1 diode (uses only half the AC wave → 50 Hz pulses); Centre-tap FWR uses 2 diodes (flips both halves upright → 100 Hz pulses). A parallel capacitor $C$ smooths out those wavy pulses (<strong>ripples</strong>).'
             ],
             comparisonTables: [
               {

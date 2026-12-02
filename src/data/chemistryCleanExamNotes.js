@@ -590,7 +590,7 @@ export const CLEAN_CHEMISTRY_VOL1_CHAPTERS = [
                 {
                   term: 'Preparation of Potassium Permanganate (KMnO₄) from Pyrolusite Ore (MnO₂)',
                   definition:
-                    '• Step 1: 2MnO₂ (Black) + 4KOH + O₂ ──(Heat)──► 2K₂MnO₄ (Potassium manganate, Green) + 2H₂O\n• Step 2 (Disproportionation in acidic/neutral medium): 3MnO₄²⁻ (Green) + 4H⁺ ──► 2MnO₄⁻ (Permanganate, Purple) + MnO₂ + 2H₂O.'
+                    '• Step 1: 2MnO₂ (Black) + 4KOH + O₂ ──(Heat)──► 2K₂MnO₄ (Potassium manganate, Green) + 2H₂O\n• Step 2 (Disproportionation — same Mn atom is both oxidised and reduced in acidic/neutral medium): 3MnO₄²⁻ (Green) + 4H⁺ ──► 2MnO₄⁻ (Permanganate, Purple) + MnO₂ + 2H₂O.'
                 }
               ],
               keyPoints: [
@@ -715,7 +715,7 @@ export const CLEAN_CHEMISTRY_VOL1_CHAPTERS = [
                 {
                   term: 'Ambidentate Ligand (One-Liner Q1a)',
                   definition:
-                    'A unidentate ligand which has two different donor atoms and can coordinate (ligate) to the central metal atom/ion through either of the two atoms. Examples: NO₂⁻ (nitrito-N) / ONO⁻ (nitrito-O) and SCN⁻ (thiocyanato) / NCS⁻ (isothiocyanato).'
+                    'A single-bond (unidentate) ligand with two different donor atoms that can attach to the central metal atom/ion through either atom (one at a time). Examples: NO₂⁻ (via N) / ONO⁻ (via O) and SCN⁻ (via S) / NCS⁻ (via N).'
                 },
                 {
                   term: 'Homoleptic and Heteroleptic Complexes (One-Liner Q1b)',
@@ -1007,7 +1007,7 @@ export const CLEAN_CHEMISTRY_VOL2_CHAPTERS = [
                   badge: 'Williamson & Ether Cleavage',
                   question: 'Give reasons: (a) (CH₃)₃C–Br on reaction with sodium methoxide (NaOCH₃) gives an alkene (2-methylpropene) and not an ether. (b) (CH₃)₃C–O–CH₃ on reaction with HI gives CH₃OH and (CH₃)₃C–I as the main products.',
                   answer:
-                    '• (a) (CH₃)₃C–Br is a tertiary (3°) alkyl halide and NaOCH₃ is a strong base; steric hindrance prevents SN2 substitution, so it undergoes β-elimination to form 2-methylpropene.\n• (b) Protonated tert-butyl methyl ether cleaves via an SN1 pathway because the departure of CH₃OH forms a highly stable tertiary carbocation (CH₃)₃C⁺, which then combines with I⁻ to give (CH₃)₃C–I.'
+                    '• (a) (CH₃)₃C–Br is a bulky 3° alkyl halide and NaOCH₃ is a strong base; physical crowding around the carbon (steric hindrance) blocks back-side SN2 attack, so it eliminates HBr to form an alkene (2-methylpropene).\n• (b) Protonated tert-butyl methyl ether splits via the SN1 route because losing CH₃OH leaves behind a very stable 3° carbocation (CH₃)₃C⁺, which quickly joins I⁻ to give (CH₃)₃C–I.'
                 }
               ]
             }
@@ -1044,7 +1044,7 @@ export const CLEAN_CHEMISTRY_VOL2_CHAPTERS = [
                 {
                   term: '1. Nucleophilic Addition Reactivity Rule (Aldehydes vs Ketones)',
                   definition:
-                    'Reactivity order: HCHO > CH₃CHO > CH₃CH₂CHO > CH₃COCH₃ > C₆H₅COCH₃ > C₆H₅COC₆H₅ (and Propanal > Benzaldehyde).\n• Steric reason: Bulky alkyl/phenyl groups around the >C=O carbon hinder the approaching nucleophile.\n• Electronic reason: +I alkyl groups (or resonance in benzaldehyde) decrease the partial +ve electrophilic charge on the carbonyl carbon.'
+                    'Reactivity order: HCHO > CH₃CHO > CH₃CH₂CHO > CH₃COCH₃ > C₆H₅COCH₃ > C₆H₅COC₆H₅ (and Propanal > Benzaldehyde).\n• Crowding (Steric) reason: Bulky alkyl/phenyl groups around the C=O carbon physically block the incoming electron-rich attacker (nucleophile).\n• Charge (Electronic) reason: Electron-pushing +I groups (or resonance in benzaldehyde) weaken the +ve charge on the carbonyl carbon, attracting nucleophiles less strongly.'
                 },
                 {
                   term: '2. Carboxylic Acid Strength Rule (–I/EWG vs +I/EDG)',
@@ -1087,7 +1087,7 @@ export const CLEAN_CHEMISTRY_VOL2_CHAPTERS = [
                   number: 'MLM #7',
                   badge: 'Give Reason',
                   question: 'Give reason: Aldehydes are more reactive than ketones towards nucleophilic addition.',
-                  answer: '1. Steric reason: Ketones have two bulky alkyl/aryl groups which sterically hinder the approach of the nucleophile to the carbonyl carbon, whereas aldehydes have only one.\n2. Electronic reason: Two alkyl groups in ketones reduce the electrophilicity (+ve charge) of the carbonyl carbon more effectively by their +I effect than a single alkyl group in aldehydes.'
+                  answer: '1. Crowding (Steric) reason: Ketones have two bulky alkyl/aryl groups that physically block the incoming electron-rich nucleophile from reaching the C=O carbon, whereas aldehydes have only one.\n2. Charge (Electronic) reason: Two +I electron-pushing groups in ketones weaken the +ve charge on the carbonyl carbon more than a single group in aldehydes.'
                 },
                 {
                   number: 'MLM #8',

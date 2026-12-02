@@ -286,10 +286,10 @@ export const PSYCHOLOGY_D_QA_PAIRS = {
       badge: 'CBSE 2024, 2021 (4M)',
       question: 'Distinguish Somatic Symptom Disorder, Illness Anxiety Disorder, and Conversion Disorder from Dissociative Disorders.',
       answer:
-        'Somatic Symptom Disorder: Persistent body-related symptoms coupled with excessive, distressing preoccupation about health.\n' +
-        'Illness Anxiety Disorder: Persistent worry about developing a serious medical illness despite minimal somatic symptoms and normal medical reassurance.\n' +
-        'Conversion Disorder: Reported loss of part/all of basic neurological bodily functions (paralysis, blindness, deafness) shortly after a stressful experience without organic cause.\n' +
-        'Dissociative Disorders: Severance between ideas and emotions causing unreality/estrangement — includes Dissociative Amnesia (selective memory loss + Dissociative Fugue), Dissociative Identity Disorder (alternate personalities, linked to childhood trauma), and Depersonalisation/Derealisation.'
+        'Somatic Symptom Disorder: Persistent physical/body symptoms (like pain or fatigue) paired with excessive, distressing worry about health.\n' +
+        'Illness Anxiety Disorder: Ongoing fear of having or catching a serious illness despite mild or no physical symptoms and normal medical test results.\n' +
+        'Conversion Disorder: Sudden loss of basic bodily functions (like paralysis, blindness, or deafness) shortly after a severe stress event, with no physical medical cause.\n' +
+        'Dissociative Disorders: A mental disconnect between thoughts, memories, and identity creating a sense of unreality — includes Dissociative Amnesia (selective memory loss + Dissociative Fugue / unexpected travel), Dissociative Identity Disorder (distinct alternate personalities linked to childhood trauma), and Depersonalisation/Derealisation (feeling detached from oneself or surroundings).'
     }
   ],
   'psy-sub-4-5': [
@@ -298,9 +298,9 @@ export const PSYCHOLOGY_D_QA_PAIRS = {
       badge: 'CBSE 2024, 2023, 2021 (6M)',
       question: 'Classify the symptoms of Schizophrenia Spectrum Disorders into Positive, Negative, and Psychomotor symptoms with clinical examples.',
       answer:
-        'Positive Symptoms (pathological excesses / bizarre additions): (1) Delusions — false, unshakeable beliefs (persecution, reference, grandeur, control); (2) Hallucinations — sensory perceptions without external stimuli (auditory voices most common); (3) Formal Thought Disorder — derailment, neologisms, incoherence.\n' +
-        'Negative Symptoms (pathological deficits): (1) Alogia — poverty of speech/content; (2) Blunted or Flat Affect — muted or absent emotional expression; (3) Avolition — apathy and inability to initiate or complete goal-directed courses of action.\n' +
-        'Psychomotor (Catatonic) Symptoms: Catatonic stupor (motionless, mute for hours), Catatonic rigidity (maintaining rigid upright posture), and Catatonic posturing (assuming bizarre awkward positions).'
+        'Positive Symptoms (extra/unusual behaviours or thoughts added on): (1) Delusions — fixed false beliefs not changed by proof (e.g., someone is plotting against me); (2) Hallucinations — sensing things that aren’t really there (hearing voices is most common); (3) Formal Thought Disorder — jumping off-topic (derailment) or inventing made-up words (neologisms).\n' +
+        'Negative Symptoms (normal abilities missing or reduced): (1) Alogia — very little speech; (2) Blunted/Flat Affect — showing almost no emotion on the face or in tone; (3) Avolition — severe lack of drive to start or finish everyday tasks.\n' +
+        'Psychomotor (Body-Movement / Catatonic) Symptoms: Catatonic stupor (staying completely still and silent for hours), Catatonic rigidity (holding a stiff upright posture), and Catatonic posturing (holding odd, uncomfortable body positions).'
     }
   ],
   'psy-sub-4-6': [
@@ -381,9 +381,9 @@ export const PSYCHOLOGY_D_QA_PAIRS = {
       badge: 'CBSE 2024, 2023, 2020 (4M)',
       question: 'Explain Fritz Heider’s P-O-X Balance Theory, Leon Festinger’s Cognitive Dissonance, and S.M. Mohsin’s Two-Step Concept of attitude change.',
       answer:
-        'Heider’s P-O-X Triangle: P (person), O (other person), X (attitude topic). Imbalance causes discomfort and drives change toward balance — achieved when ALL THREE sides are positive OR TWO sides are negative and ONE is positive.\n' +
-        'Festinger’s Cognitive Dissonance: Emphasises cognitive consistency; holding two logically inconsistent cognitions ("Pan masala causes cancer" + "I eat pan masala") creates unpleasant mental tension, motivating change in one cognition/behaviour (see Festinger & Carlsmith’s $1 vs $20 experiment).\n' +
-        'S.M. Mohsin’s Two-Step Concept: Step 1 — Target identifies with/admires the Source; Step 2 — Source models a behaviour/attitude change toward the object, prompting the Target to imitate and adopt the same attitude change.'
+        'Heider’s P-O-X Triangle: P (person), O (other person), X (topic). Liking/disliking mismatch feels awkward and pushes a change toward balance — balanced when ALL THREE signs are +ve OR TWO are −ve and ONE is +ve.\n' +
+        'Festinger’s Cognitive Dissonance: Mental discomfort from holding two clashing beliefs/actions ("Pan masala causes cancer" + "I eat pan masala"), which motivates changing one belief or behaviour (Festinger & Carlsmith’s $1 vs $20 study).\n' +
+        'S.M. Mohsin’s Two-Step Concept: Step 1 — Listener admires/identifies with the speaker; Step 2 — Speaker shows a changed attitude first, and the listener imitates and adopts that same change.'
     }
   ],
   'psy-sub-6-5': [

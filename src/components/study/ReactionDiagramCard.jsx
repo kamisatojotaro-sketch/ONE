@@ -398,7 +398,7 @@ export function SingleReactionDiagram({ rxn, isCleanMode = false }) {
                 <strong>Cell Notation:</strong> Zn(s) | Zn²⁺(aq, 1 M) || Cu²⁺(aq, 1 M) | Cu(s)
               </div>
               <div className="font-bold text-[var(--accent-primary)]">
-                E°_cell = +0.34 V − (−0.76 V) = +1.10 V
+                E°<sub>cell</sub> = +0.34 V − (−0.76 V) = +1.10 V
               </div>
             </div>
           </div>
@@ -647,7 +647,7 @@ export function SingleReactionDiagram({ rxn, isCleanMode = false }) {
             </div>
 
             <div className="p-3 bg-amber-950/20 rounded-xl border border-amber-600/40 text-xs font-mono text-center space-y-1">
-              <div><strong>Overall Cell Reaction:</strong> 2 Fe(s) + O₂(g) + 4 H⁺(aq) ⟶ 2 Fe²⁺(aq) + 2 H₂O(l) &nbsp; (E°_cell = +1.67 V)</div>
+              <div><strong>Overall Cell Reaction:</strong> 2 Fe(s) + O₂(g) + 4 H⁺(aq) ⟶ 2 Fe²⁺(aq) + 2 H₂O(l) &nbsp; (E°<sub>cell</sub> = +1.67 V)</div>
               <div className="text-amber-500 font-bold">Hydrated Rust Formation: 4 Fe²⁺ + O₂ + 4 H₂O ⟶ 2 Fe₂O₃ + 8 H⁺ ──(+ x H₂O)──&gt; Fe₂O₃ · xH₂O (Rust)</div>
             </div>
           </div>
@@ -752,7 +752,7 @@ export function SingleReactionDiagram({ rxn, isCleanMode = false }) {
 
             <div className="p-3 bg-emerald-950/20 rounded-xl border border-emerald-500/30 flex flex-col sm:flex-row items-center justify-between text-xs font-mono gap-2">
               <div>
-                <strong>Overall Cell Reaction:</strong> 2 H₂(g) + O₂(g) ⟶ 2 H₂O(l) &nbsp; (E°_cell = +1.23 V)
+                <strong>Overall Cell Reaction:</strong> 2 H₂(g) + O₂(g) ⟶ 2 H₂O(l) &nbsp; (E°<sub>cell</sub> = +1.23 V)
               </div>
               <div className="text-emerald-400 font-bold">
                 By-Product: Pure Drinking Water (Apollo Space Mission)
@@ -862,11 +862,11 @@ export function SingleReactionDiagram({ rxn, isCleanMode = false }) {
                   <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 font-bold border border-emerald-500/30">Obeys Raoult</span>
                 </div>
                 <ul className="text-xs font-mono space-y-2 text-[var(--text-secondary)]">
-                  <li>• <strong>Raoult&apos;s Law:</strong> Obeys strictly across all T & C: <span className="text-[var(--text-primary)]">p_A = p°_A · x_A</span></li>
-                  <li>• <strong>Intermolecular Forces:</strong> Identical: <span className="text-emerald-400 font-bold">F_AB = F_AA = F_BB</span></li>
-                  <li>• <strong>Enthalpy of Mixing:</strong> <span className="text-emerald-400 font-bold">ΔH_mix = 0</span> (No heat evolved/absorbed)</li>
-                  <li>• <strong>Volume Change:</strong> <span className="text-emerald-400 font-bold">ΔV_mix = 0</span> (V_total = V_A + V_B)</li>
-                  <li>• <strong>Entropy & Free Energy:</strong> ΔS_mix &gt; 0, ΔG_mix &lt; 0 (Spontaneous)</li>
+                  <li>• <strong>Raoult&apos;s Law:</strong> Obeys strictly across all T & C: <span className="text-[var(--text-primary)]">p<sub>A</sub> = p°<sub>A</sub> · x<sub>A</sub></span></li>
+                  <li>• <strong>Intermolecular Forces:</strong> Identical: <span className="text-emerald-400 font-bold">F<sub>AB</sub> = F<sub>AA</sub> = F<sub>BB</sub></span></li>
+                  <li>• <strong>Enthalpy of Mixing:</strong> <span className="text-emerald-400 font-bold">ΔH<sub>mix</sub> = 0</span> (No heat evolved/absorbed)</li>
+                  <li>• <strong>Volume Change:</strong> <span className="text-emerald-400 font-bold">ΔV<sub>mix</sub> = 0</span> (V<sub>total</sub> = V<sub>A</sub> + V<sub>B</sub>)</li>
+                  <li>• <strong>Entropy & Free Energy:</strong> ΔS<sub>mix</sub> &gt; 0, ΔG<sub>mix</sub> &lt; 0 (Spontaneous)</li>
                   <li>• <strong>Azeotropes:</strong> No azeotrope formed; separated completely by fractional distillation</li>
                   <li className="pt-1 text-[11px] text-emerald-300/90 border-t border-[var(--border-subtle)]">
                     <strong>Pairs:</strong> n-Hexane + n-Heptane, Benzene + Toluene, Bromoethane + Chloroethane
@@ -884,11 +884,11 @@ export function SingleReactionDiagram({ rxn, isCleanMode = false }) {
                   <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/15 text-amber-400 font-bold border border-amber-500/30">Deviates from Raoult</span>
                 </div>
                 <ul className="text-xs font-mono space-y-2 text-[var(--text-secondary)]">
-                  <li>• <strong>Raoult&apos;s Law:</strong> Does NOT obey: <span className="text-[var(--text-primary)]">p_total ≠ p_A + p_B</span></li>
-                  <li>• <strong>Intermolecular Forces:</strong> Unequal: <span className="text-amber-400 font-bold">F_AB ≠ F_AA, F_BB</span></li>
-                  <li>• <strong>Enthalpy of Mixing:</strong> <span className="text-amber-400 font-bold">ΔH_mix ≠ 0</span> (Heat absorbed or evolved)</li>
-                  <li>• <strong>Volume Change:</strong> <span className="text-amber-400 font-bold">ΔV_mix ≠ 0</span> (Expansion or contraction)</li>
-                  <li>• <strong>Entropy & Free Energy:</strong> ΔS_mix &gt; 0, ΔG_mix &lt; 0 (Still spontaneous!)</li>
+                  <li>• <strong>Raoult&apos;s Law:</strong> Does NOT obey: <span className="text-[var(--text-primary)]">p<sub>total</sub> ≠ p<sub>A</sub> + p<sub>B</sub></span></li>
+                  <li>• <strong>Intermolecular Forces:</strong> Unequal: <span className="text-amber-400 font-bold">F<sub>AB</sub> ≠ F<sub>AA</sub>, F<sub>BB</sub></span></li>
+                  <li>• <strong>Enthalpy of Mixing:</strong> <span className="text-amber-400 font-bold">ΔH<sub>mix</sub> ≠ 0</span> (Heat absorbed or evolved)</li>
+                  <li>• <strong>Volume Change:</strong> <span className="text-amber-400 font-bold">ΔV<sub>mix</sub> ≠ 0</span> (Expansion or contraction)</li>
+                  <li>• <strong>Entropy & Free Energy:</strong> ΔS<sub>mix</sub> &gt; 0, ΔG<sub>mix</sub> &lt; 0 (Still spontaneous!)</li>
                   <li>• <strong>Azeotropes:</strong> Forms azeotropic mixtures boiling at constant temperature</li>
                   <li className="pt-1 text-[11px] text-amber-300/90 border-t border-[var(--border-subtle)]">
                     <strong>Pairs:</strong> Ethanol + Acetone (+ve dev), Chloroform + Acetone (−ve dev), Phenol + Aniline (−ve dev)
@@ -926,13 +926,13 @@ export function SingleReactionDiagram({ rxn, isCleanMode = false }) {
                     <td className="py-1 px-2">Stronger (new H-bond)</td>
                   </tr>
                   <tr>
-                    <td className="py-1 px-2 font-bold text-[var(--text-primary)]">ΔH_mixing</td>
+                    <td className="py-1 px-2 font-bold text-[var(--text-primary)]">ΔH<sub>mix</sub></td>
                     <td className="py-1 px-2 text-emerald-400">= 0</td>
                     <td className="py-1 px-2 text-blue-400">&gt; 0 (Endothermic)</td>
                     <td className="py-1 px-2 text-rose-400">&lt; 0 (Exothermic)</td>
                   </tr>
                   <tr>
-                    <td className="py-1 px-2 font-bold text-[var(--text-primary)]">ΔV_mixing</td>
+                    <td className="py-1 px-2 font-bold text-[var(--text-primary)]">ΔV<sub>mix</sub></td>
                     <td className="py-1 px-2 text-emerald-400">= 0</td>
                     <td className="py-1 px-2 text-blue-400">&gt; 0 (Expansion)</td>
                     <td className="py-1 px-2 text-rose-400">&lt; 0 (Contraction)</td>
@@ -956,12 +956,12 @@ export function SingleReactionDiagram({ rxn, isCleanMode = false }) {
             <div className="p-4 bg-[var(--bg-surface)] rounded-xl border-2 border-blue-500/40 space-y-3">
               <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-2">
                 <span className="font-mono text-xs font-bold text-blue-400 uppercase">Positive Deviation</span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-blue-500/15 text-blue-400 font-bold">P_total &gt; P_ideal</span>
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-blue-500/15 text-blue-400 font-bold">P<sub>total</sub> &gt; P<sub>ideal</sub></span>
               </div>
               <ul className="text-xs font-mono space-y-1.5 text-[var(--text-secondary)]">
                 <li>• <strong>Intermolecular Forces:</strong> A-B interactions &lt; A-A and B-B</li>
-                <li>• <strong>Enthalpy:</strong> ΔH_mixing &gt; 0 (Endothermic)</li>
-                <li>• <strong>Volume:</strong> ΔV_mixing &gt; 0 (Expansion)</li>
+                <li>• <strong>Enthalpy:</strong> ΔH<sub>mix</sub> &gt; 0 (Endothermic)</li>
+                <li>• <strong>Volume:</strong> ΔV<sub>mix</sub> &gt; 0 (Expansion)</li>
                 <li>• <strong>Vapour Pressure:</strong> Higher; molecules escape more readily</li>
                 <li>• <strong>Azeotrope:</strong> Minimum-Boiling (e.g. 95.6% Ethanol + 4.4% Water, b.p. 351.15 K)</li>
                 <li>• <strong>Classic Pairs:</strong> Ethanol + Acetone, CS₂ + Acetone</li>
@@ -972,12 +972,12 @@ export function SingleReactionDiagram({ rxn, isCleanMode = false }) {
             <div className="p-4 bg-[var(--bg-surface)] rounded-xl border-2 border-rose-500/40 space-y-3">
               <div className="flex items-center justify-between border-b border-[var(--border-subtle)] pb-2">
                 <span className="font-mono text-xs font-bold text-rose-400 uppercase">Negative Deviation</span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-rose-500/15 text-rose-400 font-bold">P_total &lt; P_ideal</span>
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-rose-500/15 text-rose-400 font-bold">P<sub>total</sub> &lt; P<sub>ideal</sub></span>
               </div>
               <ul className="text-xs font-mono space-y-1.5 text-[var(--text-secondary)]">
                 <li>• <strong>Intermolecular Forces:</strong> A-B interactions &gt; A-A and B-B (New H-bonding)</li>
-                <li>• <strong>Enthalpy:</strong> ΔH_mixing &lt; 0 (Exothermic)</li>
-                <li>• <strong>Volume:</strong> ΔV_mixing &lt; 0 (Contraction)</li>
+                <li>• <strong>Enthalpy:</strong> ΔH<sub>mix</sub> &lt; 0 (Exothermic)</li>
+                <li>• <strong>Volume:</strong> ΔV<sub>mix</sub> &lt; 0 (Contraction)</li>
                 <li>• <strong>Vapour Pressure:</strong> Lower; molecules held tightly in liquid</li>
                 <li>• <strong>Azeotrope:</strong> Maximum-Boiling (e.g. 68% HNO₃ + 32% Water, b.p. 393.5 K)</li>
                 <li>• <strong>Classic Pairs:</strong> Chloroform + Acetone, Phenol + Aniline</li>

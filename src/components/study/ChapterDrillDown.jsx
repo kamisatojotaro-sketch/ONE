@@ -289,7 +289,7 @@ export default function ChapterDrillDown({
   // Shared PDF Printout builder for both Single Subtopic PDF and Complete Chapter PDF
   const printDomNodeAsPdf = (
     sourceNode,
-    { docTitle, headerSubtitle, headerMainTitle, subtopicList = null }
+    { docTitle, headerSubtitle, headerMainTitle, subtopicList = null, runningLeft = null }
   ) => {
     if (!sourceNode) {
       window.print();
@@ -333,7 +333,7 @@ export default function ChapterDrillDown({
     const escapeCssContent = (str = '') =>
       String(str).replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\n/g, ' ');
     const safeRunningLeft = escapeCssContent(
-      `${subject.name}${subject.code ? ` (${subject.code})` : ''} • Ch ${chapter.number}: ${chapter.title}`
+      runningLeft || `${subject.name}${subject.code ? ` (${subject.code})` : ''} • Ch ${chapter.number}: ${chapter.title}`
     );
     const safeRunningRight = escapeCssContent(versionBadge);
 
@@ -814,18 +814,18 @@ export default function ChapterDrillDown({
     (v.chapters || []).filter((c) => c.available && c.subchapters && c.subchapters.length > 0)
   );
 
-  const handleOpenCustomPdfSelector = (initialScope = 'CHAPTER') => {
+  const handleOpenCustomPdfSelector = (initialScope = 'CHAPTER', preselectCurrentChapter = true) => {
     setCustomPdfScope(initialScope);
     if (chapter?.subchapters) {
       setSelectedPdfSubtopicIds(chapter.subchapters.map((s) => s.id));
     }
-    setSelectedPdfChapterIds([chapter.id]);
+    setSelectedPdfChapterIds(preselectCurrentChapter && chapter?.id ? [chapter.id] : []);
     setIsCustomPdfModalOpen(true);
   };
 
   useEffect(() => {
     if (autoOpenCustomPdfModal && chapter) {
-      handleOpenCustomPdfSelector('SUBJECT');
+      handleOpenCustomPdfSelector('SUBJECT', false);
       onClearAutoOpenCustomPdfModal?.();
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -843,18 +843,20 @@ export default function ChapterDrillDown({
     );
   };
 
-  // Resolve list of { chapterObj, subObj } pairs to render in Custom PDF
+  // Resolve list of { chapterObj, subObj } pairs in the exact order selected by the user
   const customPdfItemsToPrint = (() => {
     if (customPdfScope === 'CHAPTER') {
-      const subSet = new Set(selectedPdfSubtopicIds);
-      return (chapter.subchapters || [])
-        .filter((s) => subSet.has(s.id))
+      const subById = new Map((chapter.subchapters || []).map((s) => [s.id, s]));
+      return selectedPdfSubtopicIds
+        .map((id) => subById.get(id))
+        .filter(Boolean)
         .map((s) => ({ chapterObj: chapter, subObj: s }));
     }
-    const chSet = new Set(selectedPdfChapterIds);
+    const chById = new Map(allSubjectChapters.map((c) => [c.id, c]));
     const items = [];
-    allSubjectChapters.forEach((ch) => {
-      if (chSet.has(ch.id)) {
+    selectedPdfChapterIds.forEach((id) => {
+      const ch = chById.get(id);
+      if (ch) {
         (ch.subchapters || []).forEach((s) => {
           items.push({ chapterObj: ch, subObj: s });
         });
@@ -920,17 +922,24 @@ export default function ChapterDrillDown({
     const timer = setTimeout(() => {
       if (customPdfPrintRef.current) {
         const isSubjectMode = customPdfScope === 'SUBJECT';
-        const selectedChaptersList = allSubjectChapters.filter((c) => selectedPdfChapterIds.includes(c.id));
+        const chById = new Map(allSubjectChapters.map((c) => [c.id, c]));
+        const selectedChaptersList = selectedPdfChapterIds
+          .map((id) => chById.get(id))
+          .filter(Boolean);
+        const chapterNumbersSummary = selectedChaptersList.map((c) => `Ch ${c.number}`).join(', ');
         printDomNodeAsPdf(customPdfPrintRef.current, {
           docTitle: isSubjectMode
-            ? `${subject.name} — Custom Chapters PDF (${selectedChaptersList.map((c) => `Ch ${c.number}`).join(', ')})`
+            ? `${subject.name} — Custom Chapters PDF (${chapterNumbersSummary})`
             : `${subject.name} — Ch ${chapter.number}: ${chapter.title} (${customPdfItemsToPrint.length} Selected Subtopics)`,
           headerSubtitle: isSubjectMode
             ? `Custom Subject Handout • ${selectedChaptersList.length} Chapter(s) • ${customPdfItemsToPrint.length} Subtopics`
             : `Custom Chapter Handout • ${customPdfItemsToPrint.length} of ${chapter.subchapters.length} Subtopics`,
           headerMainTitle: isSubjectMode
-            ? `${subject.name}: Selected Chapters (${selectedChaptersList.map((c) => `Ch ${c.number}`).join(', ')})`
+            ? `${subject.name}: Selected Chapters (${chapterNumbersSummary})`
             : `Chapter ${chapter.number}: ${chapter.title} (Selected Subtopics)`,
+          runningLeft: isSubjectMode
+            ? `${subject.name}${subject.code ? ` (${subject.code})` : ''} • ${chapterNumbersSummary}`
+            : null,
           subtopicList: customPdfItemsToPrint.map((item) =>
             isSubjectMode ? `Ch ${item.chapterObj.number} • ${item.subObj.title}` : item.subObj.title
           )
@@ -2337,7 +2346,7 @@ export default function ChapterDrillDown({
                   Download Specific Subtopics or Specific Chapters
                 </h3>
                 <p className="text-xs text-[var(--text-secondary)] font-sans">
-                  Tick the exact subtopics in this chapter or choose multiple chapters across {subject.name} to combine into one printable PDF.
+                  Tick the exact subtopics in this chapter or choose multiple chapters across {subject.name} — combined into one PDF in the order you select them.
                 </p>
               </div>
               <button
@@ -2418,7 +2427,8 @@ export default function ChapterDrillDown({
             <div className="p-4 sm:p-6 overflow-y-auto flex-1 space-y-2.5">
               {customPdfScope === 'CHAPTER' ? (
                 chapter.subchapters.map((sub, idx) => {
-                  const isChecked = selectedPdfSubtopicIds.includes(sub.id);
+                  const selectionOrder = selectedPdfSubtopicIds.indexOf(sub.id) + 1;
+                  const isChecked = selectionOrder > 0;
                   return (
                     <button
                       key={sub.id}
@@ -2438,19 +2448,25 @@ export default function ChapterDrillDown({
                           {sub.title}
                         </span>
                       </div>
-                      <span
-                        className={`p-1 rounded-full shrink-0 ${
-                          isChecked ? 'bg-[var(--accent-primary)] text-white' : 'text-[var(--text-muted)]'
-                        }`}
-                      >
-                        {isChecked ? <CheckCircle2 size={18} /> : <Circle size={18} />}
-                      </span>
+                      {isChecked ? (
+                        <span
+                          className="w-6 h-6 rounded-full bg-[var(--accent-primary)] text-white font-mono text-[11px] font-bold flex items-center justify-center shrink-0"
+                          title={`PDF order #${selectionOrder}`}
+                        >
+                          {selectionOrder}
+                        </span>
+                      ) : (
+                        <span className="p-1 rounded-full shrink-0 text-[var(--text-muted)]">
+                          <Circle size={18} />
+                        </span>
+                      )}
                     </button>
                   );
                 })
               ) : (
                 allSubjectChapters.map((ch) => {
-                  const isChecked = selectedPdfChapterIds.includes(ch.id);
+                  const selectionOrder = selectedPdfChapterIds.indexOf(ch.id) + 1;
+                  const isChecked = selectionOrder > 0;
                   return (
                     <button
                       key={ch.id}
@@ -2475,13 +2491,18 @@ export default function ChapterDrillDown({
                           </div>
                         </div>
                       </div>
-                      <span
-                        className={`p-1 rounded-full shrink-0 ${
-                          isChecked ? 'bg-[var(--accent-primary)] text-white' : 'text-[var(--text-muted)]'
-                        }`}
-                      >
-                        {isChecked ? <CheckCircle2 size={18} /> : <Circle size={18} />}
-                      </span>
+                      {isChecked ? (
+                        <span
+                          className="w-6 h-6 rounded-full bg-[var(--accent-primary)] text-white font-mono text-[11px] font-bold flex items-center justify-center shrink-0"
+                          title={`PDF order #${selectionOrder}`}
+                        >
+                          {selectionOrder}
+                        </span>
+                      ) : (
+                        <span className="p-1 rounded-full shrink-0 text-[var(--text-muted)]">
+                          <Circle size={18} />
+                        </span>
+                      )}
                     </button>
                   );
                 })
@@ -2490,9 +2511,24 @@ export default function ChapterDrillDown({
 
             {/* Modal Footer */}
             <div className="p-4 sm:p-5 border-t border-[var(--border-subtle)] bg-[var(--bg-elevated)] flex flex-col sm:flex-row items-center justify-between gap-3">
-              <span className="text-xs font-mono font-semibold text-[var(--text-secondary)]">
-                {customPdfItemsToPrint.length} Subtopic{customPdfItemsToPrint.length === 1 ? '' : 's'} selected for PDF printout
-              </span>
+              <div className="flex flex-col gap-0.5 text-center sm:text-left min-w-0">
+                <span className="text-xs font-mono font-semibold text-[var(--text-secondary)]">
+                  {customPdfItemsToPrint.length} Subtopic{customPdfItemsToPrint.length === 1 ? '' : 's'} selected for PDF printout
+                </span>
+                {customPdfScope === 'SUBJECT' && selectedPdfChapterIds.length > 0 && (() => {
+                  const chById = new Map(allSubjectChapters.map((c) => [c.id, c]));
+                  const orderLabel = selectedPdfChapterIds
+                    .map((id) => chById.get(id))
+                    .filter(Boolean)
+                    .map((c) => `Ch ${c.number}`)
+                    .join(' → ');
+                  return orderLabel ? (
+                    <span className="text-[11px] font-mono font-bold text-[var(--accent-primary)] truncate">
+                      Order: {orderLabel}
+                    </span>
+                  ) : null;
+                })()}
+              </div>
               <div className="flex items-center gap-2 w-full sm:w-auto">
                 <button
                   type="button"

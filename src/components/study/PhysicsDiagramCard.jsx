@@ -109,9 +109,9 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
     const wireContent = (
       <div className="flex flex-col lg:flex-row items-center gap-6 bg-[var(--bg-surface)] p-4 rounded-xl border border-[var(--border-subtle)]">
         <div className="w-full lg:w-1/2 flex justify-center">
-          <svg width="280" height="200" viewBox="0 0 280 200" className="overflow-visible select-none">
+          <svg width="280" height="218" viewBox="0 0 280 218" className="overflow-visible select-none">
             {svgDefs}
-            <line x1="140" y1="10" x2="140" y2="190" stroke="#f59e0b" strokeWidth="4" />
+            <line x1="140" y1="14" x2="140" y2="190" stroke="#f59e0b" strokeWidth="4" />
             <text x="148" y="25" fill="#f59e0b" fontSize="12" fontWeight="bold" fontFamily="monospace">+</text>
             <text x="148" y="55" fill="#f59e0b" fontSize="12" fontWeight="bold" fontFamily="monospace">+</text>
             <text x="148" y="85" fill="#f59e0b" fontSize="12" fontWeight="bold" fontFamily="monospace">+</text>
@@ -134,10 +134,10 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
             <text x="175" y="93" fill="var(--text-muted)" fontSize="10" fontWeight="bold">r</text>
 
             <line x1="210" y1="100" x2="255" y2="100" stroke="#3b82f6" strokeWidth="2" markerEnd="url(#arrow-blue)" />
-            <text x="258" y="104" fill="#3b82f6" fontSize="11" fontWeight="bold">E⃗</text>
+            <text x="258" y="104" fill="#3b82f6" fontSize="11" fontWeight="bold">E</text>
 
             <line x1="70" y1="100" x2="25" y2="100" stroke="#3b82f6" strokeWidth="2" markerEnd="url(#arrow-blue)" />
-            <text x="8" y="104" fill="#3b82f6" fontSize="11" fontWeight="bold">E⃗</text>
+            <text x="8" y="104" fill="#3b82f6" fontSize="11" fontWeight="bold">E</text>
 
             <line x1="55" y1="40" x2="55" y2="160" stroke="var(--text-muted)" strokeWidth="1" />
             <text x="42" y="105" fill="var(--text-muted)" fontSize="11" fontWeight="bold">L</text>
@@ -151,8 +151,8 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
               <span>Flat Circular Ends (θ = 90°):</span>
             </div>
             <p className="text-[var(--text-secondary)]">
-              E⃗ is radial, but normal n̂ is axial: E⃗ ⟂ n̂ ⟹ cos 90° = 0.
-              <span className="block font-mono text-[11px] text-emerald-300 mt-0.5">Φ_top = 0 and Φ_bottom = 0</span>
+              E is radial, but normal n̂ is axial: E ⟂ n̂ ⟹ cos 90° = 0.
+              <span className="block font-mono text-[11px] text-emerald-300 mt-0.5">Φ<sub>top</sub> = 0 and Φ<sub>bottom</sub> = 0</span>
             </p>
           </div>
 
@@ -162,8 +162,8 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
               <span>Curved Cylindrical Surface (θ = 0°):</span>
             </div>
             <p className="text-[var(--text-secondary)]">
-              E⃗ and dA⃗ are in the same outward radial direction:
-              <span className="block font-mono text-[11px] text-blue-300 mt-0.5">Φ_curved = E · (2πrL)</span>
+              E and dA are in the same outward radial direction:
+              <span className="block font-mono text-[11px] text-blue-300 mt-0.5">Φ<sub>curved</sub> = E · (2πrL)</span>
             </p>
           </div>
 
@@ -177,7 +177,7 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
     const sheetContent = (
       <div className="flex flex-col lg:flex-row items-center gap-6 bg-[var(--bg-surface)] p-4 rounded-xl border border-[var(--border-subtle)]">
         <div className="w-full lg:w-1/2 flex justify-center">
-          <svg width="280" height="200" viewBox="0 0 280 200" className="overflow-visible select-none">
+          <svg width="280" height="218" viewBox="0 0 280 218" className="overflow-visible select-none">
             {svgDefs}
             <polygon points="120,20 160,20 160,180 120,180" fill="rgba(245, 158, 11, 0.12)" stroke="#f59e0b" strokeWidth="2" />
             <text x="135" y="45" fill="#f59e0b" fontSize="12" fontWeight="bold" fontFamily="monospace">+</text>
@@ -191,13 +191,13 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
             <line x1="50" y1="125" x2="120" y2="125" stroke="#3b82f6" strokeWidth="1.5" strokeDasharray="3 3" />
             <ellipse cx="50" cy="105" rx="14" ry="20" fill="rgba(59, 130, 246, 0.15)" stroke="#3b82f6" strokeWidth="1.5" />
             <line x1="50" y1="105" x2="10" y2="105" stroke="#3b82f6" strokeWidth="2" markerEnd="url(#arrow-blue)" />
-            <text x="0" y="100" fill="#3b82f6" fontSize="11" fontWeight="bold">E⃗ (A)</text>
+            <text x="0" y="100" fill="#3b82f6" fontSize="11" fontWeight="bold">E (A)</text>
 
             <line x1="160" y1="85" x2="230" y2="85" stroke="#3b82f6" strokeWidth="1.5" strokeDasharray="3 3" />
             <line x1="160" y1="125" x2="230" y2="125" stroke="#3b82f6" strokeWidth="1.5" strokeDasharray="3 3" />
             <ellipse cx="230" cy="105" rx="14" ry="20" fill="rgba(59, 130, 246, 0.15)" stroke="#3b82f6" strokeWidth="1.5" />
             <line x1="230" y1="105" x2="270" y2="105" stroke="#3b82f6" strokeWidth="2" markerEnd="url(#arrow-blue)" />
-            <text x="255" y="100" fill="#3b82f6" fontSize="11" fontWeight="bold">E⃗ (A)</text>
+            <text x="255" y="100" fill="#3b82f6" fontSize="11" fontWeight="bold">E (A)</text>
 
             <ellipse cx="140" cy="105" rx="12" ry="18" fill="rgba(245, 158, 11, 0.3)" stroke="#f59e0b" strokeWidth="1.5" />
             <text x="135" y="110" fill="#f59e0b" fontSize="10" fontWeight="bold">q=σA</text>
@@ -211,8 +211,8 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
               <span>Curved Surface (No Flux):</span>
             </div>
             <p className="text-[var(--text-secondary)]">
-              E⃗ lines are parallel to the sheet and perpendicular to curved surface normal:
-              <span className="block font-mono text-[11px] text-purple-300 mt-0.5">E⃗ ⟂ dA⃗ ⟹ Φ_curved = 0</span>
+              E lines are parallel to the sheet and perpendicular to curved surface normal:
+              <span className="block font-mono text-[11px] text-purple-300 mt-0.5">E ⟂ dA ⟹ Φ<sub>curved</sub> = 0</span>
             </p>
           </div>
 
@@ -264,7 +264,7 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
             </div>
             <p className="text-[var(--text-secondary)]">
               Total charge q is enclosed within Gaussian sphere of radius r:
-              <span className="block font-mono text-[11px] text-blue-400 font-bold mt-0.5">E_out = (1 / 4πε₀) · (q / r²) = (σR²) / (ε₀r²)</span>
+              <span className="block font-mono text-[11px] text-blue-400 font-bold mt-0.5">E<sub>out</sub> = (1 / 4πε₀) · (q / r²) = (σR²) / (ε₀r²)</span>
             </p>
           </div>
 
@@ -275,7 +275,7 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
             </div>
             <p className="text-[var(--text-secondary)]">
               Field point lies directly on shell surface, enclosing full charge q = 4πR²σ:
-              <span className="block font-mono text-[11px] text-amber-500 dark:text-amber-400 font-bold mt-0.5">E_surface = q / (4πε₀R²) = σ / ε₀ (Maximum)</span>
+              <span className="block font-mono text-[11px] text-amber-500 dark:text-amber-400 font-bold mt-0.5">E<sub>surface</sub> = q / (4πε₀R²) = σ / ε₀ (Maximum)</span>
             </p>
           </div>
 
@@ -285,8 +285,8 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
               <span>Case 3: Inside the Shell (r &lt; R)</span>
             </div>
             <p className="text-[var(--text-secondary)]">
-              All charge resides strictly on outer surface: q_enclosed = 0.
-              <span className="block font-mono text-[11px] text-rose-400 font-bold mt-0.5">E_in · (4πr²) = 0 / ε₀ ⟹ E_in = 0 (Shielding)</span>
+              All charge resides strictly on outer surface: q<sub>enclosed</sub> = 0.
+              <span className="block font-mono text-[11px] text-rose-400 font-bold mt-0.5">E<sub>in</sub> · (4πr²) = 0 / ε₀ ⟹ E<sub>in</sub> = 0 (Shielding)</span>
             </p>
           </div>
         </div>
@@ -381,8 +381,8 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
               <path d="M 25,105 Q 40,95 50,105" />
               <path d="M 25,125 Q 40,115 50,125" />
             </g>
-            <text x="10" y="100" fill="#3b82f6" fontSize="11" fontWeight="bold">N_p</text>
-            <text x="10" y="115" fill="var(--text-muted)" fontSize="9">V_p, I_p</text>
+            <text x="10" y="100" fill="#3b82f6" fontSize="11" fontWeight="bold">N<tspan dy="2.5" fontSize="75%">p</tspan></text>
+            <text x="10" y="115" fill="var(--text-muted)" fontSize="9">V<tspan dy="2.5" fontSize="75%">p</tspan><tspan dy="-2.5">, </tspan>I<tspan dy="2.5" fontSize="75%">p</tspan></text>
 
             <g stroke="#f43f5e" strokeWidth="3.5" fill="none">
               <path d="M 230,55 Q 240,45 255,55" />
@@ -392,8 +392,8 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
               <path d="M 230,115 Q 240,105 255,115" />
               <path d="M 230,130 Q 240,120 255,130" />
             </g>
-            <text x="260" y="90" fill="#f43f5e" fontSize="11" fontWeight="bold">N_s</text>
-            <text x="260" y="105" fill="var(--text-muted)" fontSize="9">V_s, I_s</text>
+            <text x="260" y="90" fill="#f43f5e" fontSize="11" fontWeight="bold">N<tspan dy="2.5" fontSize="75%">s</tspan></text>
+            <text x="260" y="105" fill="var(--text-muted)" fontSize="9">V<tspan dy="2.5" fontSize="75%">s</tspan><tspan dy="-2.5">, </tspan>I<tspan dy="2.5" fontSize="75%">s</tspan></text>
           </svg>
         </div>
 
@@ -401,28 +401,28 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
           <div className="p-3 bg-[var(--bg-elevated)] rounded-xl border border-[var(--border-subtle)] space-y-1">
             <span className="font-bold text-amber-500 uppercase tracking-wide text-[10px]">Transformation Ratio (k):</span>
             <div className="font-mono text-xs text-[var(--text-primary)] font-bold">
-              V_s / V_p = N_s / N_p = I_p / I_s = k
+              V<sub>s</sub> / V<sub>p</sub> = N<sub>s</sub> / N<sub>p</sub> = I<sub>p</sub> / I<sub>s</sub> = k
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-2 text-[11px] font-mono">
             <div className="p-2.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-400">
               <span className="font-bold block text-xs">Step-Up (k &gt; 1):</span>
-              N_s &gt; N_p<br />
-              V_s &gt; V_p<br />
-              I_s &lt; I_p
+              N<sub>s</sub> &gt; N<sub>p</sub><br />
+              V<sub>s</sub> &gt; V<sub>p</sub><br />
+              I<sub>s</sub> &lt; I<sub>p</sub>
             </div>
 
             <div className="p-2.5 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-400">
               <span className="font-bold block text-xs">Step-Down (k &lt; 1):</span>
-              N_s &lt; N_p<br />
-              V_s &lt; V_p<br />
-              I_s &gt; I_p
+              N<sub>s</sub> &lt; N<sub>p</sub><br />
+              V<sub>s</sub> &lt; V<sub>p</sub><br />
+              I<sub>s</sub> &gt; I<sub>p</sub>
             </div>
           </div>
 
           <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
-            • <strong>Energy Conservation:</strong> Input Power = Output Power (V_p · I_p = V_s · I_s) in an ideal transformer.
+            • <strong>Energy Conservation:</strong> Input Power = Output Power (V<sub>p</sub> · I<sub>p</sub> = V<sub>s</sub> · I<sub>s</sub>) in an ideal transformer.
           </p>
         </div>
       </div>
@@ -555,7 +555,7 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
             <line x1="210" y1="80" x2="175" y2="80" stroke="#3b82f6" strokeWidth="2" markerEnd="url(#arrow-blue)" />
             <text x="175" y="65" fill="#3b82f6" fontSize="10" fontWeight="bold">E₋</text>
             
-            <text x="210" y="115" textAnchor="middle" fill="#10b981" fontSize="11" fontWeight="bold">E_net = E₊ - E₋ (Along p⃗)</text>
+            <text x="210" y="115" textAnchor="middle" fill="#10b981" fontSize="11" fontWeight="bold">E<tspan dy="2.5" fontSize="75%">net</tspan><tspan dy="-2.5"> = E₊ - E₋ (Along p)</tspan></text>
           </svg>
         </div>
 
@@ -566,7 +566,7 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
               E_axial = (1 / 4πε₀) · (2p / r³)
             </div>
             <div className="text-[11px] text-[var(--text-secondary)]">
-              Direction is PARALLEL to dipole moment p⃗.
+              Direction is PARALLEL to dipole moment p.
             </div>
           </div>
         </div>
@@ -597,7 +597,7 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
             <text x="85" y="70" fill="#3b82f6" fontSize="9" fontWeight="bold">E₋</text>
 
             <line x1="130" y1="40" x2="70" y2="40" stroke="#10b981" strokeWidth="2.5" markerEnd="url(#arrow-emerald)" />
-            <text x="50" y="35" fill="#10b981" fontSize="10" fontWeight="bold">E_net (Opposite p⃗)</text>
+            <text x="50" y="35" fill="#10b981" fontSize="10" fontWeight="bold">E<tspan dy="2.5" fontSize="75%">net</tspan><tspan dy="-2.5"> (Opposite p)</tspan></text>
           </svg>
         </div>
 
@@ -695,7 +695,7 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
             <text x="230" y="98" fill="var(--text-primary)" fontSize="11" fontWeight="bold">C</text>
             <text x="130" y="180" textAnchor="middle" fill="var(--text-primary)" fontSize="11" fontWeight="bold">D</text>
 
-            <text x="130" y="125" textAnchor="middle" fill="#f43f5e" fontSize="9" fontWeight="bold">I_g = 0</text>
+            <text x="130" y="125" textAnchor="middle" fill="#f43f5e" fontSize="9" fontWeight="bold">I<tspan dy="2.5" fontSize="75%">g</tspan><tspan dy="-2.5"> = 0</tspan></text>
           </svg>
         </div>
 
@@ -749,10 +749,10 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
           <svg width="260" height="190" viewBox="0 0 260 190" className="overflow-visible select-none">
             {svgDefs}
             <line x1="50" y1="130" x2="190" y2="130" stroke="#3b82f6" strokeWidth="2.5" markerEnd="url(#arrow-blue)" />
-            <text x="195" y="134" fill="#3b82f6" fontSize="11" fontWeight="bold">V_R (I₀R)</text>
+            <text x="195" y="134" fill="#3b82f6" fontSize="11" fontWeight="bold">V<tspan dy="2.5" fontSize="75%">R</tspan><tspan dy="-2.5"> (I₀R)</tspan></text>
 
             <line x1="50" y1="130" x2="50" y2="30" stroke="#a855f7" strokeWidth="2.5" markerEnd="url(#arrow-purple)" />
-            <text x="25" y="25" fill="#a855f7" fontSize="10" fontWeight="bold">V_L - V_C</text>
+            <text x="25" y="25" fill="#a855f7" fontSize="10" fontWeight="bold">V<tspan dy="2.5" fontSize="75%">L</tspan><tspan dy="-2.5"> - </tspan>V<tspan dy="2.5" fontSize="75%">C</tspan></text>
 
             <line x1="50" y1="130" x2="190" y2="30" stroke="#10b981" strokeWidth="3" markerEnd="url(#arrow-emerald)" />
             <text x="140" y="65" fill="#10b981" fontSize="12" fontWeight="bold">V₀ = I₀Z</text>
@@ -786,7 +786,7 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
             
             <line x1="130" y1="140" x2="130" y2="35" stroke="#f59e0b" strokeWidth="1.5" strokeDasharray="3 3" />
             <text x="130" y="155" textAnchor="middle" fill="#f59e0b" fontSize="11" fontWeight="bold">ω₀ = 1/√(LC)</text>
-            <text x="130" y="25" textAnchor="middle" fill="#10b981" fontSize="10" fontWeight="bold">I_max = V₀/R</text>
+            <text x="130" y="25" textAnchor="middle" fill="#10b981" fontSize="10" fontWeight="bold">I<tspan dy="2.5" fontSize="75%">max</tspan><tspan dy="-2.5"> = V₀/R</tspan></text>
           </svg>
         </div>
 
@@ -860,7 +860,7 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
     const ammeterContent = (
       <div className="flex flex-col lg:flex-row items-center gap-6 bg-[var(--bg-surface)] p-4 rounded-xl border border-[var(--border-subtle)]">
         <div className="w-full lg:w-1/2 flex justify-center">
-          <svg width="270" height="150" viewBox="0 0 270 150" className="overflow-visible select-none">
+          <svg width="270" height="168" viewBox="0 0 270 168" className="overflow-visible select-none">
             {svgDefs}
             <line x1="20" y1="75" x2="60" y2="75" stroke="#3b82f6" strokeWidth="2.5" markerEnd="url(#arrow-blue)" />
             <text x="35" y="65" fill="#3b82f6" fontSize="12" fontWeight="bold">I</text>
@@ -868,12 +868,12 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
             <path d="M 60,75 L 80,35 L 190,35 L 210,75" fill="none" stroke="#f43f5e" strokeWidth="2" />
             <circle cx="135" cy="35" r="16" fill="var(--bg-elevated)" stroke="#f43f5e" strokeWidth="2" />
             <text x="135" y="40" textAnchor="middle" fill="#f43f5e" fontSize="12" fontWeight="bold">G</text>
-            <text x="135" y="15" textAnchor="middle" fill="#f43f5e" fontSize="10">I_g</text>
+            <text x="135" y="15" textAnchor="middle" fill="#f43f5e" fontSize="10">I<tspan dy="2.5" fontSize="75%">g</tspan></text>
 
             <path d="M 60,75 L 80,115 L 190,115 L 210,75" fill="none" stroke="#10b981" strokeWidth="2" />
             <rect x="110" y="105" width="50" height="20" rx="3" fill="var(--bg-elevated)" stroke="#10b981" strokeWidth="2" />
             <text x="135" y="119" textAnchor="middle" fill="#10b981" fontSize="11" fontWeight="bold">Shunt S</text>
-            <text x="135" y="142" textAnchor="middle" fill="#10b981" fontSize="10">I - I_g (Majority)</text>
+            <text x="135" y="142" textAnchor="middle" fill="#10b981" fontSize="10">I - I<tspan dy="2.5" fontSize="75%">g</tspan><tspan dy="-2.5"> (Majority)</tspan></text>
 
             <line x1="210" y1="75" x2="250" y2="75" stroke="#3b82f6" strokeWidth="2.5" markerEnd="url(#arrow-blue)" />
             <text x="230" y="65" fill="#3b82f6" fontSize="12" fontWeight="bold">I</text>
@@ -882,12 +882,12 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
 
         <div className="w-full lg:w-1/2 space-y-2 text-xs font-mono">
           <div className="p-3 bg-[var(--bg-elevated)] rounded-xl border border-[var(--border-subtle)] space-y-1">
-            <span className="text-[10px] text-emerald-400 font-bold block">Shunt Formula:</span>
+            <span className="text-[10px] text-emerald-400 font-bold block">Bypass Wire (Shunt) Formula:</span>
             <div className="text-xs text-[var(--text-primary)] font-bold">
-              S = (I_g · G) / (I - I_g)
+              S = (I<sub>g</sub> · G) / (I − I<sub>g</sub>)
             </div>
-            <p className="text-[11px] text-[var(--text-secondary)] font-sans mt-1">
-              Ideal Ammeter Resistance = <strong>0</strong> (connected in series with circuit).
+            <p className="text-[11px] text-[var(--text-secondary)] font-sans mt-1 leading-relaxed">
+              A tiny low-resistance bypass wire (<strong>shunt S</strong>) connected in parallel carries most of the current safely around the delicate galvanometer coil. An ideal ammeter has <strong>0</strong> resistance and sits in series.
             </p>
           </div>
         </div>
@@ -918,7 +918,7 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
           <div className="p-3 bg-[var(--bg-elevated)] rounded-xl border border-[var(--border-subtle)] space-y-1">
             <span className="text-[10px] text-purple-400 font-bold block">Series Resistor Formula:</span>
             <div className="text-xs text-[var(--text-primary)] font-bold">
-              R = (V / I_g) - G
+              R = (V / I<sub>g</sub>) - G
             </div>
             <p className="text-[11px] text-[var(--text-secondary)] font-sans mt-1">
               Ideal Voltmeter Resistance = <strong>∞</strong> (connected in parallel with component).
@@ -1097,7 +1097,7 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
             <line x1="30" y1="40" x2="240" y2="40" stroke="#10b981" strokeWidth="1.5" strokeDasharray="4 4" markerEnd="url(#arrow-emerald)" />
             <line x1="30" y1="85" x2="240" y2="85" stroke="#10b981" strokeWidth="1.5" strokeDasharray="4 4" markerEnd="url(#arrow-emerald)" />
             <line x1="30" y1="130" x2="240" y2="130" stroke="#10b981" strokeWidth="1.5" strokeDasharray="4 4" markerEnd="url(#arrow-emerald)" />
-            <text x="245" y="44" fill="#10b981" fontSize="11" fontWeight="bold">B⃗</text>
+            <text x="245" y="44" fill="#10b981" fontSize="11" fontWeight="bold">B</text>
 
             <line x1="70" y1="140" x2="190" y2="40" stroke="#f59e0b" strokeWidth="6" strokeLinecap="round" />
             <line x1="120" y1="98" x2="145" y2="78" stroke="#ffffff" strokeWidth="2.5" markerEnd="url(#arrow-amber)" />
@@ -1107,7 +1107,7 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
             <text x="175" y="78" fill="var(--text-muted)" fontSize="10">θ</text>
 
             <line x1="130" y1="90" x2="130" y2="20" stroke="#f43f5e" strokeWidth="3" markerEnd="url(#arrow-rose)" />
-            <text x="138" y="25" fill="#f43f5e" fontSize="11" fontWeight="bold">F⃗ = I(L⃗ × B⃗)</text>
+            <text x="138" y="25" fill="#f43f5e" fontSize="11" fontWeight="bold">F = I(L × B)</text>
           </svg>
         </div>
 
@@ -1168,7 +1168,7 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
             <text x="240" y="90" textAnchor="middle" fill="#ffffff" fontSize="14" fontWeight="bold">S</text>
 
             <line x1="190" y1="45" x2="160" y2="45" stroke="#f59e0b" strokeWidth="2.5" markerEnd="url(#arrow-amber)" />
-            <text x="175" y="38" textAnchor="middle" fill="#f59e0b" fontSize="10" fontWeight="bold">v⃗ (Motion)</text>
+            <text x="175" y="38" textAnchor="middle" fill="#f59e0b" fontSize="10" fontWeight="bold">v (Motion)</text>
 
             <text x="142" y="70" fill="#10b981" fontSize="12" fontWeight="bold">N</text>
             <text x="100" y="35" textAnchor="middle" fill="#10b981" fontSize="10" fontWeight="bold">Repulsive Opposition (Lenz)</text>
@@ -1219,16 +1219,16 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
             <text x="174" y="22" textAnchor="middle" fill="#f43f5e" fontSize="10" fontWeight="bold">-q</text>
 
             <line x1="20" y1="85" x2="90" y2="85" stroke="#3b82f6" strokeWidth="3" markerEnd="url(#arrow-blue)" />
-            <text x="45" y="75" fill="#3b82f6" fontSize="11" fontWeight="bold">I_c (Conduction)</text>
+            <text x="45" y="75" fill="#3b82f6" fontSize="11" fontWeight="bold">I<tspan dy="2.5" fontSize="75%">c</tspan><tspan dy="-2.5"> (Conduction)</tspan></text>
 
             <line x1="178" y1="85" x2="250" y2="85" stroke="#3b82f6" strokeWidth="3" markerEnd="url(#arrow-blue)" />
-            <text x="200" y="75" fill="#3b82f6" fontSize="11" fontWeight="bold">I_c</text>
+            <text x="200" y="75" fill="#3b82f6" fontSize="11" fontWeight="bold">I<tspan dy="2.5" fontSize="75%">c</tspan></text>
 
             <line x1="102" y1="55" x2="165" y2="55" stroke="#a855f7" strokeWidth="2" strokeDasharray="3 3" markerEnd="url(#arrow-purple)" />
             <line x1="102" y1="85" x2="165" y2="85" stroke="#a855f7" strokeWidth="2" strokeDasharray="3 3" markerEnd="url(#arrow-purple)" />
             <line x1="102" y1="115" x2="165" y2="115" stroke="#a855f7" strokeWidth="2" strokeDasharray="3 3" markerEnd="url(#arrow-purple)" />
             <text x="134" y="75" textAnchor="middle" fill="#a855f7" fontSize="10" fontWeight="bold">E(t) Gap</text>
-            <text x="134" y="105" textAnchor="middle" fill="#10b981" fontSize="10" fontWeight="bold">I_d = ε₀ dΦ_E/dt</text>
+            <text x="134" y="105" textAnchor="middle" fill="#10b981" fontSize="10" fontWeight="bold">I<tspan dy="2.5" fontSize="75%">d</tspan><tspan dy="-2.5"> = ε₀ </tspan>dΦ<tspan dy="2.5" fontSize="75%">E</tspan><tspan dy="-2.5">/dt</tspan></text>
           </svg>
         </div>
 
@@ -1290,7 +1290,7 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
 
             {/* Electric Field Vector E pointing downward (steepest decrease of potential) */}
             <line x1="100" y1="45" x2="100" y2="155" stroke="#3b82f6" strokeWidth="2.5" markerEnd="url(#arrow-blue)" />
-            <text x="70" y="105" fill="#3b82f6" fontSize="11" fontWeight="bold">E⃗ ⟂ V</text>
+            <text x="70" y="105" fill="#3b82f6" fontSize="11" fontWeight="bold">E ⟂ V</text>
             <text x="50" y="118" fill="var(--text-muted)" fontSize="8">(Downward)</text>
 
             {/* Unit normal vector n̂ */}
@@ -1303,8 +1303,8 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
 
             {/* External Force moving +q₀ upward from B to A */}
             <line x1="145" y1="130" x2="145" y2="78" stroke="#f43f5e" strokeWidth="1.8" markerEnd="url(#arrow-rose)" />
-            <text x="195" y="125" fill="#f43f5e" fontSize="9" fontWeight="bold">F⃗_ext = -q₀E⃗</text>
-            <text x="195" y="137" fill="var(--text-muted)" fontSize="8">Displacement against E⃗</text>
+            <text x="195" y="125" fill="#f43f5e" fontSize="9" fontWeight="bold">F<tspan dy="2.5" fontSize="75%">ext</tspan><tspan dy="-2.5"> = -q₀E</tspan></text>
+            <text x="195" y="137" fill="var(--text-muted)" fontSize="8">Displacement against E</text>
           </svg>
         </div>
 
@@ -1314,10 +1314,10 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
               NCERT Fig. 2.10: Test Charge Between Surfaces
             </span>
             <div className="text-xs text-[var(--text-primary)] font-bold">
-              dW = |F⃗_ext| · dr = q₀ E dr
+              dW = |F_ext| · dr = q₀ E dr
             </div>
             <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
-              Work done per unit charge in displacing +q₀ from surface B to surface A against electric field E⃗ equals the potential difference:
+              Work done per unit charge in displacing +q₀ from surface B to surface A against electric field E equals the potential difference:
             </p>
             <div className="font-mono text-[11px] text-amber-400">
               dW = q₀ (V_A - V_B) = q₀ [V - (V - dV)] = q₀ dV
@@ -1328,7 +1328,7 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
           </div>
 
           <div className="text-[11px] text-[var(--text-secondary)] space-y-1">
-            <p>• <strong>Negative Sign:</strong> E⃗ points in the direction of steepest rate of decrease of potential.</p>
+            <p>• <strong>Negative Sign:</strong> E points in the direction of steepest rate of decrease of potential.</p>
             <p>• <strong>Magnitude:</strong> |E| equals potential change per unit normal distance perpendicular to surfaces.</p>
           </div>
         </div>
@@ -1354,14 +1354,14 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
 
             {/* Displacement vector dr along surface */}
             <line x1="95" y1="128" x2="182" y2="128" stroke="#10b981" strokeWidth="2" markerEnd="url(#arrow-emerald)" />
-            <text x="140" y="142" textAnchor="middle" fill="#10b981" fontSize="10" fontWeight="bold">dr⃗ (along surface)</text>
+            <text x="140" y="142" textAnchor="middle" fill="#10b981" fontSize="10" fontWeight="bold">dr (along surface)</text>
 
             {/* Test Charge +q₀ at point A */}
             <text x="75" y="145" fill="#f43f5e" fontSize="9" fontWeight="bold">+q₀</text>
 
             {/* Hypothetical Electric Field Vector E at angle θ */}
             <line x1="95" y1="128" x2="165" y2="45" stroke="#3b82f6" strokeWidth="2.5" markerEnd="url(#arrow-blue)" />
-            <text x="172" y="45" fill="#3b82f6" fontSize="11" fontWeight="bold">E⃗</text>
+            <text x="172" y="45" fill="#3b82f6" fontSize="11" fontWeight="bold">E</text>
 
             {/* Tangential component along surface */}
             <line x1="95" y1="128" x2="150" y2="128" stroke="#3b82f6" strokeWidth="2" strokeDasharray="3 2" />
@@ -1389,7 +1389,7 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
               Because electrostatic potential is uniform on the surface (V_A = V_B), moving test charge +q₀ between any two points requires strictly zero work:
             </p>
             <div className="font-mono text-[11px] text-amber-400">
-              W = ∫ F⃗ · dr⃗ = q₀ (E⃗ · dr⃗) = q₀ E dr cos θ = 0
+              W = ∫ F · dr = q₀ (E · dr) = q₀ E dr cos θ = 0
             </div>
             <div className="font-mono text-[11px] text-emerald-400 font-bold bg-emerald-500/10 p-2 rounded-lg border border-emerald-500/30 text-center">
               Since E ≠ 0 and dr ≠ 0 ⟹ cos θ = 0 ⟹ θ = 90°
@@ -1398,7 +1398,7 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
 
           <div className="text-[11px] text-[var(--text-secondary)] space-y-1">
             <p>• <strong>Zero Tangential Component:</strong> E_∥ = E cos 90° = 0 everywhere on the surface.</p>
-            <p>• <strong>Normal Vector:</strong> E⃗ must be strictly oriented along normal unit vector n̂.</p>
+            <p>• <strong>Normal Vector:</strong> E must be strictly oriented along normal unit vector n̂.</p>
           </div>
         </div>
       </div>
@@ -1424,7 +1424,7 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
             <line x1="240" y1="35" x2="240" y2="135" stroke="#10b981" strokeWidth="2" strokeDasharray="3 3" />
             <line x1="165" y1="85" x2="255" y2="85" stroke="#3b82f6" strokeWidth="2" markerEnd="url(#arrow-blue)" />
             <text x="210" y="155" textAnchor="middle" fill="#10b981" fontSize="10">Uniform E: Planes</text>
-            <text x="255" y="80" fill="#3b82f6" fontSize="10" fontWeight="bold">E⃗ ⟂ V</text>
+            <text x="255" y="80" fill="#3b82f6" fontSize="10" fontWeight="bold">E ⟂ V</text>
           </svg>
         </div>
 
@@ -1436,7 +1436,7 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
             </div>
             <p className="text-[11px] text-[var(--text-secondary)] font-sans mt-1">
               • <strong>Point charge:</strong> Concentric spherical surfaces with radial outward field.<br />
-              • <strong>Uniform field:</strong> Parallel equidistant planes normal to E⃗.<br />
+              • <strong>Uniform field:</strong> Parallel equidistant planes normal to E.<br />
               • <strong>Spacing:</strong> Surfaces are closer together in stronger fields (dr = -dV/E).
             </p>
           </div>
@@ -1458,7 +1458,7 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
             <span className="p-1.5 rounded-lg bg-emerald-500/15 text-emerald-500"><Layers size={16} /></span>
             <div>
               <h4 className="text-xs sm:text-sm font-bold text-[var(--text-primary)]">Equipotential Surfaces &amp; Potential Gradient</h4>
-              <p className="text-[11px] text-[var(--text-muted)]">Proof diagrams for E⃗ ⟂ Surface, E = -dV/dr, and geometric sketches</p>
+              <p className="text-[11px] text-[var(--text-muted)]">Proof diagrams for E ⟂ Surface, E = -dV/dr, and geometric sketches</p>
             </div>
           </div>
 
@@ -1481,7 +1481,7 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
                   : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
-              Proof: E⃗ ⟂ Surface
+              Proof: E ⟂ Surface
             </button>
             <button
               onClick={() => setEquiMode('geometry')}
@@ -1508,7 +1508,7 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
     const content = (
       <div className="flex flex-col lg:flex-row items-center gap-6 bg-[var(--bg-surface)] p-4 rounded-xl border border-[var(--border-subtle)]">
         <div className="w-full lg:w-1/2 flex justify-center">
-          <svg width="270" height="170" viewBox="0 0 270 170" className="overflow-visible select-none">
+          <svg width="270" height="186" viewBox="0 0 270 186" className="overflow-visible select-none">
             {svgDefs}
             <line x1="20" y1="45" x2="60" y2="45" stroke="#3b82f6" strokeWidth="2" />
             <line x1="60" y1="30" x2="60" y2="60" stroke="#3b82f6" strokeWidth="3" />
@@ -1520,7 +1520,7 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
             <line x1="132" y1="30" x2="132" y2="60" stroke="#3b82f6" strokeWidth="3" />
             <text x="126" y="22" textAnchor="middle" fill="#3b82f6" fontSize="10" fontWeight="bold">C₂</text>
             <line x1="132" y1="45" x2="170" y2="45" stroke="#3b82f6" strokeWidth="2" />
-            <text x="215" y="48" fill="#10b981" fontSize="10" fontWeight="bold">1/C_s = 1/C₁ + 1/C₂</text>
+            <text x="215" y="48" fill="#10b981" fontSize="10" fontWeight="bold">1/C<tspan dy="2.5" fontSize="75%">s</tspan><tspan dy="-2.5"> = 1/C₁ + 1/C₂</tspan></text>
 
             <line x1="30" y1="125" x2="60" y2="125" stroke="#a855f7" strokeWidth="2" />
             <path d="M 60,125 L 60,105 L 90,105" fill="none" stroke="#a855f7" strokeWidth="2" />
@@ -1537,7 +1537,7 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
             <path d="M 102,105 L 130,105 L 130,125" fill="none" stroke="#a855f7" strokeWidth="2" />
             <path d="M 102,145 L 130,145 L 130,125" fill="none" stroke="#a855f7" strokeWidth="2" />
             <line x1="130" y1="125" x2="160" y2="125" stroke="#a855f7" strokeWidth="2" />
-            <text x="215" y="128" fill="#10b981" fontSize="10" fontWeight="bold">C_p = C₁ + C₂</text>
+            <text x="215" y="128" fill="#10b981" fontSize="10" fontWeight="bold">C<tspan dy="2.5" fontSize="75%">p</tspan><tspan dy="-2.5"> = C₁ + C₂</tspan></text>
           </svg>
         </div>
 
@@ -1578,16 +1578,16 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
           <svg width="270" height="170" viewBox="0 0 270 170" className="overflow-visible select-none">
             {svgDefs}
             <line x1="20" y1="85" x2="250" y2="85" stroke="var(--text-muted)" strokeWidth="1.5" markerEnd="url(#arrow-emerald)" />
-            <text x="255" y="89" fill="#10b981" fontSize="10" fontWeight="bold">x (c⃗)</text>
+            <text x="255" y="89" fill="#10b981" fontSize="10" fontWeight="bold">x (c)</text>
 
             <line x1="40" y1="150" x2="40" y2="20" stroke="#3b82f6" strokeWidth="1.5" markerEnd="url(#arrow-blue)" />
-            <text x="32" y="18" fill="#3b82f6" fontSize="10" fontWeight="bold">E⃗ (y)</text>
+            <text x="32" y="18" fill="#3b82f6" fontSize="10" fontWeight="bold">E (y)</text>
 
             <path d="M 40,85 Q 75,25 110,85 Q 145,145 180,85 Q 215,25 250,85" fill="none" stroke="#3b82f6" strokeWidth="2.5" />
             <path d="M 40,85 Q 75,115 110,85 Q 145,55 180,85 Q 215,115 250,85" fill="none" stroke="#f43f5e" strokeWidth="2" strokeDasharray="3 3" />
-            <text x="235" y="125" fill="#f43f5e" fontSize="10" fontWeight="bold">B⃗ (z)</text>
+            <text x="235" y="125" fill="#f43f5e" fontSize="10" fontWeight="bold">B (z)</text>
             
-            <text x="145" y="30" textAnchor="middle" fill="#3b82f6" fontSize="10" fontWeight="bold">E⃗ ⟂ B⃗ ⟂ c⃗</text>
+            <text x="145" y="30" textAnchor="middle" fill="#3b82f6" fontSize="10" fontWeight="bold">E ⟂ B ⟂ c</text>
           </svg>
         </div>
 
@@ -1598,7 +1598,7 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
               c = E₀ / B₀ = 1 / √(μ₀ ε₀)
             </div>
             <p className="text-[11px] text-[var(--text-secondary)] font-sans mt-1">
-              • E⃗ and B⃗ oscillate in mutually perpendicular planes, perpendicular to propagation direction c⃗.
+              • E and B oscillate in mutually perpendicular planes, perpendicular to propagation direction c.
             </p>
           </div>
         </div>
@@ -1641,7 +1641,7 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
             <text x="85" y="38" fill="#f43f5e" fontSize="10" fontWeight="bold">I₀ (Peak)</text>
 
             <line x1="30" y1="50" x2="160" y2="50" stroke="#10b981" strokeWidth="1.5" strokeDasharray="3 3" />
-            <text x="165" y="53" fill="#10b981" fontSize="10" fontWeight="bold">I_rms = I₀/√2 (0.707 I₀)</text>
+            <text x="165" y="53" fill="#10b981" fontSize="10" fontWeight="bold">I<tspan dy="2.5" fontSize="75%">rms</tspan><tspan dy="-2.5"> = I₀/√2 (0.707 I₀)</tspan></text>
             
             <text x="120" y="100" textAnchor="middle" fill="var(--text-muted)" fontSize="9">T/2</text>
             <text x="210" y="100" textAnchor="middle" fill="var(--text-muted)" fontSize="9">T</text>
@@ -1812,7 +1812,7 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
             <line x1="36" y1="55" x2="86" y2="55" stroke="#a855f7" strokeWidth="2" markerEnd="url(#arrow-purple)" />
             <line x1="36" y1="80" x2="86" y2="80" stroke="#a855f7" strokeWidth="2" markerEnd="url(#arrow-purple)" />
             <line x1="36" y1="105" x2="86" y2="105" stroke="#a855f7" strokeWidth="2" markerEnd="url(#arrow-purple)" />
-            <text x="63" y="145" textAnchor="middle" fill="#3b82f6" fontSize="10" fontWeight="bold">U_C = ½CV²</text>
+            <text x="63" y="145" textAnchor="middle" fill="#3b82f6" fontSize="10" fontWeight="bold">U<tspan dy="2.5" fontSize="75%">C</tspan><tspan dy="-2.5"> = ½CV²</tspan></text>
             <text x="63" y="158" textAnchor="middle" fill="var(--text-muted)" fontSize="8">in Electric Field</text>
 
             <g stroke="#10b981" strokeWidth="2.5" fill="none">
@@ -1822,7 +1822,7 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
               <ellipse cx="220" cy="80" rx="10" ry="30" />
             </g>
             <line x1="140" y1="80" x2="240" y2="80" stroke="#f59e0b" strokeWidth="2" strokeDasharray="3 3" markerEnd="url(#arrow-amber)" />
-            <text x="190" y="145" textAnchor="middle" fill="#10b981" fontSize="10" fontWeight="bold">U_L = ½LI²</text>
+            <text x="190" y="145" textAnchor="middle" fill="#10b981" fontSize="10" fontWeight="bold">U<tspan dy="2.5" fontSize="75%">L</tspan><tspan dy="-2.5"> = ½LI²</tspan></text>
             <text x="190" y="158" textAnchor="middle" fill="var(--text-muted)" fontSize="8">in Magnetic Field</text>
           </svg>
         </div>
@@ -1874,7 +1874,7 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
             <text x="180" y="90" textAnchor="middle" fill="#ffffff" fontSize="12" fontWeight="bold">-q</text>
 
             <line x1="180" y1="120" x2="90" y2="120" stroke="#f59e0b" strokeWidth="2.5" markerEnd="url(#arrow-amber)" />
-            <text x="135" y="135" textAnchor="middle" fill="#f59e0b" fontSize="10" fontWeight="bold">p⃗ = q(2a) (-q to +q)</text>
+            <text x="135" y="135" textAnchor="middle" fill="#f59e0b" fontSize="10" fontWeight="bold">p = q(2a) (-q to +q)</text>
           </svg>
         </div>
 
@@ -1882,7 +1882,7 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
           <div className="p-3 bg-[var(--bg-elevated)] rounded-xl border border-[var(--border-subtle)] space-y-1">
             <span className="text-[10px] text-amber-500 font-bold block uppercase font-sans">Flux &amp; Dipole Moment:</span>
             <p className="text-[11px] text-[var(--text-secondary)] font-sans">
-              • <strong>Electric Flux:</strong> Φ = ∮ E⃗ · dA⃗ = E A cos θ.<br />
+              • <strong>Electric Flux:</strong> Φ = ∮ E · dA = E A cos θ.<br />
               • <strong>Enclosing Dipole:</strong> q_net = (+q) + (-q) = 0 ⟹ Φ_closed = 0.
             </p>
           </div>
@@ -1912,7 +1912,7 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
     const content = (
       <div className="flex flex-col lg:flex-row items-center gap-6 bg-[var(--bg-surface)] p-4 rounded-xl border border-[var(--border-subtle)]">
         <div className="w-full lg:w-1/2 flex justify-center">
-          <svg width="270" height="170" viewBox="0 0 270 170" className="overflow-visible select-none">
+          <svg width="270" height="192" viewBox="0 0 270 192" className="overflow-visible select-none">
             {svgDefs}
             <line x1="135" y1="85" x2="220" y2="85" stroke="#3b82f6" strokeWidth="2" markerEnd="url(#arrow-blue)" />
             <line x1="135" y1="85" x2="50" y2="85" stroke="#3b82f6" strokeWidth="2" markerEnd="url(#arrow-blue)" />
@@ -1926,7 +1926,7 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
             <circle cx="135" cy="85" r="16" fill="#f43f5e" />
             <text x="135" y="90" textAnchor="middle" fill="#ffffff" fontSize="13" fontWeight="bold">+q</text>
 
-            <text x="135" y="165" textAnchor="middle" fill="#10b981" fontSize="10" fontWeight="bold">E = (1/4πε₀) · (q / r²) ⟹ E ∝ 1/r²</text>
+            <text x="135" y="179" textAnchor="middle" fill="#10b981" fontSize="10" fontWeight="bold">E = (1/4πε₀) · (q / r²) ⇒ E ∝ 1/r²</text>
           </svg>
         </div>
 
@@ -1935,7 +1935,7 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
             <span className="text-[10px] text-blue-400 font-bold block uppercase font-sans">Properties of Field Lines:</span>
             <p className="text-[11px] text-[var(--text-secondary)] font-sans">
               1. Start at positive charges, terminate at negative charges.<br />
-              2. Tangent at any point gives direction of E⃗.<br />
+              2. Tangent at any point gives direction of E.<br />
               3. Two lines NEVER intersect.<br />
               4. Never form closed loops (conservative nature).
             </p>
@@ -2053,18 +2053,18 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
           {/* Ray 1: i < ic (Refracted) */}
           <line x1="55" y1="175" x2="80" y2="110" stroke="#f59e0b" strokeWidth="2" markerEnd="url(#arrow-amber)" />
           <line x1="80" y1="110" x2="118" y2="48" stroke="#f59e0b" strokeWidth="2" markerEnd="url(#arrow-amber)" />
-          <text x="48" y="142" fill="#f59e0b" fontSize="9.5" fontWeight="bold">i &lt; i_c</text>
+          <text x="48" y="142" fill="#f59e0b" fontSize="9.5" fontWeight="bold">i &lt; i<tspan dy="2.5" fontSize="75%">c</tspan></text>
 
           {/* Ray 2: i = ic (Grazing Emergence r = 90°) */}
           <line x1="130" y1="175" x2="165" y2="110" stroke="#10b981" strokeWidth="2.2" markerEnd="url(#arrow-emerald)" />
           <line x1="165" y1="110" x2="215" y2="110" stroke="#10b981" strokeWidth="2.5" markerEnd="url(#arrow-emerald)" />
-          <text x="132" y="142" fill="#10b981" fontSize="9.5" fontWeight="bold">i = i_c</text>
+          <text x="132" y="142" fill="#10b981" fontSize="9.5" fontWeight="bold">i = i<tspan dy="2.5" fontSize="75%">c</tspan></text>
           <text x="182" y="102" fill="#10b981" fontSize="9.5" fontWeight="bold">r = 90°</text>
 
           {/* Ray 3: i > ic (Total Internal Reflection) */}
           <line x1="205" y1="175" x2="245" y2="110" stroke="#f43f5e" strokeWidth="2.4" markerEnd="url(#arrow-rose)" />
           <line x1="245" y1="110" x2="285" y2="175" stroke="#f43f5e" strokeWidth="2.4" markerEnd="url(#arrow-rose)" />
-          <text x="247" y="138" fill="#f43f5e" fontSize="9.5" fontWeight="bold">i &gt; i_c (TIR!)</text>
+          <text x="247" y="138" fill="#f43f5e" fontSize="9.5" fontWeight="bold">i &gt; i<tspan dy="2.5" fontSize="75%">c</tspan><tspan dy="-2.5"> (TIR!)</tspan></text>
 
           {/* Right Panel: Optical Fibre */}
           <rect x="315" y="45" width="150" height="120" rx="8" fill="rgba(168, 85, 247, 0.08)" stroke="#a855f7" strokeWidth="1.5" />
@@ -2134,7 +2134,7 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
 
     const diffractionView = (
       <div className="space-y-2">
-        <svg viewBox="0 0 460 210" className="w-full h-auto max-h-56 select-none">
+        <svg viewBox="0 0 460 226" className="w-full h-auto max-h-56 select-none">
           {svgDefs}
           <line x1="20" y1="175" x2="440" y2="175" stroke="#64748b" strokeWidth="1.5" />
           <line x1="230" y1="15" x2="230" y2="175" stroke="#64748b" strokeDasharray="3,3" strokeWidth="1" />
@@ -2239,7 +2239,7 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
           <line x1="55" y1="185" x2="430" y2="185" stroke="#64748b" strokeWidth="1.5" />
           <line x1="55" y1="20" x2="55" y2="185" stroke="#64748b" strokeWidth="1.5" />
           <text x="200" y="206" fill="var(--text-muted)" fontSize="11" fontWeight="bold">Mass Number (A) →</text>
-          <text x="15" y="115" fill="var(--text-muted)" fontSize="11" fontWeight="bold" transform="rotate(-90 15,115)">E_bn (MeV) →</text>
+          <text x="15" y="115" fill="var(--text-muted)" fontSize="11" fontWeight="bold" transform="rotate(-90 15,115)">E<tspan dy="2.5" fontSize="75%">bn</tspan><tspan dy="-2.5"> (MeV) →</tspan></text>
 
           <text x="30" y="42" fill="var(--text-muted)" fontSize="9.5">8.75</text>
           <text x="35" y="65" fill="var(--text-muted)" fontSize="9.5">7.5</text>
@@ -2293,7 +2293,7 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
           <line x1="148" y1="88" x2="148" y2="178" stroke="#f59e0b" strokeDasharray="4,3" strokeWidth="1.5" />
           <circle cx="148" cy="178" r="4.5" fill="#f59e0b" />
           <text x="130" y="79" fill="#f59e0b" fontSize="10.5" fontWeight="bold">r₀ = 0.8 fm</text>
-          <text x="155" y="180" fill="#f59e0b" fontSize="9.5" fontWeight="bold">U_min ≈ −100 MeV (F = 0)</text>
+          <text x="155" y="180" fill="#f59e0b" fontSize="9.5" fontWeight="bold">U<tspan dy="2.5" fontSize="75%">min</tspan><tspan dy="-2.5"> ≈ −100 MeV (F = 0)</tspan></text>
           <text x="72" y="55" fill="#f43f5e" fontSize="9.5" fontWeight="bold">Repulsive (r &lt; 0.8 fm)</text>
           <text x="210" y="138" fill="#10b981" fontSize="9.5" fontWeight="bold">Attractive (r &gt; 0.8 fm, Saturation ~3 fm)</text>
         </svg>
@@ -2402,52 +2402,54 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
     const mirrorContent = (
       <div className="flex flex-col lg:flex-row items-center gap-5 bg-[var(--bg-surface)] p-4 rounded-xl border border-[var(--border-subtle)]">
         <div className="w-full lg:w-1/2 flex justify-center">
-          <svg viewBox="0 0 340 195" className="w-full h-auto max-h-56 overflow-visible select-none">
+          <svg viewBox="0 0 360 212" className="w-full h-auto max-h-60 overflow-visible select-none">
             {svgDefs}
             {/* Principal Axis */}
-            <line x1="15" y1="115" x2="315" y2="115" stroke="#64748b" strokeWidth="1.5" />
+            <line x1="15" y1="122" x2="335" y2="122" stroke="#64748b" strokeWidth="1.4" />
             {/* Concave Mirror Arc at right */}
-            <path d="M 272,30 Q 304,115 272,180" fill="none" stroke="#3b82f6" strokeWidth="3.5" />
+            <path d="M 282,36 Q 314,122 282,190" fill="none" stroke="#3b82f6" strokeWidth="3.5" />
             {/* Polishing hatch marks on back of mirror */}
-            <line x1="286" y1="45" x2="294" y2="40" stroke="#64748b" strokeWidth="1.2" />
-            <line x1="291" y1="80" x2="299" y2="75" stroke="#64748b" strokeWidth="1.2" />
-            <line x1="291" y1="115" x2="299" y2="110" stroke="#64748b" strokeWidth="1.2" />
-            <line x1="286" y1="150" x2="294" y2="145" stroke="#64748b" strokeWidth="1.2" />
+            <line x1="296" y1="50" x2="305" y2="44" stroke="#64748b" strokeWidth="1.2" />
+            <line x1="301" y1="86" x2="310" y2="80" stroke="#64748b" strokeWidth="1.2" />
+            <line x1="301" y1="122" x2="310" y2="116" stroke="#64748b" strokeWidth="1.2" />
+            <line x1="296" y1="158" x2="305" y2="152" stroke="#64748b" strokeWidth="1.2" />
 
             {/* Pole P, Focus F, Centre C */}
-            <circle cx="288" cy="115" r="3" fill="#3b82f6" />
-            <text x="294" y="128" fill="#3b82f6" fontSize="10.5" fontWeight="bold">P</text>
-            <circle cx="218" cy="115" r="3.5" fill="#10b981" />
-            <text x="215" y="130" fill="#10b981" fontSize="10.5" fontWeight="bold">F</text>
-            <circle cx="148" cy="115" r="3.5" fill="#a855f7" />
-            <text x="144" y="130" fill="#a855f7" fontSize="10.5" fontWeight="bold">C</text>
+            <circle cx="298" cy="122" r="3" fill="#3b82f6" />
+            <text x="306" y="136" fill="#3b82f6" fontSize="10" fontWeight="bold">P (Pole)</text>
+            <circle cx="222" cy="122" r="3.5" fill="#10b981" />
+            <text x="219" y="137" fill="#10b981" fontSize="10" fontWeight="bold">F</text>
+            <circle cx="146" cy="122" r="3.5" fill="#a855f7" />
+            <text x="142" y="137" fill="#a855f7" fontSize="10" fontWeight="bold">C</text>
 
             {/* Object AB beyond C */}
-            <line x1="72" y1="115" x2="72" y2="55" stroke="#f59e0b" strokeWidth="2.6" markerEnd="url(#arrow-amber)" />
-            <text x="64" y="50" fill="#f59e0b" fontSize="10.5" fontWeight="bold">A</text>
-            <text x="64" y="128" fill="#f59e0b" fontSize="10.5" fontWeight="bold">B</text>
+            <line x1="68" y1="122" x2="68" y2="60" stroke="#f59e0b" strokeWidth="2.6" markerEnd="url(#arrow-amber)" />
+            <text x="58" y="54" fill="#f59e0b" fontSize="10.5" fontWeight="bold">A</text>
+            <text x="58" y="136" fill="#f59e0b" fontSize="10.5" fontWeight="bold">B (Object)</text>
 
             {/* Parallel ray AM to mirror and reflected through F */}
-            <line x1="72" y1="55" x2="281" y2="55" stroke="#f59e0b" strokeWidth="2" markerEnd="url(#arrow-amber)" />
-            <line x1="281" y1="55" x2="152" y2="178" stroke="#10b981" strokeWidth="2" markerEnd="url(#arrow-emerald)" />
-            <text x="285" y="52" fill="var(--text-primary)" fontSize="10" fontWeight="bold">M</text>
+            <line x1="68" y1="60" x2="180" y2="60" stroke="#f59e0b" strokeWidth="2" markerEnd="url(#arrow-amber)" />
+            <line x1="180" y1="60" x2="290" y2="60" stroke="#f59e0b" strokeWidth="2" />
+            <line x1="290" y1="60" x2="245" y2="100" stroke="#10b981" strokeWidth="2" markerEnd="url(#arrow-emerald)" />
+            <line x1="245" y1="100" x2="156" y2="182" stroke="#10b981" strokeWidth="2" />
+            <text x="294" y="57" fill="var(--text-primary)" fontSize="10" fontWeight="bold">M</text>
 
             {/* Normal CM & drop perpendicular MD */}
-            <line x1="148" y1="115" x2="281" y2="55" stroke="#a855f7" strokeWidth="1.4" strokeDasharray="4,3" />
-            <line x1="281" y1="55" x2="281" y2="115" stroke="#64748b" strokeWidth="1.2" strokeDasharray="2,2" />
-            <text x="275" y="128" fill="var(--text-muted)" fontSize="9.5" fontWeight="bold">D</text>
-            <text x="172" y="96" fill="#a855f7" fontSize="9.5" fontWeight="bold">θ</text>
-            <text x="200" y="108" fill="#10b981" fontSize="9.5" fontWeight="bold">2θ</text>
+            <line x1="146" y1="122" x2="290" y2="60" stroke="#a855f7" strokeWidth="1.4" strokeDasharray="4,3" />
+            <line x1="290" y1="60" x2="290" y2="122" stroke="#64748b" strokeWidth="1.2" strokeDasharray="2,2" />
+            <text x="284" y="135" fill="var(--text-muted)" fontSize="9.5" fontWeight="bold">D</text>
+            <text x="172" y="103" fill="#a855f7" fontSize="9.5" fontWeight="bold">θ</text>
+            <text x="200" y="114" fill="#10b981" fontSize="9.5" fontWeight="bold">2θ</text>
 
-            {/* Ray through C hitting mirror along normal and retracing */}
-            <line x1="72" y1="55" x2="279" y2="170" stroke="#f43f5e" strokeWidth="1.8" markerEnd="url(#arrow-rose)" />
+            {/* Ray through C hitting mirror along normal */}
+            <line x1="68" y1="60" x2="288" y2="177" stroke="#f43f5e" strokeWidth="1.7" />
 
             {/* Real Inverted Image A'B' between C and F */}
-            <line x1="184" y1="115" x2="184" y2="147" stroke="#0ea5e9" strokeWidth="2.6" markerEnd="url(#arrow-blue)" />
-            <text x="177" y="110" fill="#0ea5e9" fontSize="10" fontWeight="bold">B&apos;</text>
-            <text x="178" y="160" fill="#0ea5e9" fontSize="10" fontWeight="bold">A&apos;</text>
+            <line x1="186" y1="122" x2="186" y2="156" stroke="#0ea5e9" strokeWidth="2.6" markerEnd="url(#arrow-blue)" />
+            <text x="179" y="116" fill="#0ea5e9" fontSize="10" fontWeight="bold">B&apos;</text>
+            <text x="176" y="170" fill="#0ea5e9" fontSize="10" fontWeight="bold">A&apos; (Image)</text>
 
-            <text x="15" y="20" fill="#10b981" fontSize="10" fontWeight="bold">Paraxial Rays: tan θ ≈ MD/CD, tan 2θ ≈ MD/FD ⟹ R = 2f</text>
+            <text x="15" y="20" fill="#10b981" fontSize="10" fontWeight="bold">Rays close to axis: tan θ ≈ MD/CD, tan 2θ ≈ MD/FD ⇒ R = 2f</text>
           </svg>
         </div>
         <div className="w-full lg:w-1/2 space-y-2 text-xs font-mono">
@@ -2457,8 +2459,8 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
               f = R / 2   |   1/v + 1/u = 1/f   |   m = −v / u
             </div>
             <p className="text-[11px] text-[var(--text-secondary)] font-sans leading-relaxed">
-              • <strong>Triangles △A&apos;B&apos;F ~ △MDF</strong> &amp; <strong>△A&apos;B&apos;P ~ △ABP</strong> yield mirror equation.<br />
-              • <strong>New Cartesian Sign Convention:</strong> u, v, f are measured from Pole P; distances opposite to incident ray are negative.
+              • <strong>How to read it:</strong> Rays close to the central line (paraxial rays) meet at focus <strong>F</strong>, halfway between Pole P and Centre C (so f = R/2).<br />
+              • <strong>Sign rule:</strong> Always measure distances from Pole P; distances going against incoming light (left) are negative (−).
             </p>
           </div>
         </div>
@@ -2468,62 +2470,64 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
     const sphericalSurfaceContent = (
       <div className="flex flex-col lg:flex-row items-center gap-5 bg-[var(--bg-surface)] p-4 rounded-xl border border-[var(--border-subtle)]">
         <div className="w-full lg:w-1/2 flex justify-center">
-          <svg viewBox="0 0 340 195" className="w-full h-auto max-h-56 overflow-visible select-none">
+          <svg viewBox="0 0 360 212" className="w-full h-auto max-h-60 overflow-visible select-none">
             {svgDefs}
             {/* Denser Medium n2 right of convex interface */}
-            <path d="M 165,25 Q 130,105 165,180 L 325,180 L 325,25 Z" fill="rgba(59, 130, 246, 0.1)" />
-            <path d="M 165,25 Q 130,105 165,180" fill="none" stroke="#3b82f6" strokeWidth="3" />
-            <text x="35" y="34" fill="#10b981" fontSize="10" fontWeight="bold">Rarer (n₁)</text>
-            <text x="230" y="34" fill="#3b82f6" fontSize="10.5" fontWeight="bold">Denser Medium (n₂)</text>
+            <path d="M 172,30 Q 136,112 172,188 L 342,188 L 342,30 Z" fill="rgba(59, 130, 246, 0.1)" />
+            <path d="M 172,30 Q 136,112 172,188" fill="none" stroke="#3b82f6" strokeWidth="3" />
+            <text x="26" y="24" fill="#10b981" fontSize="10" fontWeight="bold">Air / Lighter (n₁)</text>
+            <text x="225" y="24" fill="#3b82f6" fontSize="10" fontWeight="bold">Glass / Denser Medium (n₂)</text>
 
             {/* Principal Axis */}
-            <line x1="15" y1="115" x2="325" y2="115" stroke="#64748b" strokeWidth="1.5" />
-            <circle cx="148" cy="115" r="3" fill="#3b82f6" />
-            <text x="140" y="130" fill="#3b82f6" fontSize="10" fontWeight="bold">P</text>
+            <line x1="15" y1="120" x2="342" y2="120" stroke="#64748b" strokeWidth="1.4" />
+            <circle cx="154" cy="120" r="3" fill="#3b82f6" />
+            <text x="144" y="135" fill="#3b82f6" fontSize="10" fontWeight="bold">P</text>
 
             {/* Object O, Centre C, Image I */}
-            <circle cx="42" cy="115" r="4" fill="#f59e0b" />
-            <text x="37" y="132" fill="#f59e0b" fontSize="11" fontWeight="bold">O</text>
-            <circle cx="215" cy="115" r="3.5" fill="#a855f7" />
-            <text x="211" y="132" fill="#a855f7" fontSize="11" fontWeight="bold">C</text>
-            <circle cx="305" cy="115" r="4" fill="#10b981" />
-            <text x="301" y="132" fill="#10b981" fontSize="11" fontWeight="bold">I</text>
+            <circle cx="42" cy="120" r="4" fill="#f59e0b" />
+            <text x="30" y="138" fill="#f59e0b" fontSize="10.5" fontWeight="bold">O (Obj)</text>
+            <circle cx="224" cy="120" r="3.5" fill="#a855f7" />
+            <text x="219" y="137" fill="#a855f7" fontSize="10.5" fontWeight="bold">C</text>
+            <circle cx="318" cy="120" r="4" fill="#10b981" />
+            <text x="306" y="138" fill="#10b981" fontSize="10.5" fontWeight="bold">I (Img)</text>
 
             {/* Incidence point N on curved surface */}
-            <line x1="42" y1="115" x2="152" y2="58" stroke="#f59e0b" strokeWidth="2.2" markerEnd="url(#arrow-amber)" />
-            <line x1="152" y1="58" x2="305" y2="115" stroke="#10b981" strokeWidth="2.2" markerEnd="url(#arrow-emerald)" />
-            <text x="145" y="50" fill="var(--text-primary)" fontSize="10.5" fontWeight="bold">N</text>
+            <line x1="42" y1="120" x2="105" y2="87" stroke="#f59e0b" strokeWidth="2.1" markerEnd="url(#arrow-amber)" />
+            <line x1="105" y1="87" x2="158" y2="60" stroke="#f59e0b" strokeWidth="2.1" />
+            <line x1="158" y1="60" x2="245" y2="92" stroke="#10b981" strokeWidth="2.1" markerEnd="url(#arrow-emerald)" />
+            <line x1="245" y1="92" x2="318" y2="120" stroke="#10b981" strokeWidth="2.1" />
+            <text x="150" y="52" fill="var(--text-primary)" fontSize="10.5" fontWeight="bold">N</text>
 
             {/* Normal CN extended */}
-            <line x1="215" y1="115" x2="118" y2="28" stroke="#a855f7" strokeWidth="1.5" strokeDasharray="4,3" />
-            <text x="108" y="34" fill="#a855f7" fontSize="9.5" fontWeight="bold">Normal</text>
+            <line x1="224" y1="120" x2="120" y2="34" stroke="#a855f7" strokeWidth="1.5" strokeDasharray="4,3" />
+            <text x="90" y="42" fill="#a855f7" fontSize="9.5" fontWeight="bold">Normal</text>
 
             {/* Perpendicular NM */}
-            <line x1="152" y1="58" x2="152" y2="115" stroke="#64748b" strokeWidth="1.2" strokeDasharray="2,2" />
-            <text x="154" y="128" fill="var(--text-muted)" fontSize="9.5" fontWeight="bold">M</text>
+            <line x1="158" y1="60" x2="158" y2="120" stroke="#64748b" strokeWidth="1.2" strokeDasharray="2,2" />
+            <text x="161" y="134" fill="var(--text-muted)" fontSize="9.5" fontWeight="bold">M</text>
 
-            {/* Angle labels alpha, gamma, beta, i, r */}
-            <text x="64" y="110" fill="#f59e0b" fontSize="9.5" fontWeight="bold">α</text>
-            <text x="195" y="110" fill="#a855f7" fontSize="9.5" fontWeight="bold">γ</text>
-            <text x="266" y="110" fill="#10b981" fontSize="9.5" fontWeight="bold">β</text>
-            <text x="128" y="54" fill="#f43f5e" fontSize="9.5" fontWeight="bold">i</text>
-            <text x="172" y="64" fill="#10b981" fontSize="9.5" fontWeight="bold">r</text>
+            {/* Angle labels */}
+            <text x="68" y="114" fill="#f59e0b" fontSize="9.5" fontWeight="bold">α</text>
+            <text x="202" y="114" fill="#a855f7" fontSize="9.5" fontWeight="bold">γ</text>
+            <text x="278" y="114" fill="#10b981" fontSize="9.5" fontWeight="bold">β</text>
+            <text x="130" y="56" fill="#f43f5e" fontSize="9.5" fontWeight="bold">i</text>
+            <text x="180" y="66" fill="#10b981" fontSize="9.5" fontWeight="bold">r</text>
 
             {/* Distance markers -u, +R, +v */}
-            <text x="90" y="158" fill="#f59e0b" fontSize="9.5" fontWeight="bold">OM ≈ −u</text>
-            <text x="175" y="158" fill="#a855f7" fontSize="9.5" fontWeight="bold">MC ≈ +R</text>
-            <text x="242" y="158" fill="#10b981" fontSize="9.5" fontWeight="bold">MI ≈ +v</text>
+            <text x="86" y="176" fill="#f59e0b" fontSize="9.5" fontWeight="bold">OM ≈ −u</text>
+            <text x="176" y="176" fill="#a855f7" fontSize="9.5" fontWeight="bold">MC ≈ +R</text>
+            <text x="255" y="176" fill="#10b981" fontSize="9.5" fontWeight="bold">MI ≈ +v</text>
           </svg>
         </div>
         <div className="w-full lg:w-1/2 space-y-2 text-xs font-mono">
           <div className="p-3 bg-[var(--bg-elevated)] rounded-xl border border-[var(--border-subtle)] space-y-1.5">
-            <span className="text-[10px] text-emerald-500 font-bold block uppercase font-sans">Refraction at Single Spherical Surface</span>
+            <span className="text-[10px] text-emerald-500 font-bold block uppercase font-sans">Bending of Light at a Curved Surface</span>
             <div className="text-xs text-[var(--text-primary)] font-bold">
               n₂ / v − n₁ / u = (n₂ − n₁) / R
             </div>
             <p className="text-[11px] text-[var(--text-secondary)] font-sans leading-relaxed">
-              • <strong>Exterior Angles:</strong> i = α + γ and γ = r + β ⟹ r = γ − β.<br />
-              • <strong>Paraxial Snell&apos;s Law:</strong> n₁i ≈ n₂r ⟹ n₁(α + γ) = n₂(γ − β). Substitute α ≈ NM/(−u), β ≈ NM/v, γ ≈ NM/R.
+              • <strong>Angle rule:</strong> Outer angle i = α + γ and γ = r + β ⇒ r = γ − β.<br />
+              • <strong>Small-angle Snell&apos;s Law:</strong> n₁i ≈ n₂r ⇒ n₁(α + γ) = n₂(γ − β), then replace α, β, γ with height NM divided by −u, +v, +R.
             </p>
           </div>
         </div>
@@ -2533,52 +2537,53 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
     const lensMakerContent = (
       <div className="flex flex-col lg:flex-row items-center gap-5 bg-[var(--bg-surface)] p-4 rounded-xl border border-[var(--border-subtle)]">
         <div className="w-full lg:w-1/2 flex justify-center">
-          <svg viewBox="0 0 340 195" className="w-full h-auto max-h-56 overflow-visible select-none">
+          <svg viewBox="0 0 360 212" className="w-full h-auto max-h-60 overflow-visible select-none">
             {svgDefs}
             {/* Principal Axis */}
-            <line x1="10" y1="105" x2="330" y2="105" stroke="#64748b" strokeWidth="1.5" />
+            <line x1="10" y1="112" x2="350" y2="112" stroke="#64748b" strokeWidth="1.4" />
 
             {/* Biconvex Thin Lens */}
-            <path d="M 155,28 Q 178,105 155,182 Q 132,105 155,28 Z" fill="rgba(56, 189, 248, 0.16)" stroke="#3b82f6" strokeWidth="2.2" />
-            <text x="148" y="22" fill="#3b82f6" fontSize="10" fontWeight="bold">X (n₂)</text>
-            <text x="150" y="192" fill="#3b82f6" fontSize="10" fontWeight="bold">Y</text>
-            <circle cx="155" cy="105" r="2.5" fill="var(--text-primary)" />
-            <text x="157" y="118" fill="var(--text-primary)" fontSize="9.5" fontWeight="bold">C</text>
-            <text x="128" y="88" fill="#f59e0b" fontSize="9">R₁</text>
-            <text x="172" y="88" fill="#a855f7" fontSize="9">R₂</text>
+            <path d="M 160,34 Q 184,112 160,186 Q 136,112 160,34 Z" fill="rgba(56, 189, 248, 0.16)" stroke="#3b82f6" strokeWidth="2.2" />
+            <text x="160" y="24" textAnchor="middle" fill="#3b82f6" fontSize="10" fontWeight="bold">Thin Lens (n₂)</text>
+            <circle cx="160" cy="112" r="2.5" fill="var(--text-primary)" />
+            <text x="163" y="125" fill="var(--text-primary)" fontSize="9.5" fontWeight="bold">C</text>
+            <text x="130" y="96" fill="#f59e0b" fontSize="9.5" fontWeight="bold">R₁</text>
+            <text x="179" y="96" fill="#a855f7" fontSize="9.5" fontWeight="bold">R₂</text>
 
             {/* Object O */}
-            <circle cx="38" cy="105" r="4" fill="#f59e0b" />
-            <text x="33" y="122" fill="#f59e0b" fontSize="11" fontWeight="bold">O</text>
+            <circle cx="38" cy="112" r="4" fill="#f59e0b" />
+            <text x="26" y="130" fill="#f59e0b" fontSize="10.5" fontWeight="bold">O (Obj)</text>
 
-            {/* Incident ray from O to first surface B */}
-            <line x1="38" y1="105" x2="149" y2="54" stroke="#f59e0b" strokeWidth="2.2" markerEnd="url(#arrow-amber)" />
+            {/* Incident ray from O to first surface */}
+            <line x1="38" y1="112" x2="100" y2="83" stroke="#f59e0b" strokeWidth="2.1" markerEnd="url(#arrow-amber)" />
+            <line x1="100" y1="83" x2="154" y2="58" stroke="#f59e0b" strokeWidth="2.1" />
             {/* First surface alone would form I1 (dashed) */}
-            <line x1="149" y1="54" x2="310" y2="105" stroke="#a855f7" strokeWidth="1.5" strokeDasharray="4,3" />
-            <circle cx="310" cy="105" r="3.5" fill="#a855f7" />
-            <text x="306" y="122" fill="#a855f7" fontSize="10.5" fontWeight="bold">I₁</text>
+            <line x1="154" y1="58" x2="326" y2="112" stroke="#a855f7" strokeWidth="1.5" strokeDasharray="4,3" />
+            <circle cx="326" cy="112" r="3.5" fill="#a855f7" />
+            <text x="322" y="129" fill="#a855f7" fontSize="10.5" fontWeight="bold">I₁</text>
 
             {/* Actual emergent ray converging to final image I */}
-            <line x1="149" y1="54" x2="161" y2="58" stroke="#10b981" strokeWidth="2.2" />
-            <line x1="161" y1="58" x2="255" y2="105" stroke="#10b981" strokeWidth="2.2" markerEnd="url(#arrow-emerald)" />
-            <circle cx="255" cy="105" r="4" fill="#10b981" />
-            <text x="251" y="122" fill="#10b981" fontSize="11" fontWeight="bold">I</text>
+            <line x1="154" y1="58" x2="166" y2="62" stroke="#10b981" strokeWidth="2.1" />
+            <line x1="166" y1="62" x2="220" y2="90" stroke="#10b981" strokeWidth="2.1" markerEnd="url(#arrow-emerald)" />
+            <line x1="220" y1="90" x2="262" y2="112" stroke="#10b981" strokeWidth="2.1" />
+            <circle cx="262" cy="112" r="4" fill="#10b981" />
+            <text x="256" y="129" fill="#10b981" fontSize="10.5" fontWeight="bold">I (Final)</text>
 
-            <text x="72" y="156" fill="#f59e0b" fontSize="9.5" fontWeight="bold">u (−)</text>
-            <text x="200" y="156" fill="#10b981" fontSize="9.5" fontWeight="bold">v (Final)</text>
-            <text x="274" y="156" fill="#a855f7" fontSize="9.5" fontWeight="bold">v₁ (Virtual Obj)</text>
+            <text x="68" y="176" fill="#f59e0b" fontSize="9.5" fontWeight="bold">u (Object dist.)</text>
+            <text x="194" y="176" fill="#10b981" fontSize="9.5" fontWeight="bold">v (Final image)</text>
+            <text x="282" y="176" fill="#a855f7" fontSize="9.5" fontWeight="bold">v₁ (1st surface)</text>
           </svg>
         </div>
         <div className="w-full lg:w-1/2 space-y-2 text-xs font-mono">
           <div className="p-3 bg-[var(--bg-elevated)] rounded-xl border border-[var(--border-subtle)] space-y-1.5">
-            <span className="text-[10px] text-blue-500 font-bold block uppercase font-sans">Lens Maker&apos;s Formula (Two-Surface Refraction)</span>
+            <span className="text-[10px] text-blue-500 font-bold block uppercase font-sans">Lens Maker&apos;s Formula (Two-Surface Bending)</span>
             <div className="text-xs text-[var(--text-primary)] font-bold">
               1/f = (n₂₁ − 1)(1/R₁ − 1/R₂)   |   1/v − 1/u = 1/f
             </div>
             <p className="text-[11px] text-[var(--text-secondary)] font-sans leading-relaxed">
-              • <strong>Surface 1 (n₁ → n₂):</strong> n₂/v₁ − n₁/u = (n₂ − n₁)/R₁.<br />
-              • <strong>Surface 2 (n₂ → n₁):</strong> n₁/v − n₂/v₁ = (n₁ − n₂)/R₂.<br />
-              • <strong>Add both:</strong> n₂/v₁ cancels out! Setting u = ∞ ⟹ v = f.
+              • <strong>1st face (outside → glass):</strong> Forms temporary image at I₁.<br />
+              • <strong>2nd face (glass → outside):</strong> Uses I₁ as its object to make the final image at I.<br />
+              • <strong>Add both steps:</strong> n₂/v₁ cancels cleanly! Putting u = ∞ gives v = f.
             </p>
           </div>
         </div>
@@ -2588,60 +2593,76 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
     const microscopeContent = (
       <div className="flex flex-col lg:flex-row items-center gap-5 bg-[var(--bg-surface)] p-4 rounded-xl border border-[var(--border-subtle)]">
         <div className="w-full lg:w-1/2 flex justify-center">
-          <svg viewBox="0 0 360 205" className="w-full h-auto max-h-60 overflow-visible select-none">
+          <svg viewBox="0 0 420 245" className="w-full h-auto max-h-64 overflow-visible select-none">
             {svgDefs}
             {/* Principal Axis */}
-            <line x1="10" y1="108" x2="350" y2="108" stroke="#64748b" strokeWidth="1.4" />
+            <line x1="10" y1="112" x2="405" y2="112" stroke="#64748b" strokeWidth="1.4" />
 
-            {/* Objective Lens L_o (Small aperture, short f_o) */}
-            <path d="M 95,62 Q 106,108 95,154 Q 84,108 95,62 Z" fill="rgba(59, 130, 246, 0.18)" stroke="#3b82f6" strokeWidth="2" />
-            <text x="95" y="54" textAnchor="middle" fill="#3b82f6" fontSize="9.5" fontWeight="bold">Objective (L_o)</text>
+            {/* Objective Lens (Small lens, short f_o) */}
+            <path d="M 105,66 Q 116,112 105,158 Q 94,112 105,66 Z" fill="rgba(59, 130, 246, 0.18)" stroke="#3b82f6" strokeWidth="2.2" />
+            <text x="105" y="42" textAnchor="middle" fill="#3b82f6" fontSize="10" fontWeight="bold">Objective Lens</text>
+            <text x="105" y="55" textAnchor="middle" fill="#3b82f6" fontSize="9">
+              (short f<tspan dy="2.5" fontSize="75%">o</tspan><tspan dy="-2.5">)</tspan>
+            </text>
 
-            {/* Eyepiece Lens L_e (Larger aperture, moderate f_e) */}
-            <path d="M 275,38 Q 290,108 275,178 Q 260,108 275,38 Z" fill="rgba(16, 185, 129, 0.16)" stroke="#10b981" strokeWidth="2.2" />
-            <text x="275" y="30" textAnchor="middle" fill="#10b981" fontSize="9.5" fontWeight="bold">Eyepiece (L_e)</text>
+            {/* Eyepiece Lens (Wider, larger f_e) */}
+            <path d="M 315,38 Q 332,112 315,186 Q 298,112 315,38 Z" fill="rgba(16, 185, 129, 0.16)" stroke="#10b981" strokeWidth="2.2" />
+            <text x="315" y="18" textAnchor="middle" fill="#10b981" fontSize="10" fontWeight="bold">Eyepiece Lens</text>
+            <text x="315" y="31" textAnchor="middle" fill="#10b981" fontSize="9">
+              (moderate f<tspan dy="2.5" fontSize="75%">e</tspan><tspan dy="-2.5">)</tspan>
+            </text>
 
-            {/* Object AB just outside F_o */}
-            <line x1="36" y1="108" x2="36" y2="88" stroke="#f59e0b" strokeWidth="2.6" markerEnd="url(#arrow-amber)" />
-            <text x="25" y="88" fill="#f59e0b" fontSize="10" fontWeight="bold">B</text>
-            <text x="25" y="120" fill="#f59e0b" fontSize="10" fontWeight="bold">A</text>
-            <circle cx="52" cy="108" r="2.5" fill="#f43f5e" />
-            <text x="48" y="122" fill="#f43f5e" fontSize="9" fontWeight="bold">F_o</text>
+            {/* Tiny Object AB just outside F_o */}
+            <line x1="38" y1="112" x2="38" y2="90" stroke="#f59e0b" strokeWidth="2.6" markerEnd="url(#arrow-amber)" />
+            <text x="26" y="88" fill="#f59e0b" fontSize="10" fontWeight="bold">B</text>
+            <text x="26" y="126" fill="#f59e0b" fontSize="10" fontWeight="bold">A</text>
+            <text x="38" y="75" textAnchor="middle" fill="#f59e0b" fontSize="8.5" fontWeight="bold">Tiny Object</text>
+            <circle cx="58" cy="112" r="2.6" fill="#f43f5e" />
+            <text x="54" y="126" fill="#f43f5e" fontSize="9" fontWeight="bold">
+              F<tspan dy="2.5" fontSize="75%">o</tspan>
+            </text>
 
             {/* Intermediate Real Inverted Image A'B' inside F_e */}
-            <line x1="226" y1="108" x2="226" y2="146" stroke="#a855f7" strokeWidth="2.4" markerEnd="url(#arrow-purple)" />
-            <text x="220" y="102" fill="#a855f7" fontSize="10" fontWeight="bold">A&apos;</text>
-            <text x="221" y="159" fill="#a855f7" fontSize="10" fontWeight="bold">B&apos;</text>
-            <circle cx="212" cy="108" r="2.5" fill="#10b981" />
-            <text x="204" y="120" fill="#10b981" fontSize="9" fontWeight="bold">F_e</text>
+            <line x1="256" y1="112" x2="256" y2="152" stroke="#a855f7" strokeWidth="2.4" markerEnd="url(#arrow-purple)" />
+            <text x="249" y="104" fill="#a855f7" fontSize="10" fontWeight="bold">A&apos;</text>
+            <text x="250" y="165" fill="#a855f7" fontSize="10" fontWeight="bold">B&apos;</text>
+            <text x="244" y="92" textAnchor="middle" fill="#a855f7" fontSize="8.5" fontWeight="bold">1st Real Image</text>
+            <circle cx="234" cy="112" r="2.6" fill="#10b981" />
+            <text x="224" y="125" fill="#10b981" fontSize="9" fontWeight="bold">
+              F<tspan dy="2.5" fontSize="75%">e</tspan>
+            </text>
 
-            {/* Rays from Object through Objective to A'B' */}
-            <line x1="36" y1="88" x2="95" y2="88" stroke="#f59e0b" strokeWidth="1.6" />
-            <line x1="95" y1="88" x2="226" y2="146" stroke="#f59e0b" strokeWidth="1.6" />
-            <line x1="36" y1="88" x2="226" y2="146" stroke="#f59e0b" strokeWidth="1.6" />
+            {/* Rays from Object through Objective to A'B' (mid-ray arrows) */}
+            <line x1="38" y1="90" x2="74" y2="90" stroke="#f59e0b" strokeWidth="1.7" markerEnd="url(#arrow-amber)" />
+            <line x1="74" y1="90" x2="105" y2="90" stroke="#f59e0b" strokeWidth="1.7" />
+            <line x1="105" y1="90" x2="180" y2="121" stroke="#f59e0b" strokeWidth="1.7" markerEnd="url(#arrow-amber)" />
+            <line x1="180" y1="121" x2="256" y2="152" stroke="#f59e0b" strokeWidth="1.7" />
+            <line x1="38" y1="90" x2="256" y2="152" stroke="#f59e0b" strokeWidth="1.7" />
 
-            {/* Final Virtual Image A''B'' at Least Distance D */}
-            <line x1="138" y1="108" x2="138" y2="188" stroke="#0ea5e9" strokeWidth="2.4" strokeDasharray="4,2" />
-            <text x="130" y="102" fill="#0ea5e9" fontSize="10" fontWeight="bold">A&apos;&apos;</text>
-            <text x="132" y="198" fill="#0ea5e9" fontSize="10" fontWeight="bold">B&apos;&apos; (At D)</text>
+            {/* Final Virtual Magnified Image A''B'' at D = 25 cm */}
+            <line x1="148" y1="112" x2="148" y2="206" stroke="#0ea5e9" strokeWidth="2.6" strokeDasharray="4,2" />
+            <text x="140" y="104" fill="#0ea5e9" fontSize="10" fontWeight="bold">A&apos;&apos;</text>
+            <text x="148" y="220" textAnchor="middle" fill="#0ea5e9" fontSize="9.5" fontWeight="bold">B&apos;&apos; — Final Enlarged Virtual Image (at D = 25 cm)</text>
 
             {/* Rays through Eyepiece + backward dashed extensions to B'' */}
-            <line x1="226" y1="146" x2="275" y2="146" stroke="#10b981" strokeWidth="1.6" />
-            <line x1="275" y1="146" x2="345" y2="178" stroke="#10b981" strokeWidth="1.8" markerEnd="url(#arrow-emerald)" />
-            <line x1="226" y1="146" x2="340" y2="195" stroke="#10b981" strokeWidth="1.8" markerEnd="url(#arrow-emerald)" />
-            <line x1="275" y1="146" x2="138" y2="188" stroke="#0ea5e9" strokeWidth="1.3" strokeDasharray="3,3" />
-            <line x1="226" y1="146" x2="138" y2="188" stroke="#0ea5e9" strokeWidth="1.3" strokeDasharray="3,3" />
+            <line x1="256" y1="152" x2="315" y2="152" stroke="#10b981" strokeWidth="1.7" />
+            <line x1="315" y1="152" x2="388" y2="188" stroke="#10b981" strokeWidth="1.8" markerEnd="url(#arrow-emerald)" />
+            <line x1="256" y1="152" x2="375" y2="205" stroke="#10b981" strokeWidth="1.8" markerEnd="url(#arrow-emerald)" />
+            <line x1="315" y1="152" x2="148" y2="206" stroke="#0ea5e9" strokeWidth="1.4" strokeDasharray="3,3" />
+            <line x1="256" y1="152" x2="148" y2="206" stroke="#0ea5e9" strokeWidth="1.4" strokeDasharray="3,3" />
+            <text x="385" y="172" textAnchor="middle" fill="#10b981" fontSize="8.5" fontWeight="bold">To Eye</text>
           </svg>
         </div>
         <div className="w-full lg:w-1/2 space-y-2 text-xs font-mono">
           <div className="p-3 bg-[var(--bg-elevated)] rounded-xl border border-[var(--border-subtle)] space-y-1.5">
             <span className="text-[10px] text-purple-400 font-bold block uppercase font-sans">Simple &amp; Compound Microscope Magnification</span>
             <div className="text-xs text-[var(--text-primary)] font-bold">
-              M_D = (L / f_o)(1 + D / f_e)   |   M_∞ = (L / f_o)(D / f_e)
+              M<sub>D</sub> = (L / f<sub>o</sub>)(1 + D / f<sub>e</sub>) &nbsp;|&nbsp; M<sub>∞</sub> = (L / f<sub>o</sub>)(D / f<sub>e</sub>)
             </div>
             <p className="text-[11px] text-[var(--text-secondary)] font-sans leading-relaxed">
-              • <strong>Simple Microscope:</strong> M = 1 + D/f (at near point D = 25 cm); M = D/f (normal adjustment at ∞).<br />
-              • <strong>Compound Microscope:</strong> Both f_o and f_e must be small for high magnification; intermediate image A&apos;B&apos; is real &amp; inverted inside F_e.
+              • <strong>2-Step Magnifier:</strong> Objective makes a real, upside-down 1st image A&apos;B&apos;; Eyepiece acts like a magnifying glass to make the huge final image A&quot;B&quot;.<br />
+              • <strong>Near Point (D = 25 cm):</strong> Closest distance your eye can focus clearly without strain (L = distance between the two lenses).<br />
+              • <strong>Why small f<sub>o</sub> and f<sub>e</sub>?</strong> Smaller focal lengths make the fraction (L / f<sub>o</sub>)(D / f<sub>e</sub>) much larger!
             </p>
           </div>
         </div>
@@ -2651,55 +2672,95 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
     const astroTelescopeContent = (
       <div className="flex flex-col lg:flex-row items-center gap-5 bg-[var(--bg-surface)] p-4 rounded-xl border border-[var(--border-subtle)]">
         <div className="w-full lg:w-1/2 flex justify-center">
-          <svg viewBox="0 0 360 195" className="w-full h-auto max-h-56 overflow-visible select-none">
+          <svg viewBox="0 0 430 250" className="w-full h-auto max-h-64 overflow-visible select-none">
             {svgDefs}
             {/* Principal Axis */}
-            <line x1="10" y1="100" x2="350" y2="100" stroke="#64748b" strokeWidth="1.4" />
+            <line x1="10" y1="108" x2="415" y2="108" stroke="#64748b" strokeWidth="1.4" />
 
             {/* Large Objective Lens L_o */}
-            <path d="M 85,22 Q 100,100 85,178 Q 70,100 85,22 Z" fill="rgba(59, 130, 246, 0.16)" stroke="#3b82f6" strokeWidth="2.2" />
-            <text x="85" y="15" textAnchor="middle" fill="#3b82f6" fontSize="9.5" fontWeight="bold">Objective (Large f_o)</text>
+            <path d="M 96,36 Q 112,108 96,180 Q 80,108 96,36 Z" fill="rgba(59, 130, 246, 0.16)" stroke="#3b82f6" strokeWidth="2.2" />
+            <text x="96" y="14" textAnchor="middle" fill="#3b82f6" fontSize="10" fontWeight="bold">Objective Lens</text>
+            <text x="96" y="27" textAnchor="middle" fill="#3b82f6" fontSize="9">
+              (Large aperture &amp; large f<tspan dy="2.5" fontSize="75%">o</tspan><tspan dy="-2.5">)</tspan>
+            </text>
 
             {/* Small Eyepiece Lens L_e */}
-            <path d="M 285,60 Q 295,100 285,140 Q 275,100 285,60 Z" fill="rgba(16, 185, 129, 0.18)" stroke="#10b981" strokeWidth="2.2" />
-            <text x="285" y="52" textAnchor="middle" fill="#10b981" fontSize="9.5" fontWeight="bold">Eyepiece (f_e)</text>
+            <path d="M 326,68 Q 337,108 326,148 Q 315,108 326,68 Z" fill="rgba(16, 185, 129, 0.18)" stroke="#10b981" strokeWidth="2.2" />
+            <text x="326" y="46" textAnchor="middle" fill="#10b981" fontSize="10" fontWeight="bold">Eyepiece</text>
+            <text x="326" y="59" textAnchor="middle" fill="#10b981" fontSize="9">
+              (Small f<tspan dy="2.5" fontSize="75%">e</tspan><tspan dy="-2.5">)</tspan>
+            </text>
 
-            {/* Parallel Rays from distant star at angle alpha */}
-            <line x1="12" y1="36" x2="85" y2="54" stroke="#f59e0b" strokeWidth="1.8" markerEnd="url(#arrow-amber)" />
-            <line x1="12" y1="82" x2="85" y2="100" stroke="#f59e0b" strokeWidth="1.8" markerEnd="url(#arrow-amber)" />
-            <line x1="12" y1="128" x2="85" y2="146" stroke="#f59e0b" strokeWidth="1.8" markerEnd="url(#arrow-amber)" />
-            <text x="44" y="92" fill="#f59e0b" fontSize="9.5" fontWeight="bold">α</text>
+            {/* Parallel Rays from distant star at angle alpha (clean mid-ray arrows) */}
+            <line x1="12" y1="44" x2="54" y2="54" stroke="#f59e0b" strokeWidth="1.8" markerEnd="url(#arrow-amber)" />
+            <line x1="54" y1="54" x2="96" y2="64" stroke="#f59e0b" strokeWidth="1.8" />
+            <line x1="12" y1="88" x2="54" y2="98" stroke="#f59e0b" strokeWidth="1.8" markerEnd="url(#arrow-amber)" />
+            <line x1="54" y1="98" x2="96" y2="108" stroke="#f59e0b" strokeWidth="1.8" />
+            <line x1="12" y1="132" x2="54" y2="142" stroke="#f59e0b" strokeWidth="1.8" markerEnd="url(#arrow-amber)" />
+            <line x1="54" y1="142" x2="96" y2="152" stroke="#f59e0b" strokeWidth="1.8" />
 
-            {/* Converging at F_o = F_e (Normal Adjustment) */}
-            <line x1="85" y1="54" x2="225" y2="136" stroke="#f59e0b" strokeWidth="1.7" />
-            <line x1="85" y1="100" x2="225" y2="136" stroke="#f59e0b" strokeWidth="1.7" />
-            <line x1="85" y1="146" x2="225" y2="136" stroke="#f59e0b" strokeWidth="1.7" />
+            <text x="10" y="168" fill="#f59e0b" fontSize="8.5" fontWeight="bold">Parallel rays</text>
+            <text x="10" y="178" fill="#f59e0b" fontSize="8.5" fontWeight="bold">from distant star</text>
+            {/* Angle alpha arc & label cleanly away from rays */}
+            <path d="M 62,100 A 28,28 0 0 0 60,108" fill="none" stroke="#f59e0b" strokeWidth="1.3" />
+            <text x="48" y="106" fill="#f59e0b" fontSize="9.5" fontWeight="bold">α</text>
+            <path d="M 122,108 A 26,26 0 0 1 120,115" fill="none" stroke="#f59e0b" strokeWidth="1.3" />
+            <text x="126" y="119" fill="#f59e0b" fontSize="9.5" fontWeight="bold">α</text>
 
-            {/* Intermediate Real Inverted Image at F_o, F_e */}
-            <line x1="225" y1="100" x2="225" y2="136" stroke="#a855f7" strokeWidth="2.5" />
-            <text x="218" y="93" fill="#a855f7" fontSize="9.5" fontWeight="bold">F_o, F_e (A&apos;)</text>
-            <text x="220" y="149" fill="#a855f7" fontSize="9.5" fontWeight="bold">B&apos;</text>
+            {/* Converging to F_o = F_e (Normal Adjustment) */}
+            <line x1="96" y1="64" x2="254" y2="146" stroke="#f59e0b" strokeWidth="1.7" />
+            <line x1="96" y1="108" x2="254" y2="146" stroke="#f59e0b" strokeWidth="1.7" />
+            <line x1="96" y1="152" x2="254" y2="146" stroke="#f59e0b" strokeWidth="1.7" />
 
-            {/* Rays from B' to Eyepiece and parallel emergent bundle to eye at ∞ */}
-            <line x1="225" y1="136" x2="285" y2="136" stroke="#10b981" strokeWidth="1.7" />
-            <line x1="225" y1="136" x2="285" y2="100" stroke="#10b981" strokeWidth="1.7" />
-            <line x1="285" y1="136" x2="345" y2="76" stroke="#10b981" strokeWidth="2" markerEnd="url(#arrow-emerald)" />
-            <line x1="285" y1="100" x2="345" y2="40" stroke="#10b981" strokeWidth="2" markerEnd="url(#arrow-emerald)" />
-            <text x="305" y="108" fill="#10b981" fontSize="9.5" fontWeight="bold">β (Eye at ∞)</text>
+            {/* Intermediate Real Inverted Image A'B' at shared focus F_o = F_e */}
+            <circle cx="254" cy="108" r="2.8" fill="#a855f7" />
+            <line x1="254" y1="108" x2="254" y2="146" stroke="#a855f7" strokeWidth="2.6" />
+            <text x="254" y="88" textAnchor="middle" fill="#a855f7" fontSize="8.5" fontWeight="bold">1st Real Image</text>
+            <text x="254" y="101" textAnchor="middle" fill="#a855f7" fontSize="9.5" fontWeight="bold">
+              F<tspan dy="2.5" fontSize="75%">o</tspan><tspan dy="-2.5"> = F</tspan><tspan dy="2.5" fontSize="75%">e</tspan><tspan dy="-2.5"> (A&apos;)</tspan>
+            </text>
+            <text x="254" y="159" textAnchor="middle" fill="#a855f7" fontSize="9.5" fontWeight="bold">B&apos;</text>
 
-            <line x1="85" y1="184" x2="285" y2="184" stroke="var(--text-muted)" strokeWidth="1.2" strokeDasharray="3,2" />
-            <text x="185" y="194" textAnchor="middle" fill="var(--text-primary)" fontSize="9.5" fontWeight="bold">Tube Length L = f_o + f_e</text>
+            {/* Rays from B' to Eyepiece and parallel emergent bundle to relaxed eye at ∞ */}
+            <line x1="254" y1="146" x2="326" y2="146" stroke="#10b981" strokeWidth="1.7" />
+            <line x1="254" y1="146" x2="326" y2="108" stroke="#10b981" strokeWidth="1.7" />
+            <line x1="326" y1="146" x2="404" y2="82" stroke="#10b981" strokeWidth="2" markerEnd="url(#arrow-emerald)" />
+            <line x1="326" y1="108" x2="404" y2="44" stroke="#10b981" strokeWidth="2" markerEnd="url(#arrow-emerald)" />
+
+            {/* Angle beta arc cleanly above axis & clear callout below axis */}
+            <path d="M 352,108 A 26,26 0 0 0 347,96" fill="none" stroke="#10b981" strokeWidth="1.3" />
+            <text x="357" y="99" fill="#10b981" fontSize="9.5" fontWeight="bold">β</text>
+            <text x="374" y="134" textAnchor="middle" fill="#10b981" fontSize="8.5" fontWeight="bold">Parallel rays</text>
+            <text x="374" y="145" textAnchor="middle" fill="#10b981" fontSize="8.5" fontWeight="bold">to eye (image at ∞)</text>
+
+            {/* Individual focal-length brackets (f_o and f_e) + Tube Length L cleanly inside viewBox */}
+            <line x1="96" y1="192" x2="254" y2="192" stroke="#3b82f6" strokeWidth="1.2" strokeDasharray="3,2" />
+            <text x="175" y="204" textAnchor="middle" fill="#3b82f6" fontSize="9" fontWeight="bold">
+              f<tspan dy="2.5" fontSize="75%">o</tspan>
+            </text>
+            <line x1="254" y1="192" x2="326" y2="192" stroke="#10b981" strokeWidth="1.2" strokeDasharray="3,2" />
+            <text x="290" y="204" textAnchor="middle" fill="#10b981" fontSize="9" fontWeight="bold">
+              f<tspan dy="2.5" fontSize="75%">e</tspan>
+            </text>
+
+            <line x1="96" y1="214" x2="96" y2="225" stroke="var(--text-muted)" strokeWidth="1.2" />
+            <line x1="326" y1="214" x2="326" y2="225" stroke="var(--text-muted)" strokeWidth="1.2" />
+            <line x1="96" y1="220" x2="326" y2="220" stroke="var(--text-muted)" strokeWidth="1.3" />
+            <text x="211" y="236" textAnchor="middle" fill="var(--text-primary)" fontSize="9.5" fontWeight="bold">
+              Tube Length L = f<tspan dy="2.5" fontSize="75%">o</tspan><tspan dy="-2.5"> + f</tspan><tspan dy="2.5" fontSize="75%">e</tspan>
+            </text>
           </svg>
         </div>
         <div className="w-full lg:w-1/2 space-y-2 text-xs font-mono">
           <div className="p-3 bg-[var(--bg-elevated)] rounded-xl border border-[var(--border-subtle)] space-y-1.5">
             <span className="text-[10px] text-emerald-500 font-bold block uppercase font-sans">Astronomical Refracting Telescope</span>
             <div className="text-xs text-[var(--text-primary)] font-bold">
-              M = −f_o / f_e   (L = f_o + f_e)   |   M_D = −(f_o / f_e)(1 + f_e / D)
+              M = −f<sub>o</sub> / f<sub>e</sub> &nbsp;(L = f<sub>o</sub> + f<sub>e</sub>) &nbsp;|&nbsp; M<sub>D</sub> = −(f<sub>o</sub> / f<sub>e</sub>)(1 + f<sub>e</sub> / D)
             </div>
             <p className="text-[11px] text-[var(--text-secondary)] font-sans leading-relaxed">
-              • <strong>Objective Aperture:</strong> Made very large to collect more light (higher brightness &amp; resolving power) and large f_o for high magnification.<br />
-              • <strong>Eyepiece:</strong> Small f_e so M = f_o / f_e is large.
+              • <strong>Normal adjustment:</strong> Final rays exit parallel (image at ∞) so your eye stays completely relaxed without straining.<br />
+              • <strong>Large front lens (large aperture &amp; large f<sub>o</sub>):</strong> Wide opening gathers more starlight for a bright, sharp image, while large f<sub>o</sub> boosts magnification.<br />
+              • <strong>Small eyepiece (small f<sub>e</sub>):</strong> Keeps f<sub>o</sub> / f<sub>e</sub> as big as possible; the minus sign means the final image is upside-down.
             </p>
           </div>
         </div>
@@ -2709,50 +2770,60 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
     const cassegrainContent = (
       <div className="flex flex-col lg:flex-row items-center gap-5 bg-[var(--bg-surface)] p-4 rounded-xl border border-[var(--border-subtle)]">
         <div className="w-full lg:w-1/2 flex justify-center">
-          <svg viewBox="0 0 360 195" className="w-full h-auto max-h-56 overflow-visible select-none">
+          <svg viewBox="0 0 400 225" className="w-full h-auto max-h-60 overflow-visible select-none">
             {svgDefs}
             {/* Central axis */}
-            <line x1="15" y1="100" x2="345" y2="100" stroke="#64748b" strokeWidth="1.2" strokeDasharray="4,3" />
+            <line x1="15" y1="114" x2="375" y2="114" stroke="#64748b" strokeWidth="1.2" strokeDasharray="4,3" />
 
             {/* Large Parabolic Primary Mirror with Central Hole */}
-            <path d="M 275,26 Q 302,60 288,88" fill="none" stroke="#3b82f6" strokeWidth="4" />
-            <path d="M 288,112 Q 302,140 275,174" fill="none" stroke="#3b82f6" strokeWidth="4" />
-            <text x="275" y="18" textAnchor="middle" fill="#3b82f6" fontSize="9.5" fontWeight="bold">Parabolic Objective Mirror</text>
+            <path d="M 295,38 Q 324,74 308,102" fill="none" stroke="#3b82f6" strokeWidth="4" />
+            <path d="M 308,126 Q 324,154 295,190" fill="none" stroke="#3b82f6" strokeWidth="4" />
+            <text x="295" y="18" textAnchor="middle" fill="#3b82f6" fontSize="9.5" fontWeight="bold">Concave Main Mirror</text>
+            <text x="295" y="30" textAnchor="middle" fill="#3b82f6" fontSize="8.5">(with centre hole)</text>
 
             {/* Small Convex Secondary Mirror */}
-            <path d="M 108,76 Q 94,100 108,124" fill="none" stroke="#a855f7" strokeWidth="3.5" />
-            <text x="102" y="65" textAnchor="middle" fill="#a855f7" fontSize="9.5" fontWeight="bold">Convex Secondary Mirror</text>
+            <path d="M 118,88 Q 103,114 118,140" fill="none" stroke="#a855f7" strokeWidth="3.5" />
+            <text x="112" y="68" textAnchor="middle" fill="#a855f7" fontSize="9.5" fontWeight="bold">Small Convex</text>
+            <text x="112" y="79" textAnchor="middle" fill="#a855f7" fontSize="8.5" fontWeight="bold">Secondary Mirror</text>
 
-            {/* Incoming Parallel Rays from ∞ (avoiding central shadow) */}
-            <line x1="20" y1="42" x2="280" y2="42" stroke="#f59e0b" strokeWidth="2.2" markerEnd="url(#arrow-amber)" />
-            <line x1="20" y1="158" x2="280" y2="158" stroke="#f59e0b" strokeWidth="2.2" markerEnd="url(#arrow-amber)" />
+            {/* Incoming Parallel Rays from distant star */}
+            <line x1="18" y1="54" x2="160" y2="54" stroke="#f59e0b" strokeWidth="2.1" markerEnd="url(#arrow-amber)" />
+            <line x1="160" y1="54" x2="300" y2="54" stroke="#f59e0b" strokeWidth="2.1" />
+            <line x1="18" y1="174" x2="160" y2="174" stroke="#f59e0b" strokeWidth="2.1" markerEnd="url(#arrow-amber)" />
+            <line x1="160" y1="174" x2="300" y2="174" stroke="#f59e0b" strokeWidth="2.1" />
+            <text x="20" y="44" fill="#f59e0b" fontSize="8.5" fontWeight="bold">Parallel starlight (from ∞)</text>
 
             {/* Reflected from Primary toward F1 (dotted) and intercepted by Secondary */}
-            <line x1="280" y1="42" x2="105" y2="85" stroke="#10b981" strokeWidth="2" markerEnd="url(#arrow-emerald)" />
-            <line x1="280" y1="158" x2="105" y2="115" stroke="#10b981" strokeWidth="2" markerEnd="url(#arrow-emerald)" />
-            <line x1="105" y1="85" x2="68" y2="94" stroke="#10b981" strokeWidth="1.2" strokeDasharray="3,3" />
-            <line x1="105" y1="115" x2="68" y2="106" stroke="#10b981" strokeWidth="1.2" strokeDasharray="3,3" />
-            <text x="58" y="103" fill="var(--text-muted)" fontSize="9" fontWeight="bold">F₁</text>
+            <line x1="300" y1="54" x2="205" y2="77" stroke="#10b981" strokeWidth="2" markerEnd="url(#arrow-emerald)" />
+            <line x1="205" y1="77" x2="115" y2="99" stroke="#10b981" strokeWidth="2" />
+            <line x1="300" y1="174" x2="205" y2="151" stroke="#10b981" strokeWidth="2" markerEnd="url(#arrow-emerald)" />
+            <line x1="205" y1="151" x2="115" y2="129" stroke="#10b981" strokeWidth="2" />
+            <line x1="115" y1="99" x2="72" y2="109" stroke="#10b981" strokeWidth="1.2" strokeDasharray="3,3" />
+            <line x1="115" y1="129" x2="72" y2="119" stroke="#10b981" strokeWidth="1.2" strokeDasharray="3,3" />
+            <text x="60" y="117" fill="var(--text-muted)" fontSize="9" fontWeight="bold">F₁</text>
 
             {/* Reflected by Secondary through Central Aperture to Eyepiece */}
-            <line x1="105" y1="85" x2="322" y2="100" stroke="#f43f5e" strokeWidth="2" markerEnd="url(#arrow-rose)" />
-            <line x1="105" y1="115" x2="322" y2="100" stroke="#f43f5e" strokeWidth="2" markerEnd="url(#arrow-rose)" />
+            <line x1="115" y1="99" x2="230" y2="106" stroke="#f43f5e" strokeWidth="2" markerEnd="url(#arrow-rose)" />
+            <line x1="230" y1="106" x2="345" y2="114" stroke="#f43f5e" strokeWidth="2" />
+            <line x1="115" y1="129" x2="230" y2="122" stroke="#f43f5e" strokeWidth="2" markerEnd="url(#arrow-rose)" />
+            <line x1="230" y1="122" x2="345" y2="114" stroke="#f43f5e" strokeWidth="2" />
 
             {/* Eyepiece Lens behind Central Hole */}
-            <path d="M 322,84 Q 330,100 322,116 Q 314,100 322,84 Z" fill="rgba(244, 63, 94, 0.2)" stroke="#f43f5e" strokeWidth="1.8" />
-            <text x="328" y="77" textAnchor="middle" fill="#f43f5e" fontSize="9.5" fontWeight="bold">Eyepiece</text>
+            <path d="M 345,98 Q 353,114 345,130 Q 337,114 345,98 Z" fill="rgba(244, 63, 94, 0.2)" stroke="#f43f5e" strokeWidth="1.8" />
+            <text x="352" y="90" textAnchor="middle" fill="#f43f5e" fontSize="9.5" fontWeight="bold">Eyepiece</text>
+            <text x="352" y="144" textAnchor="middle" fill="#f43f5e" fontSize="8.5" fontWeight="bold">(To Eye)</text>
           </svg>
         </div>
         <div className="w-full lg:w-1/2 space-y-2 text-xs font-mono">
           <div className="p-3 bg-[var(--bg-elevated)] rounded-xl border border-[var(--border-subtle)] space-y-1.5">
-            <span className="text-[10px] text-rose-400 font-bold block uppercase font-sans">Cassegrain Reflecting Telescope (Advantages over Refractors)</span>
+            <span className="text-[10px] text-rose-400 font-bold block uppercase font-sans">Cassegrain Reflecting Telescope (Why Mirrors Beat Lenses)</span>
             <div className="text-xs text-[var(--text-primary)] font-bold">
-              M = f_o / f_e   |   Zero Chromatic &amp; Zero Spherical Aberration
+              M = f<sub>o</sub> / f<sub>e</sub> &nbsp;|&nbsp; Zero colour blur &amp; lighter design
             </div>
             <p className="text-[11px] text-[var(--text-secondary)] font-sans leading-relaxed">
-              • <strong>1. No Chromatic Aberration:</strong> Reflection does not split wavelengths like refraction.<br />
-              • <strong>2. No Spherical Aberration:</strong> Parabolic mirror brings all paraxial &amp; marginal rays to one sharp focus.<br />
-              • <strong>3. Mechanical Support:</strong> Full back of mirror can be supported + lighter &amp; compact folded path.
+              • <strong>1. No colour blurring (No Chromatic Aberration):</strong> Mirrors bounce all colours at the same angle, unlike glass lenses which split colours.<br />
+              • <strong>2. Sharp focus (No Spherical Aberration):</strong> A curved parabolic mirror brings both edge and centre rays to one sharp point.<br />
+              • <strong>3. Easier to build big:</strong> A mirror can be supported from behind (unlike heavy lenses held only at the rim).
             </p>
           </div>
         </div>
@@ -2844,7 +2915,7 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
 
             {/* Point P at y_n */}
             <circle cx="255" cy="36" r="4.5" fill="#f43f5e" />
-            <text x="264" y="40" fill="#f43f5e" fontSize="10.5" fontWeight="bold">P (y_n)</text>
+            <text x="264" y="40" fill="#f43f5e" fontSize="10.5" fontWeight="bold">P (y<tspan dy="2.5" fontSize="75%">n</tspan><tspan dy="-2.5">)</tspan></text>
             <text x="263" y="68" fill="#f43f5e" fontSize="9.5" fontWeight="bold">y</text>
 
             {/* Rays S1P and S2P + normal drop S1M for path difference */}
@@ -2903,13 +2974,13 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
         </div>
         <div className="w-full lg:w-1/2 space-y-2 text-xs font-mono">
           <div className="p-3 bg-[var(--bg-elevated)] rounded-xl border border-[var(--border-subtle)] space-y-1">
-            <span className="text-[10px] text-sky-400 font-bold block uppercase font-sans">Coherent Superposition &amp; Energy Conservation</span>
+            <span className="text-[10px] text-sky-400 font-bold block uppercase font-sans">Wave Overlap (Coherent Superposition)</span>
             <div className="text-xs text-[var(--text-primary)] font-bold">
-              I = I₁ + I₂ + 2√(I₁I₂) cos φ   ⟹   I_max = (√I₁ + √I₂)²
+              I = I₁ + I₂ + 2√(I₁I₂) cos φ &nbsp;⇒&nbsp; I<sub>max</sub> = (√I₁ + √I₂)²
             </div>
             <p className="text-[11px] text-[var(--text-secondary)] font-sans mt-1 leading-relaxed">
-              • <strong>For I₁ = I₂ = I₀:</strong> I(φ) = 4I₀ cos²(φ/2); I_min = 0 at φ = (2n − 1)π.<br />
-              • <strong>Conservation of Energy:</strong> Spatial average I_avg = (4I₀ + 0)/2 = 2I₀ (= I₁ + I₂). No energy is destroyed — it shifts from dark fringes to bright fringes!
+              • <strong>For equal beams (I₁ = I₂ = I₀):</strong> I(φ) = 4I₀ cos²(φ/2); completely dark (I<sub>min</sub> = 0) at φ = (2n − 1)π.<br />
+              • <strong>Energy stays conserved:</strong> Average brightness is (4I₀ + 0)/2 = 2I₀ — light simply moves from dark bands into bright bands!
             </p>
           </div>
         </div>
@@ -3117,7 +3188,7 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
             <circle cx="155" cy="92" r="8" fill="#f43f5e" />
             <text x="155" y="96" textAnchor="middle" fill="#ffffff" fontSize="9.5" fontWeight="bold">+</text>
             <text x="155" y="178" textAnchor="middle" fill="#a855f7" fontSize="10" fontWeight="bold">Standing Wave on Bohr Orbit: 2πr = nλ</text>
-            <text x="155" y="15" textAnchor="middle" fill="#3b82f6" fontSize="9.5" fontWeight="bold">λ_e = h / √(2m_e eV) = 1.227 / √V nm</text>
+            <text x="155" y="15" textAnchor="middle" fill="#3b82f6" fontSize="9.5" fontWeight="bold">λ<tspan dy="2.5" fontSize="75%">e</tspan><tspan dy="-2.5"> = h / √(</tspan>2m<tspan dy="2.5" fontSize="75%">e</tspan><tspan dy="-2.5"> eV) = 1.227 / √V nm</tspan></text>
           </svg>
         </div>
         <div className="w-full lg:w-1/2 space-y-2 text-xs font-mono">
@@ -3250,9 +3321,9 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
             {/* Electron on n=2 orbit + force & velocity vectors */}
             <circle cx="193" cy="95" r="5" fill="#3b82f6" />
             <line x1="188" y1="95" x2="160" y2="95" stroke="#f43f5e" strokeWidth="1.8" markerEnd="url(#arrow-rose)" />
-            <text x="172" y="88" fill="#f43f5e" fontSize="9" fontWeight="bold">F_c</text>
+            <text x="172" y="88" fill="#f43f5e" fontSize="9" fontWeight="bold">F<tspan dy="2.5" fontSize="75%">c</tspan></text>
             <line x1="193" y1="90" x2="193" y2="55" stroke="#10b981" strokeWidth="1.8" markerEnd="url(#arrow-emerald)" />
-            <text x="200" y="65" fill="#10b981" fontSize="9.5" fontWeight="bold">v_n</text>
+            <text x="200" y="65" fill="#10b981" fontSize="9.5" fontWeight="bold">v<tspan dy="2.5" fontSize="75%">n</tspan></text>
 
             <text x="145" y="66" textAnchor="middle" fill="#f43f5e" fontSize="8.5" fontWeight="bold">n=1</text>
             <text x="145" y="42" textAnchor="middle" fill="#3b82f6" fontSize="8.5" fontWeight="bold">n=2 (r ∝ n²)</text>
@@ -3390,32 +3461,32 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
             {/* 1. Intrinsic */}
             <text x="56" y="18" textAnchor="middle" fill="var(--text-primary)" fontSize="9.5" fontWeight="bold">Intrinsic (Si/Ge)</text>
             <rect x="20" y="28" width="72" height="36" rx="3" fill="rgba(59, 130, 246, 0.14)" stroke="#3b82f6" strokeWidth="1.5" />
-            <text x="56" y="50" textAnchor="middle" fill="#3b82f6" fontSize="9.5" fontWeight="bold">CB (n_e)</text>
+            <text x="56" y="50" textAnchor="middle" fill="#3b82f6" fontSize="9.5" fontWeight="bold">CB (n<tspan dy="2.5" fontSize="75%">e</tspan><tspan dy="-2.5">)</tspan></text>
             <line x1="20" y1="90" x2="92" y2="90" stroke="#64748b" strokeDasharray="3,3" strokeWidth="1.2" />
-            <text x="56" y="85" textAnchor="middle" fill="var(--text-muted)" fontSize="8.5" fontWeight="bold">E_F (Midgap)</text>
+            <text x="56" y="85" textAnchor="middle" fill="var(--text-muted)" fontSize="8.5" fontWeight="bold">E<tspan dy="2.5" fontSize="75%">F</tspan><tspan dy="-2.5"> (Midgap)</tspan></text>
             <rect x="20" y="114" width="72" height="44" rx="3" fill="rgba(244, 63, 94, 0.14)" stroke="#f43f5e" strokeWidth="1.5" />
-            <text x="56" y="139" textAnchor="middle" fill="#f43f5e" fontSize="9.5" fontWeight="bold">VB (n_h)</text>
-            <text x="56" y="176" textAnchor="middle" fill="var(--text-secondary)" fontSize="9" fontWeight="bold">n_e = n_h = n_i</text>
+            <text x="56" y="139" textAnchor="middle" fill="#f43f5e" fontSize="9.5" fontWeight="bold">VB (n<tspan dy="2.5" fontSize="75%">h</tspan><tspan dy="-2.5">)</tspan></text>
+            <text x="56" y="176" textAnchor="middle" fill="var(--text-secondary)" fontSize="9" fontWeight="bold">n<tspan dy="2.5" fontSize="75%">e</tspan><tspan dy="-2.5"> = </tspan>n<tspan dy="2.5" fontSize="75%">h</tspan><tspan dy="-2.5"> = </tspan>n<tspan dy="2.5" fontSize="75%">i</tspan></text>
 
             {/* 2. n-Type (Donor Level E_D just below E_C) */}
             <text x="180" y="18" textAnchor="middle" fill="#3b82f6" fontSize="9.5" fontWeight="bold">n-Type (+Pentavalent)</text>
             <rect x="142" y="28" width="76" height="36" rx="3" fill="rgba(59, 130, 246, 0.2)" stroke="#3b82f6" strokeWidth="1.6" />
             <text x="180" y="50" textAnchor="middle" fill="#3b82f6" fontSize="9.5" fontWeight="bold">e⁻ (Majority)</text>
             <line x1="142" y1="74" x2="218" y2="74" stroke="#10b981" strokeDasharray="4,2" strokeWidth="2" />
-            <text x="180" y="88" textAnchor="middle" fill="#10b981" fontSize="8.5" fontWeight="bold">E_D (~0.01–0.05 eV)</text>
+            <text x="180" y="88" textAnchor="middle" fill="#10b981" fontSize="8.5" fontWeight="bold">E<tspan dy="2.5" fontSize="75%">D</tspan><tspan dy="-2.5"> (~0.01–0.05 eV)</tspan></text>
             <rect x="142" y="114" width="76" height="44" rx="3" fill="rgba(244, 63, 94, 0.08)" stroke="#f43f5e" strokeWidth="1.2" />
             <text x="180" y="139" textAnchor="middle" fill="#f43f5e" fontSize="9" fontWeight="bold">Few h⁺</text>
-            <text x="180" y="176" textAnchor="middle" fill="#3b82f6" fontSize="9" fontWeight="bold">n_e ≫ n_h</text>
+            <text x="180" y="176" textAnchor="middle" fill="#3b82f6" fontSize="9" fontWeight="bold">n<tspan dy="2.5" fontSize="75%">e</tspan><tspan dy="-2.5"> ≫ </tspan>n<tspan dy="2.5" fontSize="75%">h</tspan></text>
 
             {/* 3. p-Type (Acceptor Level E_A just above E_V) */}
             <text x="304" y="18" textAnchor="middle" fill="#f43f5e" fontSize="9.5" fontWeight="bold">p-Type (+Trivalent)</text>
             <rect x="266" y="28" width="76" height="36" rx="3" fill="rgba(59, 130, 246, 0.08)" stroke="#3b82f6" strokeWidth="1.2" />
             <text x="304" y="50" textAnchor="middle" fill="#3b82f6" fontSize="9" fontWeight="bold">Few e⁻</text>
             <line x1="266" y1="104" x2="342" y2="104" stroke="#f59e0b" strokeDasharray="4,2" strokeWidth="2" />
-            <text x="304" y="96" textAnchor="middle" fill="#f59e0b" fontSize="8.5" fontWeight="bold">E_A (~0.01–0.05 eV)</text>
+            <text x="304" y="96" textAnchor="middle" fill="#f59e0b" fontSize="8.5" fontWeight="bold">E<tspan dy="2.5" fontSize="75%">A</tspan><tspan dy="-2.5"> (~0.01–0.05 eV)</tspan></text>
             <rect x="266" y="114" width="76" height="44" rx="3" fill="rgba(244, 63, 94, 0.2)" stroke="#f43f5e" strokeWidth="1.6" />
             <text x="304" y="139" textAnchor="middle" fill="#f43f5e" fontSize="9.5" fontWeight="bold">h⁺ (Majority)</text>
-            <text x="304" y="176" textAnchor="middle" fill="#f43f5e" fontSize="9" fontWeight="bold">n_h ≫ n_e</text>
+            <text x="304" y="176" textAnchor="middle" fill="#f43f5e" fontSize="9" fontWeight="bold">n<tspan dy="2.5" fontSize="75%">h</tspan><tspan dy="-2.5"> ≫ </tspan>n<tspan dy="2.5" fontSize="75%">e</tspan></text>
           </svg>
         </div>
         <div className="w-full lg:w-1/2 space-y-2 text-xs font-mono">
@@ -3445,32 +3516,32 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
 
             <text x="65" y="55" textAnchor="middle" fill="#f43f5e" fontSize="11" fontWeight="bold">p-type (Holes)</text>
             <text x="215" y="55" textAnchor="middle" fill="#3b82f6" fontSize="11" fontWeight="bold">n-type (e⁻)</text>
-            <text x="140" y="24" textAnchor="middle" fill="#f59e0b" fontSize="10" fontWeight="bold">Depletion Layer (V_B)</text>
+            <text x="140" y="24" textAnchor="middle" fill="#f59e0b" fontSize="10" fontWeight="bold">Depletion Layer (V<tspan dy="2.5" fontSize="75%">B</tspan><tspan dy="-2.5">)</tspan></text>
 
             <text x="127" y="65" textAnchor="middle" fill="#f43f5e" fontSize="12" fontWeight="bold">⊖ ⊖</text>
             <text x="153" y="65" textAnchor="middle" fill="#3b82f6" fontSize="12" fontWeight="bold">⊕ ⊕</text>
 
             <line x1="158" y1="92" x2="122" y2="92" stroke="#10b981" strokeWidth="2" markerEnd="url(#arrow-emerald)" />
-            <text x="140" y="105" textAnchor="middle" fill="#10b981" fontSize="9" fontWeight="bold">E_B (Barrier)</text>
+            <text x="140" y="105" textAnchor="middle" fill="#10b981" fontSize="9" fontWeight="bold">E<tspan dy="2.5" fontSize="75%">B</tspan><tspan dy="-2.5"> (Barrier)</tspan></text>
 
             <text x="140" y="136" textAnchor="middle" fill="var(--text-primary)" fontSize="9.5" fontWeight="bold">
-              Diffusion (Majority) ⇌ Drift (Minority by E_B)
-            </text>
+              Diffusion (Majority) ⇌ Drift (Minority by E<tspan dy="2.5" fontSize="75%">B</tspan><tspan dy="-2.5">)
+            </tspan></text>
             <text x="140" y="154" textAnchor="middle" fill="#a855f7" fontSize="9.5" fontWeight="bold">
-              Si Barrier V_B ≈ 0.7 V | Ge V_B ≈ 0.3 V
-            </text>
+              Si Barrier V<tspan dy="2.5" fontSize="75%">B</tspan><tspan dy="-2.5"> ≈ 0.7 V | Ge </tspan>V<tspan dy="2.5" fontSize="75%">B</tspan><tspan dy="-2.5"> ≈ 0.3 V
+            </tspan></text>
           </svg>
         </div>
 
         <div className="w-full lg:w-1/2 space-y-2 text-xs font-mono">
           <div className="p-3 bg-[var(--bg-elevated)] rounded-xl border border-[var(--border-subtle)] space-y-1">
-            <span className="text-[10px] text-amber-500 font-bold block uppercase font-sans">p-n Junction Depletion Layer Formation</span>
+            <span className="text-[10px] text-amber-500 font-bold block uppercase font-sans">p-n Junction Depletion Layer (Carrier-Free Zone)</span>
             <div className="text-xs text-[var(--text-primary)] font-bold">
-              I_net = I_diffusion − I_drift = 0 (at Equilibrium)
+              I<sub>net</sub> = I<sub>diffusion</sub> − I<sub>drift</sub> = 0 (at balance)
             </div>
             <p className="text-[11px] text-[var(--text-secondary)] font-sans mt-1 leading-relaxed">
-              • <strong>Space-Charge Region:</strong> Immobile −ve acceptor ions (p-side) &amp; +ve donor ions (n-side) create internal barrier field E_B from n to p.<br />
-              • <strong>Width W:</strong> Decreases on increasing doping or under Forward Bias; increases under Reverse Bias.
+              • <strong>Carrier-free zone:</strong> Fixed −ve ions (on p-side) &amp; +ve ions (on n-side) form an electric hill E<sub>B</sub> from n to p that stops further mixing.<br />
+              • <strong>Layer Width W:</strong> Gets thinner with heavy doping or Forward Bias (current flows easily); gets wider under Reverse Bias (blocks current).
             </p>
           </div>
         </div>
@@ -3483,32 +3554,32 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
           <svg viewBox="0 0 320 190" className="w-full h-auto max-h-56 overflow-visible select-none">
             <line x1="25" y1="110" x2="295" y2="110" stroke="#64748b" strokeWidth="1.6" />
             <line x1="165" y1="18" x2="165" y2="180" stroke="#64748b" strokeWidth="1.6" />
-            <text x="242" y="103" fill="#10b981" fontSize="9.5" fontWeight="bold">+V_F (mA Scale)</text>
-            <text x="30" y="103" fill="#f43f5e" fontSize="9.5" fontWeight="bold">−V_R (μA Scale)</text>
-            <text x="171" y="24" fill="#10b981" fontSize="9.5" fontWeight="bold">I_F (mA)</text>
-            <text x="171" y="176" fill="#f43f5e" fontSize="9.5" fontWeight="bold">I_R (μA)</text>
+            <text x="242" y="103" fill="#10b981" fontSize="9.5" fontWeight="bold">+V<tspan dy="2.5" fontSize="75%">F</tspan><tspan dy="-2.5"> (mA Scale)</tspan></text>
+            <text x="30" y="103" fill="#f43f5e" fontSize="9.5" fontWeight="bold">−V<tspan dy="2.5" fontSize="75%">R</tspan><tspan dy="-2.5"> (μA Scale)</tspan></text>
+            <text x="171" y="24" fill="#10b981" fontSize="9.5" fontWeight="bold">I<tspan dy="2.5" fontSize="75%">F</tspan><tspan dy="-2.5"> (mA)</tspan></text>
+            <text x="171" y="176" fill="#f43f5e" fontSize="9.5" fontWeight="bold">I<tspan dy="2.5" fontSize="75%">R</tspan><tspan dy="-2.5"> (μA)</tspan></text>
 
             {/* Forward Bias Curve */}
             <path d="M 165,110 L 210,108 Q 225,105 245,25" fill="none" stroke="#10b981" strokeWidth="2.8" />
             <circle cx="212" cy="107" r="3.5" fill="#f59e0b" />
-            <text x="195" y="124" fill="#f59e0b" fontSize="9" fontWeight="bold">V_k (0.7V Si)</text>
+            <text x="195" y="124" fill="#f59e0b" fontSize="9" fontWeight="bold">V<tspan dy="2.5" fontSize="75%">k</tspan><tspan dy="-2.5"> (0.7V Si)</tspan></text>
 
             {/* Reverse Bias Curve */}
             <path d="M 165,110 L 150,122 L 58,124 Q 48,125 45,175" fill="none" stroke="#f43f5e" strokeWidth="2.8" />
             <circle cx="52" cy="124" r="3.5" fill="#a855f7" />
-            <text x="55" y="140" fill="#a855f7" fontSize="9" fontWeight="bold">V_br (Breakdown)</text>
-            <text x="86" y="120" fill="#f43f5e" fontSize="8.5" fontWeight="bold">Reverse Saturation I_s</text>
+            <text x="55" y="140" fill="#a855f7" fontSize="9" fontWeight="bold">V<tspan dy="2.5" fontSize="75%">br</tspan><tspan dy="-2.5"> (Breakdown)</tspan></text>
+            <text x="86" y="120" fill="#f43f5e" fontSize="8.5" fontWeight="bold">Reverse Saturation I<tspan dy="2.5" fontSize="75%">s</tspan></text>
           </svg>
         </div>
         <div className="w-full lg:w-1/2 space-y-2 text-xs font-mono">
           <div className="p-3 bg-[var(--bg-elevated)] rounded-xl border border-[var(--border-subtle)] space-y-1">
-            <span className="text-[10px] text-emerald-500 font-bold block uppercase font-sans">p-n Junction I–V Characteristics</span>
+            <span className="text-[10px] text-emerald-500 font-bold block uppercase font-sans">p-n Junction I–V Graph</span>
             <div className="text-xs text-[var(--text-primary)] font-bold">
-              Forward (p → +, n → −): mA   |   Reverse (p → −, n → +): μA
+              Forward (p → +, n → −): mA &nbsp;|&nbsp; Reverse (p → −, n → +): μA
             </div>
             <p className="text-[11px] text-[var(--text-secondary)] font-sans mt-1 leading-relaxed">
-              • <strong>Forward Knee Voltage V_k:</strong> ~0.2 V (Ge) and ~0.7 V (Si); dynamic resistance r_d = ΔV/ΔI is very low (~10–50 Ω).<br />
-              • <strong>Reverse Bias:</strong> Depletion width grows; only tiny μA drift current of minority carriers flows until Zener/Avalanche breakdown V_br.
+              • <strong>Turn-on (Knee) Voltage V<sub>k</sub>:</strong> ~0.2 V (Ge) and ~0.7 V (Si); once crossed, resistance r<sub>d</sub> = ΔV/ΔI becomes very small (~10–50 Ω) and current shoots up.<br />
+              • <strong>Reverse Bias:</strong> Depletion zone widens; only a tiny μA leakage current flows until breakdown voltage V<sub>br</sub>.
             </p>
           </div>
         </div>
@@ -3539,7 +3610,7 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
             <line x1="120" y1="132" x2="155" y2="87" stroke="#a855f7" strokeWidth="1.6" />
             <line x1="52" y1="87" x2="140" y2="87" stroke="#64748b" strokeWidth="1.5" strokeDasharray="3,2" />
             <rect x="132" y="79" width="28" height="16" fill="var(--bg-elevated)" stroke="#f43f5e" strokeWidth="1.5" rx="2" />
-            <text x="146" y="90" textAnchor="middle" fill="#f43f5e" fontSize="9" fontWeight="bold">R_L</text>
+            <text x="146" y="90" textAnchor="middle" fill="#f43f5e" fontSize="9" fontWeight="bold">R<tspan dy="2.5" fontSize="75%">L</tspan></text>
 
             {/* Right: Waveforms */}
             <text x="275" y="16" textAnchor="middle" fill="var(--text-primary)" fontSize="9.5" fontWeight="bold">Output Waveforms</text>
@@ -3549,11 +3620,11 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
 
             <line x1="195" y1="122" x2="345" y2="122" stroke="#64748b" strokeWidth="1" />
             <path d="M 200,122 Q 218,92 236,122 L 272,122 Q 290,92 308,122 L 344,122" fill="none" stroke="#3b82f6" strokeWidth="2" />
-            <text x="195" y="102" fill="#3b82f6" fontSize="8.5" fontWeight="bold">HWR (f_out = f)</text>
+            <text x="195" y="102" fill="#3b82f6" fontSize="8.5" fontWeight="bold">HWR (f<tspan dy="2.5" fontSize="75%">out</tspan><tspan dy="-2.5"> = f)</tspan></text>
 
             <line x1="195" y1="168" x2="345" y2="168" stroke="#64748b" strokeWidth="1" />
             <path d="M 200,168 Q 218,138 236,168 Q 254,138 272,168 Q 290,138 308,168 Q 326,138 344,168" fill="none" stroke="#10b981" strokeWidth="2.2" />
-            <text x="195" y="150" fill="#10b981" fontSize="8.5" fontWeight="bold">FWR (f_out = 2f)</text>
+            <text x="195" y="150" fill="#10b981" fontSize="8.5" fontWeight="bold">FWR (f<tspan dy="2.5" fontSize="75%">out</tspan><tspan dy="-2.5"> = 2f)</tspan></text>
           </svg>
         </div>
         <div className="w-full lg:w-1/2 space-y-2 text-xs font-mono">
@@ -3767,7 +3838,7 @@ export default function PhysicsDiagramCard({ diagramId, subMode, inline = false 
               <text x="208" y="156" fill="#10b981" fontSize="11" fontWeight="bold">E</text>
               <text x="255" y="72" fill="#f59e0b" fontSize="10" fontWeight="bold">BC = v₁τ</text>
               <text x="155" y="148" fill="#10b981" fontSize="10" fontWeight="bold">AE = v₂τ (&gt; BC)</text>
-              <text x="292" y="142" fill="#f59e0b" fontSize="10" fontWeight="bold">TIR if BC/AC ≥ v₁/v₂ (i ≥ i_c)</text>
+              <text x="292" y="142" fill="#f59e0b" fontSize="10" fontWeight="bold">TIR if BC/AC ≥ v₁/v₂ (i ≥ i<tspan dy="2.5" fontSize="75%">c</tspan><tspan dy="-2.5">)</tspan></text>
             </svg>
           )}
 
