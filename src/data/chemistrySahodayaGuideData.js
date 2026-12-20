@@ -1096,7 +1096,12 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
             title: 'Complete & Balance ANY KMnO₄ / K₂Cr₂O₇ Ionic Equation',
             isBackup: false,
             simpleExplain:
-              'Use the electron-cross method (MnO₄⁻ gains 5 e⁻; Cr₂O₇²⁻ gains 6 e⁻; Fe²⁺ loses 1; C₂O₄²⁻/2I⁻/S²⁻ lose 2) to balance any equation cleanly:',
+              'Use this 3-step electron-exchange method to balance ANY KMnO₄ or K₂Cr₂O₇ ionic equation cleanly without memorising coefficients:',
+            howToSolve: [
+              'Step 1 — Write Oxidiser Electron Gain: Acidic MnO₄⁻ → Mn²⁺ (gains 5 e⁻); Acidic Cr₂O₇²⁻ → 2Cr³⁺ (gains 6 e⁻).',
+              'Step 2 — Write Reducer Electron Loss: Fe²⁺ → Fe³⁺ (loses 1 e⁻); C₂O₄²⁻ → 2CO₂, 2I⁻ → I₂, S²⁻ → S, or NO₂⁻ → NO₃⁻ (each loses 2 e⁻).',
+              'Step 3 — Cross-Multiply & Balance O/H: Match electrons lost = electrons gained, add H₂O on the side missing oxygen, and add H⁺ on the opposite side!'
+            ],
             equations: [
               'MnO₄⁻ + 5Fe²⁺ + 8H⁺ → Mn²⁺ + 5Fe³⁺ + 4H₂O',
               '2MnO₄⁻ + 5C₂O₄²⁻ + 16H⁺ → 2Mn²⁺ + 10CO₂ + 8H₂O',
@@ -1321,12 +1326,11 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
             title: 'Order vs Molecularity, Rate Factors, Pseudo-First-Order & Units of k',
             isBackup: false,
             simpleExplain:
-              'These 4 short definitions cover almost every 2-mark theory question from Chemical Kinetics:',
-            points: [
-              'Rate of reaction & factors: Change in concentration of reactant or product per unit time. Affected by (1) Concentration of reactants, (2) Temperature, (3) Catalyst, (4) Surface area.',
-              'Order vs Molecularity: Order is the experimental sum of powers in the rate law (can be 0, fraction, or integer; applies to elementary & complex reactions). Molecularity is the theoretical number of colliding species in an elementary step (positive integer 1, 2, 3 ONLY; meaningless for complex reactions).',
-              'Pseudo-first-order reaction: A higher-order reaction that behaves like first order because one reactant is in large excess (e.g. acid hydrolysis of ethyl acetate, inversion of cane sugar).',
-              'Units of k = (mol L⁻¹)¹⁻ⁿ s⁻¹ → Zero: mol L⁻¹ s⁻¹  |  First: s⁻¹  |  Second: L mol⁻¹ s⁻¹.'
+              'Keep these 4 quick checks in mind to answer ANY 2-mark theory question from Chemical Kinetics:',
+            howToSolve: [
+              'Order vs Molecularity Check: Order = experimental sum of concentration powers (can be 0, fraction, or integer; works for elementary & complex reactions). Molecularity = theoretical count of colliding species in an elementary step (positive integer 1, 2, 3 ONLY; meaningless for complex reactions).',
+              'Pseudo-First-Order Check: Whenever one reactant (usually water) is in huge excess so its concentration barely changes, a 2nd-order reaction behaves like 1st order (e.g. acid hydrolysis of ethyl acetate, inversion of cane sugar).',
+              'Units of k Shortcut: Always use (mol L⁻¹)¹⁻ⁿ s⁻¹ → n=0: mol L⁻¹ s⁻¹; n=1: s⁻¹; n=2: L mol⁻¹ s⁻¹. Rate factors: Concentration, Temperature, Catalyst, Surface area.'
             ],
             sampleQuestion: {
               marks: '2M Sample',
