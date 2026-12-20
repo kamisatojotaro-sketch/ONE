@@ -126,40 +126,34 @@ export default function SubjectGrid({
           </button>
         </div>
 
-        {/* Quick Subject Search Scope Pills (Non-D only for a cleaner Subject Grid in D Mode) */}
+        {/* Compact Quick Tools Row (Non-D only — subject cards already have per-subject search) */}
         {!isCleanMode && (
-          <div className="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0 scrollbar-none touch-pan-x text-xs">
-            <span className="text-[var(--text-muted)] text-[11px] font-medium shrink-0 flex items-center gap-1">
-              <Sparkles size={12} className="text-[var(--accent-primary)]" />
-              Subject Search:
+          <div className="flex flex-wrap items-center gap-2 text-xs">
+            <span className="text-[var(--text-muted)] text-[11px] font-medium shrink-0">
+              Quick Tools:
             </span>
-            {subjects.map((s) => (
-              <button
-                key={s.id}
-                onClick={() => onOpenSubjectSearch && onOpenSubjectSearch(s.id)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] hover:border-[var(--accent-primary)] text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-all cursor-pointer shrink-0 hover:-translate-y-0.5 touch-manipulation active:scale-95"
-              >
-                {getSubjectIcon(s.id, 13)}
-                <span>Search {s.name}</span>
-              </button>
-            ))}
-
-            <div className="h-4 w-[1px] bg-[var(--border-subtle)] shrink-0 hidden sm:block" />
+            <button
+              onClick={() => onSelectSubjectAndTab ? onSelectSubjectAndTab('chemistry', 'SAHODAYA_GUIDE') : onSelectSubject('chemistry')}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-default)] hover:border-[var(--accent-primary)] text-xs font-semibold text-[var(--text-primary)] transition-all cursor-pointer shrink-0 touch-manipulation"
+            >
+              <Sparkles size={13} className="text-[var(--accent-primary)]" />
+              <span>Chemistry Sahodaya Guide (5M–2M)</span>
+            </button>
 
             <button
               onClick={() => onSelectSubjectAndTab ? onSelectSubjectAndTab('physics', 'SAMPLE_PAPER') : onSelectSubject('physics')}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-blue-500/15 border border-blue-500/35 text-xs font-bold text-blue-600 dark:text-blue-400 hover:bg-blue-500/25 transition-all cursor-pointer shrink-0 hover:-translate-y-0.5 touch-manipulation active:scale-95"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-default)] hover:border-[var(--accent-primary)] text-xs font-semibold text-[var(--text-primary)] transition-all cursor-pointer shrink-0 touch-manipulation"
             >
-              <FileText size={13} className="text-blue-500" />
-              <span>2026–27 Physics Sample Paper (70M)</span>
+              <FileText size={13} className="text-[var(--accent-primary)]" />
+              <span>Physics Sample Paper (70M)</span>
             </button>
 
             <button
               onClick={() => onSelectSubjectAndTab ? onSelectSubjectAndTab('standard_maths', 'WOLFRAM_ENGINE') : onSelectSubject('standard_maths')}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-500/15 border border-indigo-500/35 text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:bg-indigo-500/25 transition-all cursor-pointer shrink-0 hover:-translate-y-0.5 touch-manipulation active:scale-95"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-default)] hover:border-[var(--accent-primary)] text-xs font-semibold text-[var(--text-primary)] transition-all cursor-pointer shrink-0 touch-manipulation"
             >
-              <Calculator size={13} className="text-indigo-500" />
-              <span>Wolfram Engine & Science Calculator</span>
+              <Calculator size={13} className="text-[var(--accent-primary)]" />
+              <span>Wolfram Calculator</span>
             </button>
           </div>
         )}
@@ -216,7 +210,9 @@ export default function SubjectGrid({
               <div className="space-y-4 pt-4 border-t border-[var(--border-subtle)]">
                 <div className="flex items-center justify-between text-xs text-[var(--text-secondary)]">
                   <span>Volumes</span>
-                  <span className="font-medium text-[var(--text-primary)]">{subj.volumes.length} Books</span>
+                  <span className="font-medium text-[var(--text-primary)]">
+                    {subj.volumes.length} {subj.volumes.length === 1 ? 'Book' : 'Books'}
+                  </span>
                 </div>
 
                 {!isCleanMode && (

@@ -4,6 +4,7 @@ import katex from 'katex';
 import { FormattedLatex } from './LatexView';
 import ChemicalReactionDisplay from './ChemicalReactionDisplay';
 import { isTopicCompleted } from '../../utils/studyTopicTicks';
+import { resolveBiologyFormulaMetadata } from '../../data/biologyFormulaVariables';
 
 // Curated dictionary of specific formulas and their exact, relevant variables
 const FORMULA_METADATA = {
@@ -349,11 +350,16 @@ export function formatMathString(str) {
         .replace(/↑/g, '<sup>↑</sup>')
         .replace(/↓/g, '<sub>↓</sub>')
         .replace(/\u20d7/g, '')
+        .replace(/([A-Za-z0-9α-ωΑ-ΩΦΔΛπμεσρλντχδ°)\]]+)_\{([^}]+)\}/g, '$1<sub>$2</sub>')
+        .replace(/([A-Za-z0-9α-ωΑ-ΩΦΔΛπμεσρλντχδ°)\]]+)_\(([^)]+)\)/g, '$1<sub>$2</sub>')
         .replace(/([A-Za-z0-9α-ωΑ-ΩΦΔΛπμεσρλντχδ°)\]]+)_([A-Za-z0-9α-ωΑ-Ω°+−]+)/g, (match, base, sub) => {
           if (/^[a-z]{3,}$/.test(base) && /^[a-z0-9]{3,}$/.test(sub)) return match;
           if (/^(?:MLL|SQP|CBSE)_/i.test(match)) return match;
           return `${base}<sub>${sub}</sub>`;
         })
+        .replace(/([A-Za-z0-9)\]]+)\^\{([^}]+)\}/g, '$1<sup>$2</sup>')
+        .replace(/([A-Za-z0-9)\]]+)\^\(([^)]+)\)/g, '$1<sup>$2</sup>')
+        .replace(/\b(amp|tet|[A-Za-z0-9])\^([A-Za-z0-9+−\-]+)\b/g, '$1<sup>$2</sup>')
         .replace(/\br\^2\b|\br²\b/g, 'r<sup>2</sup>')
         .replace(/\br\^3\b|\br³\b/g, 'r<sup>3</sup>')
         .replace(/\bx\^2\b|\bx²\b/g, 'x<sup>2</sup>')
@@ -450,8 +456,23 @@ function resolveFormulaMetadata(formulaStr) {
   const safeStr = typeof formulaStr === 'string' ? formulaStr : String(formulaStr || '');
   const lower = safeStr.toLowerCase();
 
+  const bioMeta = resolveBiologyFormulaMetadata(safeStr);
+  if (bioMeta) {
+    return {
+      title: bioMeta.title,
+      display: formatMathString(safeStr),
+      variables: bioMeta.variables
+    };
+  }
+
   for (const [key, meta] of Object.entries(FORMULA_METADATA)) {
-    if (lower.includes(key)) {
+    const matched =
+      key === 'rms'
+        ? /(?:^|[^a-z])rms(?![a-z])/i.test(lower)
+        : key === 'drift'
+        ? lower.includes('drift') && !/gene flow|genetic drift/i.test(lower)
+        : lower.includes(key);
+    if (matched) {
       return meta;
     }
   }

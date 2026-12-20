@@ -1280,7 +1280,7 @@ export default function ChapterDrillDown({
   return (
     <div className="space-y-6 sm:space-y-8 pb-36 md:pb-24 animate-in fade-in duration-300">
       {/* Top Header: Breadcrumbs & Subchapter Dropdown */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-3.5 sm:gap-4 border-b border-[var(--border-default)] pb-4 sm:pb-6">
+      <div className={`flex flex-col ${isCleanMode ? 'md:flex-row md:items-center' : ''} justify-between gap-3.5 sm:gap-4 border-b border-[var(--border-default)] pb-4 sm:pb-5`}>
         <div className="flex items-center gap-2.5 sm:gap-3 min-w-0 flex-1">
           <button
             onClick={onBackToChapters}
@@ -1290,7 +1290,7 @@ export default function ChapterDrillDown({
             <ArrowLeft size={16} />
           </button>
           <div className="min-w-0 flex-1">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 flex-wrap">
               <div className="flex items-center gap-1.5 text-xs text-[var(--text-muted)] font-mono">
                 <span className="truncate">{subject.name}</span>
                 <span>/</span>
@@ -1314,8 +1314,8 @@ export default function ChapterDrillDown({
         </div>
 
         {/* Subchapter Selector Dropdown + Download Entire Chapter PDF Button */}
-        <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full md:w-auto shrink-0 max-w-full">
-          <div className="relative w-full sm:w-72 md:w-76 lg:w-88 shrink-0 max-w-full">
+        <div className={`flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full ${isCleanMode ? 'md:w-auto shrink-0' : 'min-w-0'} max-w-full`}>
+          <div className={`relative w-full ${isCleanMode ? 'sm:w-72 md:w-76 lg:w-88 shrink-0' : 'sm:flex-1 min-w-0'} max-w-full`}>
             <CustomSelect
               value={currentSubchapter.id}
               onChange={(e) => onSelectSubchapter(e.target.value)}
@@ -1323,8 +1323,6 @@ export default function ChapterDrillDown({
             >
               {chapter.subchapters.map((sub) => {
                 const subCompleted = completedSubchapters.includes(sub.id);
-                const pRating = getPriority ? getPriority(sub.id) : undefined;
-                const pTag = !isCleanMode && pRating !== undefined ? `[P: ${pRating}/10] ` : '';
                 const drvCount = getSubtopicDerivationCount(sub);
                 const drvBadge = drvCount > 0 ? (drvCount > 1 ? `Derivation ×${drvCount}` : 'Derivation') : undefined;
                 return (
@@ -1334,7 +1332,7 @@ export default function ChapterDrillDown({
                     data-completed={subCompleted}
                     data-badge={drvBadge}
                   >
-                    {pTag}{sub.title}
+                    {sub.title}
                   </option>
                 );
               })}
@@ -1366,8 +1364,8 @@ export default function ChapterDrillDown({
                 Active NCERT Subtopic
               </span>
               {currentSubDrvCount > 0 && (
-                <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-500/35">
-                  📐 DERIVATION{currentSubDrvCount > 1 ? ` (${currentSubDrvCount})` : ''}
+                <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[var(--bg-surface)] text-[var(--accent-primary)] border border-[var(--border-default)]">
+                  Derivation{currentSubDrvCount > 1 ? ` (${currentSubDrvCount})` : ''}
                 </span>
               )}
               {!isCleanMode && (
@@ -1391,11 +1389,11 @@ export default function ChapterDrillDown({
           {!isCleanMode && onOpenWolframEngine && (
             <button
               onClick={onOpenWolframEngine}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 border border-indigo-500/25 text-xs font-semibold cursor-pointer transition-all shadow-xs"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--bg-surface)] hover:border-[var(--accent-primary)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border-default)] text-xs font-semibold cursor-pointer transition-all shadow-2xs"
               title="Open Wolfram Engine & Science Calculator"
             >
-              <Calculator size={13} />
-              <span>Wolfram Solver</span>
+              <Calculator size={13} className="text-[var(--accent-primary)]" />
+              <span>Solver</span>
             </button>
           )}
           <span className="text-xs font-mono font-medium px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-full bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[var(--text-secondary)] shadow-xs shrink-0">
@@ -1455,7 +1453,7 @@ export default function ChapterDrillDown({
               onClick={() => onSetChapterStudyMode?.('DERIVATIONS')}
               className={`flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 py-2 sm:py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer touch-manipulation min-h-[38px] whitespace-nowrap ${
                 chapterStudyMode === 'DERIVATIONS'
-                  ? 'bg-emerald-600 text-white shadow-xs'
+                  ? 'bg-[var(--accent-primary)] text-white shadow-xs'
                   : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >

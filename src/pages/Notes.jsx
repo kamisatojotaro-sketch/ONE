@@ -12,6 +12,7 @@ import PyqTabContent from '../components/study/PyqTabContent';
 import McqTabContent from '../components/study/McqTabContent';
 import TestMakerTabContent from '../components/study/TestMakerTabContent';
 import SamplePaperTabContent from '../components/study/SamplePaperTabContent';
+import ChemistrySahodayaGuideTab from '../components/study/ChemistrySahodayaGuideTab';
 import StudySearchModal from '../components/study/StudySearchModal';
 import PhysicsImportantQuestionsModal from '../components/study/PhysicsImportantQuestionsModal';
 import BiologyImportantQuestionsModal from '../components/study/BiologyImportantQuestionsModal';
@@ -40,7 +41,11 @@ export default function Notes() {
   }, []);
 
   const isCleanMode = session.notesVersion === 'D';
-  const effectiveSidebarTab = isCleanMode ? 'NOTES' : session.activeSidebarTab;
+  const effectiveSidebarTab = isCleanMode
+    ? 'NOTES'
+    : session.activeSidebarTab === 'SAHODAYA_GUIDE' && session.selectedSubject !== 'chemistry'
+      ? 'NOTES'
+      : session.activeSidebarTab;
   const showVersionPrompt = isVersionPromptOpen || !session.notesVersion;
 
   const handleChooseVersion = (version) => {
@@ -167,8 +172,8 @@ export default function Notes() {
           </span>
           <span className="hidden sm:inline text-[var(--text-muted)] text-[11px]">
             {isCleanMode
-              ? 'Distraction-free textbook notes & derivations'
-              : 'Complete suite with Oswaal notes, priority tags & Wolfram Solver'}
+              ? 'Exam-focused clean notes & key questions'
+              : 'Full NCERT syllabus, PYQs, MCQs & tools'}
           </span>
         </div>
 
@@ -197,13 +202,6 @@ export default function Notes() {
               Non-D
             </button>
           </div>
-          <button
-            type="button"
-            onClick={() => setIsVersionPromptOpen(true)}
-            className="hidden sm:inline-flex px-2.5 py-1 rounded-lg text-[11px] font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] border border-[var(--border-subtle)] transition-colors cursor-pointer"
-          >
-            Choose Version
-          </button>
         </div>
       </div>
 
@@ -272,11 +270,23 @@ export default function Notes() {
               <StudySidebar
                 activeTab={effectiveSidebarTab}
                 onTabChange={session.setActiveSidebarTab}
+                selectedSubject={session.selectedSubject}
               />
             )}
 
             {/* Main Content Area */}
             <div className={`flex-1 w-full min-w-0 ${isCleanMode ? 'max-w-4xl mx-auto' : ''}`}>
+              {/* Chemistry Non-D Sahodaya High-Yield Exam Guide */}
+              {effectiveSidebarTab === 'SAHODAYA_GUIDE' && session.selectedSubject === 'chemistry' && (
+                <ChemistrySahodayaGuideTab
+                  onJumpToChapter={(chapterId) => {
+                    const num = Number(chapterId.replace('chem-ch-', ''));
+                    const volId = num <= 5 ? 'chem-vol-1' : 'chem-vol-2';
+                    handleJumpToChapter('chemistry', volId, chapterId);
+                  }}
+                />
+              )}
+
               {/* Tab 1: Exam Portions Tracker */}
               {effectiveSidebarTab === 'PORTIONS' && (
                 <PortionsTabContent

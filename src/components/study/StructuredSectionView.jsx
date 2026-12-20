@@ -736,34 +736,35 @@ export default function StructuredSectionView({
       })()}
 
       {/* ==================================================================== */}
-      {/* 3. OSWAAL MEMORY BOOSTER & MNEMONICS (Brain Trick) */}
+      {/* 3. OSWAAL MEMORY BOOSTER & MNEMONICS (Non-D — Calm Editorial Card) */}
       {/* ==================================================================== */}
       {!isCleanMode && oswaalMnemonic && (
-        <div className="p-4 sm:p-5 rounded-2xl bg-purple-500/10 border-2 border-purple-500/35 shadow-xs space-y-3">
-          <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-purple-700 dark:text-purple-300">
-            <Brain size={16} className="text-purple-600 dark:text-purple-400 shrink-0" />
-            <span>Oswaal Memory Booster & Mnemonic</span>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-700 dark:text-purple-300 font-bold ml-auto">
-              Memory Trick
-            </span>
-          </div>
-          <div className="space-y-2">
+        <details className="group rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-2xs overflow-hidden">
+          <summary className="flex items-center justify-between gap-2 px-4 py-3 cursor-pointer select-none list-none hover:bg-[var(--bg-elevated)]/60 transition-colors">
+            <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[var(--text-accent)]">
+              <Brain size={15} className="shrink-0" />
+              <span>Memory Booster & Mnemonic</span>
+            </div>
+            <span className="text-[11px] font-mono text-[var(--text-muted)] group-open:hidden">Show</span>
+            <span className="text-[11px] font-mono text-[var(--text-muted)] hidden group-open:inline">Hide</span>
+          </summary>
+          <div className="px-4 pb-4 pt-2 border-t border-[var(--border-subtle)] space-y-2">
             <h5
               className="font-serif text-sm sm:text-base font-bold text-[var(--text-primary)]"
               dangerouslySetInnerHTML={{ __html: formatMathString(oswaalMnemonic.title) }}
             />
-            <div 
-              className="font-mono text-xs sm:text-sm font-bold p-3 rounded-xl bg-[var(--bg-elevated)] border border-purple-500/30 text-purple-700 dark:text-purple-300 leading-relaxed whitespace-pre-wrap"
+            <div
+              className="font-mono text-xs sm:text-sm font-semibold p-3 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--text-primary)] leading-relaxed whitespace-pre-wrap"
               dangerouslySetInnerHTML={{ __html: formatMathString(oswaalMnemonic.phrase) }}
             />
             {oswaalMnemonic.explanation && (
-              <p 
-                className="text-xs text-[var(--text-secondary)] leading-relaxed font-medium pl-2 border-l-2 border-purple-500/40"
+              <p
+                className="text-xs text-[var(--text-secondary)] leading-relaxed pl-2.5 border-l-2 border-[var(--accent-primary)]/50"
                 dangerouslySetInnerHTML={{ __html: formatMathString(oswaalMnemonic.explanation) }}
               />
             )}
           </div>
-        </div>
+        </details>
       )}
 
       {/* ==================================================================== */}
@@ -925,151 +926,136 @@ export default function StructuredSectionView({
       )}
 
       {/* ==================================================================== */}
-      {/* 6. OSWAAL COMMONLY MADE ERRORS & ANSWERING TIPS (⚠️ / ✅) */}
+      {/* 6–8. NON-D EXAM EXTRAS (Common Errors, Assertion-Reason, Exam Trend) */}
+      {/* Collapsed cleanly by default so the reading flow stays uncluttered   */}
       {/* ==================================================================== */}
-      {!isCleanMode && commonlyMadeErrors && commonlyMadeErrors.length > 0 && (
-        <div className="p-4 sm:p-5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-xs space-y-3.5">
-          <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-rose-600 dark:text-rose-400">
-            <AlertTriangle size={16} className="shrink-0" />
-            <span>Commonly Made Errors & CBSE Answering Tips</span>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-500 font-bold ml-auto">
-              Avoid Negative Marking
-            </span>
-          </div>
+      {!isCleanMode && ((commonlyMadeErrors && commonlyMadeErrors.length > 0) || assertionReason || examTrend) && (
+        <details className="group rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-2xs overflow-hidden">
+          <summary className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 cursor-pointer select-none list-none hover:bg-[var(--bg-elevated)]/60 transition-colors">
+            <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-[var(--text-accent)]">
+              <Target size={15} className="shrink-0" />
+              <span>
+                Exam Prep Extras:{' '}
+                {[
+                  commonlyMadeErrors?.length > 0 && 'Common Errors',
+                  assertionReason && 'Assertion–Reason',
+                  examTrend && 'Board Trend'
+                ]
+                  .filter(Boolean)
+                  .join(' • ')}
+              </span>
+            </div>
+            <span className="text-[11px] font-mono text-[var(--text-muted)] group-open:hidden">Expand</span>
+            <span className="text-[11px] font-mono text-[var(--text-muted)] hidden group-open:inline">Hide</span>
+          </summary>
 
-          <div className="space-y-3">
-            {commonlyMadeErrors.map((item, idx) => (
-              <div key={idx} className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs sm:text-sm">
-                {/* Error Column */}
-                <div className="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 space-y-1.5">
-                  <div className="flex items-center gap-1.5 text-rose-600 dark:text-rose-400 font-bold text-xs uppercase tracking-wider font-mono">
-                    <XCircle size={14} className="shrink-0" />
-                    <span>Commonly Made Error</span>
-                  </div>
-                  <p 
-                    className="text-[var(--text-primary)] font-medium leading-relaxed"
-                    dangerouslySetInnerHTML={{ __html: formatMathString(item.error) }}
-                  />
-                  {item.penalty && (
-                    <span
-                      className="inline-block text-[10px] font-mono font-bold text-rose-500 bg-rose-500/15 px-2 py-0.5 rounded"
-                      dangerouslySetInnerHTML={{ __html: formatMathString(`Penalty: ${item.penalty}`) }}
-                    />
+          <div className="p-4 pt-3 border-t border-[var(--border-subtle)] space-y-4">
+            {commonlyMadeErrors && commonlyMadeErrors.length > 0 && (
+              <div className="space-y-2.5">
+                <div className="flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-[var(--text-muted)]">
+                  <AlertTriangle size={13} className="text-rose-500 shrink-0" />
+                  <span>Common Errors & Answering Tips</span>
+                </div>
+                <div className="space-y-2.5">
+                  {commonlyMadeErrors.map((item, idx) => (
+                    <div key={idx} className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs sm:text-sm">
+                      <div className="p-3 rounded-xl bg-[var(--bg-elevated)] border-l-2 border-rose-500/70 space-y-1">
+                        <div className="flex items-center gap-1.5 text-rose-600 dark:text-rose-400 font-semibold text-[11px] uppercase font-mono">
+                          <XCircle size={13} className="shrink-0" />
+                          <span>Avoid</span>
+                        </div>
+                        <p
+                          className="text-[var(--text-primary)] leading-relaxed"
+                          dangerouslySetInnerHTML={{ __html: formatMathString(item.error) }}
+                        />
+                        {item.penalty && (
+                          <span
+                            className="inline-block text-[10px] font-mono text-rose-500"
+                            dangerouslySetInnerHTML={{ __html: formatMathString(`Penalty: ${item.penalty}`) }}
+                          />
+                        )}
+                      </div>
+                      <div className="p-3 rounded-xl bg-[var(--bg-elevated)] border-l-2 border-emerald-500/70 space-y-1">
+                        <div className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-semibold text-[11px] uppercase font-mono">
+                          <CheckCircle2 size={13} className="shrink-0" />
+                          <span>Write Instead</span>
+                        </div>
+                        <p
+                          className="text-[var(--text-primary)] leading-relaxed"
+                          dangerouslySetInnerHTML={{ __html: formatMathString(item.tip) }}
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {assertionReason && (
+              <div className="space-y-2 pt-2 border-t border-[var(--border-subtle)] first:pt-0 first:border-t-0">
+                <div className="flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-[var(--text-muted)]">
+                  <Scale size={13} className="text-[var(--accent-primary)] shrink-0" />
+                  <span>Assertion & Reason (Section A)</span>
+                </div>
+                <div className="p-3 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] space-y-2 text-xs sm:text-sm">
+                  <p className="text-[var(--text-primary)] leading-relaxed">
+                    <span className="font-mono text-[11px] font-bold text-[var(--text-accent)] mr-1.5">A:</span>
+                    <span dangerouslySetInnerHTML={{ __html: formatMathString(assertionReason.assertion) }} />
+                  </p>
+                  <p className="text-[var(--text-primary)] leading-relaxed">
+                    <span className="font-mono text-[11px] font-bold text-[var(--text-accent)] mr-1.5">R:</span>
+                    <span dangerouslySetInnerHTML={{ __html: formatMathString(assertionReason.reason) }} />
+                  </p>
+                  {assertionReason.correctOption && (
+                    <div className="pt-2 border-t border-[var(--border-subtle)] space-y-1">
+                      <p className="font-semibold text-xs text-[var(--accent-primary)]">
+                        Answer:{' '}
+                        <span
+                          className="text-[var(--text-primary)]"
+                          dangerouslySetInnerHTML={{ __html: formatMathString(assertionReason.correctOption) }}
+                        />
+                      </p>
+                      {assertionReason.explanation && (
+                        <p
+                          className="text-xs text-[var(--text-secondary)] leading-relaxed"
+                          dangerouslySetInnerHTML={{ __html: formatMathString(assertionReason.explanation) }}
+                        />
+                      )}
+                    </div>
                   )}
                 </div>
+              </div>
+            )}
 
-                {/* Answering Tip Column */}
-                <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 space-y-1.5">
-                  <div className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400 font-bold text-xs uppercase tracking-wider font-mono">
-                    <CheckCircle2 size={14} className="shrink-0" />
-                    <span>Topper's Answering Tip & Examiner Key</span>
-                  </div>
-                  <p 
-                    className="text-[var(--text-primary)] font-medium leading-relaxed"
-                    dangerouslySetInnerHTML={{ __html: formatMathString(item.tip) }}
-                  />
+            {examTrend && (
+              <div className="space-y-2 pt-2 border-t border-[var(--border-subtle)] first:pt-0 first:border-t-0">
+                <div className="flex items-center justify-between gap-2 text-[11px] font-mono font-bold uppercase tracking-wider text-[var(--text-muted)]">
+                  <span>Board Exam Trend</span>
+                  {examTrend.pastYears && (
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[var(--bg-elevated)] text-[var(--text-accent)] border border-[var(--border-subtle)]">
+                      {examTrend.pastYears}
+                    </span>
+                  )}
                 </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-
-      {/* ==================================================================== */}
-      {/* 7. CBSE ASSERTION & REASONING CORNER (⚖️ Section A Special) */}
-      {/* ==================================================================== */}
-      {!isCleanMode && assertionReason && (
-        <div className="p-4 sm:p-5 rounded-2xl bg-[var(--bg-elevated)] border-2 border-indigo-500/30 shadow-xs space-y-3">
-          <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
-            <Scale size={16} className="shrink-0" />
-            <span>CBSE Assertion & Reasoning Corner</span>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 font-bold ml-auto">
-              Section A (High-Yield)
-            </span>
-          </div>
-
-          <div className="space-y-2.5 text-xs sm:text-sm">
-            <div className="p-3.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-2.5">
-              <div className="space-y-1">
-                <span className="font-mono text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase block">
-                  Assertion (A):
-                </span>
-                <p 
-                  className="text-[var(--text-primary)] font-medium leading-relaxed pl-2.5 border-l-2 border-indigo-500"
-                  dangerouslySetInnerHTML={{ __html: formatMathString(assertionReason.assertion) }}
-                />
-              </div>
-
-              <div className="space-y-1 pt-2 border-t border-[var(--border-subtle)]">
-                <span className="font-mono text-xs font-bold text-indigo-600 dark:text-indigo-400 uppercase block">
-                  Reason (R):
-                </span>
-                <p 
-                  className="text-[var(--text-primary)] font-medium leading-relaxed pl-2.5 border-l-2 border-indigo-500"
-                  dangerouslySetInnerHTML={{ __html: formatMathString(assertionReason.reason) }}
-                />
-              </div>
-            </div>
-
-            {assertionReason.correctOption && (
-              <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 space-y-1.5">
-                <span className="font-mono text-[11px] font-bold text-emerald-600 dark:text-emerald-400 uppercase flex items-center gap-1.5">
-                  <CheckCircle2 size={14} />
-                  Oswaal Verified Answer:
-                </span>
-                <p 
-                  className="font-bold text-xs sm:text-sm text-[var(--text-primary)]"
-                  dangerouslySetInnerHTML={{ __html: formatMathString(assertionReason.correctOption) }}
-                />
-                {assertionReason.explanation && (
-                  <p 
-                    className="text-xs text-[var(--text-secondary)] leading-relaxed pt-1"
-                    dangerouslySetInnerHTML={{ __html: formatMathString(assertionReason.explanation) }}
-                  />
+                {(examTrend.pattern || examTrend.highYieldPrompt) && (
+                  <div className="p-3 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] space-y-1.5 text-xs sm:text-sm">
+                    {examTrend.pattern && (
+                      <div className="text-xs font-mono text-[var(--text-secondary)]">
+                        Format: <span className="font-semibold text-[var(--text-primary)]">{examTrend.pattern}</span>
+                      </div>
+                    )}
+                    {examTrend.highYieldPrompt && (
+                      <p
+                        className="text-[var(--text-primary)] leading-relaxed italic"
+                        dangerouslySetInnerHTML={{ __html: formatMathString(examTrend.highYieldPrompt) }}
+                      />
+                    )}
+                  </div>
                 )}
               </div>
             )}
           </div>
-        </div>
-      )}
-
-      {/* ==================================================================== */}
-      {/* 8. CBSE BOARD EXAM TRENDS & RECURRING QUESTIONS (🎯) */}
-      {/* ==================================================================== */}
-      {!isCleanMode && examTrend && (
-        <div className="p-4 sm:p-5 rounded-2xl bg-amber-500/10 border border-amber-500/35 shadow-xs space-y-2.5">
-          <div className="flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
-            <Target size={16} className="shrink-0" />
-            <span>CBSE Board Exam Trend & Recurring Questions</span>
-            {examTrend.pastYears && (
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-800 dark:text-amber-300 font-bold ml-auto">
-                {examTrend.pastYears}
-              </span>
-            )}
-          </div>
-
-          <div className="space-y-2 text-xs sm:text-sm">
-            {examTrend.pattern && (
-              <div className="flex items-center gap-2">
-                <span className="text-xs font-mono font-bold text-[var(--text-muted)] uppercase">Expected Format:</span>
-                <span className="font-mono text-xs font-bold text-[var(--accent-primary)] px-2 py-0.5 rounded bg-[var(--bg-elevated)] border border-[var(--border-subtle)]">
-                  {examTrend.pattern}
-                </span>
-              </div>
-            )}
-            {examTrend.highYieldPrompt && (
-              <div className="p-3 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] space-y-1">
-                <span className="text-[11px] font-mono font-bold text-amber-600 dark:text-amber-400 uppercase block">
-                  Frequently Tested Board Question:
-                </span>
-                <p 
-                  className="text-[var(--text-primary)] font-medium leading-relaxed italic"
-                  dangerouslySetInnerHTML={{ __html: formatMathString(examTrend.highYieldPrompt) }}
-                />
-              </div>
-            )}
-          </div>
-        </div>
+        </details>
       )}
     </div>
   );
