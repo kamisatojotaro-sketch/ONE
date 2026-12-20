@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect } from 'react';
-import { CheckCircle2, Circle, Sparkles, BookOpen, ArrowUpRight, AlertCircle, Filter } from 'lucide-react';
+import { CheckCircle2, Circle, Sparkles, BookOpen, ArrowUpRight, AlertCircle, Filter, FileQuestion, PenLine } from 'lucide-react';
 import { CHEMISTRY_SAHODAYA_SECTIONS, CHEMISTRY_MCQ_TRAPS } from '../../data/chemistrySahodayaGuideData';
 
 const STORAGE_KEY = 'chem-sahodaya-guide-completed-v1';
@@ -286,6 +286,71 @@ export default function ChemistrySahodayaGuideTab({ onJumpToChapter }) {
                           <div className="p-3 rounded-xl bg-[var(--bg-elevated)]/70 border border-[var(--border-subtle)] text-xs text-[var(--text-secondary)] leading-relaxed">
                             <span className="font-mono font-bold text-[var(--text-accent)] mr-1.5">Example:</span>
                             <span>{item.example}</span>
+                          </div>
+                        )}
+
+                        {/* Practice Block: Sample Question + Past Paper PYQs to Solve */}
+                        {(item.sampleQuestion || (item.pyqs && item.pyqs.length > 0)) && (
+                          <div className="pt-2 space-y-2.5">
+                            {item.sampleQuestion && (
+                              <div className="p-3.5 rounded-xl bg-[var(--bg-elevated)]/75 border border-[var(--border-default)] space-y-2">
+                                <div className="flex items-center justify-between gap-2 flex-wrap">
+                                  <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-[var(--accent-primary)]">
+                                    <PenLine size={12} className="shrink-0" />
+                                    <span>Sample Question ({item.code})</span>
+                                  </span>
+                                  {item.sampleQuestion.marks && (
+                                    <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-[var(--bg-surface)] text-[var(--text-secondary)] border border-[var(--border-subtle)]">
+                                      {item.sampleQuestion.marks}
+                                    </span>
+                                  )}
+                                </div>
+                                <p className="text-xs sm:text-sm font-medium text-[var(--text-primary)] leading-relaxed">
+                                  {item.sampleQuestion.prompt}
+                                </p>
+                                <details className="group">
+                                  <summary className="inline-flex items-center gap-1 text-[11px] font-mono font-semibold text-[var(--accent-primary)] cursor-pointer select-none list-none hover:underline">
+                                    <span className="group-open:hidden">Show Answer</span>
+                                    <span className="hidden group-open:inline">Hide Answer</span>
+                                  </summary>
+                                  <div className="mt-2 p-2.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs text-[var(--text-secondary)] leading-relaxed whitespace-pre-line">
+                                    {item.sampleQuestion.answer}
+                                  </div>
+                                </details>
+                              </div>
+                            )}
+
+                            {item.pyqs && item.pyqs.length > 0 && (
+                              <div className="p-3.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-default)] space-y-2.5">
+                                <div className="flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-[var(--text-muted)]">
+                                  <FileQuestion size={12} className="text-[var(--accent-primary)] shrink-0" />
+                                  <span>PYQs to Practice ({item.pyqs.length})</span>
+                                </div>
+                                <div className="space-y-2.5 divide-y divide-[var(--border-subtle)]">
+                                  {item.pyqs.map((pyq, pIdx) => (
+                                    <div key={pIdx} className={pIdx > 0 ? 'pt-2.5 space-y-1.5' : 'space-y-1.5'}>
+                                      <div className="flex items-start justify-between gap-2">
+                                        <p className="text-xs sm:text-sm text-[var(--text-primary)] leading-relaxed flex-1">
+                                          {pyq.prompt}
+                                        </p>
+                                        <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-[var(--bg-elevated)] text-[var(--text-accent)] border border-[var(--border-subtle)] shrink-0 mt-0.5">
+                                          {pyq.year}
+                                        </span>
+                                      </div>
+                                      <details className="group">
+                                        <summary className="inline-flex items-center gap-1 text-[11px] font-mono font-semibold text-[var(--text-accent)] cursor-pointer select-none list-none hover:underline">
+                                          <span className="group-open:hidden">Check Solution</span>
+                                          <span className="hidden group-open:inline">Hide Solution</span>
+                                        </summary>
+                                        <div className="mt-1.5 p-2.5 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-xs text-[var(--text-secondary)] leading-relaxed whitespace-pre-line">
+                                          {pyq.answer}
+                                        </div>
+                                      </details>
+                                    </div>
+                                  ))}
+                                </div>
+                              </div>
+                            )}
                           </div>
                         )}
                       </div>
