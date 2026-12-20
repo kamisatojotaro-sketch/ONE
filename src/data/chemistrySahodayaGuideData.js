@@ -1,9 +1,9 @@
 // ============================================================================
 // CLASS 12 CHEMISTRY (043) — NON-D SAHODAYA HIGH-YIELD EXAM GUIDE
 // ============================================================================
-// Complete plain-English explanations, equations, formulas, sample questions,
-// and past board / Sahodaya PYQs for every item on the Chemistry checklist:
-// 5-Mark Questions, 4-Mark Case Studies, 3-Mark, 2-Mark, and Must-Know MCQ Traps.
+// Every sub-item (1.1, 1.2, ...) is 100% SELF-CONTAINED: reading the notes,
+// rules, and equations above directly equips the student to solve BOTH the
+// Sample Question AND every PYQ listed underneath it.
 // ============================================================================
 
 export const CHEMISTRY_SAHODAYA_SECTIONS = [
@@ -25,34 +25,40 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
             title: 'Identify A, B, C, D Word Problem (Tollens, Iodoform, Aldol, Cannizzaro)',
             isBackup: false,
             simpleExplain:
-              'Treat A→D problems like a detective puzzle: each reagent or test immediately reveals the functional group. Read the clues in order instead of guessing.',
+              'Treat A→D problems like a detective checklist: every test or reagent in the question tells you one exact functional group or structure piece. Match the clues step by step:',
             points: [
-              'Gives Tollens’ test (silver mirror) → Compound is an Aldehyde (–CHO).',
-              'Gives Iodoform test (yellow ppt with I₂ + NaOH) → Has a CH₃–CO– group (methyl ketone / ethanal) or CH₃–CH(OH)– group (ethanol / propan-2-ol).',
-              'Undergoes Aldol condensation (dil. NaOH) → Has at least one α-hydrogen (a hydrogen on the carbon directly next to C=O).',
-              'Undergoes Cannizzaro reaction (conc. NaOH) → Has NO α-hydrogen (usually HCHO or benzaldehyde C₆H₅CHO).',
-              'Oxidised by alkaline KMnO₄ → Turns a 1° alcohol or alkylbenzene (like toluene) into a Carboxylic Acid (–COOH).',
-              'Reduced by LiAlH₄ → Turns a Carboxylic Acid back into a 1° Alcohol.',
-              'Acid + Alcohol + conc. H₂SO₄ (heat) → Ester with a fruity smell.'
+              'Orange-red ppt with 2,4-DNP → Proves a carbonyl group (either an Aldehyde OR a Ketone).',
+              'Reduces Tollens’ reagent (silver mirror) → Aldehyde (–CHO). Does NOT reduce Tollens’ (yet gave 2,4-DNP) → Ketone (>C=O).',
+              'Yellow ppt with I₂ + NaOH (Iodoform test) → Must contain a CH₃–CO– group (methyl ketone / ethanal) or CH₃–CH(OH)– group (ethanol).',
+              'Drastic oxidation (chromic acid / hot KMnO₄) gives Benzoic acid (C₆H₅COOH) → Proves a benzene ring (C₆H₅–) with ONE carbon side-chain.',
+              'Carbon-counting shortcut: A phenyl ring (C₆H₅–) uses 6 carbons. Subtract 6 from the formula to see the side-chain (e.g. C₈H₈O = C₆H₅– + –COCH₃ = Acetophenone).',
+              'Aldol condensation (dil. NaOH) → Needs at least one α-H (hydrogen on the carbon right next to C=O).',
+              'Cannizzaro reaction (conc. NaOH) → For aldehydes with NO α-H (like HCHO or Benzaldehyde C₆H₅CHO): one molecule reduces to alcohol (C₆H₅CH₂OH) and the other oxidises to salt (C₆H₅COONa).',
+              'Alcohol ↔ Acid ↔ Ester loop: 1° Alcohol —(alk. KMnO₄)→ Carboxylic Acid —(LiAlH₄)→ 1° Alcohol; heating Acid + Alcohol with conc. H₂SO₄ gives a fruity-smelling Ester.'
+            ],
+            equations: [
+              'Toluene to Benzaldehyde (CrO₃ route): C₆H₅CH₃ + CrO₃ / (CH₃CO)₂O → C₆H₅CH(OCOCH₃)₂ (Benzylidene diacetate) —(H₃O⁺)→ C₆H₅CHO (Benzaldehyde)',
+              'Toluene to Benzoic acid: C₆H₅CH₃ —(1. KMnO₄/KOH, heat; 2. H⁺)→ C₆H₅COOH (Benzoic acid)',
+              'Iodoform reaction of Acetophenone: C₆H₅COCH₃ + 3I₂ + 4NaOH → CHI₃ (yellow ppt) + C₆H₅COONa + 3NaI + 3H₂O'
             ],
             sampleQuestion: {
               marks: '5M Sample',
               prompt:
-                'An organic compound A (C₈H₈O) forms an orange-red ppt with 2,4-DNP and gives a yellow ppt with I₂ + NaOH, but does NOT reduce Tollens’ reagent. On drastic oxidation with chromic acid it gives benzoic acid (B). Identify A and B and write the reactions.',
+                'An organic compound A (C₈H₈O) forms an orange-red ppt with 2,4-DNP and gives a yellow ppt with I₂ + NaOH, but does NOT reduce Tollens’ reagent. On drastic oxidation with chromic acid it gives benzoic acid (B). Identify A and B and write the iodoform reaction.',
               answer:
-                '• A does not reduce Tollens’ (so it is a ketone, not an aldehyde) and gives yellow iodoform ppt (so it has a CH₃–CO– group) → A is Acetophenone (C₆H₅COCH₃).\n• B is Benzoic acid (C₆H₅COOH).\n• Reactions: C₆H₅COCH₃ + 3I₂ + 4NaOH → CHI₃ (yellow ppt) + C₆H₅COONa + 3NaI + 3H₂O.'
+                '• 2,4-DNP (+ve) + Tollens’ (−ve) → Ketone.\n• Yellow ppt with I₂ + NaOH → Has CH₃–CO– group.\n• Chromic acid oxidation → Benzoic acid (B = C₆H₅COOH) confirms a C₆H₅– ring.\n• Formula check: C₆H₅– (6C) + –COCH₃ (2C) = C₈H₈O → A is Acetophenone (C₆H₅COCH₃).\n• Reaction: C₆H₅COCH₃ + 3I₂ + 4NaOH → CHI₃ (yellow ppt) + C₆H₅COONa + 3NaI + 3H₂O.'
             },
             pyqs: [
               {
                 year: 'Sahodaya 2026',
                 prompt:
                   'Compound A is prepared by oxidation of B with alkaline KMnO₄. Reduction of A with LiAlH₄ gives back B. Heating A with B in presence of conc. H₂SO₄ gives a fruity-smelling compound C. Name the families of A, B and C.',
-                answer: 'A = Carboxylic acid, B = Primary alcohol, C = Ester (esterification).'
+                answer: 'Using the Alcohol ↔ Acid ↔ Ester loop above: A = Carboxylic acid, B = Primary alcohol, C = Ester.'
               },
               {
                 year: 'CBSE 2023',
                 prompt:
-                  'Identify A, B, C and D: Toluene + CrO₃/(CH₃CO)₂O → A --H₃O⁺--> B --conc. NaOH--> C + C₆H₅COONa; Toluene --(1) KMnO₄/KOH, (2) H⁺--> D.',
+                  'Identify A, B, C and D: Toluene + CrO₃/(CH₃CO)₂O → A —(H₃O⁺)→ B —(conc. NaOH)→ C + C₆H₅COONa; Toluene —(1. KMnO₄/KOH, 2. H⁺)→ D.',
                 answer:
                   'A = Benzylidene diacetate [C₆H₅CH(OCOCH₃)₂], B = Benzaldehyde (C₆H₅CHO), C = Benzyl alcohol (C₆H₅CH₂OH, via Cannizzaro), D = Benzoic acid (C₆H₅COOH).'
               }
@@ -61,51 +67,55 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
           {
             id: '5m-1-2',
             code: '1.2',
-            title: 'Master Name Reactions (Aldol, Cannizzaro, Clemmensen, Wolff–Kishner, Rosenmund, Etard, HVZ)',
+            title: 'Master Name Reactions & Selective Reagents (Aldol, Cannizzaro, Clemmensen, Wolff–Kishner, Rosenmund, Etard, HVZ)',
             isBackup: false,
             simpleExplain:
               'Memorise the exact reagent and what functional group changes. Writing the correct reagent and major product earns full marks.',
             equations: [
-              'Aldol Condensation (needs α-H): 2 CH₃CHO --dil. NaOH--> CH₃–CH(OH)–CH₂–CHO --heat (−H₂O)--> CH₃–CH=CH–CHO (but-2-enal)',
-              'Cannizzaro Reaction (no α-H): 2 HCHO + conc. NaOH → CH₃OH (methanol) + HCOONa (sodium formate)',
-              'Clemmensen Reduction (acidic): >C=O --Zn–Hg / conc. HCl--> >CH₂ + H₂O',
-              'Wolff–Kishner Reduction (basic): >C=O --(i) NH₂–NH₂, (ii) KOH / ethylene glycol, heat--> >CH₂ + N₂ + H₂O',
-              'Rosenmund Reduction: R–COCl + H₂ --Pd–BaSO₄--> R–CHO + HCl  (e.g. Benzoyl chloride → Benzaldehyde)',
-              'Etard Reaction: C₆H₅CH₃ (Toluene) --(i) CrO₂Cl₂ / CS₂, (ii) H₃O⁺--> C₆H₅CHO (Benzaldehyde)',
-              'HVZ (Hell–Volhard–Zelinsky): R–CH₂–COOH --(i) X₂ / red P, (ii) H₂O--> R–CH(X)–COOH  (replaces α-H with Cl or Br)'
+              'Aldol Condensation (needs α-H): 2 CH₃CHO —(dil. NaOH)→ CH₃–CH(OH)–CH₂–CHO —(heat, −H₂O)→ CH₃–CH=CH–CHO (but-2-enal)',
+              'Cannizzaro Reaction (no α-H): 2 HCHO + conc. NaOH → CH₃OH + HCOONa  |  2 C₆H₅CHO + conc. NaOH → C₆H₅CH₂OH + C₆H₅COONa',
+              'Clemmensen Reduction (acidic): >C=O —(Zn–Hg / conc. HCl)→ >CH₂ + H₂O',
+              'Wolff–Kishner Reduction (basic): >C=O —(i. NH₂–NH₂; ii. KOH / ethylene glycol, heat)→ >CH₂ + N₂ + H₂O',
+              'Rosenmund Reduction: R–COCl + H₂ —(Pd–BaSO₄)→ R–CHO + HCl  (e.g. Benzoyl chloride → Benzaldehyde)',
+              'Etard Reaction: C₆H₅CH₃ (Toluene) —(i. CrO₂Cl₂ / CS₂; ii. H₃O⁺)→ C₆H₅CHO (Benzaldehyde)',
+              'HVZ (Hell–Volhard–Zelinsky): R–CH₂–COOH —(i. X₂ / red P; ii. H₂O)→ R–CH(X)–COOH  (replaces α-H with Cl or Br)'
+            ],
+            points: [
+              'Selective Reduction (NaBH₄): Mild reducing agent — reduces aldehydes/ketones (>C=O → >CH–OH) WITHOUT touching ester (–COOR) or acid groups.',
+              'Mild Oxidation (CrO₃): Oxidises secondary (2°) alcohols cleanly into ketones (e.g. Cyclohexanol —(CrO₃)→ Cyclohexanone).'
             ],
             sampleQuestion: {
               marks: '3M Sample',
               prompt: 'Write chemical equations for: (i) Rosenmund reduction, (ii) Aldol condensation of ethanal, (iii) HVZ reaction of propanoic acid.',
               answer:
-                '(i) C₆H₅COCl + H₂ --Pd/BaSO₄--> C₆H₅CHO + HCl\n(ii) 2 CH₃CHO --dil. NaOH, heat--> CH₃–CH=CH–CHO + H₂O\n(iii) CH₃CH₂COOH --(i) Cl₂ / red P, (ii) H₂O--> CH₃–CH(Cl)–COOH (2-chloropropanoic acid).'
+                '(i) C₆H₅COCl + H₂ —(Pd/BaSO₄)→ C₆H₅CHO + HCl\n(ii) 2 CH₃CHO —(dil. NaOH, heat)→ CH₃–CH=CH–CHO + H₂O\n(iii) CH₃CH₂COOH —(i. Cl₂ / red P; ii. H₂O)→ CH₃–CH(Cl)–COOH (2-chloropropanoic acid).'
             },
             pyqs: [
               {
                 year: 'CBSE 2024',
-                prompt: 'Write the equations involved in: (i) Wolff–Kishner reduction, (ii) Etard reaction, (iii) Cannizzaro reaction of benzaldehyde.',
+                prompt: 'Write the equations involved in: (i) Wolff–Kishner reduction of propanone, (ii) Etard reaction, (iii) Cannizzaro reaction of benzaldehyde.',
                 answer:
-                  '(i) CH₃COCH₃ --NH₂NH₂ / KOH, glycol, heat--> CH₃CH₂CH₃ + N₂ + H₂O\n(ii) C₆H₅CH₃ --CrO₂Cl₂/CS₂, then H₃O⁺--> C₆H₅CHO\n(iii) 2 C₆H₅CHO + conc. NaOH → C₆H₅CH₂OH + C₆H₅COONa.'
+                  '(i) CH₃COCH₃ —(NH₂NH₂ / KOH, glycol, heat)→ CH₃CH₂CH₃ + N₂ + H₂O\n(ii) C₆H₅CH₃ —(CrO₂Cl₂/CS₂, then H₃O⁺)→ C₆H₅CHO\n(iii) 2 C₆H₅CHO + conc. NaOH → C₆H₅CH₂OH + C₆H₅COONa.'
               },
               {
-                year: 'CBSE 2022',
-                prompt: 'Complete: (i) CH₃COCH₂COOC₂H₅ --(i) NaBH₄, (ii) H⁺--> ?  (ii) Cyclohexanol --CrO₃--> ?',
+                year: 'Sahodaya 2026',
+                prompt: 'Complete: (i) CH₃COCH₂COOC₂H₅ —(i. NaBH₄; ii. H⁺)→ ?  (ii) Cyclohexanol —(CrO₃)→ ?',
                 answer:
-                  '(i) NaBH₄ selectively reduces ketone (not ester) → CH₃CH(OH)CH₂COOC₂H₅.\n(ii) CrO₃ oxidises 2° alcohol → Cyclohexanone.'
+                  '(i) NaBH₄ selectively reduces only the ketone group (leaves ester untouched) → CH₃CH(OH)CH₂COOC₂H₅.\n(ii) CrO₃ oxidises 2° alcohol → Cyclohexanone.'
               }
             ]
           },
           {
             id: '5m-1-3',
             code: '1.3',
-            title: 'Chemical Distinction Tests (Tollens, Fehling, Iodoform)',
+            title: 'Chemical Distinction Tests (Tollens, Fehling, Iodoform, NaHCO₃)',
             isBackup: false,
             simpleExplain:
               'Whenever the exam asks you to distinguish two organic compounds chemically, pick ONE test where compound 1 gives a visible colour/precipitate and compound 2 gives NO reaction.',
             points: [
               'Tollens’ Test (ammoniacal AgNO₃): Both aliphatic and aromatic aldehydes give a shining silver mirror; ketones give NO reaction.',
               'Fehling’s Test (Fehling A + B, heat): Aliphatic aldehydes (e.g. propanal) give a reddish-brown ppt of Cu₂O; ketones (propanone) and aromatic aldehydes (benzaldehyde) give NO reaction.',
-              'Iodoform Test (I₂ + NaOH, warm): Compounds with CH₃–CO– (propanone, acetophenone, ethanal) or CH₃–CH(OH)– (ethanol) give a yellow ppt of CHI₃; propanal and benzaldehyde give NO reaction.',
+              'Iodoform Test (I₂ + NaOH, warm): ONLY compounds with CH₃–CO– (ethanal, propanone, pentan-2-one, acetophenone) or CH₃–CH(OH)– (ethanol) give a yellow ppt of CHI₃. Propanal, benzaldehyde, and pentan-3-one (no CH₃–CO–) give NO reaction.',
               'NaHCO₃ Test (for carboxylic acids): Carboxylic acids give brisk effervescence of CO₂ gas; phenols and aldehydes do NOT.'
             ],
             sampleQuestion: {
@@ -131,14 +141,15 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
           {
             id: '5m-1-4',
             code: '1.4',
-            title: 'Reasoning: Chloroacetic Acid Acidity & Meta-Directing Benzoic Acid',
+            title: 'Reasoning: Chloroacetic Acid Acidity, Meta-Directing Benzoic Acid & High BP',
             isBackup: false,
             simpleExplain:
               'Anything that pulls electrons away from –COO⁻ makes an acid stronger (lower pKa). On a benzene ring, groups that pull electrons out leave only the meta position open for incoming groups.',
             points: [
               'Why chloroacetic acid has lower pKa (is stronger) than acetic acid: Chlorine is an electron-withdrawing group (−I effect). It pulls negative charge away and spreads it out, making the chloroacetate ion (Cl–CH₂–COO⁻) more stable—so H⁺ leaves easily.',
+              'Comparing halogen acids: More halogens OR a more electronegative halogen (F > Cl > Br > I) gives a stronger −I pull → stronger acid (so Cl₂CHCOOH > FCH₂COOH > ClCH₂COOH > CH₃COOH).',
               'Why benzoic acid undergoes electrophilic substitution at the meta position: The –COOH group pulls electron density out of the ortho and para carbons by resonance (−R effect). That leaves the meta position relatively electron-rich, so incoming electrophiles attack meta.',
-              'Bonus reason — Why carboxylic acids have higher boiling points than alcohols: Carboxylic acids form very strong intermolecular hydrogen bonds that lock two molecules together into stable dimers.'
+              'Why carboxylic acids have higher boiling points than alcohols of similar mass: Carboxylic acids form very strong intermolecular hydrogen bonds that lock two molecules together into stable dimers.'
             ],
             sampleQuestion: {
               marks: '3M Sample',
@@ -161,10 +172,12 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
             title: 'Why Aldehydes Are More Reactive Than Ketones Towards Nucleophilic Addition',
             isBackup: true,
             simpleExplain:
-              'A nucleophile wants to attack the positively charged carbon of C=O. In ketones, two carbon groups get in the way AND weaken that positive charge.',
+              'A nucleophile wants to attack the positively charged carbon of C=O. Anything that crowds that carbon OR pushes electrons into it slows the reaction down.',
             points: [
               'Steric hindrance (crowding): Ketones have two bulky alkyl groups around the carbonyl carbon that block the approaching nucleophile; aldehydes only have one alkyl group and a tiny H atom.',
-              'Electronic effect (+I): Alkyl groups push electrons toward the carbonyl carbon. Two alkyl groups in a ketone reduce its positive charge much more than one alkyl group in an aldehyde, making ketones less attractive to nucleophiles.'
+              'Electronic effect (+I): Alkyl groups push electrons toward the carbonyl carbon. Two alkyl groups in a ketone reduce its positive charge much more than one alkyl group in an aldehyde.',
+              'Size trend: Smaller/fewer alkyl groups = faster reaction (Ethanal > Propanal > Propanone > Butanone).',
+              'Why benzaldehyde is less reactive than propanal: The benzene ring pushes electrons into the carbonyl carbon by resonance (+R effect), reducing its positive charge.'
             ],
             sampleQuestion: {
               marks: '2M Sample',
@@ -175,7 +188,7 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
               {
                 year: 'CBSE 2023',
                 prompt: 'Why is benzaldehyde less reactive than propanal in nucleophilic addition reactions?',
-                answer: 'The benzene ring donates electron density to the carbonyl carbon by resonance (+R effect), reducing its electrophilicity compared to propanal.'
+                answer: 'The benzene ring donates electron density to the carbonyl carbon by resonance (+R effect), reducing the positive charge on the carbonyl carbon compared to propanal.'
               }
             ]
           }
@@ -197,6 +210,7 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
             equations: [
               'E°cell = E°cathode − E°anode  (Cathode = higher reduction potential, gets reduced)',
               'Ecell = E°cell − (0.059 / n) × log([Products] / [Reactants])   at 298 K',
+              'Rearranged to find E°cell: E°cell = Ecell + (0.059 / n) × log([Products] / [Reactants])',
               'ΔG° = −n × F × E°cell   (where F = 96500 C mol⁻¹; convert J to kJ by ÷ 1000)',
               'At equilibrium (Ecell = 0): log Kc = (n × E°cell) / 0.059'
             ],
@@ -216,7 +230,7 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
                 year: 'Sahodaya 2026',
                 prompt: 'Calculate E°cell at 298 K for: 2Al(s) + 3Cu²⁺(0.01 M) → 2Al³⁺(0.01 M) + 3Cu(s), given Ecell = 1.98 V.',
                 answer:
-                  'n = 6. [Al³⁺]² / [Cu²⁺]³ = (10⁻²)² / (10⁻²)³ = 10² → log(10²) = 2.\n1.98 = E°cell − (0.059 / 6) × 2 = E°cell − 0.0197 ⇒ E°cell = 2.00 V.'
+                  'n = 6. [Al³⁺]² / [Cu²⁺]³ = (10⁻²)² / (10⁻²)³ = 10² → log(10²) = 2.\nE°cell = 1.98 + (0.059 / 6) × 2 = 1.98 + 0.0197 = 2.00 V.'
               },
               {
                 year: 'CBSE 2023',
@@ -232,15 +246,16 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
             title: 'Kohlrausch’s Law Numerical: Find Λ°m of Weak Electrolyte, α and Ka',
             isBackup: false,
             simpleExplain:
-              'You cannot measure limiting molar conductivity (Λ°m) of a weak acid directly because it never fully dissociates. Instead, you add and subtract three strong electrolytes so unwanted ions cancel out.',
+              'You cannot measure limiting molar conductivity (Λ°m) of a weak acid directly because it never fully dissociates. Instead, you add the limiting conductivities of its ions (or add and subtract 3 strong electrolytes so unwanted ions cancel).',
             equations: [
-              'Λ°m(CH₃COOH) = Λ°m(CH₃COONa) + Λ°m(HCl) − Λ°m(NaCl)',
-              'Degree of dissociation: α = Λm / Λ°m',
-              'Dissociation constant: Ka = (c × α²) / (1 − α)'
+              'From ions directly: Λ°m(HCOOH) = λ°(H⁺) + λ°(HCOO⁻)',
+              'From strong electrolytes: Λ°m(CH₃COOH) = Λ°m(CH₃COONa) + Λ°m(HCl) − Λ°m(NaCl)',
+              'Molar conductivity from κ: Λm = (κ × 1000) / M',
+              'Degree of dissociation: α = Λm / Λ°m   |   Dissociation constant: Ka = (c × α²) / (1 − α)'
             ],
             points: [
               'Statement of Kohlrausch’s Law: At infinite dilution, the limiting molar conductivity of an electrolyte equals the sum of the individual limiting ionic conductivities of its cation and anion.',
-              'Remember Λm = (κ × 1000) / M if conductivity κ is given instead of Λm.'
+              'Why Λm of a weak electrolyte rises steeply on dilution: Adding water sharply increases the degree of dissociation (α), producing many more free ions per mole.'
             ],
             sampleQuestion: {
               marks: '3M Sample',
@@ -257,7 +272,7 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
               {
                 year: 'CBSE 2024',
                 prompt: 'State Kohlrausch’s law of independent migration of ions. Why does Λm of a weak electrolyte rise steeply on dilution?',
-                answer: 'On dilution, degree of dissociation (α) increases sharply, producing many more free ions per mole.'
+                answer: 'Kohlrausch’s law: At infinite dilution, Λ°m equals the sum of individual limiting ionic conductivities of cation and anion. On dilution, α increases sharply, creating many more ions per mole.'
               }
             ]
           },
@@ -271,14 +286,14 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
             equations: [
               'Iron Rusting — Anode: 2Fe(s) → 2Fe²⁺ + 4e⁻  |  Cathode: O₂ + 4H⁺ + 4e⁻ → 2H₂O',
               'Zinc Corrosion — Anode: Zn → Zn²⁺ + 2e⁻  |  Cathode: O₂ + 2H₂O + 4e⁻ → 4OH⁻  |  Overall: 2Zn + O₂ → 2ZnO',
-              'Lead Storage (Discharging) — Anode: Pb + SO₄²⁻ → PbSO₄ + 2e⁻  |  Cathode: PbO₂ + SO₄²⁻ + 4H⁺ + 2e⁻ → PbSO₄ + 2H₂O',
+              'Lead Storage (Discharging) — Anode: Pb + SO₄²⁻ → PbSO₄ + 2e⁻  |  Cathode: PbO₂ + SO₄²⁻ + 4H⁺ + 2e⁻ → PbSO₄ + 2H₂O  |  Overall: Pb + PbO₂ + 2H₂SO₄ → 2PbSO₄ + 2H₂O',
               'H₂–O₂ Fuel Cell — Anode: 2H₂ + 4OH⁻ → 4H₂O + 4e⁻  |  Cathode: O₂ + 2H₂O + 4e⁻ → 4OH⁻  |  Overall: 2H₂ + O₂ → 2H₂O',
               'Mercury Cell (transistors/watches) — Anode: Zn(Hg) + 2OH⁻ → ZnO + H₂O + 2e⁻  |  Cathode: HgO + H₂O + 2e⁻ → Hg + 2OH⁻'
             ],
             points: [
               'Secondary battery: Can be recharged by passing electric current in the opposite direction (e.g. Lead storage battery).',
               'Mercury cell gives a constant voltage (1.35 V) throughout its life because the overall reaction (Zn + HgO → ZnO + Hg) involves no ions in solution whose concentration can change.',
-              'Fuel cell advantages: High efficiency (~70%) and pollution-free (produces pure water).'
+              'Fuel cell advantages: Much higher efficiency (~70% vs ~40% in thermal plants) and pollution-free (only byproduct is pure water).'
             ],
             sampleQuestion: {
               marks: '3M Sample',
@@ -314,14 +329,15 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
             title: 'VBT Hybridisation, Shape & Magnetism of Classic Complexes',
             isBackup: false,
             simpleExplain:
-              'Step 1: Find metal oxidation state and d-electron count. Step 2: Check ligand strength (CO, CN⁻, NH₃ are strong and force pairing; F⁻, Cl⁻, H₂O are weak and do NOT pair). Step 3: Count empty orbitals needed for the ligands.',
+              'Step 1: Find metal oxidation state & d-electron count (remove 4s electrons first). Step 2: Check ligand strength (CO, CN⁻, NH₃ are strong and pair electrons; F⁻, Cl⁻, H₂O are weak and do NOT pair). Step 3: Count empty orbitals needed for ligands and find magnetic moment μ = √(n(n+2)) BM.',
             points: [
-              '[Ni(CO)₄]: Ni(0) is 3d⁸ 4s². Strong CO pushes 4s² into 3d → 3d¹⁰ (all paired) → sp³, Tetrahedral, Diamagnetic (n = 0).',
-              '[Ni(CN)₄]²⁻: Ni²⁺ is 3d⁸. Strong CN⁻ pairs all 8 electrons leaving one empty 3d → dsp², Square planar, Diamagnetic (n = 0).',
-              '[NiCl₄]²⁻: Ni²⁺ is 3d⁸. Weak Cl⁻ causes no pairing → sp³, Tetrahedral, Paramagnetic (n = 2, μ = 2.83 BM).',
-              '[Fe(CN)₆]³⁻: Fe³⁺ is 3d⁵. Strong CN⁻ pairs 4 electrons leaving 1 unpaired → d²sp³ (inner orbital), Octahedral, Paramagnetic (n = 1, μ = 1.73 BM).',
-              '[Co(NH₃)₆]³⁺: Co³⁺ is 3d⁶. Strong NH₃ pairs all 6 electrons → d²sp³ (inner orbital), Octahedral, Diamagnetic (n = 0).',
-              '[CoF₆]³⁻: Co³⁺ is 3d⁶. Weak F⁻ causes no pairing → sp³d² (outer orbital), Octahedral, Paramagnetic (n = 4, μ = 4.90 BM).',
+              '[Ni(CO)₄]: Ni(0) = 3d⁸ 4s². Strong CO pushes 4s² into 3d → 3d¹⁰ (all paired) → sp³, Tetrahedral, Diamagnetic (n = 0).',
+              '[Ni(CN)₄]²⁻: Ni²⁺ = 3d⁸. Strong CN⁻ pairs all 8 electrons leaving one empty 3d → dsp², Square planar, Diamagnetic (n = 0).',
+              '[NiCl₄]²⁻: Ni²⁺ = 3d⁸. Weak Cl⁻ causes no pairing → sp³, Tetrahedral, Paramagnetic (n = 2, μ = 2.83 BM).',
+              '[Fe(CN)₆]³⁻: Fe³⁺ = 3d⁵. Strong CN⁻ pairs 4 electrons leaving 1 unpaired → d²sp³ (inner orbital), Octahedral, Paramagnetic (n = 1, μ = 1.73 BM).',
+              '[Mn(CN)₆]³⁻: Mn (Z = 25) is 3d⁵ 4s² → Mn³⁺ is 3d⁴. Strong CN⁻ pairs 2 electrons leaving 2 unpaired + two empty 3d orbitals → d²sp³ (inner orbital), Octahedral, Paramagnetic (n = 2, μ = √(2×4) = 2.83 BM).',
+              '[Co(NH₃)₆]³⁺: Co³⁺ = 3d⁶. Strong NH₃ pairs all 6 electrons → d²sp³ (inner orbital), Octahedral, Diamagnetic (n = 0).',
+              '[CoF₆]³⁻: Co³⁺ = 3d⁶. Weak F⁻ causes no pairing → sp³d² (outer orbital), Octahedral, Paramagnetic (n = 4, μ = 4.90 BM).',
               'Why [Co(NH₃)₆]³⁺ is inner orbital while [Ni(NH₃)₆]²⁺ is outer orbital: Co³⁺ (d⁶) pairs up to free TWO inner 3d orbitals for d²sp³. Ni²⁺ (d⁸) can never free two 3d orbitals, so it must use outer 4d orbitals (sp³d²).'
             ],
             sampleQuestion: {
@@ -353,9 +369,10 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
             simpleExplain:
               'When 6 ligands approach a metal ion in an octahedron, the 5 equal d-orbitals split into two energy levels: 3 lower orbitals (t₂g) and 2 higher orbitals (eg). The gap between them is called Δo.',
             points: [
-              'Weak-field ligand (Δo < P, High spin): The gap is small, so it takes less energy to jump up to eg than to pair up. Example for d⁴: t₂g³ eg¹ (4 unpaired electrons).',
-              'Strong-field ligand (Δo > P, Low spin): The gap is large, so electrons pair up in the lower t₂g first. Example for d⁴: t₂g⁴ eg⁰ (2 unpaired electrons).',
-              'Why [Ti(H₂O)₆]³⁺ is purple/coloured: Ti³⁺ has 1 d-electron (3d¹, t₂g¹ eg⁰). When white light falls on it, it absorbs blue-green light to jump from t₂g to eg (d–d transition), transmitting the complementary purple colour.',
+              'Weak-field ligand (Δo < P, High spin): The gap is small, so electrons jump up to eg before pairing (e.g. d⁴ = t₂g³ eg¹; d⁵ = t₂g³ eg²).',
+              'Strong-field ligand (Δo > P, Low spin): The gap is large, so electrons pair up in the lower t₂g first (e.g. d⁴ = t₂g⁴ eg⁰; d⁵ = t₂g⁵ eg⁰).',
+              'Why [Ti(H₂O)₆]³⁺ is purple/coloured: Ti³⁺ has 1 d-electron (3d¹, t₂g¹ eg⁰). It absorbs blue-green light to jump from t₂g to eg (d–d transition), transmitting purple.',
+              'Effect of heating [Ti(H₂O)₆]³⁺: Removing the H₂O ligands removes crystal-field splitting, so d–d transition stops and the compound becomes colourless.',
               'Why low-spin tetrahedral complexes are NOT formed: Tetrahedral splitting Δt = (4/9) Δo, which is always smaller than pairing energy P—so electrons never force-pair in tetrahedral complexes.'
             ],
             sampleQuestion: {
@@ -384,17 +401,18 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
             title: 'IUPAC Naming & Isomerism (Ionisation, Linkage, Geometrical & Optical)',
             isBackup: true,
             simpleExplain:
-              'Name the positive part first, then the negative part. Inside brackets, list ligands in alphabetical order, then the metal (add "-ate" only if the bracket has a negative charge) + Roman numeral oxidation state.',
+              'Name the positive part first, then the negative part. Inside brackets, list ligands alphabetically, then the metal (add "-ate" ONLY if the bracket has a negative charge, e.g. Fe → ferrate) + Roman numeral oxidation state.',
             points: [
+              'Common ligand names: NH₃ = ammine, H₂O = aqua, Cl⁻ = chlorido, CN⁻ = cyanido, C₂O₄²⁻ = oxalato (charge −2), NO₂⁻ = nitrito-N (charge −1), SO₄²⁻ = sulphato (charge −2).',
               'Ionisation isomerism (swapping a ligand inside with the counter-ion outside): Ionisation isomer of [Co(NH₃)₅(SO₄)]Cl is [Co(NH₃)₅Cl]SO₄ → Pentaamminechloridocobalt(III) sulphate.',
-              'Linkage isomerism: Happens when an ambidentate ligand (a ligand with two different donor atoms, like NO₂⁻ binding through N or O, or SCN⁻) attaches in two ways.',
-              'Geometrical & Optical isomers of [Co(en)₂Cl₂]⁺: Forms cis (two Cl⁻ adjacent) and trans (two Cl⁻ opposite). ONLY the cis isomer is optically active (gives non-superimposable d and l mirror images); trans has a plane of symmetry so it is optically inactive.'
+              'Linkage isomerism: Caused by an ambidentate ligand (two different donor atoms, like NO₂⁻ binding through N or O, or SCN⁻).',
+              'Geometrical & Optical isomers of [Co(en)₂Cl₂]⁺: Forms cis (two Cl⁻ adjacent) and trans (two Cl⁻ opposite). ONLY the cis isomer is optically active (non-superimposable d and l mirror images); trans has a plane of symmetry so it is optically inactive.'
             ],
             sampleQuestion: {
               marks: '2M Sample',
               prompt: 'Write the IUPAC names of: (i) K₃[Fe(C₂O₄)₃], (ii) [Pt(NH₃)₂Cl(NO₂)].',
               answer:
-                '(i) Potassium trioxalatoferrate(III).\n(ii) Diamminechloridonitrito-N-platinum(II).'
+                '(i) K₃ has +3 so bracket is −3; three oxalato = −6 ⇒ Fe is +3 (anionic → ferrate): Potassium trioxalatoferrate(III).\n(ii) Neutral complex, Cl⁻ (−1) + NO₂⁻ (−1) ⇒ Pt is +2; ligands alphabetically: Diamminechloridonitrito-N-platinum(II).'
             },
             pyqs: [
               {
@@ -421,15 +439,17 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
           {
             id: '5m-4-1',
             code: '4.1',
-            title: 'Transition Metal Reasoning (Variable OS, Colour, Catalysis, Alloys)',
+            title: 'Transition Metal Reasoning (Variable OS, Colour, Catalysis, Alloys, Complexes)',
             isBackup: false,
             simpleExplain:
-              'Almost every transition metal property comes from one root fact: their (n−1)d and ns orbitals have nearly the same energy and incomplete d-subshells.',
+              'Almost every transition metal property comes from one root fact: small ionic size, incomplete d-subshells, and nearly equal energy of (n−1)d and ns orbitals.',
             points: [
-              'Variable oxidation states: Very small energy gap between (n−1)d and ns electrons, so both participate in bond formation.',
-              'Coloured ions: Partially filled d-orbitals allow d–d electron jumps by absorbing specific wavelengths of visible light.',
-              'Good catalysts: They adopt multiple oxidation states to form unstable intermediates AND offer a large surface area to adsorb reactants.',
-              'Alloy formation: Transition metals have very similar atomic sizes, so atoms of one metal easily slide into the crystal lattice of another.'
+              'Variable oxidation states: Very small energy gap between (n−1)d and ns electrons, so both participate in bonding.',
+              'Coloured ions: Partially filled d-orbitals allow d–d electron jumps by absorbing visible light. Ions with empty d⁰ (Sc³⁺) or full d¹⁰ (Cu⁺, Zn²⁺) have NO d–d transition → colourless.',
+              'Why Zn, Cd, Hg are NOT transition elements: They have completely full d¹⁰ shells in both their ground state and common +2 ionic state.',
+              'Good catalysts: Variable oxidation states (form unstable intermediates) + large surface area to adsorb reactants.',
+              'Complex & interstitial compounds: Small ionic size + high nuclear charge + vacant d-orbitals help form complexes; small atoms (H, C, N) trapped inside crystal lattice spaces (voids) form hard interstitial compounds.',
+              'Alloy formation: Similar atomic radii allow atoms of one transition metal to easily replace another in the crystal lattice.'
             ],
             sampleQuestion: {
               marks: '3M Sample',
@@ -442,7 +462,7 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
                 year: 'CBSE 2024',
                 prompt: 'Why do transition metals form a large number of complex compounds and interstitial compounds?',
                 answer:
-                  'Complexes: Small ionic size, high nuclear charge, and vacant d-orbitals to accept ligand lone pairs. Interstitial compounds: Small atoms (H, C, N) easily get trapped inside spaces (voids) of their crystal lattices.'
+                  'Complexes: Small ionic size, high nuclear charge, and vacant d-orbitals to accept ligand lone pairs. Interstitial compounds: Small atoms (H, C, N) easily get trapped inside voids of their crystal lattices.'
               }
             ]
           },
@@ -515,10 +535,9 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
             title: 'First-Order Proof (t₉₉.₉% = 10 × t₁/₂) & Percentage Completion Numerical',
             isBackup: true,
             simpleExplain:
-              'For any percentage completion problem, simply assume initial concentration [R]₀ = 100. Then subtract the percentage completed to get the remaining [R].',
+              'For any percentage completion problem, assume initial concentration [R]₀ = 100 and subtract % completed to get remaining [R]. Shortcuts: 75% complete = 2 half-lives; 87.5% = 3 half-lives.',
             equations: [
-              'First-order rate constant: k = (2.303 / t) × log([R]₀ / [R])',
-              'Half-life: t₁/₂ = 0.693 / k',
+              'First-order rate constant: k = (2.303 / t) × log([R]₀ / [R])   |   Half-life: t₁/₂ = 0.693 / k',
               'For 99.9% completion: [R]₀ = 100, remaining [R] = 100 − 99.9 = 0.1',
               't₉₉.₉% = (2.303 / k) × log(100 / 0.1) = (2.303 / k) × log(1000) = (2.303 × 3) / k = 6.909 / k',
               'Ratio: t₉₉.₉% / t₁/₂ = (6.909 / k) ÷ (0.693 / k) = 10  ⇒  t₉₉.₉% = 10 × t₁/₂'
@@ -547,7 +566,7 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
               'When temperature rises from T₁ to T₂, the rate constant increases from k₁ to k₂. Always convert °C to Kelvin (+273) before plugging in.',
             equations: [
               'log(k₂ / k₁) = [Ea / (2.303 × R)] × [(T₂ − T₁) / (T₁ × T₂)]',
-              'Use R = 8.314 J K⁻¹ mol⁻¹  (if rate doubles, k₂ / k₁ = 2 and log 2 = 0.3010)'
+              'Use R = 8.314 J K⁻¹ mol⁻¹  (2.303 × R = 19.147; log 2 = 0.3010; log 4 = 0.6020)'
             ],
             points: [
               'Answer comes out in J mol⁻¹; divide by 1000 to write it cleanly in kJ mol⁻¹.'
@@ -556,7 +575,7 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
               marks: '3M Sample',
               prompt: 'The rate constant of a reaction doubles when temperature rises from 300 K to 310 K. Calculate Ea (R = 8.314 J K⁻¹ mol⁻¹, log 2 = 0.3010).',
               answer:
-                '0.3010 = [Ea / (2.303 × 8.314)] × [10 / (300 × 310)]\n⇒ Ea = 0.3010 × 19.147 × 9300 = 53,598 J/mol ≈ 53.6 kJ mol⁻¹.'
+                '0.3010 = [Ea / 19.147] × [10 / (300 × 310)]\n⇒ Ea = 0.3010 × 19.147 × 9300 = 53,598 J/mol ≈ 53.6 kJ mol⁻¹.'
             },
             pyqs: [
               {
@@ -593,12 +612,12 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
               'Water naturally moves through a semipermeable membrane from the weaker (dilute) solution to the stronger (salty/concentrated) solution. Osmotic pressure (π) is the extra pressure needed to stop this flow.',
             equations: [
               'π = i × C × R × T = i × (w₂ / M₂) × (R × T / V)',
-              'Use R = 0.0821 L atm K⁻¹ mol⁻¹, V in litres, T in Kelvin (+273)'
+              'Rearranged for solute mass: w₂ = (π × V × M₂) / (i × R × T)   (R = 0.082 L atm K⁻¹ mol⁻¹, V in L, T in K)'
             ],
             points: [
               'Isotonic solutions: Same osmotic pressure (0.9% w/v NaCl = normal saline matches blood fluid, so it is safe for IV injection).',
-              'Hypertonic (saltier than blood): Water flows OUT of RBCs → cells shrink (plasmolysis).',
-              'Hypotonic (more dilute than blood/raisins): Water flows INTO cells/raisins → they swell (endosmosis).',
+              'Hypertonic (saltier than 0.9% NaCl, e.g. 1.5% NaCl): Water flows OUT of RBCs → cells shrink (plasmolysis).',
+              'Hypotonic (more dilute than blood/raisins, e.g. pure water): Water flows INTO cells/raisins → they swell (endosmosis).',
               'Reverse Osmosis (RO): Applying pressure GREATER than π pushes pure water out of salty water → used for desalination of sea water.',
               'Why π is best for finding molar mass of polymers/proteins: (1) Measured at room temperature so proteins don’t denature, (2) Gives a large measurable reading even for dilute solutions, (3) Uses molarity instead of molality.'
             ],
@@ -636,7 +655,7 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
               'Why fish prefer cold water: As temperature increases, KH rises and O₂ solubility drops—so cold water holds more dissolved oxygen.',
               'Scuba diver bends: High underwater pressure forces N₂ into blood; surfacing too fast releases painful N₂ bubbles. Diving tanks are diluted with helium (He) to prevent this.',
               'Positive deviation (e.g. ethanol + water): A–B attraction is weaker than A–A/B–B → vapour pressure is higher → forms minimum-boiling azeotrope.',
-              'Negative deviation (e.g. HNO₃ + water, chloroform + acetone): A–B attraction is stronger → vapour pressure is lower → forms maximum-boiling azeotrope.'
+              'Negative deviation (e.g. HNO₃ + water, or chloroform + acetone which form new H-bonds with each other): A–B attraction is stronger → vapour pressure is lower → forms maximum-boiling azeotrope.'
             ],
             sampleQuestion: {
               marks: '2M Sample',
@@ -668,23 +687,23 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
             simpleExplain:
               'Phenol loses H⁺ much more easily than alcohols because its negative ion (phenoxide) spreads the charge all over the benzene ring by resonance.',
             points: [
-              'Acidity order: p-nitrophenol > phenol > ethanol. Electron-withdrawing –NO₂ pulls charge away and increases acidity; electron-donating –CH₃ / –OCH₃ decreases acidity.'
+              'Acidity order: p-nitrophenol > phenol > p-methoxyphenol > ethanol. Electron-withdrawing –NO₂ pulls charge away and increases acidity; electron-donating –CH₃ / –OCH₃ decreases acidity.'
             ],
             equations: [
-              'Kolbe’s Reaction: Phenol + NaOH → Sodium phenoxide --(i) CO₂, (ii) H⁺--> Salicylic acid (2-hydroxybenzoic acid)',
-              'Reimer–Tiemann Reaction: Phenol + CHCl₃ + aq. NaOH --H⁺--> Salicylaldehyde (2-hydroxybenzaldehyde)'
+              'Kolbe’s Reaction: Phenol + NaOH → Sodium phenoxide —(i. CO₂; ii. H⁺)→ Salicylic acid (2-hydroxybenzoic acid)',
+              'Reimer–Tiemann Reaction: Phenol + CHCl₃ + aq. NaOH —(H⁺)→ Salicylaldehyde (2-hydroxybenzaldehyde)'
             ],
             sampleQuestion: {
               marks: '3M Sample',
               prompt: 'Arrange ethanol, phenol, p-nitrophenol, and p-methoxyphenol in decreasing order of acidic strength and write Reimer–Tiemann reaction.',
               answer:
-                'Order: p-nitrophenol > phenol > p-methoxyphenol > ethanol.\nReimer–Tiemann: Phenol + CHCl₃ + aq. NaOH --H⁺--> Salicylaldehyde.'
+                'Order: p-nitrophenol > phenol > p-methoxyphenol > ethanol.\nReimer–Tiemann: Phenol + CHCl₃ + aq. NaOH —(H⁺)→ Salicylaldehyde.'
             },
             pyqs: [
               {
                 year: 'Sahodaya 2026',
                 prompt: 'Write the chemical equation involved in Kolbe’s reaction.',
-                answer: 'Phenol + NaOH → C₆H₅ONa --(i) CO₂, (ii) H⁺--> 2-Hydroxybenzoic acid (Salicylic acid).'
+                answer: 'Phenol + NaOH → C₆H₅ONa —(i. CO₂; ii. H⁺)→ 2-Hydroxybenzoic acid (Salicylic acid).'
               }
             ]
           },
@@ -730,7 +749,8 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
             points: [
               '1° Alcohol → Aldehyde: PCC (pyridinium chlorochromate) or anhydrous CrO₃ (or Cu at 573 K).',
               '1° Alcohol → Carboxylic acid: Alkaline KMnO₄ or acidified K₂Cr₂O₇.',
-              'Why 3° alcohols resist oxidation: Oxidation requires removing a hydrogen from the carbon carrying the –OH group (α-H). Tertiary alcohols have NO α-hydrogen, so they do not oxidise under normal conditions.'
+              'Why 3° alcohols resist oxidation: Oxidation requires removing a hydrogen from the carbon carrying the –OH group (α-H). Tertiary alcohols have NO α-hydrogen, so they do not oxidise.',
+              'Effect of heating 3° alcohol over Cu at 573 K: Instead of oxidising, 3° alcohols undergo dehydration (lose H₂O) to form an alkene (e.g. tert-butyl alcohol → 2-methylpropene).'
             ],
             sampleQuestion: {
               marks: '2M Sample',
@@ -748,14 +768,17 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
           {
             id: '4m-2-4',
             code: '2.4',
-            title: 'Acid-Catalysed Dehydration Mechanism of Ethanol to Ethene (443 K)',
+            title: 'Acid-Catalysed Dehydration Mechanism of Ethanol (443 K vs 413 K)',
             isBackup: true,
             simpleExplain:
-              'Three simple steps: (1) add H⁺ to –OH so water becomes a good leaving group, (2) water leaves to make a carbocation, (3) drop an H⁺ to form the C=C double bond.',
+              'Three simple steps at 443 K: (1) add H⁺ to –OH so water becomes a good leaving group, (2) water leaves to make a carbocation, (3) drop an H⁺ to form the C=C double bond.',
             equations: [
               'Step 1 (Protonation): CH₃–CH₂–OH + H⁺ ⇌ CH₃–CH₂–OH₂⁺',
               'Step 2 (Carbocation formation, slow): CH₃–CH₂–OH₂⁺ → CH₃–CH₂⁺ + H₂O',
               'Step 3 (Loss of proton): CH₃–CH₂⁺ → CH₂=CH₂ + H⁺'
+            ],
+            points: [
+              'Temperature rule with conc. H₂SO₄: At 443 K ethanol forms Ethene (CH₂=CH₂); at 413 K (with excess ethanol) it forms Ethoxyethane (C₂H₅–O–C₂H₅).'
             ],
             sampleQuestion: {
               marks: '3M Sample',
@@ -787,7 +810,7 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
               'Denaturation is like boiling an egg: heat uncoils the folded 3D shape of the protein so it stops working biologically, while the basic chain of amino acids stays unbroken.',
             points: [
               'Fibrous proteins: Thread-like, insoluble in water (keratin in hair, myosin in muscles).',
-              'Globular proteins: Spherical/folded, soluble in water (insulin, albumins, haemoglobin).',
+              'Globular proteins: Spherical/folded, soluble in water (insulin, albumins, and Haemoglobin — the oxygen-carrier protein in human blood).',
               'Effect of denaturation: Heat or pH change destroys 2° and 3° structures (biological activity is lost), while 1° structure (amino acid sequence) remains intact.',
               'DNA vs RNA: DNA has deoxyribose sugar, double strand, bases A, T, G, C. RNA has ribose sugar, single strand, bases A, U, G, C.',
               'Why DNA strands are complementary (not identical): Bases pair strictly by hydrogen bonds (A with T via 2 H-bonds; G with C via 3 H-bonds), so knowing one strand automatically fixes the opposite strand.'
@@ -821,10 +844,11 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
             title: 'Zero vs First Order from Table/Graph, Units of k & Half-Life',
             isBackup: true,
             simpleExplain:
-              'Check the Y-axis of the straight-line graph—or check if half-life stays constant as concentration drops.',
+              'Check the Y-axis of the straight-line graph, or check the units of k to immediately spot the reaction order.',
             points: [
-              'Zero order: Straight line for [R] vs t (slope = −k); units of k = mol L⁻¹ s⁻¹; t₁/₂ = [R]₀ / (2k) (depends on starting concentration).',
-              'First order: Straight line for ln[R] vs t (slope = −k); units of k = s⁻¹; t₁/₂ = 0.693 / k (constant—independent of starting concentration).'
+              'Zero order: Straight line for [R] vs t (slope = −k); units of k = mol L⁻¹ s⁻¹; t₁/₂ = [R]₀ / (2k).',
+              'First order: Straight line for ln[R] vs t (slope = −k); units of k = s⁻¹; t₁/₂ = 0.693 / k (constant—independent of starting concentration).',
+              'Second order: Units of k = L mol⁻¹ s⁻¹.'
             ],
             sampleQuestion: {
               marks: '2M Sample',
@@ -862,14 +886,15 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
             title: 'Molar Mass & Van’t Hoff Factor (i) Using ΔTb or ΔTf',
             isBackup: false,
             simpleExplain:
-              'Remember w₂ is the solute mass (small number) and w₁ is the solvent mass (big number, in grams). For non-electrolytes like glucose or urea, take i = 1.',
+              'Remember w₂ is the solute mass (small number) and w₁ is the solvent mass (big number, in grams). For non-electrolytes like glucose, urea, or ethylene glycol, take i = 1. Pure water freezes at T°f = 273.15 K.',
             equations: [
               'ΔTb = Tb − T°b = i × Kb × (w₂ × 1000) / (M₂ × w₁)',
               'ΔTf = T°f − Tf = i × Kf × (w₂ × 1000) / (M₂ × w₁)',
               'Van’t Hoff factor: i = Normal molar mass / Observed (abnormal) molar mass'
             ],
             points: [
-              'Dissociation (e.g. NaCl, CaCl₂) → i > 1; Association/dimerisation (e.g. benzoic acid in benzene) → i < 1.'
+              'Complete dissociation (i > 1): Count total ions produced — e.g. NaCl → 2 ions (i = 2), K₂SO₄ → 2K⁺ + SO₄²⁻ = 3 ions (i = 3).',
+              'Complete dimerisation / association (i < 1): 2 molecules join into 1 — e.g. Benzoic acid in benzene gives i = 0.5.'
             ],
             sampleQuestion: {
               marks: '3M Sample',
@@ -905,10 +930,10 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
             title: 'Molar Conductivity Numerical (Λm = κ × 1000 / M)',
             isBackup: false,
             simpleExplain:
-              'When conductivity κ is in S cm⁻¹ and molarity M is in mol L⁻¹, always multiply by 1000 to get Λm in S cm² mol⁻¹.',
+              'If resistance R and cell constant G* are given first, find conductivity κ = G* / R. Then multiply κ by 1000 and divide by molarity M.',
             equations: [
-              'Λm = (κ × 1000) / M   (units: S cm² mol⁻¹)',
-              'Cell constant G* = l / A = R × κ   (if resistance R is given first)'
+              'κ = G* / R   (where cell constant G* = l / A = R × κ)',
+              'Λm = (κ × 1000) / M   (units: S cm² mol⁻¹)'
             ],
             sampleQuestion: {
               marks: '3M Sample',
@@ -929,7 +954,7 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
             title: 'Faraday’s Law Numerical',
             isBackup: true,
             simpleExplain:
-              '1 Faraday (96500 C) deposits 1 equivalent of a substance. Multiply moles of electrons (n) by 96500 C to get total charge needed for 1 mole.',
+              '1 Faraday (96500 C) equals 1 mole of electrons. For Cu²⁺ + 2e⁻ → Cu, n = 2; always convert time into seconds.',
             equations: [
               'Mass deposited: w = (Molar mass × I × t) / (n × 96500)   (t must be in seconds)',
               '1 mol MnO₄⁻ → Mn²⁺ needs 5 F  |  1 mol Cr₂O₇²⁻ → 2Cr³⁺ needs 6 F  |  1 mol Al³⁺ → Al needs 3 F'
@@ -961,7 +986,10 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
             title: 'Zero/First Order Graph & Rate Law from Experimental Table',
             isBackup: false,
             simpleExplain:
-              'For a rate table, pick two rows where one reactant stays fixed and see how the rate reacts when the other doubles.',
+              'For a rate table, pick two runs where one reactant stays fixed and see how the rate reacts when the other doubles.',
+            equations: [
+              'General units of rate constant k for order n: (mol L⁻¹)¹⁻ⁿ s⁻¹   (so n=0 → mol L⁻¹ s⁻¹; n=1 → s⁻¹; n=2 → L mol⁻¹ s⁻¹; n=3 → L² mol⁻² s⁻¹)'
+            ],
             points: [
               'If doubling [A] doubles the rate → order is 1; if rate becomes 4× → order is 2; if rate does not change → order is 0.',
               'Write Rate = k [A]ˣ [B]ʸ; Overall order = x + y. Plug any one row back in to find k.',
@@ -998,7 +1026,7 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
             points: [
               'Why highest fluoride of Mn is MnF₄ while highest oxide is Mn₂O₇: Oxygen can form multiple (pπ–dπ) double bonds with Mn (stabilising +7), whereas fluorine can only form single bonds.',
               'Variable oxidation states: Similar energy of (n−1)d and ns orbitals.',
-              'Catalytic activity: Variable oxidation states + large surface area for adsorption.',
+              'Catalytic activity: Variable oxidation states (form intermediates) + large surface area for adsorption.',
               'Lanthanoid contraction: Poor shielding by 4f electrons causes radii to shrink from La to Lu, making 4d and 5d pairs like Zr and Hf almost identical in size.'
             ],
             sampleQuestion: {
@@ -1021,10 +1049,12 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
             title: 'KMnO₄ / K₂Cr₂O₇ Acidic Medium Ionic Equations',
             isBackup: false,
             simpleExplain:
-              'Memorise these 3 most-repeated balanced equations cleanly.',
+              'Memorise these 5 balanced acidic-medium equations—they repeat verbatim in 2M/3M questions.',
             equations: [
               'MnO₄⁻ + 5Fe²⁺ + 8H⁺ → Mn²⁺ + 5Fe³⁺ + 4H₂O',
               '2MnO₄⁻ + 5C₂O₄²⁻ + 16H⁺ → 2Mn²⁺ + 10CO₂ + 8H₂O',
+              '2MnO₄⁻ + 10I⁻ + 16H⁺ → 2Mn²⁺ + 5I₂ + 8H₂O',
+              'Cr₂O₇²⁻ + 6Fe²⁺ + 14H⁺ → 2Cr³⁺ + 6Fe³⁺ + 7H₂O',
               '3MnO₄²⁻ + 4H⁺ → 2MnO₄⁻ + MnO₂ + 2H₂O   (disproportionation)'
             ],
             sampleQuestion: {
@@ -1051,14 +1081,15 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
           {
             id: '3m-5-1',
             code: '5.1',
-            title: 'SN1 vs SN2 Reactivity & Why Haloarenes Resist Nucleophilic Substitution',
+            title: 'SN1 vs SN2 Reactivity, Major Products & Why Haloarenes Resist SN',
             isBackup: false,
             simpleExplain:
-              'SN1 prefers bulky 3° carbons (makes a stable carbocation first); SN2 prefers open 1° carbons (the nucleophile attacks directly from behind).',
+              'SN1 prefers stable carbocations (3° or resonance-stabilised benzylic); SN2 prefers open 1° carbons. For major product questions, apply Markovnikov’s rule and remember phenolic –OH never reacts with HCl.',
             points: [
-              'SN1: 2-step via carbocation, reactivity 3° > 2° > 1°, gives racemisation (50:50 mixture).',
+              'SN1: 2-step via carbocation, reactivity 3° > 2° > 1°, gives racemisation (50:50 mixture). More benzene rings attached to the carbocation = stronger resonance = faster SN1 (e.g. C₆H₅CH(Cl)C₆H₅ > C₆H₅CH₂Cl).',
               'SN2: 1-step backside attack, reactivity 1° > 2° > 3°, gives Walden inversion (umbrella flip).',
-              'Why haloarenes (like chlorobenzene) resist nucleophilic substitution: (1) Resonance gives the C–Cl bond partial double-bond character (harder to break), (2) sp² carbon holds Cl tighter, (3) Phenyl cation is very unstable, (4) Electron-rich benzene ring repels incoming nucleophiles.'
+              'Why haloarenes (like chlorobenzene) resist nucleophilic substitution: (1) Resonance gives the C–Cl bond partial double-bond character, (2) sp² carbon holds Cl tighter, (3) Phenyl cation is unstable, (4) Electron-rich benzene ring repels nucleophiles.',
+              'Major product rules: (1) HBr adds to unsymmetrical alkenes by Markovnikov’s rule (Br goes to the double-bonded carbon with FEWER hydrogens, e.g. 1-methylcyclohexene → 1-bromo-1-methylcyclohexane). (2) HCl/heat replaces an alcoholic –CH₂OH with –Cl, NEVER a phenolic –OH on the benzene ring.'
             ],
             sampleQuestion: {
               marks: '3M Sample',
@@ -1070,7 +1101,7 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
               {
                 year: 'CBSE 2024',
                 prompt: 'Out of C₆H₅CH₂Cl and C₆H₅CH(Cl)C₆H₅, which is more easily hydrolysed by aq. KOH (SN1) and why?',
-                answer: 'C₆H₅CH(Cl)C₆H₅ — it forms a secondary carbocation stabilised by resonance with TWO benzene rings (more stable than benzyl cation).'
+                answer: 'C₆H₅CH(Cl)C₆H₅ — it forms a carbocation stabilised by resonance with TWO benzene rings (more stable than benzyl cation).'
               },
               {
                 year: 'Sahodaya 2026',
@@ -1088,22 +1119,25 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
             simpleExplain:
               'Finkelstein makes iodides, Swarts makes fluorides, Wurtz–Fittig attaches an alkyl chain to a benzene ring, and Sandmeyer converts diazonium salts.',
             equations: [
-              'Finkelstein: R–Cl/Br + NaI --dry acetone--> R–I + NaX',
+              'Finkelstein: R–Cl/Br + NaI —(dry acetone)→ R–I + NaX',
               'Swarts: R–Cl/Br + AgF (or Hg₂F₂) → R–F + AgX',
-              'Wurtz–Fittig: C₆H₅–X + R–X + 2Na --dry ether--> C₆H₅–R + 2NaX',
+              'Wurtz–Fittig: C₆H₅–X + R–X + 2Na —(dry ether)→ C₆H₅–R + 2NaX',
               'Sandmeyer: C₆H₅N₂⁺Cl⁻ + Cu₂Cl₂/HCl → C₆H₅Cl + N₂   (or CuCN/KCN → C₆H₅CN)'
+            ],
+            points: [
+              'Why dry acetone is used in Finkelstein reaction: NaCl / NaBr is insoluble in dry acetone and precipitates out, pushing the reaction forward (Le Chatelier’s principle) for high yield of R–I.'
             ],
             sampleQuestion: {
               marks: '2M Sample',
               prompt: 'Write equations for: (i) Swarts reaction to make ethyl fluoride, (ii) Wurtz–Fittig reaction to make toluene.',
               answer:
-                '(i) CH₃CH₂Br + AgF → CH₃CH₂F + AgBr.\n(ii) C₆H₅Br + CH₃Br + 2Na --dry ether--> C₆H₅CH₃ + 2NaBr.'
+                '(i) CH₃CH₂Br + AgF → CH₃CH₂F + AgBr.\n(ii) C₆H₅Br + CH₃Br + 2Na —(dry ether)→ C₆H₅CH₃ + 2NaBr.'
             },
             pyqs: [
               {
                 year: 'CBSE 2023',
                 prompt: 'Why is dry acetone used as a solvent in Finkelstein reaction?',
-                answer: 'NaCl / NaBr precipitated out in dry acetone shifts equilibrium forward (Le Chatelier’s principle) to give high yield of R–I.'
+                answer: 'NaCl / NaBr precipitates out in dry acetone, shifting equilibrium forward (Le Chatelier’s principle) to give high yield of R–I.'
               }
             ]
           }
@@ -1118,15 +1152,15 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
           {
             id: '3m-6-1',
             code: '6.1',
-            title: 'Basicity Order of Amines (Gas vs Aqueous: 213 & 231)',
+            title: 'Basicity Order of Amines (Gas vs Aqueous: 213 & 231) & pKb Rule',
             isBackup: false,
             simpleExplain:
-              'In gas phase, only electron pushing (+I) matters. In water, crowding (steric hindrance) and water-bonding (solvation) also fight each other—giving the famous 213 and 231 orders.',
+              'Remember: Stronger base = LOWER pKb; Weaker base = HIGHER pKb. In gas phase only +I matters; in water, +I, solvation, and crowding combine to give 213 and 231.',
             points: [
               'Gas phase (pure +I effect): 3° > 2° > 1° > NH₃.',
               'Aqueous Methylamines (213): (CH₃)₂NH > CH₃NH₂ > (CH₃)₃N > NH₃.',
               'Aqueous Ethylamines (231): (C₂H₅)₂NH > (C₂H₅)₃N > C₂H₅NH₂ > NH₃.',
-              'Why Aniline is weaker than NH₃: The lone pair on nitrogen spreads into the benzene ring by resonance, making it less available to accept H⁺.'
+              'Why Aniline is weaker (higher pKb) than NH₃ and methylamine: The lone pair on nitrogen spreads into the benzene ring by resonance, making it less available to accept H⁺ (while –CH₃ pushes electrons onto N via +I).'
             ],
             sampleQuestion: {
               marks: '2M Sample',
@@ -1144,15 +1178,16 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
           {
             id: '3m-6-2',
             code: '6.2',
-            title: 'Diazonium Salt Conversions + Gabriel, Hoffmann & Carbylamine Reactions',
+            title: 'Diazonium Salt Conversions + Gabriel, Hoffmann, Acetylation & Carbylamine',
             isBackup: false,
             simpleExplain:
-              'Benzenediazonium chloride (C₆H₅N₂⁺Cl⁻) is the Swiss-army knife of aromatic chemistry—one reagent swaps N₂⁺Cl⁻ for almost any group.',
+              'Benzenediazonium chloride (C₆H₅N₂⁺Cl⁻) lets you swap –N₂⁺Cl⁻ for almost any group in one step. Also remember acetylation protects –NH₂ to give acetanilide.',
             equations: [
-              'C₆H₅N₂⁺Cl⁻ --Cu₂Cl₂/HCl--> Chlorobenzene  |  --H₃PO₂ + H₂O--> Benzene  |  --CuCN/KCN--> Benzonitrile',
-              'C₆H₅N₂⁺Cl⁻ --warm H₂O--> Phenol  |  --HBF₄, heat--> Fluorobenzene  |  --Phenol/OH⁻--> p-Hydroxyazobenzene (orange dye)',
-              'Gabriel Phthalimide: Phthalimide + KOH + R–X + aq. NaOH → pure 1° aliphatic amine (cannot make aniline)',
+              'C₆H₅N₂⁺Cl⁻ —(Cu₂Cl₂/HCl)→ Chlorobenzene  |  —(H₃PO₂ + H₂O)→ Benzene  |  —(CuCN/KCN)→ Benzonitrile',
+              'C₆H₅N₂⁺Cl⁻ —(warm H₂O)→ Phenol  |  —(HBF₄, heat)→ Fluorobenzene  |  —(Phenol/OH⁻)→ p-Hydroxyazobenzene (orange dye)',
+              'Gabriel Phthalimide: Phthalimide + KOH + R–X + aq. NaOH → pure 1° aliphatic amine (cannot make aniline because aryl halides don’t undergo SN2)',
               'Hoffmann Bromamide: R–CONH₂ + Br₂ + 4NaOH → R–NH₂ + Na₂CO₃ + 2NaBr + 2H₂O  (product has 1 carbon LESS)',
+              'Acetylation of Aniline: C₆H₅NH₂ + (CH₃CO)₂O —(pyridine)→ C₆H₅NHCOCH₃ (Acetanilide) + CH₃COOH',
               'Carbylamine Test (1° amines only): R–NH₂ + CHCl₃ + 3KOH (heat) → R–NC (foul smell) + 3KCl + 3H₂O'
             ],
             sampleQuestion: {
@@ -1169,8 +1204,8 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
               },
               {
                 year: 'Sahodaya 2026',
-                prompt: 'Identify A and B: C₆H₅CONH₂ --Br₂/NaOH--> A --(CH₃CO)₂O/pyridine--> B.',
-                answer: 'A = Aniline (C₆H₅NH₂), B = Acetanilide (C₆H₅NHCOCH₃).'
+                prompt: 'Identify A and B: C₆H₅CONH₂ —(Br₂/NaOH)→ A —((CH₃CO)₂O/pyridine)→ B.',
+                answer: 'A = Aniline (C₆H₅NH₂, via Hoffmann bromamide), B = Acetanilide (C₆H₅NHCOCH₃, via acetylation).'
               }
             ]
           }
@@ -1232,13 +1267,14 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
           {
             id: '2m-1-1',
             code: '1.1',
-            title: 'Order vs Molecularity & Units of Rate Constant k',
+            title: 'Order vs Molecularity, Pseudo-First-Order & Units of k',
             isBackup: false,
             simpleExplain:
               'Order is found in the lab by experiment; molecularity is simply counting colliding molecules in a single-step reaction.',
             points: [
               'Order: Experimental sum of powers in the rate law; can be 0, fraction, or integer; applies to both elementary and complex reactions.',
               'Molecularity: Theoretical number of reacting species colliding in an elementary step; always a positive integer (1, 2, 3); has NO meaning for complex reactions.',
+              'Pseudo-first-order reaction: A higher-order reaction that behaves like first order because one reactant is present in large excess (e.g. acid hydrolysis of ethyl acetate, or inversion of cane sugar).',
               'Units of k: Zero order = mol L⁻¹ s⁻¹  |  First order = s⁻¹  |  Second order = L mol⁻¹ s⁻¹.'
             ],
             sampleQuestion: {
@@ -1274,10 +1310,10 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
               'μ = √(n(n + 2)) BM   (quick shortcut: μ is always a little less than n + 1!)'
             ],
             points: [
-              'Ti³⁺ (3d¹, n = 1) → 1.73 BM   |   V³⁺ (3d², n = 2) → 2.83 BM',
-              'Cr³⁺ (3d³, n = 3) → 3.87 BM (MOST STABLE in aqueous solution due to half-filled t₂g³ level!)',
-              'Mn³⁺ (3d⁴, n = 4) → 4.90 BM   |   Mn²⁺ (3d⁵, n = 5) → 5.92 BM',
-              'Fe²⁺ (3d⁶, n = 4) → 4.90 BM   |   Cu²⁺ (3d⁹, n = 1) → 1.73 BM'
+              'Ti³⁺ (Z=22, 3d¹, n = 1) → 1.73 BM   |   V³⁺ (Z=23, 3d², n = 2) → 2.83 BM',
+              'Cr³⁺ (Z=24, 3d³, n = 3) → 3.87 BM (MOST STABLE in aqueous solution due to half-filled t₂g³ level!)',
+              'Mn³⁺ (Z=25, 3d⁴, n = 4) → 4.90 BM   |   Mn²⁺ (3d⁵, n = 5) → 5.92 BM',
+              'Fe²⁺ (Z=26, 3d⁶, n = 4) → 4.90 BM   |   Co²⁺ (Z=27, 3d⁷, n = 3) → 3.87 BM   |   Cu²⁺ (Z=29, 3d⁹, n = 1) → 1.73 BM'
             ],
             sampleQuestion: {
               marks: '2M Sample',
@@ -1306,24 +1342,26 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
             title: 'Short 1–2 Step Organic Conversions',
             isBackup: false,
             simpleExplain:
-              'To put Br on carbon-1 of propene, ALWAYS add peroxide (anti-Markovnikov). Then swap Br for F using Swarts reagent (AgF).',
+              'Keep these 5 mini-tools in mind: HBr/peroxide puts Br on C-1; AgF swaps Br→F; SOCl₂ swaps –OH→–Cl; alc. KCN adds 1 carbon as –CN; Na/dry ether (Wurtz) doubles the carbon chain.',
             equations: [
-              'Propene → 1-bromopropane: CH₃–CH=CH₂ + HBr --peroxide--> CH₃–CH₂–CH₂Br',
-              'Propene → 1-fluoropropane: CH₃–CH=CH₂ --HBr/peroxide--> CH₃–CH₂–CH₂Br --AgF (Swarts)--> CH₃–CH₂–CH₂F',
-              'Chlorobenzene → 2-chlorotoluene: C₆H₅Cl + CH₃Cl --anhyd. AlCl₃--> 2-chlorotoluene (+ 4-chlorotoluene)'
+              'Propene → 1-bromopropane: CH₃–CH=CH₂ + HBr —(peroxide)→ CH₃–CH₂–CH₂Br',
+              'Propene → 1-fluoropropane: CH₃–CH=CH₂ —(HBr/peroxide)→ CH₃–CH₂–CH₂Br —(AgF, Swarts)→ CH₃–CH₂–CH₂F',
+              'Chlorobenzene → 2-chlorotoluene: C₆H₅Cl + CH₃Cl —(anhyd. AlCl₃, Friedel–Crafts)→ 2-chlorotoluene (+ 4-chlorotoluene)',
+              'Step-up by 1 carbon (nitrile): R–OH —(SOCl₂)→ R–Cl —(alc. KCN)→ R–CN',
+              'Double carbon chain (Wurtz): 2 R–Br + 2Na —(dry ether)→ R–R + 2NaBr'
             ],
             sampleQuestion: {
               marks: '2M Sample',
-              prompt: 'Convert: (i) Ethanol to Propanenitrile, (ii) Bromomethane to Propanone (or Bromoethane to Butane).',
+              prompt: 'Convert: (i) Ethanol to Propanenitrile, (ii) Bromoethane to Butane.',
               answer:
-                '(i) CH₃CH₂OH --SOCl₂--> CH₃CH₂Cl --alc. KCN--> CH₃CH₂CN (propanenitrile).\n(ii) 2 CH₃CH₂Br + 2Na --dry ether (Wurtz)--> CH₃CH₂CH₂CH₃ (butane).'
+                '(i) CH₃CH₂OH —(SOCl₂)→ CH₃CH₂Cl —(alc. KCN)→ CH₃CH₂CN (propanenitrile).\n(ii) 2 CH₃CH₂Br + 2Na —(dry ether, Wurtz)→ CH₃CH₂CH₂CH₃ (butane).'
             },
             pyqs: [
               {
                 year: 'Sahodaya 2026',
                 prompt: 'How do you convert: (i) Prop-1-ene to 1-fluoropropane, (ii) Chlorobenzene to 2-chlorotoluene?',
                 answer:
-                  '(i) Prop-1-ene --HBr/peroxide--> 1-bromopropane --AgF (Swarts)--> 1-fluoropropane.\n(ii) Chlorobenzene + CH₃Cl --anhyd. AlCl₃ (Friedel–Crafts)--> 2-chlorotoluene (+ 4-chlorotoluene).'
+                  '(i) Prop-1-ene —(HBr/peroxide)→ 1-bromopropane —(AgF, Swarts)→ 1-fluoropropane.\n(ii) Chlorobenzene + CH₃Cl —(anhyd. AlCl₃, Friedel–Crafts)→ 2-chlorotoluene (+ 4-chlorotoluene).'
               }
             ]
           }
@@ -1338,16 +1376,17 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
           {
             id: '2m-4-1',
             code: '4.1',
-            title: 'Why Aniline Doesn’t Give Friedel–Crafts & Hinsberg Test (1°, 2°, 3° Amines)',
+            title: 'Friedel–Crafts Failure, Solubility of Aniline & Hinsberg Test',
             isBackup: false,
             simpleExplain:
-              'Aniline is a base and AlCl₃ is an acid—they immediately neutralise each other before the Friedel–Crafts reaction can even start.',
+              'Aniline is a base and AlCl₃ is an acid—they immediately neutralise each other before Friedel–Crafts can even start. And aniline’s bulky water-repelling benzene ring makes it insoluble in water.',
             points: [
               'Friedel–Crafts failure: Aniline reacts with Lewis acid catalyst AlCl₃ to form a salt (C₆H₅NH₂⁺–AlCl₃⁻). The positive charge on nitrogen strongly deactivates the benzene ring, stopping further substitution.',
+              'Water solubility: Ethylamine easily forms hydrogen bonds with water (soluble), whereas in aniline the large hydrophobic (water-repelling) phenyl ring prevents H-bonding (insoluble).',
               'Hinsberg Test (using benzenesulphonyl chloride, C₆H₅SO₂Cl):',
-              '• 1° Amine → Forms sulphonamide that DISSOLVES in KOH (still has an acidic N–H proton).',
-              '• 2° Amine → Forms sulphonamide that is INSOLUBLE in KOH (no N–H proton left).',
-              '• 3° Amine → Does NOT react with Hinsberg reagent.'
+              '• 1° Amine (e.g. ethylamine) → Forms sulphonamide that DISSOLVES in KOH (still has an acidic N–H proton).',
+              '• 2° Amine (e.g. diethylamine) → Forms sulphonamide that is INSOLUBLE in KOH (no N–H proton left).',
+              '• 3° Amine (e.g. triethylamine) → Does NOT react with Hinsberg reagent.'
             ],
             sampleQuestion: {
               marks: '2M Sample',
@@ -1380,8 +1419,8 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
             simpleExplain:
               'Two classic 1-mark reasons often paired together as a 2-mark question.',
             points: [
-              'Why Vitamin C cannot be stored in our body: Vitamin C is water-soluble, so excess amounts are quickly excreted through urine and must be supplied regularly in the diet.',
-              'Why glucose doesn’t give Schiff’s test or 2,4-DNP test: Even though glucose has an aldehyde group, in solution it stays locked up inside a cyclic hemiacetal ring (pyranose form), so no free –CHO group is available for these tests.'
+              'Why Vitamin C cannot be stored in our body: Vitamin C is water-soluble, so excess amounts are quickly excreted through urine and must be supplied regularly in the diet. (Exception among water-soluble B-vitamins: Vitamin B₁₂ IS stored in the liver!)',
+              'Why glucose doesn’t give Schiff’s test, NaHSO₃, or 2,4-DNP test: Even though glucose has an aldehyde group, in solution it stays locked inside a cyclic hemiacetal ring (pyranose form), so no free –CHO group is available for these tests.'
             ],
             sampleQuestion: {
               marks: '2M Sample',
