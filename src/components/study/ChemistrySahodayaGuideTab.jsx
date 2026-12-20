@@ -1,5 +1,5 @@
 import { useState, useMemo, useEffect } from 'react';
-import { CheckCircle2, Circle, Sparkles, BookOpen, ArrowUpRight, AlertCircle, Filter, FileQuestion, PenLine } from 'lucide-react';
+import { CheckCircle2, Circle, Sparkles, BookOpen, ArrowUpRight, AlertCircle, Filter, FileQuestion, PenLine, Compass } from 'lucide-react';
 import { CHEMISTRY_SAHODAYA_SECTIONS, CHEMISTRY_MCQ_TRAPS } from '../../data/chemistrySahodayaGuideData';
 
 const STORAGE_KEY = 'chem-sahodaya-guide-completed-v1';
@@ -247,11 +247,34 @@ export default function ChemistrySahodayaGuideTab({ onJumpToChapter }) {
                           </p>
                         )}
 
-                        {/* Key Equations / Formulas Box */}
+                        {/* Universal Step-by-Step Playbook (works on ANY question of this type) */}
+                        {item.howToSolve && item.howToSolve.length > 0 && (
+                          <div className="p-3.5 sm:p-4 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-default)] space-y-2">
+                            <div className="flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--accent-primary)]">
+                              <Compass size={12} className="shrink-0" />
+                              <span>How to Solve ANY Question Like This</span>
+                            </div>
+                            <ol className="space-y-2">
+                              {item.howToSolve.map((step, sIdx) => (
+                                <li
+                                  key={sIdx}
+                                  className="flex items-start gap-2.5 text-xs sm:text-sm text-[var(--text-primary)]/95 leading-relaxed"
+                                >
+                                  <span className="inline-flex items-center justify-center w-5 h-5 rounded-md bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[10px] font-mono font-bold text-[var(--accent-primary)] shrink-0 mt-0.5">
+                                    {sIdx + 1}
+                                  </span>
+                                  <span className="flex-1">{step}</span>
+                                </li>
+                              ))}
+                            </ol>
+                          </div>
+                        )}
+
+                        {/* General Equations / Formulas Box */}
                         {item.equations && item.equations.length > 0 && (
-                          <div className="p-3 sm:p-3.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] space-y-1.5">
+                          <div className="p-3 sm:p-3.5 rounded-xl bg-[var(--bg-elevated)]/75 border border-[var(--border-subtle)] space-y-1.5">
                             <span className="block text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--text-muted)]">
-                              Key Equations &amp; Reactions
+                              General Equations &amp; Templates
                             </span>
                             <div className="space-y-1.5">
                               {item.equations.map((eq, idx) => (
