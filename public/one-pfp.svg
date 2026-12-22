@@ -1,66 +1,66 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
   <defs>
-    <radialGradient id="bgGrad" cx="50%" cy="42%" r="65%">
+    <radialGradient id="bgGrad" cx="50%" cy="42%" r="62%">
       <stop offset="0%" stop-color="#2D3827" />
       <stop offset="65%" stop-color="#1E2619" />
       <stop offset="100%" stop-color="#151B12" />
     </radialGradient>
     <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#9BAF8E" stop-opacity="0.7" />
-      <stop offset="50%" stop-color="#4A5A42" stop-opacity="0.35" />
-      <stop offset="100%" stop-color="#D4A0A0" stop-opacity="0.55" />
+      <stop offset="0%" stop-color="#9BAF8E" stop-opacity="0.85" />
+      <stop offset="50%" stop-color="#5D7053" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#D4A0A0" stop-opacity="0.7" />
     </linearGradient>
     <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
-      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feGaussianBlur stdDeviation="5" result="blur" />
       <feComposite in="SourceGraphic" in2="blur" operator="over" />
     </filter>
   </defs>
 
-  <!-- Base Square Canvas -->
-  <rect width="512" height="512" rx="96" fill="url(#bgGrad)" />
+  <!-- Pure Circular Emblem (Transparent outside — no square background box) -->
+  <circle cx="256" cy="256" r="250" fill="url(#bgGrad)" />
 
-  <!-- Subtle Inner Editorial Frame (Safe for both square and circular PFP crops) -->
-  <circle cx="256" cy="256" r="216" fill="none" stroke="url(#ringGrad)" stroke-width="2.5" />
-  <circle cx="256" cy="256" r="198" fill="none" stroke="#4A5A42" stroke-width="1" stroke-dasharray="4 6" opacity="0.65" />
+  <!-- Editorial Circular Rings -->
+  <circle cx="256" cy="256" r="242" fill="none" stroke="url(#ringGrad)" stroke-width="5" />
+  <circle cx="256" cy="256" r="222" fill="none" stroke="#4A5A42" stroke-width="1.6" stroke-dasharray="5 7" opacity="0.7" />
 
-  <!-- Top Minimal Bookmark / Botanical Crest -->
-  <g transform="translate(256, 98)" fill="none" stroke="#8B9F7E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity="0.85">
-    <path d="M-14 -16 H14 A4 4 0 0 1 18 -12 V20 L0 9 L-18 20 V-12 A4 4 0 0 1 -14 -16 Z" fill="#2A3325" />
-    <circle cx="0" cy="-2" r="2.5" fill="#D4A0A0" stroke="none" />
+  <!-- Top Minimal Bookmark Crest -->
+  <g transform="translate(256, 98)" fill="none" stroke="#8B9F7E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
+    <path d="M-15 -17 H15 A4 4 0 0 1 19 -13 V21 L0 10 L-19 21 V-13 A4 4 0 0 1 -15 -17 Z" fill="#2A3325" />
+    <circle cx="0" cy="-2" r="2.8" fill="#D4A0A0" stroke="none" />
   </g>
 
-  <!-- Corner Editorial Four-Point Stars -->
-  <path d="M256 46 L258.5 53.5 L266 56 L258.5 58.5 L256 66 L253.5 58.5 L246 56 L253.5 53.5 Z" fill="#9BAF8E" opacity="0.75" />
-  <path d="M256 446 L258.5 453.5 L266 456 L258.5 458.5 L256 466 L253.5 458.5 L246 456 L253.5 453.5 Z" fill="#D4A0A0" opacity="0.7" />
+  <!-- Editorial Four-Point Stars -->
+  <path d="M256 36 L259 44.5 L267.5 47.5 L259 50.5 L256 59 L253 50.5 L244.5 47.5 L253 44.5 Z" fill="#9BAF8E" opacity="0.8" />
+  <path d="M256 452 L259 460.5 L267.5 463.5 L259 466.5 L256 475 L253 466.5 L244.5 463.5 L253 460.5 Z" fill="#D4A0A0" opacity="0.75" />
 
   <!-- Centerpiece Wordmark: ONE. -->
-  <g transform="translate(256, 268)">
+  <g transform="translate(256, 282)">
     <text
-      x="-14"
+      x="-16"
       y="0"
       text-anchor="middle"
       font-family="'Playfair Display', Georgia, 'Times New Roman', serif"
-      font-size="132"
+      font-size="146"
       font-weight="700"
       letter-spacing="-2"
       fill="#E8E0D4"
     >ONE</text>
     <!-- Signature Dusty Rose Period Dot -->
-    <circle cx="144" cy="-14" r="13" fill="#D4A0A0" filter="url(#softGlow)" />
+    <circle cx="158" cy="-15" r="14.5" fill="#D4A0A0" filter="url(#softGlow)" />
   </g>
 
   <!-- Subtle Divider Line -->
-  <line x1="176" y1="316" x2="336" y2="316" stroke="#4A5A42" stroke-width="1.5" opacity="0.8" />
-  <circle cx="256" cy="316" r="3" fill="#8B9F7E" />
+  <line x1="168" y1="330" x2="344" y2="330" stroke="#4A5A42" stroke-width="2" opacity="0.85" />
+  <circle cx="256" cy="330" r="3.5" fill="#8B9F7E" />
 
   <!-- Tagline: softly tracked -->
   <text
     x="256"
-    y="354"
+    y="374"
     text-anchor="middle"
     font-family="'Caveat', 'Georgia', serif"
     font-style="italic"
-    font-size="30"
+    font-size="34"
     letter-spacing="1.5"
     fill="#9BAF8E"
   >softly tracked</text>
