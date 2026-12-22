@@ -1,4 +1,4 @@
-import { Zap, FlaskConical, Dna, ArrowRight, CheckCircle2, Bookmark, Brain, Search, Globe, Sparkles, FileText, Calculator, TrendingUp, BookOpen } from 'lucide-react';
+import { Zap, FlaskConical, Dna, ArrowRight, CheckCircle2, Bookmark, Brain, Search, Globe, Sparkles, Calculator, TrendingUp, BookOpen } from 'lucide-react';
 import { NCERT_SYLLABUS, EXAM_PORTIONS, getSubjectSyllabus } from '../../data/ncertSyllabus';
 import { getSectionTopicIds, isTopicCompleted } from '../../utils/studyTopicTicks';
 
@@ -137,7 +137,7 @@ export default function SubjectGrid({
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-default)] hover:border-[var(--accent-primary)] text-xs font-semibold text-[var(--text-primary)] transition-all cursor-pointer shrink-0 touch-manipulation"
             >
               <Sparkles size={13} className="text-[var(--accent-primary)]" />
-              <span>Biology Important (5M–2M)</span>
+              <span>Biology Blueprint</span>
             </button>
 
             <button
@@ -145,15 +145,23 @@ export default function SubjectGrid({
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-default)] hover:border-[var(--accent-primary)] text-xs font-semibold text-[var(--text-primary)] transition-all cursor-pointer shrink-0 touch-manipulation"
             >
               <Sparkles size={13} className="text-[var(--accent-primary)]" />
-              <span>Chemistry Important (5M–2M)</span>
+              <span>Chemistry Blueprint</span>
             </button>
 
             <button
-              onClick={() => onSelectSubjectAndTab ? onSelectSubjectAndTab('physics', 'SAMPLE_PAPER') : onSelectSubject('physics')}
+              onClick={() => onSelectSubjectAndTab ? onSelectSubjectAndTab('physics', 'SAHODAYA_GUIDE') : onSelectSubject('physics')}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-default)] hover:border-[var(--accent-primary)] text-xs font-semibold text-[var(--text-primary)] transition-all cursor-pointer shrink-0 touch-manipulation"
             >
-              <FileText size={13} className="text-[var(--accent-primary)]" />
-              <span>Physics Sample Paper (70M)</span>
+              <Sparkles size={13} className="text-[var(--accent-primary)]" />
+              <span>Physics Blueprint</span>
+            </button>
+
+            <button
+              onClick={() => onSelectSubjectAndTab ? onSelectSubjectAndTab('psychology', 'SAHODAYA_GUIDE') : onSelectSubject('psychology')}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-default)] hover:border-[var(--accent-primary)] text-xs font-semibold text-[var(--text-primary)] transition-all cursor-pointer shrink-0 touch-manipulation"
+            >
+              <Sparkles size={13} className="text-[var(--accent-primary)]" />
+              <span>Psychology Blueprint</span>
             </button>
 
             <button

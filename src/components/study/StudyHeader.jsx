@@ -57,7 +57,7 @@ export default function StudyHeader({
 
           {/* Quick Mobile Search Buttons (Visible on mobile/tablet) */}
           <div className="flex lg:hidden items-center gap-1.5 shrink-0">
-            {(selectedSubject === 'biology' || selectedSubject === 'chemistry') && onToggleImportantGuide && (
+            {['biology', 'chemistry', 'physics', 'psychology'].includes(selectedSubject) && onToggleImportantGuide && (
               <button
                 type="button"
                 onClick={onToggleImportantGuide}
@@ -66,20 +66,10 @@ export default function StudyHeader({
                     ? 'bg-[var(--accent-primary)] border-[var(--accent-primary)] text-white shadow-2xs'
                     : 'bg-[var(--bg-elevated)] border-[var(--border-default)] text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)]'
                 }`}
-                title={isImportantGuideOpen ? `Back to ${subject.name} Notes` : `Open ${subject.name} Important Guide`}
+                title={isImportantGuideOpen ? `Back to ${subject.name} Notes` : `Open ${subject.name} Important Questions & Blueprint`}
               >
                 <Sparkles size={13} className={isImportantGuideOpen ? 'text-white shrink-0' : 'text-[var(--accent-primary)] shrink-0'} />
                 <span>Important</span>
-              </button>
-            )}
-            {isCleanMode && selectedSubject === 'physics' && onOpenPhysicsImportantQuestions && (
-              <button
-                onClick={() => onOpenPhysicsImportantQuestions()}
-                className="px-2.5 py-2 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-default)] text-[var(--text-primary)] text-xs font-medium hover:bg-[var(--bg-surface-hover)] transition-all min-h-[36px] flex items-center gap-1.5 touch-manipulation cursor-pointer"
-                title="Open Physics Important Questions Pop-up"
-              >
-                <BookOpen size={14} className="text-[var(--accent-primary)]" />
-                <span>Imp Qs</span>
               </button>
             )}
             <button
@@ -103,7 +93,7 @@ export default function StudyHeader({
 
         {/* Center / Action: Full Subject Search & Universal Search Buttons (Desktop) */}
         <div className="hidden lg:flex items-center gap-2">
-          {(selectedSubject === 'biology' || selectedSubject === 'chemistry') && onToggleImportantGuide && (
+          {['biology', 'chemistry', 'physics', 'psychology'].includes(selectedSubject) && onToggleImportantGuide && (
             <button
               type="button"
               onClick={onToggleImportantGuide}
@@ -112,20 +102,10 @@ export default function StudyHeader({
                   ? 'bg-[var(--accent-primary)] border-[var(--accent-primary)] text-white shadow-2xs'
                   : 'bg-[var(--bg-elevated)] border-[var(--border-default)] hover:border-[var(--accent-primary)] text-[var(--text-primary)] hover:shadow-xs'
               }`}
-              title={isImportantGuideOpen ? `Back to ${subject.name} Notes` : `Open ${subject.name} Important Guide`}
+              title={isImportantGuideOpen ? `Back to ${subject.name} Notes` : `Open ${subject.name} Important Questions & Blueprint`}
             >
               <Sparkles size={14} className={isImportantGuideOpen ? 'text-white shrink-0' : 'text-[var(--accent-primary)] shrink-0'} />
               <span>Important</span>
-            </button>
-          )}
-          {isCleanMode && selectedSubject === 'physics' && onOpenPhysicsImportantQuestions && (
-            <button
-              onClick={() => onOpenPhysicsImportantQuestions()}
-              className="flex items-center gap-2 px-3 sm:px-3.5 py-2 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-default)] hover:border-[var(--accent-primary)] text-[var(--text-primary)] font-medium text-xs sm:text-sm transition-all hover:shadow-xs cursor-pointer"
-              title="Open Physics Important Questions & Derivations Pop-up"
-            >
-              <BookOpen size={14} className="text-[var(--accent-primary)] shrink-0" />
-              <span>Important Questions</span>
             </button>
           )}
 

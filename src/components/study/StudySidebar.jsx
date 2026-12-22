@@ -1,14 +1,15 @@
-import { BookOpen, FileQuestion, CheckSquare, Target, Sliders, FileText, Calculator, Sparkles } from 'lucide-react';
+import { BookOpen, FileQuestion, CheckSquare, Target, Sliders, Calculator, Sparkles } from 'lucide-react';
+
+const IMPORTANT_GUIDE_SUBJECTS = new Set(['chemistry', 'biology', 'physics', 'psychology']);
 
 export default function StudySidebar({ activeTab, onTabChange, selectedSubject }) {
   const tabs = [
     { id: 'NOTES', label: 'Notes', icon: BookOpen, desc: 'Chapter theory' },
-    ...(selectedSubject === 'chemistry' || selectedSubject === 'biology'
-      ? [{ id: 'SAHODAYA_GUIDE', label: 'Important', icon: Sparkles, desc: '5M–2M & Traps' }]
+    ...(IMPORTANT_GUIDE_SUBJECTS.has(selectedSubject)
+      ? [{ id: 'SAHODAYA_GUIDE', label: 'Important', icon: Sparkles, desc: 'Blueprint & Qs' }]
       : []),
     { id: 'PYQ', label: 'PYQs', icon: FileQuestion, desc: 'Past board Qs' },
     { id: 'MCQ', label: 'MCQs', icon: CheckSquare, desc: 'Board practice' },
-    { id: 'SAMPLE_PAPER', label: 'Sample Paper', icon: FileText, desc: '2026–27 SQP' },
     { id: 'TEST_MAKER', label: 'Test Maker', icon: Sliders, desc: 'Custom mock' },
     { id: 'PORTIONS', label: 'Portions', icon: Target, desc: 'Exam tracker' },
     { id: 'WOLFRAM_ENGINE', label: 'Wolfram Solver', icon: Calculator, desc: 'Science calc' }

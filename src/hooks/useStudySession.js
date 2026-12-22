@@ -55,10 +55,13 @@ export function useStudySession() {
             ...parsed,
             notesVersion: savedVersion,
             activeSidebarTab:
-              savedVersion === 'D'
+              parsed.activeSidebarTab === 'IMPORTANT' || parsed.activeSidebarTab === 'SAMPLE_PAPER'
                 ? 'NOTES'
-                : parsed.activeSidebarTab === 'IMPORTANT'
-                ? 'NOTES'
+                : savedVersion === 'D'
+                ? parsed.activeSidebarTab === 'SAHODAYA_GUIDE' &&
+                  ['chemistry', 'biology', 'physics', 'psychology'].includes(parsed.selectedSubject)
+                  ? 'SAHODAYA_GUIDE'
+                  : 'NOTES'
                 : (parsed.activeSidebarTab || 'NOTES'),
             selectedVolume: matchingVolume || validSavedVolume,
             selectedChapter: matchingChapter,

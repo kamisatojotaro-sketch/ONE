@@ -11,9 +11,23 @@ import PortionsTabContent from '../components/study/PortionsTabContent';
 import PyqTabContent from '../components/study/PyqTabContent';
 import McqTabContent from '../components/study/McqTabContent';
 import TestMakerTabContent from '../components/study/TestMakerTabContent';
-import SamplePaperTabContent from '../components/study/SamplePaperTabContent';
 import ChemistrySahodayaGuideTab from '../components/study/ChemistrySahodayaGuideTab';
 import BiologySahodayaGuideTab from '../components/study/BiologySahodayaGuideTab';
+import SubjectBlueprintGuideTab from '../components/study/SubjectBlueprintGuideTab';
+import {
+  PHYSICS_EXAM_BLUEPRINT,
+  PHYSICS_CHAPTER_INDEX,
+  PHYSICS_SAHODAYA_SECTIONS,
+  PHYSICS_MCQ_TRAPS
+} from '../data/physicsSahodayaGuideData';
+import { PhysicsItemVisualDiagram } from '../components/study/PhysicsSahodayaVisuals';
+import {
+  PSYCHOLOGY_EXAM_BLUEPRINT,
+  PSYCHOLOGY_CHAPTER_INDEX,
+  PSYCHOLOGY_SAHODAYA_SECTIONS,
+  PSYCHOLOGY_MCQ_TRAPS
+} from '../data/psychologySahodayaGuideData';
+import { PsychologyItemVisualDiagram } from '../components/study/PsychologySahodayaVisuals';
 import { getSubjectSyllabus } from '../data/ncertSyllabus';
 import StudySearchModal from '../components/study/StudySearchModal';
 import PhysicsImportantQuestionsModal from '../components/study/PhysicsImportantQuestionsModal';
@@ -43,14 +57,17 @@ export default function Notes() {
   }, []);
 
   const isCleanMode = session.notesVersion === 'D';
-  const hasImportantGuide = session.selectedSubject === 'chemistry' || session.selectedSubject === 'biology';
-  const effectiveSidebarTab = isCleanMode
-    ? session.activeSidebarTab === 'SAHODAYA_GUIDE' && hasImportantGuide
-      ? 'SAHODAYA_GUIDE'
-      : 'NOTES'
-    : session.activeSidebarTab === 'SAHODAYA_GUIDE' && !hasImportantGuide
+  const hasImportantGuide = ['chemistry', 'biology', 'physics', 'psychology'].includes(session.selectedSubject);
+  const effectiveSidebarTab =
+    session.activeSidebarTab === 'SAMPLE_PAPER'
       ? 'NOTES'
-      : session.activeSidebarTab;
+      : isCleanMode
+        ? session.activeSidebarTab === 'SAHODAYA_GUIDE' && hasImportantGuide
+          ? 'SAHODAYA_GUIDE'
+          : 'NOTES'
+        : session.activeSidebarTab === 'SAHODAYA_GUIDE' && !hasImportantGuide
+          ? 'NOTES'
+          : session.activeSidebarTab;
   const showVersionPrompt = isVersionPromptOpen || !session.notesVersion;
 
   const handleChooseVersion = (version) => {
@@ -226,11 +243,14 @@ export default function Notes() {
           onSelectSubject={session.setSelectedSubject}
           onSelectSubjectAndTab={(subjKey, tab) => {
             session.setSelectedSubject(subjKey);
+            const normalizedTab = tab === 'SAMPLE_PAPER' ? 'NOTES' : tab;
             if (isCleanMode) {
-              const canOpenImportant = tab === 'SAHODAYA_GUIDE' && (subjKey === 'chemistry' || subjKey === 'biology');
+              const canOpenImportant =
+                normalizedTab === 'SAHODAYA_GUIDE' &&
+                ['chemistry', 'biology', 'physics', 'psychology'].includes(subjKey);
               session.setActiveSidebarTab(canOpenImportant ? 'SAHODAYA_GUIDE' : 'NOTES');
             } else {
-              session.setActiveSidebarTab(tab);
+              session.setActiveSidebarTab(normalizedTab);
             }
           }}
           completedSections={session.completedSections}
@@ -271,34 +291,6 @@ export default function Notes() {
             }
           />
 
-          {/* Clean UI Top Pop-up Bar for Recently Added Physics Important Questions */}
-          {isCleanMode && session.selectedSubject === 'physics' && (
-            <div className="max-w-4xl w-full mx-auto mb-3.5 sm:mb-5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] px-3.5 py-3 sm:px-5 sm:py-3.5 shadow-2xs flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4">
-              <div className="flex items-center gap-3 min-w-0">
-                <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--accent-primary)] flex items-center justify-center shrink-0">
-                  <BookOpen size={16} />
-                </div>
-                <div className="min-w-0">
-                  <h3 className="font-serif text-sm sm:text-base font-bold text-[var(--text-primary)] leading-snug truncate">
-                    Important Questions &amp; Derivations (Ch 9–14)
-                  </h3>
-                  <p className="text-[11px] sm:text-xs text-[var(--text-muted)] truncate">
-                    33 core derivations &amp; 53 NCERT textbook problems • Ray Optics to Semiconductors
-                  </p>
-                </div>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => handleOpenPhysicsImpModal('THEORY_DERIVATIONS', 'ALL')}
-                className="w-full sm:w-auto px-3.5 py-2 rounded-xl bg-[var(--bg-elevated)] hover:bg-[var(--bg-surface-hover)] text-[var(--text-primary)] border border-[var(--border-default)] hover:border-[var(--accent-primary)] text-xs font-semibold transition-colors shrink-0 cursor-pointer flex items-center justify-center gap-1.5"
-              >
-                <BookOpen size={13} className="text-[var(--accent-primary)] shrink-0" />
-                <span>Open Important Questions</span>
-              </button>
-            </div>
-          )}
-
           {/* Body: Left Sidebar (Non-D only) + Main Content Area */}
           <div className={`flex flex-col lg:flex-row items-start gap-8 flex-1 ${isCleanMode ? 'justify-center' : ''}`}>
             {/* Left Vertical Menu (Hidden in D Version for clean calm reading) */}
@@ -328,6 +320,52 @@ export default function Notes() {
                 />
               )}
 
+              {/* Physics Important Questions & Blueprint Visual Guide (D & Non-D) */}
+              {effectiveSidebarTab === 'SAHODAYA_GUIDE' && session.selectedSubject === 'physics' && (
+                <SubjectBlueprintGuideTab
+                  subjectName="Physics"
+                  subjectCode="042"
+                  storageKey="phy-blueprint-guide-completed-v1"
+                  pdfIframeId="phy-blueprint-pdf-iframe"
+                  headerTagline="Physics (042) • Central Cluster Set A 2026–27 & CBSE Blueprint"
+                  headerTitle="5M, 4M Case Study, 3M, 2M & MCQ Traps — Visual Playbooks"
+                  headerSubtitle="Tuned to Central Cluster Set A 2026–27 & MLL with universal derivation steps, custom visuals, sample numericals, and PYQs."
+                  blueprint={PHYSICS_EXAM_BLUEPRINT}
+                  sections={PHYSICS_SAHODAYA_SECTIONS}
+                  mcqTraps={PHYSICS_MCQ_TRAPS}
+                  chapterIndex={PHYSICS_CHAPTER_INDEX}
+                  defaultPdfChapters={['phy-ch-9', 'phy-ch-10', 'phy-ch-1']}
+                  renderVisual={(id) => <PhysicsItemVisualDiagram itemId={id} />}
+                  onJumpToChapter={(chapterId) => handleJumpFromImportantGuide('physics', chapterId)}
+                  onBackToNotes={isCleanMode ? () => session.setActiveSidebarTab('NOTES') : undefined}
+                  extraHeaderAction={{
+                    label: '33 Derivations & 53 NCERT Qs',
+                    onClick: () => handleOpenPhysicsImpModal('THEORY_DERIVATIONS', 'ALL')
+                  }}
+                />
+              )}
+
+              {/* Psychology Important Questions & Blueprint Visual Guide (D & Non-D) */}
+              {effectiveSidebarTab === 'SAHODAYA_GUIDE' && session.selectedSubject === 'psychology' && (
+                <SubjectBlueprintGuideTab
+                  subjectName="Psychology"
+                  subjectCode="037"
+                  storageKey="psy-blueprint-guide-completed-v1"
+                  pdfIframeId="psy-blueprint-pdf-iframe"
+                  headerTagline="Psychology (037) • Set A 2026–27 & CBSE Blueprint"
+                  headerTitle="6M, 4M, 3M, 2M, Case Studies & MCQ Traps — Visual Playbooks"
+                  headerSubtitle="Tuned to Set A 2026–27 with plain-English playbooks, custom concept visuals, sample questions, and PYQs across all 7 chapters."
+                  blueprint={PSYCHOLOGY_EXAM_BLUEPRINT}
+                  sections={PSYCHOLOGY_SAHODAYA_SECTIONS}
+                  mcqTraps={PSYCHOLOGY_MCQ_TRAPS}
+                  chapterIndex={PSYCHOLOGY_CHAPTER_INDEX}
+                  defaultPdfChapters={['psy-ch-1', 'psy-ch-2', 'psy-ch-4']}
+                  renderVisual={(id) => <PsychologyItemVisualDiagram itemId={id} />}
+                  onJumpToChapter={(chapterId) => handleJumpFromImportantGuide('psychology', chapterId)}
+                  onBackToNotes={isCleanMode ? () => session.setActiveSidebarTab('NOTES') : undefined}
+                />
+              )}
+
               {/* Tab 1: Exam Portions Tracker */}
               {effectiveSidebarTab === 'PORTIONS' && (
                 <PortionsTabContent
@@ -346,14 +384,7 @@ export default function Notes() {
                 />
               )}
 
-              {/* Tab 3: Official 2026-27 Sample Question Paper & Marking Scheme */}
-              {effectiveSidebarTab === 'SAMPLE_PAPER' && (
-                <SamplePaperTabContent
-                  onJumpToChapter={handleJumpToChapter}
-                />
-              )}
-
-              {/* Tab 4: Previous Year Questions */}
+              {/* Tab 3: Previous Year Questions */}
               {effectiveSidebarTab === 'PYQ' && (
                 <PyqTabContent
                   selectedSubject={session.selectedSubject}
@@ -395,8 +426,15 @@ export default function Notes() {
                       selectedVolume={session.selectedVolume}
                       onSelectChapter={session.setSelectedChapter}
                       onDownloadChapterPdf={handleDownloadChapterPdf}
+                      onOpenImportantGuide={
+                        hasImportantGuide ? () => session.setActiveSidebarTab('SAHODAYA_GUIDE') : undefined
+                      }
                       onOpenCustomPdfModal={() => {
-                        const firstCh = session.selectedSubject === 'chemistry' ? 'chem-ch-1' : `${session.selectedSubject?.slice(0, 3)}-ch-1`;
+                        const syllabus = getSubjectSyllabus(session.selectedSubject, isCleanMode);
+                        const activeVol =
+                          syllabus?.volumes?.find((v) => v.id === session.selectedVolume) ||
+                          syllabus?.volumes?.[0];
+                        const firstCh = activeVol?.chapters?.[0]?.id || syllabus?.volumes?.[0]?.chapters?.[0]?.id;
                         handleOpenCustomPdfFromChapterList(firstCh);
                       }}
                       completedSections={session.completedSections}

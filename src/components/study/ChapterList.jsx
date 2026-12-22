@@ -15,6 +15,7 @@ export default function ChapterList({
   onSelectChapter,
   onDownloadChapterPdf,
   onOpenCustomPdfModal,
+  onOpenImportantGuide,
   completedSections = [],
   completedPortionChapters = [],
   getPriority,
@@ -108,33 +109,42 @@ export default function ChapterList({
 
   return (
     <div className="space-y-4 sm:space-y-6">
-      {/* Volume Banner */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 p-3.5 sm:p-5 rounded-2xl bg-[var(--bg-elevated)] border border-[var(--border-default)]">
-        <div>
-          <span className="text-[11px] sm:text-xs font-mono uppercase tracking-wider text-[var(--text-accent)] font-semibold">
-            {subject.name} • {volume.title}
-          </span>
-          <h2 className="font-serif text-xl sm:text-2xl font-bold text-[var(--text-primary)] mt-0.5 sm:mt-1">
-            {volume.subtitle}
-          </h2>
-        </div>
-        <div className="flex flex-wrap items-center gap-2.5">
+      {/* Clean 2-Way Split Top Action Bar (Left: Important Questions & Blueprint | Right: PDF Download of Chapters) */}
+      {(onOpenImportantGuide || onOpenCustomPdfModal) && (
+        <div className={`grid grid-cols-1 ${onOpenImportantGuide && onOpenCustomPdfModal ? 'sm:grid-cols-2' : ''} gap-2.5 sm:gap-3`}>
+          {onOpenImportantGuide && (
+            <button
+              type="button"
+              onClick={onOpenImportantGuide}
+              className="flex items-center justify-between gap-3 px-4 py-3.5 sm:px-5 sm:py-4 rounded-2xl bg-[var(--bg-elevated)] border border-[var(--border-default)] hover:border-[var(--accent-primary)] hover:shadow-xs transition-all cursor-pointer group text-left touch-manipulation"
+            >
+              <div className="flex items-center gap-2.5 min-w-0">
+                <Sparkles size={16} className="text-[var(--accent-primary)] shrink-0" />
+                <span className="font-serif text-sm sm:text-base font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors truncate">
+                  Important Questions &amp; Blueprint
+                </span>
+              </div>
+              <ChevronRight size={16} className="text-[var(--text-muted)] group-hover:text-[var(--accent-primary)] group-hover:translate-x-0.5 transition-all shrink-0" />
+            </button>
+          )}
+
           {onOpenCustomPdfModal && (
             <button
               type="button"
               onClick={() => onOpenCustomPdfModal()}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-mono font-bold bg-[var(--accent-primary)] text-white hover:bg-[var(--accent-primary-hover)] transition-all cursor-pointer shadow-xs"
-              title="Select specific chapters or subtopics of this subject to download as a custom PDF"
+              className="flex items-center justify-between gap-3 px-4 py-3.5 sm:px-5 sm:py-4 rounded-2xl bg-[var(--bg-elevated)] border border-[var(--border-default)] hover:border-[var(--accent-primary)] hover:shadow-xs transition-all cursor-pointer group text-left touch-manipulation"
             >
-              <FileDown size={14} className="shrink-0" />
-              <span>Select Chapters / Subtopics PDF</span>
+              <div className="flex items-center gap-2.5 min-w-0">
+                <FileDown size={16} className="text-[var(--accent-primary)] shrink-0" />
+                <span className="font-serif text-sm sm:text-base font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors truncate">
+                  PDF Download of Chapters
+                </span>
+              </div>
+              <ChevronRight size={16} className="text-[var(--text-muted)] group-hover:text-[var(--accent-primary)] group-hover:translate-x-0.5 transition-all shrink-0" />
             </button>
           )}
-          <div className="text-xs font-sans text-[var(--text-secondary)]">
-            <span className="font-semibold text-[var(--text-primary)]">{volume.chapters.length}</span> Chapters in this volume
-          </div>
         </div>
-      </div>
+      )}
 
       {/* Filter and Sort Toolbar (Non-D Version only — calm unified palette) */}
       {!isCleanMode && (

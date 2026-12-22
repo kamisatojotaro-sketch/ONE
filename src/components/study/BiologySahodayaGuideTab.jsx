@@ -468,6 +468,36 @@ export default function BiologySahodayaGuideTab({ onJumpToChapter, onBackToNotes
           </div>
         </div>
 
+        {/* Compact 70-Mark Exam Blueprint Strip */}
+        <div className="pt-3 border-t border-[var(--border-subtle)] space-y-2">
+          <div className="flex items-center justify-between text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--text-muted)]">
+            <span>Exam Blueprint (Biology 044)</span>
+            <span className="text-[var(--accent-primary)]">Total: 70 Marks • 33 Questions</span>
+          </div>
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
+            {[
+              { sec: 'Sec A', detail: '12 MCQs + 4 A/R', marks: '16M' },
+              { sec: 'Sec B', detail: '5 VSA (2M)', marks: '10M' },
+              { sec: 'Sec C', detail: '7 SA (3M)', marks: '21M' },
+              { sec: 'Sec D', detail: '2 Case Study', marks: '8M' },
+              { sec: 'Sec E', detail: '3 Long Answer', marks: '15M' }
+            ].map((b) => (
+              <div
+                key={b.sec}
+                className="px-2.5 py-2 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-subtle)] flex items-center justify-between gap-2"
+              >
+                <div className="min-w-0">
+                  <div className="text-[11px] font-mono font-bold text-[var(--text-primary)]">{b.sec}</div>
+                  <div className="text-[10px] text-[var(--text-muted)] truncate">{b.detail}</div>
+                </div>
+                <span className="text-[11px] font-mono font-bold text-[var(--accent-primary)] shrink-0">
+                  {b.marks}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+
         {/* Filter Bar + Backup Toggle */}
         <div className="flex flex-wrap items-center justify-between gap-2.5 pt-3 border-t border-[var(--border-subtle)]">
           <div className="flex flex-wrap items-center gap-1.5 min-w-0">
