@@ -3,8 +3,8 @@ import { BookOpen, FileQuestion, CheckSquare, Target, Sliders, FileText, Calcula
 export default function StudySidebar({ activeTab, onTabChange, selectedSubject }) {
   const tabs = [
     { id: 'NOTES', label: 'Notes', icon: BookOpen, desc: 'Chapter theory' },
-    ...(selectedSubject === 'chemistry'
-      ? [{ id: 'SAHODAYA_GUIDE', label: 'Sahodaya Guide', icon: Sparkles, desc: '5M–2M & Traps' }]
+    ...(selectedSubject === 'chemistry' || selectedSubject === 'biology'
+      ? [{ id: 'SAHODAYA_GUIDE', label: 'Important', icon: Sparkles, desc: '5M–2M & Traps' }]
       : []),
     { id: 'PYQ', label: 'PYQs', icon: FileQuestion, desc: 'Past board Qs' },
     { id: 'MCQ', label: 'MCQs', icon: CheckSquare, desc: 'Board practice' },
@@ -38,7 +38,7 @@ export default function StudySidebar({ activeTab, onTabChange, selectedSubject }
               </span>
             </div>
             <span className="sm:hidden text-[11px] font-semibold whitespace-nowrap">
-              {tab.id === 'WOLFRAM_ENGINE' ? 'Solver' : tab.id === 'SAHODAYA_GUIDE' ? 'Guide' : tab.label}
+              {tab.id === 'WOLFRAM_ENGINE' ? 'Solver' : tab.id === 'SAHODAYA_GUIDE' ? 'Important' : tab.label}
             </span>
           </button>
         );

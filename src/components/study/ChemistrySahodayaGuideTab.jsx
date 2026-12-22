@@ -6,6 +6,7 @@ import {
   Sparkles,
   BookOpen,
   ArrowUpRight,
+  ArrowLeft,
   AlertCircle,
   Filter,
   FileQuestion,
@@ -41,7 +42,7 @@ const PDF_SECTION_OPTIONS = [
   { id: 'mcq', label: 'Must-Know MCQ Traps (10)' }
 ];
 
-export default function ChemistrySahodayaGuideTab({ onJumpToChapter }) {
+export default function ChemistrySahodayaGuideTab({ onJumpToChapter, onBackToNotes }) {
   const [activeSection, setActiveSection] = useState('ALL'); // 'ALL' | '5m' | '4m' | '3m' | '2m' | 'mcq'
   const [showBackups, setShowBackups] = useState(true);
   const [completedIds, setCompletedIds] = useState(() => {
@@ -435,6 +436,18 @@ export default function ChemistrySahodayaGuideTab({ onJumpToChapter }) {
       <div className="p-4 sm:p-6 rounded-2xl bg-[var(--bg-elevated)] border border-[var(--border-default)] space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
           <div className="space-y-1">
+            {onBackToNotes && (
+              <div className="mb-1.5">
+                <button
+                  type="button"
+                  onClick={onBackToNotes}
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--accent-primary)] transition-colors cursor-pointer"
+                >
+                  <ArrowLeft size={13} />
+                  <span>Back to Chemistry Chapters</span>
+                </button>
+              </div>
+            )}
             <div className="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold uppercase tracking-wider text-[var(--text-accent)]">
               <Sparkles size={13} />
               <span>Chemistry (043) • Sahodaya &amp; CBSE High-Yield Guide</span>

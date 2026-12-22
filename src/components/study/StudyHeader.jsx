@@ -1,4 +1,4 @@
-import { ArrowLeft, Play, Pause, RotateCcw, Clock, BookOpen, Search, Globe } from 'lucide-react';
+import { ArrowLeft, Play, Pause, RotateCcw, Clock, BookOpen, Search, Globe, Sparkles } from 'lucide-react';
 import { getSubjectSyllabus } from '../../data/ncertSyllabus';
 import { useTimer } from '../../context/TimerContext';
 import CustomSelect from '../shared/CustomSelect';
@@ -13,7 +13,9 @@ export default function StudyHeader({
   onOpenUniversalSearch,
   onOpenSubjectSearch,
   onOpenPhysicsImportantQuestions,
-  onOpenBiologyImportantQuestions
+  onOpenBiologyImportantQuestions,
+  isImportantGuideOpen = false,
+  onToggleImportantGuide
 }) {
   const subject = getSubjectSyllabus(selectedSubject, isCleanMode);
   const timer = useTimer();
@@ -55,6 +57,21 @@ export default function StudyHeader({
 
           {/* Quick Mobile Search Buttons (Visible on mobile/tablet) */}
           <div className="flex lg:hidden items-center gap-1.5 shrink-0">
+            {(selectedSubject === 'biology' || selectedSubject === 'chemistry') && onToggleImportantGuide && (
+              <button
+                type="button"
+                onClick={onToggleImportantGuide}
+                className={`px-2.5 py-2 rounded-xl border text-xs font-medium transition-all min-h-[36px] flex items-center gap-1.5 touch-manipulation cursor-pointer ${
+                  isImportantGuideOpen
+                    ? 'bg-[var(--accent-primary)] border-[var(--accent-primary)] text-white shadow-2xs'
+                    : 'bg-[var(--bg-elevated)] border-[var(--border-default)] text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)]'
+                }`}
+                title={isImportantGuideOpen ? `Back to ${subject.name} Notes` : `Open ${subject.name} Important Guide`}
+              >
+                <Sparkles size={13} className={isImportantGuideOpen ? 'text-white shrink-0' : 'text-[var(--accent-primary)] shrink-0'} />
+                <span>Important</span>
+              </button>
+            )}
             {isCleanMode && selectedSubject === 'physics' && onOpenPhysicsImportantQuestions && (
               <button
                 onClick={() => onOpenPhysicsImportantQuestions()}
@@ -86,6 +103,21 @@ export default function StudyHeader({
 
         {/* Center / Action: Full Subject Search & Universal Search Buttons (Desktop) */}
         <div className="hidden lg:flex items-center gap-2">
+          {(selectedSubject === 'biology' || selectedSubject === 'chemistry') && onToggleImportantGuide && (
+            <button
+              type="button"
+              onClick={onToggleImportantGuide}
+              className={`flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl border font-medium text-xs sm:text-sm transition-all cursor-pointer ${
+                isImportantGuideOpen
+                  ? 'bg-[var(--accent-primary)] border-[var(--accent-primary)] text-white shadow-2xs'
+                  : 'bg-[var(--bg-elevated)] border-[var(--border-default)] hover:border-[var(--accent-primary)] text-[var(--text-primary)] hover:shadow-xs'
+              }`}
+              title={isImportantGuideOpen ? `Back to ${subject.name} Notes` : `Open ${subject.name} Important Guide`}
+            >
+              <Sparkles size={14} className={isImportantGuideOpen ? 'text-white shrink-0' : 'text-[var(--accent-primary)] shrink-0'} />
+              <span>Important</span>
+            </button>
+          )}
           {isCleanMode && selectedSubject === 'physics' && onOpenPhysicsImportantQuestions && (
             <button
               onClick={() => onOpenPhysicsImportantQuestions()}

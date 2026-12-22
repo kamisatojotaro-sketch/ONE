@@ -13,6 +13,8 @@ import McqTabContent from '../components/study/McqTabContent';
 import TestMakerTabContent from '../components/study/TestMakerTabContent';
 import SamplePaperTabContent from '../components/study/SamplePaperTabContent';
 import ChemistrySahodayaGuideTab from '../components/study/ChemistrySahodayaGuideTab';
+import BiologySahodayaGuideTab from '../components/study/BiologySahodayaGuideTab';
+import { getSubjectSyllabus } from '../data/ncertSyllabus';
 import StudySearchModal from '../components/study/StudySearchModal';
 import PhysicsImportantQuestionsModal from '../components/study/PhysicsImportantQuestionsModal';
 import BiologyImportantQuestionsModal from '../components/study/BiologyImportantQuestionsModal';
@@ -41,9 +43,12 @@ export default function Notes() {
   }, []);
 
   const isCleanMode = session.notesVersion === 'D';
+  const hasImportantGuide = session.selectedSubject === 'chemistry' || session.selectedSubject === 'biology';
   const effectiveSidebarTab = isCleanMode
-    ? 'NOTES'
-    : session.activeSidebarTab === 'SAHODAYA_GUIDE' && session.selectedSubject !== 'chemistry'
+    ? session.activeSidebarTab === 'SAHODAYA_GUIDE' && hasImportantGuide
+      ? 'SAHODAYA_GUIDE'
+      : 'NOTES'
+    : session.activeSidebarTab === 'SAHODAYA_GUIDE' && !hasImportantGuide
       ? 'NOTES'
       : session.activeSidebarTab;
   const showVersionPrompt = isVersionPromptOpen || !session.notesVersion;
@@ -161,6 +166,15 @@ export default function Notes() {
     session.setActiveSidebarTab('NOTES');
   };
 
+  const handleJumpFromImportantGuide = (subjKey, chapterId) => {
+    const syllabus = getSubjectSyllabus(subjKey, isCleanMode);
+    const matchedVol = syllabus?.volumes?.find((v) =>
+      v.chapters?.some((c) => c.id === chapterId)
+    );
+    const volId = matchedVol?.id || syllabus?.volumes?.[0]?.id;
+    handleJumpToChapter(subjKey, volId, chapterId);
+  };
+
   return (
     <div className="min-h-full flex flex-col animate-in fade-in duration-300">
       {/* Top Version Bar (Always accessible D / Non-D toggle) */}
@@ -212,7 +226,12 @@ export default function Notes() {
           onSelectSubject={session.setSelectedSubject}
           onSelectSubjectAndTab={(subjKey, tab) => {
             session.setSelectedSubject(subjKey);
-            session.setActiveSidebarTab(isCleanMode ? 'NOTES' : tab);
+            if (isCleanMode) {
+              const canOpenImportant = tab === 'SAHODAYA_GUIDE' && (subjKey === 'chemistry' || subjKey === 'biology');
+              session.setActiveSidebarTab(canOpenImportant ? 'SAHODAYA_GUIDE' : 'NOTES');
+            } else {
+              session.setActiveSidebarTab(tab);
+            }
           }}
           completedSections={session.completedSections}
           completedPortionChapters={session.completedPortionChapters}
@@ -227,12 +246,29 @@ export default function Notes() {
             isCleanMode={isCleanMode}
             selectedSubject={session.selectedSubject}
             selectedVolume={session.selectedVolume}
-            onSelectVolume={session.setSelectedVolume}
-            onBackToSubjects={() => session.setSelectedSubject(null)}
+            onSelectVolume={(volId) => {
+              session.setSelectedVolume(volId);
+              if (effectiveSidebarTab === 'SAHODAYA_GUIDE') {
+                session.setActiveSidebarTab('NOTES');
+              }
+            }}
+            onBackToSubjects={() => {
+              session.setActiveSidebarTab('NOTES');
+              session.setSelectedSubject(null);
+            }}
             volumeProgress={session.volumeProgress}
             onOpenUniversalSearch={handleOpenUniversalSearch}
             onOpenSubjectSearch={handleOpenSubjectSearch}
             onOpenPhysicsImportantQuestions={() => handleOpenPhysicsImpModal('THEORY_DERIVATIONS', 'ALL')}
+            isImportantGuideOpen={effectiveSidebarTab === 'SAHODAYA_GUIDE'}
+            onToggleImportantGuide={
+              hasImportantGuide
+                ? () =>
+                    session.setActiveSidebarTab(
+                      effectiveSidebarTab === 'SAHODAYA_GUIDE' ? 'NOTES' : 'SAHODAYA_GUIDE'
+                    )
+                : undefined
+            }
           />
 
           {/* Clean UI Top Pop-up Bar for Recently Added Physics Important Questions */}
@@ -276,14 +312,19 @@ export default function Notes() {
 
             {/* Main Content Area */}
             <div className={`flex-1 w-full min-w-0 ${isCleanMode ? 'max-w-4xl mx-auto' : ''}`}>
-              {/* Chemistry Non-D Sahodaya High-Yield Exam Guide */}
+              {/* Chemistry Important High-Yield Visual Guide (D & Non-D) */}
               {effectiveSidebarTab === 'SAHODAYA_GUIDE' && session.selectedSubject === 'chemistry' && (
                 <ChemistrySahodayaGuideTab
-                  onJumpToChapter={(chapterId) => {
-                    const num = Number(chapterId.replace('chem-ch-', ''));
-                    const volId = num <= 5 ? 'chem-vol-1' : 'chem-vol-2';
-                    handleJumpToChapter('chemistry', volId, chapterId);
-                  }}
+                  onJumpToChapter={(chapterId) => handleJumpFromImportantGuide('chemistry', chapterId)}
+                  onBackToNotes={isCleanMode ? () => session.setActiveSidebarTab('NOTES') : undefined}
+                />
+              )}
+
+              {/* Biology Important High-Yield Visual Guide (D & Non-D) */}
+              {effectiveSidebarTab === 'SAHODAYA_GUIDE' && session.selectedSubject === 'biology' && (
+                <BiologySahodayaGuideTab
+                  onJumpToChapter={(chapterId) => handleJumpFromImportantGuide('biology', chapterId)}
+                  onBackToNotes={isCleanMode ? () => session.setActiveSidebarTab('NOTES') : undefined}
                 />
               )}
 

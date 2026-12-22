@@ -133,11 +133,19 @@ export default function SubjectGrid({
               Quick Tools:
             </span>
             <button
+              onClick={() => onSelectSubjectAndTab ? onSelectSubjectAndTab('biology', 'SAHODAYA_GUIDE') : onSelectSubject('biology')}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-default)] hover:border-[var(--accent-primary)] text-xs font-semibold text-[var(--text-primary)] transition-all cursor-pointer shrink-0 touch-manipulation"
+            >
+              <Sparkles size={13} className="text-[var(--accent-primary)]" />
+              <span>Biology Important (5M–2M)</span>
+            </button>
+
+            <button
               onClick={() => onSelectSubjectAndTab ? onSelectSubjectAndTab('chemistry', 'SAHODAYA_GUIDE') : onSelectSubject('chemistry')}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-default)] hover:border-[var(--accent-primary)] text-xs font-semibold text-[var(--text-primary)] transition-all cursor-pointer shrink-0 touch-manipulation"
             >
               <Sparkles size={13} className="text-[var(--accent-primary)]" />
-              <span>Chemistry Sahodaya Guide (5M–2M)</span>
+              <span>Chemistry Important (5M–2M)</span>
             </button>
 
             <button
