@@ -5,28 +5,36 @@ import React from 'react';
 // ============================================================================
 
 const PSY_ITEM_TO_VISUAL_ID = {
-  'psy-6m-1-1': 'iq-npc-bell-curve',
-  'psy-6m-1-2': 'pass-model-units',
-  'psy-6m-2-1': 'tuckman-5-stages',
-  'psy-4m-1-1': 'schizophrenia-3-buckets',
-  'psy-4m-2-1': 'freud-iceberg-model',
+  'psy-6m-1-1': 'pass-model-units',
+  'psy-6m-1-2': 'iq-npc-bell-curve',
+  'psy-6m-2-1': 'freud-iceberg-model',
+  'psy-6m-2-2': 'personality-assessment-compare',
+  'psy-6m-3-1': 'schizophrenia-3-buckets',
+  'psy-4m-1-1': 'selye-gas-curve',
+  'psy-4m-1-2': 'lazarus-coping-map',
   'psy-4m-3-1': 'heider-pox-triangle',
+  'psy-4m-3-2': 'attitude-abc-triangle',
+  'psy-4m-2-1': 'diathesis-stress-flow',
   'psy-4m-4-1': 'ellis-abc-flow',
-  'psy-3m-2-1': 'selye-gas-curve',
+  'psy-6m-2-4': 'tuckman-5-stages',
   'psy-3m-4-1': 'social-influence-3way',
   'psy-2m-3-1': 'abnormal-4ds-map',
   'psy-case-1-1': 'disorder-spotter-matrix'
 };
 
 const PSY_VISUAL_TITLES = {
-  'iq-npc-bell-curve': 'Visual Graph: Normal Probability Curve (NPC) of IQ Distribution & Disability Levels',
   'pass-model-units': 'Visual Flow: PASS Model — 3 Functional Neurological Units of Intelligence',
-  'tuckman-5-stages': 'Visual Flowchart: Tuckman’s 5 Stages of Group Formation',
-  'schizophrenia-3-buckets': 'Visual Map: Schizophrenia Symptoms (Positive vs Negative vs Psychomotor)',
+  'iq-npc-bell-curve': 'Visual Graph: Normal Probability Curve (NPC) of IQ Distribution & Disability Levels',
   'freud-iceberg-model': 'Visual Diagram: Freud’s Iceberg Model (Conscious / Preconscious / Unconscious + Id–Ego–Superego)',
-  'heider-pox-triangle': 'Visual Diagram: Fritz Heider’s P–O–X Balance vs Imbalance Rule',
-  'ellis-abc-flow': 'Visual Flow: Cognitive & Behaviour Therapy (Ellis ABC + Systematic Desensitisation)',
+  'personality-assessment-compare': 'Visual Comparison: Self-Report Inventories vs Projective Techniques vs Behavioural Analysis',
+  'schizophrenia-3-buckets': 'Visual Breakdown: Schizophrenia Spectrum — Positive vs Negative vs Psychomotor Symptoms',
   'selye-gas-curve': 'Visual Graph: Hans Selye’s General Adaptation Syndrome (Alarm → Resistance → Exhaustion)',
+  'lazarus-coping-map': 'Visual Flow: Lazarus Cognitive Appraisal (Primary → Secondary) & Coping Strategies',
+  'heider-pox-triangle': 'Visual Diagram: Fritz Heider’s P–O–X Balance vs Imbalance Rule',
+  'attitude-abc-triangle': 'Visual Diagram: ABC Components of Attitude + 4 Properties (Valence, Extremeness, Complexity, Centrality)',
+  'diathesis-stress-flow': 'Visual Model: Diathesis–Stress Interaction Leading to Psychological Disorder',
+  'ellis-abc-flow': 'Visual Flow: Cognitive & Behaviour Therapy (Ellis ABC + Systematic Desensitisation)',
+  'tuckman-5-stages': 'Visual Flowchart: Tuckman’s 5 Stages of Group Formation',
   'social-influence-3way': 'Visual Comparison: Conformity vs Compliance vs Obedience (3-Second Spotter)',
   'abnormal-4ds-map': 'Visual Map: The 4 Ds of Abnormal Behaviour (Deviance, Distress, Dysfunction, Danger)',
   'disorder-spotter-matrix': 'Visual Case-Study Spotter: Panic Disorder vs PTSD vs GAD vs OCD'
@@ -34,6 +42,94 @@ const PSY_VISUAL_TITLES = {
 
 function renderPsychologySvg(visualId) {
   switch (visualId) {
+    case 'personality-assessment-compare':
+      return (
+        <svg viewBox="0 0 760 142" className="w-full h-auto" role="img" aria-label="Self-Report vs Projective vs Behavioural Assessment">
+          {[
+            { x: 14, bg: '#EFF6FF', br: '#60A5FA', t: '#1E40AF', head: '1. SELF-REPORT (Direct)', l1: 'MMPI, EPQ, 16PF (Cattell)', l2: 'Structured True/False or ratings', l3: 'Trap: Social desirability & acquiescence' },
+            { x: 266, bg: '#ECFDF5', br: '#34D399', t: '#065F46', head: '2. PROJECTIVE (Indirect)', l1: 'Rorschach (10 inkblots), TAT', l2: 'Vague stimuli → unconscious projects', l3: 'Hard to fake; needs expert scoring' },
+            { x: 518, bg: '#FEF3C7', br: '#FBBF24', t: '#B45309', head: '3. BEHAVIOURAL ANALYSIS', l1: 'Interview, Observation, Ratings', l2: 'Watches real actions & role-play', l3: 'Trap: Halo effect & middle bias' }
+          ].map((b, i) => (
+            <g key={i}>
+              <rect x={b.x} y="14" width="228" height="114" rx="12" fill={b.bg} stroke={b.br} strokeWidth="2" />
+              <text x={b.x + 114} y="38" textAnchor="middle" fill={b.t} fontSize="10.8" fontWeight="700">{b.head}</text>
+              <text x={b.x + 114} y="64" textAnchor="middle" fill="#0F172A" fontSize="10" fontWeight="700">{b.l1}</text>
+              <text x={b.x + 114} y="86" textAnchor="middle" fill="#334155" fontSize="9.8">{b.l2}</text>
+              <text x={b.x + 114} y="110" textAnchor="middle" fill={b.t} fontSize="9.5" fontWeight="700">{b.l3}</text>
+            </g>
+          ))}
+        </svg>
+      );
+
+    case 'lazarus-coping-map':
+      return (
+        <svg viewBox="0 0 760 132" className="w-full h-auto" role="img" aria-label="Lazarus Appraisal and Coping Strategies">
+          <rect x="14" y="18" width="160" height="92" rx="11" fill="#EFF6FF" stroke="#60A5FA" strokeWidth="2" />
+          <text x="94" y="46" textAnchor="middle" fill="#1E40AF" fontSize="10.8" fontWeight="700">PRIMARY APPRAISAL</text>
+          <text x="94" y="70" textAnchor="middle" fill="#334155" fontSize="9.8">Judge event:</text>
+          <text x="94" y="88" textAnchor="middle" fill="#1D4ED8" fontSize="9.8" fontWeight="700">Harm / Threat / Challenge</text>
+
+          <text x="190" y="68" textAnchor="middle" fill="#475569" fontSize="16" fontWeight="700">→</text>
+
+          <rect x="206" y="18" width="174" height="92" rx="11" fill="#FEF3C7" stroke="#FBBF24" strokeWidth="2" />
+          <text x="293" y="46" textAnchor="middle" fill="#B45309" fontSize="10.8" fontWeight="700">SECONDARY APPRAISAL</text>
+          <text x="293" y="70" textAnchor="middle" fill="#334155" fontSize="9.8">Do I have resources</text>
+          <text x="293" y="88" textAnchor="middle" fill="#92400E" fontSize="9.8" fontWeight="700">to cope with this?</text>
+
+          <text x="396" y="68" textAnchor="middle" fill="#475569" fontSize="16" fontWeight="700">→</text>
+
+          <rect x="412" y="14" width="334" height="100" rx="12" fill="#ECFDF5" stroke="#34D399" strokeWidth="2" />
+          <text x="579" y="36" textAnchor="middle" fill="#065F46" fontSize="11" fontWeight="700">COPING STRATEGIES + HARDINESS (3 Cs)</text>
+          <text x="428" y="60" fill="#0F172A" fontSize="10" fontWeight="700">• Task-Oriented (Plan &amp; solve stressor directly)</text>
+          <text x="428" y="80" fill="#334155" fontSize="10">• Emotion-Oriented (Vent feelings / stay hopeful)</text>
+          <text x="428" y="100" fill="#B91C1C" fontSize="10" fontWeight="600">• Avoidance-Oriented (Deny / distract via TV/phone)</text>
+        </svg>
+      );
+
+    case 'attitude-abc-triangle':
+      return (
+        <svg viewBox="0 0 760 142" className="w-full h-auto" role="img" aria-label="ABC Components of Attitude">
+          {[
+            { x: 14, bg: '#FEF2F2', br: '#F87171', t: '#991B1B', head: 'A — AFFECTIVE', txt: 'Feelings & emotions toward object' },
+            { x: 204, bg: '#ECFDF5', br: '#34D399', t: '#065F46', head: 'B — BEHAVIOURAL', txt: 'Tendency to act (conative aspect)' },
+            { x: 394, bg: '#EFF6FF', br: '#60A5FA', t: '#1E40AF', head: 'C — COGNITIVE', txt: 'Thoughts, facts & beliefs held' }
+          ].map((c, i) => (
+            <g key={i}>
+              <rect x={c.x} y="18" width="176" height="104" rx="11" fill={c.bg} stroke={c.br} strokeWidth="2" />
+              <text x={c.x + 88} y="48" textAnchor="middle" fill={c.t} fontSize="11" fontWeight="700">{c.head}</text>
+              <text x={c.x + 88} y="78" textAnchor="middle" fill="#334155" fontSize="9.8" fontWeight="600">{c.txt}</text>
+            </g>
+          ))}
+          <rect x="584" y="18" width="162" height="104" rx="11" fill="#F8FAFC" stroke="#CBD5E1" strokeWidth="1.6" />
+          <text x="665" y="40" textAnchor="middle" fill="#0F172A" fontSize="10.5" fontWeight="700">4 PROPERTIES:</text>
+          <text x="600" y="60" fill="#334155" fontSize="9.8" fontWeight="600">1. Valence (+ or −)</text>
+          <text x="600" y="76" fill="#334155" fontSize="9.8" fontWeight="600">2. Extremeness</text>
+          <text x="600" y="92" fill="#334155" fontSize="9.8" fontWeight="600">3. Complexity</text>
+          <text x="600" y="108" fill="#334155" fontSize="9.8" fontWeight="600">4. Centrality</text>
+        </svg>
+      );
+
+    case 'diathesis-stress-flow':
+      return (
+        <svg viewBox="0 0 760 118" className="w-full h-auto" role="img" aria-label="Diathesis Stress Model">
+          <rect x="18" y="22" width="210" height="74" rx="11" fill="#EFF6FF" stroke="#60A5FA" strokeWidth="2" />
+          <text x="123" y="50" textAnchor="middle" fill="#1E40AF" fontSize="11" fontWeight="700">DIATHESIS (Biological)</text>
+          <text x="123" y="72" textAnchor="middle" fill="#334155" fontSize="9.8">Inherited / genetic vulnerability</text>
+
+          <text x="250" y="64" textAnchor="middle" fill="#0F172A" fontSize="18" fontWeight="700">+</text>
+
+          <rect x="272" y="22" width="210" height="74" rx="11" fill="#FEF3C7" stroke="#FBBF24" strokeWidth="2" />
+          <text x="377" y="50" textAnchor="middle" fill="#B45309" fontSize="11" fontWeight="700">PATHOGENIC STRESSORS</text>
+          <text x="377" y="72" textAnchor="middle" fill="#334155" fontSize="9.8">Trauma, loss, chronic life stress</text>
+
+          <text x="506" y="64" textAnchor="middle" fill="#DC2626" fontSize="18" fontWeight="700">→</text>
+
+          <rect x="530" y="22" width="212" height="74" rx="11" fill="#FEF2F2" stroke="#F87171" strokeWidth="2" />
+          <text x="636" y="50" textAnchor="middle" fill="#991B1B" fontSize="11" fontWeight="700">DISORDER MANIFESTS</text>
+          <text x="636" y="72" textAnchor="middle" fill="#334155" fontSize="9.8">Depression, Anxiety, Schizophrenia</text>
+        </svg>
+      );
+
     case 'pass-model-units':
       return (
         <svg viewBox="0 0 760 150" className="w-full h-auto" role="img" aria-label="PASS Model 3 Brain Units">
@@ -82,25 +178,6 @@ function renderPsychologySvg(visualId) {
           <rect x="388" y="114" width="356" height="42" rx="9" fill="#FEF2F2" stroke="#FCA5A5" strokeWidth="1.6" />
           <text x="404" y="132" fill="#991B1B" fontSize="11" fontWeight="700">ID (Pleasure Principle — 100% Unconscious)</text>
           <text x="404" y="148" fill="#334155" fontSize="10">Demands immediate satisfaction of instinctual desires</text>
-        </svg>
-      );
-
-    case 'schizophrenia-3-buckets':
-      return (
-        <svg viewBox="0 0 760 150" className="w-full h-auto" role="img" aria-label="Schizophrenia 3 Symptom Categories">
-          {[
-            { x: 16, bg: '#FEF2F2', br: '#FCA5A5', t: '#991B1B', head: 'POSITIVE (Excesses Added)', lines: ['• Delusions (Persecution, Grandeur)', '• Hallucinations (Auditory voices)', '• Formal thought derailment'] },
-            { x: 266, bg: '#EFF6FF', br: '#93C5FD', t: '#1E40AF', head: 'NEGATIVE (Skills Missing)', lines: ['• Alogia (poverty of speech)', '• Blunted / Flat affect (no emotion)', '• Avolition (apathy / no drive)'] },
-            { x: 516, bg: '#FEF3C7', br: '#FCD34D', t: '#B45309', head: 'PSYCHOMOTOR (Catatonia)', lines: ['• Catatonic Stupor (motionless)', '• Catatonic Rigidity (stiff upright)', '• Catatonic Posturing (odd poses)'] }
-          ].map((b, i) => (
-            <g key={i}>
-              <rect x={b.x} y="14" width="228" height="122" rx="12" fill={b.bg} stroke={b.br} strokeWidth="2" />
-              <text x={b.x + 114} y="38" textAnchor="middle" fill={b.t} fontSize="11" fontWeight="700">{b.head}</text>
-              {b.lines.map((ln, idx) => (
-                <text key={idx} x={b.x + 14} y={66 + idx * 24} fill="#0F172A" fontSize="10" fontWeight="600">{ln}</text>
-              ))}
-            </g>
-          ))}
         </svg>
       );
 
@@ -258,6 +335,52 @@ function renderPsychologySvg(visualId) {
               <rect x={item.x} y="18" width="174" height="82" rx="11" fill={item.bg} stroke={item.br} strokeWidth="2" />
               <text x={item.x + 87} y="48" textAnchor="middle" fill={item.t} fontSize="11" fontWeight="700">{item.d}</text>
               <text x={item.x + 87} y="74" textAnchor="middle" fill="#334155" fontSize="9.8" fontWeight="600">{item.txt}</text>
+            </g>
+          ))}
+        </svg>
+      );
+
+    case 'schizophrenia-3-buckets':
+      return (
+        <svg viewBox="0 0 760 144" className="w-full h-auto" role="img" aria-label="Schizophrenia Positive Negative and Psychomotor Symptoms">
+          {[
+            {
+              x: 14,
+              bg: '#FEF2F2',
+              br: '#F87171',
+              t: '#991B1B',
+              head: '1. POSITIVE (Pathological Excesses)',
+              l1: 'Delusions (persecution, grandeur)',
+              l2: 'Hallucinations (auditory voices)',
+              l3: 'Formal thought disorder, neologisms'
+            },
+            {
+              x: 266,
+              bg: '#EFF6FF',
+              br: '#60A5FA',
+              t: '#1E40AF',
+              head: '2. NEGATIVE (Pathological Deficits)',
+              l1: 'Alogia (poverty of speech)',
+              l2: 'Blunted / Flat affect (no emotion)',
+              l3: 'Avolition (apathy, no motivation)'
+            },
+            {
+              x: 518,
+              bg: '#FEF3C7',
+              br: '#FBBF24',
+              t: '#B45309',
+              head: '3. PSYCHOMOTOR (Catatonia)',
+              l1: 'Catatonic stupor (silent, still)',
+              l2: 'Catatonic rigidity (stiff upright)',
+              l3: 'Catatonic posturing (odd poses)'
+            }
+          ].map((b, i) => (
+            <g key={i}>
+              <rect x={b.x} y="14" width="228" height="116" rx="12" fill={b.bg} stroke={b.br} strokeWidth="2" />
+              <text x={b.x + 114} y="38" textAnchor="middle" fill={b.t} fontSize="10.2" fontWeight="700">{b.head}</text>
+              <text x={b.x + 114} y="64" textAnchor="middle" fill="#0F172A" fontSize="9.8" fontWeight="700">{b.l1}</text>
+              <text x={b.x + 114} y="86" textAnchor="middle" fill="#334155" fontSize="9.8">{b.l2}</text>
+              <text x={b.x + 114} y="108" textAnchor="middle" fill="#334155" fontSize="9.6">{b.l3}</text>
             </g>
           ))}
         </svg>

@@ -327,9 +327,9 @@ export default function Notes() {
                   subjectCode="042"
                   storageKey="phy-blueprint-guide-completed-v1"
                   pdfIframeId="phy-blueprint-pdf-iframe"
-                  headerTagline="Physics (042) • Central Cluster Set A 2026–27 & CBSE Blueprint"
-                  headerTitle="5M, 4M Case Study, 3M, 2M & MCQ Traps — Visual Playbooks"
-                  headerSubtitle="Tuned to Central Cluster Set A 2026–27 & MLL with universal derivation steps, custom visuals, sample numericals, and PYQs."
+                  headerTagline="Physics (042) • Sahodaya & CBSE High-Yield Blueprint"
+                  headerTitle="5M, 4M Case Study, 3M, 2M & MCQ Traps — Predicted Visual Playbooks"
+                  headerSubtitle="Predicted from CBSE unit weightages (Optics 18M, Mag/EMI/AC 17M, Elec/Current 16M, Modern 12M, Semi 7M), 2020–2025 PYQs, MLL & Sahodaya rotations."
                   blueprint={PHYSICS_EXAM_BLUEPRINT}
                   sections={PHYSICS_SAHODAYA_SECTIONS}
                   mcqTraps={PHYSICS_MCQ_TRAPS}
@@ -352,9 +352,9 @@ export default function Notes() {
                   subjectCode="037"
                   storageKey="psy-blueprint-guide-completed-v1"
                   pdfIframeId="psy-blueprint-pdf-iframe"
-                  headerTagline="Psychology (037) • Set A 2026–27 & CBSE Blueprint"
-                  headerTitle="6M, 4M, 3M, 2M, Case Studies & MCQ Traps — Visual Playbooks"
-                  headerSubtitle="Tuned to Set A 2026–27 with plain-English playbooks, custom concept visuals, sample questions, and PYQs across all 7 chapters."
+                  headerTagline="Psychology (037) • Sahodaya & CBSE High-Yield Blueprint"
+                  headerTitle="6M, 4M, 3M, 2M, Case Studies & MCQ Traps — Predicted Visual Playbooks"
+                  headerSubtitle="Predicted from CBSE chapter weightages (Ch 1–2: 26M, Ch 4: 12M, Ch 3 & 5: 18M, Ch 6–7: 14M), multi-year CBSE PYQs & Sahodaya rotations."
                   blueprint={PSYCHOLOGY_EXAM_BLUEPRINT}
                   sections={PSYCHOLOGY_SAHODAYA_SECTIONS}
                   mcqTraps={PSYCHOLOGY_MCQ_TRAPS}

@@ -1,9 +1,9 @@
 // ============================================================================
-// CLASS 12 PSYCHOLOGY (037) — SET A 2026–27 & CBSE HIGH-YIELD VISUAL GUIDE
+// CLASS 12 PSYCHOLOGY (037) — PREDICTED HIGH-YIELD BOARD & SAHODAYA BLUEPRINT
 // ============================================================================
-// Tuned directly to Psychology (037) 2026–27 Set A (70 Marks, 33 Questions):
-// Sec A: 14×1M MCQs & A/R | Sec B: 5×2M VSA | Sec C: 4×3M SA | Sec D: 4×4M LA-I
-// Sec E: 2×6M LA-II | Sec F: 2 Case Studies (1+2M each = 6M)
+// Built from CBSE (037) 70-Mark Chapter Weightage (Ch 1: 13M, Ch 2: 13M,
+// Ch 4: 12M, Ch 3: 9M, Ch 5: 9M, Ch 6: 8M, Ch 7: 6M) + 2020–2025 CBSE &
+// Sahodaya PYQ repeat patterns + Set A 2026–27 rotation signals.
 // ============================================================================
 
 export const PSYCHOLOGY_EXAM_BLUEPRINT = [
@@ -29,73 +29,76 @@ export const PSYCHOLOGY_SAHODAYA_SECTIONS = [
   {
     id: '6m',
     label: '6 Marks',
-    fullTitle: '6-Mark Long Answer Questions (Section E)',
-    subtitle: '2 long answers (~200 words, both with OR choice) — Ch 1 (Assessment/IQ/Intellectual Disability) & Ch 7 (Tuckman Stages/Group Features) + core rotations Ch 2/4/5.',
+    fullTitle: '6-Mark Predicted Long Answers (Section E)',
+    subtitle: '2 long answers (~200 words, BOTH with OR choice) — highest probability from Ch 1 (13M), Ch 2 (13M), Ch 4 (12M), Ch 5 (9M) + Ch 7 backup.',
     chapters: [
       {
         num: '1',
         chapterId: 'psy-ch-1',
-        chapterName: 'Variations in Psychological Attributes (Ch 1)',
+        chapterName: 'Variations in Psychological Attributes (Ch 1 — 13 Marks)',
         isBackup: false,
         items: [
           {
             id: 'psy-6m-1-1',
             code: '1.1',
-            title: 'Psychological Tests (Characteristics), IQ NPC Bell Curve & 4 Levels of Intellectual Disability',
+            title: 'Theories of Intelligence: Psychometric vs Information-Processing (Sternberg, Gardner & PASS Model)',
             isBackup: false,
             simpleExplain:
-              'A psychological test is a fair, objective ruler for measuring traits like IQ or personality — it must be Reliable (consistent), Valid (measures what it claims), and Standardised (same rules & Norms). On the IQ Bell Curve (Mean = 100), IQ > 130 is Gifted and IQ < 70 is Intellectual Disability.',
+              'Psychometric theories look at WHAT abilities make up intelligence (Spearman g+s, Thurstone 7 abilities, Guilford 180 cells), while Information-Processing theories explain HOW the brain solves problems (Sternberg, Gardner, PASS).',
             howToSolve: [
-              'What is a Psychological Test & Its 5 Characteristics: Objective, standardised measure of a sample of behaviour. Explain all 5: (1) Objectivity (same score no matter who grades it), (2) Standardisation (uniform instructions, timing & scoring), (3) Reliability (consistency across retests/halves — Test–Retest & Split-Half), (4) Validity (actually measures the trait it claims to measure), (5) Norms (average reference scores of a representative group). Give examples: Stanford–Binet, Raven’s Progressive Matrices (culture-fair/non-verbal), MMPI.',
-              'Intellectual Disability (IQ < 70 + deficits in adaptive behaviour, onset before age 18) — All 4 Levels (Memorise Exact IQ Cutoffs!):',
-              '• Mild (IQ 55–69): Slower development, can hold jobs & live independently with slight support.',
-              '• Moderate (IQ 40–54): Lag in language/motor skills, can learn simple self-care & work under supervision.',
-              '• Severe (IQ 25–39) & Profound (IQ < 25): Major physical/speech deficits, need lifelong care & supervision. Causes: Chromosomal/genetic (Down’s syndrome), prenatal infections/malnutrition, birth trauma.',
-              'IQ Formula & Giftedness: IQ = (MA / CA) × 100 (William Stern). Mean = 100, Average (90–109) = ~50%, Gifted (IQ ≥ 130) = 2.2% (Renzulli’s 3-ring model: High Ability + High Creativity + High Commitment).'
+              'Psychometric Quick Contrast (if asked): Unifactor (Binet), Two-Factor (Spearman: general g + specific s), Primary Mental Abilities (Thurstone: 7 abilities), Hierarchical (Arthur Jensen: Level I associative vs Level II cognitive competence), Structure of Intellect (Guilford: Operations × Contents × Products = 180 cells).',
+              'Sternberg’s Triarchic Theory (1985 — 3 Types): (1) Componential / Analytical (Knowledge Acquisition + Meta/Planning + Performance); (2) Experiential / Creative (using past experience creatively on novel tasks); (3) Contextual / Practical ("street-smart" — adapting to, shaping, or selecting environments).',
+              'Gardner’s 8 Multiple Intelligences: Linguistic (poets), Logical-Mathematical (scientists), Spatial (pilots/architects), Musical, Bodily-Kinaesthetic (athletes/surgeons), Interpersonal (counsellors), Intrapersonal (philosophers), Naturalistic (botanists).',
+              'PASS Model (Das, Naglieri & Kirby, 1994 — Always Name the 3 Brain Units!): (1) Arousal/Attention (Brain stem & Thalamus); (2) Simultaneous (linking patterns holistically — Raven’s Matrices) & Successive (serial recall — digits/tables) in Occipital–Parietal–Temporal lobes; (3) Planning (Prefrontal cortex — assessed by CAS battery, ages 5–18).'
             ],
             equations: [
-              'IQ = (MA / CA) × 100   |   Average: 90–109 (~50%)   |   Gifted: ≥ 130 (2.2%)   |   Deficiency: < 70 (2.2%)'
+              'PASS = Planning + Arousal/Attention + Simultaneous & Successive Processing',
+              'Guilford Structure of Intellect: 6 Operations × 5 Contents × 6 Products = 180 Cells'
             ],
             sampleQuestion: {
               marks: '6M Sample',
-              prompt: 'What is a psychological test? Explain its main characteristics (objectivity, standardisation, reliability, validity, norms) with suitable examples.',
+              prompt: 'Differentiate between psychometric and information-processing approaches to intelligence. Explain Sternberg’s Triarchic theory and the PASS model of intelligence.',
               answer:
-                '• Definition: An objective and standardised measure of an individual’s mental or behavioural characteristics.\n• Characteristics: (1) Objectivity — independent of scorer bias; (2) Standardisation — uniform administration and scoring procedures; (3) Reliability — consistency of scores (test–retest, split-half); (4) Validity — measures what it intends to measure; (5) Norms — standard average scores for comparison.\n• Examples: Raven’s Progressive Matrices (non-verbal, culture-fair), Wechsler scales, MMPI.'
+                '• Psychometric views intelligence as an aggregate of abilities (structure); Information-processing focuses on cognitive processes used in problem-solving.\n• Sternberg: Componential (analytical: knowledge acquisition, meta, performance), Experiential (creative), Contextual (practical/street-smart).\n• PASS: Arousal/Attention (brain stem/thalamus), Simultaneous & Successive processing (occipital-parietal-temporal), Planning (prefrontal cortex, CAS).'
             },
             pyqs: [
               {
-                year: 'Set A 2026–27',
-                prompt: 'What is a psychological test? Explain its main characteristics with suitable examples. (OR) What is intellectual disability? Describe its four levels and mention one cause.',
-                answer: 'Psychological test: objective standardised measure with objectivity, standardisation, reliability, validity, norms. Intellectual disability (IQ < 70 + adaptive deficits): Mild (55–69), Moderate (40–54), Severe (25–39), Profound (< 25). Cause: genetic/chromosomal abnormality (e.g. Down’s syndrome) or prenatal brain injury.'
+                year: 'CBSE 2024',
+                prompt: 'Explain the PASS model of intelligence with its three neurological units and differentiate simultaneous vs successive processing.',
+                answer: 'Simultaneous links concepts into a meaningful pattern (e.g. Raven’s Matrices); Successive recalls items serially (e.g. multiplication tables). Planning evaluates goals in the prefrontal cortex.'
+              },
+              {
+                year: 'CBSE 2023',
+                prompt: 'How did Howard Gardner challenge the unitary view of intelligence? Describe any four types of intelligence proposed by him.',
+                answer: 'Gardner argued intelligence is 8 independent intelligences that interact — e.g. Linguistic, Spatial, Interpersonal, Bodily-Kinaesthetic.'
               }
             ]
           },
           {
             id: 'psy-6m-1-2',
             code: '1.2',
-            title: 'PASS Model of Intelligence (3 Brain Units — Backup 6M Rotation)',
-            isBackup: true,
+            title: 'Psychological Tests (5 Characteristics), IQ NPC Bell Curve & 4 Levels of Intellectual Disability',
+            isBackup: false,
             simpleExplain:
-              'Das, Naglieri & Kirby’s PASS model explains intelligence as three brain teams working together: waking up your focus (Arousal/Attention), sorting patterns or order (Simultaneous & Successive), and making a game plan (Planning).',
+              'A fair psychological test must be Objective, Standardised, Reliable (consistent), Valid (accurate), and have Norms. On the IQ Bell Curve (Mean = 100), IQ ≥ 130 is Gifted (2.2%) and IQ < 70 is Intellectual Disability (2.2%).',
             howToSolve: [
-              'Unit 1 — Arousal / Attention (Brain Stem & Thalamus): Optimal arousal keeps you focused on relevant details (too high or too low hurts performance).',
-              'Unit 2 — Simultaneous & Successive Processing (Occipital–Parietal–Temporal Lobes): Simultaneous links pieces into one holistic pattern (Raven’s Progressive Matrices); Successive recalls items in serial order (digits, multiplication tables).',
-              'Unit 3 — Planning (Prefrontal Cortex): Sets goals, picks strategies, monitors results — assessed via CAS (Cognitive Assessment System, ages 5–18).'
+              'Psychological Test & Its 5 Characteristics: Objective, standardised measure of a behaviour sample: (1) Objectivity (scorer-independent), (2) Standardisation (uniform procedure/scoring), (3) Reliability (consistency — Test–Retest & Split-Half), (4) Validity (measures what it claims), (5) Norms (representative average scores). Examples: Stanford–Binet, Raven’s Progressive Matrices, Wechsler scales.',
+              'IQ Formula (William Stern, 1912): IQ = (MA / CA) × 100. NPC Bell Curve: Average (90–109) = ~50%; Gifted (> 130) = 2.2% (Renzulli’s 3-ring model: High Ability + High Creativity + High Commitment).',
+              '4 Levels of Intellectual Disability (IQ < 70 + adaptive behaviour deficits before age 18): Mild (55–69 — independent with minor support), Moderate (40–54 — supervised work & self-care), Severe (25–39) & Profound (< 25 — lifelong custodial care). Causes: Genetic/chromosomal (Down’s syndrome), prenatal infections/malnutrition, birth trauma.'
             ],
             equations: [
-              'PASS = Planning + Arousal/Attention + Simultaneous & Successive Processing'
+              'IQ = (MA / CA) × 100   |   Average: 90–109 (~50%)   |   Gifted: ≥ 130 (2.2%)   |   Disability: < 70 (2.2%)'
             ],
             sampleQuestion: {
               marks: '6M Sample',
-              prompt: 'Explain the PASS model of intelligence along with its three functional neurological units and the Cognitive Assessment System (CAS).',
-              answer:
-                '• Arousal/Attention (brain stem/thalamus) focuses attention.\n• Simultaneous (holistic relations) and Successive (serial recall) processing encode knowledge.\n• Planning (prefrontal cortex) sets goals, executes, and evaluates actions. CAS measures these processes for ages 5–18.'
+              prompt: 'Explain the Normal Probability Curve (NPC) of IQ distribution and describe the four levels of intellectual disability with two features of intellectually gifted children.',
+              answer: '• Symmetrical bell curve centred at IQ 100 (~50% between 90–109; 2.2% > 130; 2.2% < 70).\n• Levels: Mild (55–69), Moderate (40–54), Severe (25–39), Profound (< 25).\n• Giftedness: Advanced logical thinking, high creativity, independent non-conformist thinking, high intrinsic motivation.'
             },
             pyqs: [
               {
-                year: 'CBSE 2024',
-                prompt: 'How do simultaneous and successive processing differ in the PASS model of intelligence?',
-                answer: 'Simultaneous processing integrates concepts into a meaningful whole pattern (e.g. Raven’s matrices), whereas successive processing recalls information serially where one item cues the next (e.g. phone numbers, tables).'
+                year: 'Set A 2026–27',
+                prompt: 'What is a psychological test? Explain its main characteristics with examples. (OR) What is intellectual disability? Describe its four levels and mention one cause.',
+                answer: 'Test characteristics: objectivity, standardisation, reliability, validity, norms. Intellectual disability levels: Mild (55–69), Moderate (40–54), Severe (25–39), Profound (< 25); cause: chromosomal abnormality (Down’s syndrome) or prenatal injury.'
               }
             ]
           }
@@ -103,37 +106,210 @@ export const PSYCHOLOGY_SAHODAYA_SECTIONS = [
       },
       {
         num: '2',
-        chapterId: 'psy-ch-7',
-        chapterName: 'Social Influence and Group Processes (Ch 7)',
+        chapterId: 'psy-ch-2',
+        chapterName: 'Self and Personality (Ch 2 — 13 Marks)',
         isBackup: false,
         items: [
           {
             id: 'psy-6m-2-1',
             code: '2.1',
-            title: 'Tuckman’s 5 Stages of Group Formation & Group Characteristics (Norms, Roles, Status, Cohesiveness)',
+            title: 'Freud’s Psychodynamic Theory (Consciousness, Id–Ego–Superego, 5 Defence Mechanisms & 5 Stages)',
             isBackup: false,
             simpleExplain:
-              'A group is NOT just a random crowd at a bus stop — it has shared goals, interdependence, and 4 clear building blocks (Roles, Norms, Status, Cohesiveness), and every group grows through Tuckman’s 5 predictable stages.',
+              'Freud compared the mind to an iceberg where unconscious urges dominate. Id chases instant pleasure, Superego enforces strict morals, and Ego balances reality — deploying ego defence mechanisms whenever anxiety spikes.',
             howToSolve: [
-              'Tuckman’s 5 Stages of Group Formation (Exact Order!): (1) Forming (uncertainty, getting acquainted, testing boundaries); (2) Storming (conflict over leadership, power & roles); (3) Norming (shared rules/norms emerge, group identity strengthens); (4) Performing (structure set, full energy on achieving the group goal); (5) Adjourning (goal finished, group disbands).',
-              'Definition & 4 Essential Group Characteristics (With Crisp Examples!):',
-              '• Roles: Expected behaviour patterns for a position (e.g. team captain leads strategy, goalkeeper defends).',
-              '• Norms: Unspoken or written rules of acceptable behaviour (e.g. raising hand in class, arriving on time).',
-              '• Status: Relative social prestige/rank inside the group (Ascribed = by age/seniority; Achieved = earned via talent/hard work).',
-              '• Cohesiveness: "We-feeling" or mutual attraction keeping members stuck together (extreme cohesiveness can trigger Groupthink!).',
-              'Bonus 2M/3M Concepts: Social Loafing (working less in a group due to diffused responsibility — reduce by making individual effort identifiable) & Group Polarisation (group choices turn MORE extreme after discussion).'
+              '3 Levels of Consciousness: Conscious (present awareness), Preconscious (recalled easily if attended to), Unconscious (repressed wishes/urges — largest part).',
+              '3 Structural Parts: Id (Pleasure Principle — fully unconscious), Ego (Reality Principle — realistic mediator), Superego (Moral Principle — conscience & guilt).',
+              '5 Ego Defence Mechanisms (Write crisp everyday examples!): Repression (pushing traumatic thoughts into unconscious), Projection (attributing your own unacceptable trait onto others), Denial (refusing to accept reality), Reaction Formation (behaving opposite to true feelings), Rationalisation (making logical excuses for failure).',
+              '5 Psychosexual Stages (Exact Order): Oral (mouth) → Anal (toilet training) → Phallic (Oedipus/Electra complex) → Latency (focus on school/friends) → Genital (mature adult intimacy). Fixation = stuck at an earlier stage; Regression = slipping back to childish habits under stress.'
             ],
             sampleQuestion: {
               marks: '6M Sample',
-              prompt: 'Define a group and explain its four main structural characteristics — roles, norms, status, and cohesiveness — with everyday examples.',
-              answer:
-                '• Group: Two or more interdependent people with shared goals, mutual interaction, and sense of belonging.\n• Roles (e.g. class monitor maintains order), Norms (e.g. dress code/punctuality), Status (ascribed by seniority vs achieved by skill), Cohesiveness (team spirit / "we-feeling" that binds members).'
+              prompt: 'Explain Freud’s structural model of personality and describe any four ego defence mechanisms with everyday examples. What is meant by fixation?',
+              answer: '• Id (pleasure), Ego (reality), Superego (moral).\n• Repression (forgetting trauma), Projection (hostile person accusing others of hostility), Rationalisation (blaming exam paper after failing), Reaction formation (being overly sweet to someone disliked).\n• Fixation: failure to pass successfully through a psychosexual stage leaves adult traits tied to it.'
+            },
+            pyqs: [
+              {
+                year: 'CBSE 2024',
+                prompt: 'Describe the five stages of psychosexual development proposed by Freud and explain the role of the Oedipus/Electra complex in the phallic stage.',
+                answer: 'Oral, Anal, Phallic, Latency, Genital. In the phallic stage (4–5 yrs), boys experience Oedipus complex (resolved by identifying with father) and girls Electra complex (identifying with mother).'
+              },
+              {
+                year: 'Set A 2026–27',
+                prompt: 'Explain Freud’s structure of personality (Id, Ego, Superego).',
+                answer: 'Id seeks immediate gratification (Pleasure Principle), Superego judges morality (Moral Principle), and Ego balances both with real-world demands (Reality Principle).'
+              }
+            ]
+          },
+          {
+            id: 'psy-6m-2-2',
+            code: '2.2',
+            title: 'Personality Assessment: Self-Report Measures (MMPI, EPQ, 16PF) vs Projective Techniques (Rorschach, TAT)',
+            isBackup: false,
+            simpleExplain:
+              'Self-report tests ask direct structured questions (quick to score, but people fake socially desirable answers), whereas Projective tests show vague inkblots or pictures so hidden unconscious motives project out naturally!',
+            howToSolve: [
+              'Self-Report Measures (Structured, Direct): (1) MMPI (Hathaway & McKinley — clinical psychopathology, 567 True/False items; Indian version: Jodhpur Multiphasic); (2) EPQ (Eysenck — Extraversion, Neuroticism, Psychoticism); (3) 16PF (Raymond Cattell — 16 source traits for career guidance). 2 Limitations: Social Desirability bias (faking good) & Acquiescence (tendency to say "Yes" to everything).',
+              'Projective Techniques (Unstructured, Indirect — Reveal Unconscious): (1) Rorschach Inkblot Test (Hermann Rorschach — 10 cards: 5 B&W, 2 black+red, 3 pastel; Performance proper + Inquiry phases); (2) TAT — Thematic Apperception Test (Morgan & Murray — 30 B&W picture cards + 1 blank, make a story; Uma Chowdhury’s Indian adaptation); (3) Rosenzweig P–F Study (frustration cartoons); (4) Sentence Completion Test; (5) Draw-a-Person Test.',
+              'Behavioural Analysis (if asked): Interview (structured/unstructured), Observation, Behavioural Ratings (watch for Halo Effect & Middle-Category Bias!), Nomination, Situational Tests (role-play).'
+            ],
+            sampleQuestion: {
+              marks: '6M Sample',
+              prompt: 'Compare self-report measures and projective techniques of personality assessment. Describe Rorschach’s Inkblot Test and Thematic Apperception Test (TAT) and mention two limitations of self-report inventories.',
+              answer: '• Self-report uses direct structured items (MMPI, EPQ, 16PF) prone to social desirability & acquiescence.\n• Projective uses ambiguous stimuli so unconscious motives surface without faking: Rorschach (10 inkblot cards, Performance + Inquiry) and TAT (picture cards where client narrates past, present, future story).'
+            },
+            pyqs: [
+              {
+                year: 'CBSE 2024',
+                prompt: 'How do projective techniques overcome the limitations of self-report measures? Describe any two projective tests.',
+                answer: 'Unstructured stimuli hide the true purpose so respondents cannot give socially desirable answers. Describe Rorschach Inkblot Test (10 cards) and TAT (Morgan & Murray).'
+              },
+              {
+                year: 'CBSE 2023',
+                prompt: 'Explain Halo effect and Middle-category bias as limitations of behavioural rating scales.',
+                answer: 'Halo effect = rating all traits positively/negatively based on one strong trait; Middle-category bias = avoiding extreme ratings and picking safe middle scores.'
+              }
+            ]
+          },
+          {
+            id: 'psy-6m-2-3',
+            code: '2.3',
+            title: 'Type, Trait (Allport, Cattell, Eysenck, Big Five OCEAN) & Humanistic Approaches (Rogers & Maslow)',
+            isBackup: true,
+            simpleExplain:
+              'Type theories sort people into neat boxes (Introvert/Extravert, Type A/B), Trait theories measure personality on sliding scales (Big Five OCEAN), and Humanistic theories view humans as naturally positive and driven toward Self-Actualisation.',
+            howToSolve: [
+              'Type Approaches: Charak Samhita Trigunas (Sattva = clean/truthful, Rajas = intensive activity/desire, Tamas = anger/laziness); Carl Jung (Extraverts vs Introverts); Friedman & Rosenman (Type A = impatient/competitive/coronary risk; Type B = relaxed; Type C = cooperative/unassertive/cancer-prone; Type D = depression-prone).',
+              'Trait Approaches: Gordon Allport (Cardinal = single dominant trait like Gandhi’s non-violence; Central = general traits like warm/honest; Secondary = minor preferences); Cattell (16 source traits via factor analysis); Eysenck (Neuroticism, Extraversion, Psychoticism); Costa & McCrae Big Five (OCEAN: Openness, Conscientiousness, Extraversion, Agreeableness, Neuroticism).',
+              'Humanistic Approach: Carl Rogers (Fully Functioning Person — Real Self matching Ideal Self; needs Unconditional Positive Regard); Abraham Maslow (Hierarchy of needs peaking at Self-Actualisation).'
+            ],
+            sampleQuestion: {
+              marks: '6M Sample',
+              prompt: 'Explain the trait approach to personality with reference to Allport’s classification and Costa & McCrae’s Big Five model. How does Rogers’ humanistic approach view a healthy personality?',
+              answer: '• Allport: Cardinal, Central, Secondary traits. Big Five: Openness, Conscientiousness, Extraversion, Agreeableness, Neuroticism.\n• Rogers: Healthy "fully functioning person" has congruence between Real Self and Ideal Self fostered by unconditional positive regard.'
+            },
+            pyqs: [
+              {
+                year: 'CBSE 2024',
+                prompt: 'Describe the Big Five factors of personality (Costa & McCrae) and explain Carl Jung’s typology.',
+                answer: 'OCEAN factors; Jung classified people into Extraverts (sociable/outgoing) and Introverts (quiet/reflective).'
+              },
+              {
+                year: 'Set A 2026–27',
+                prompt: 'Kabir is outgoing and loves parties while Tara is quiet and prefers books (Q22). (i) Identify Jung’s types for both. (ii) Which Big Five factor does Kabir score high on?',
+                answer: '(i) Kabir = Extravert, Tara = Introvert (Carl Jung). (ii) Extraversion (Big Five / OCEAN).'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        num: '3',
+        chapterId: 'psy-ch-4',
+        chapterName: 'Psychological Disorders (Ch 4 — 12 Marks)',
+        isBackup: false,
+        items: [
+          {
+            id: 'psy-6m-3-1',
+            code: '3.1',
+            title: 'Schizophrenia Spectrum (Positive, Negative, Psychomotor) & Mood Disorders (Depressive vs Bipolar)',
+            isBackup: false,
+            simpleExplain:
+              'Schizophrenia breaks into 3 clean buckets: Positive (abnormal extras added: delusions & hallucinations), Negative (normal functions missing: speech, emotion, drive), and Psychomotor (catatonia). Compare Depressive (low mood only) with Bipolar (mania + depression swings).',
+            howToSolve: [
+              'Schizophrenia — 3 Buckets: (1) Positive (pathological excesses): Delusions (persecution, reference, grandeur, control), Hallucinations (auditory voices = most common!), Formal thought disorders (derailment, neologisms); (2) Negative (deficits): Alogia (poverty of speech), Blunted/Flat affect, Avolition (apathy/no drive); (3) Psychomotor: Catatonic stupor (motionless/silent), Catatonic rigidity (stiff upright), Catatonic posturing (odd poses held for hours).',
+              'Major Depressive Disorder (MDD) vs Bipolar I Disorder: MDD = prolonged depressed mood, loss of interest/pleasure (anhedonia), fatigue, sleep/appetite changes, feelings of worthlessness, suicidal thoughts (mention warning signs & prevention!). Bipolar I = alternating episodes of Mania (euphoric, hyper-talkative, sleepless, distractible, impulsive) and Depression.'
+            ],
+            sampleQuestion: {
+              marks: '6M Sample',
+              prompt: 'Describe the positive, negative, and psychomotor symptoms of schizophrenia with examples. How does Bipolar I Disorder differ from Major Depressive Disorder?',
+              answer: '• Schizophrenia: Positive (delusions, hallucinations), Negative (alogia, blunted affect, avolition), Psychomotor (catatonic stupor, rigidity, posturing).\n• MDD involves persistent depressed mood alone; Bipolar I alternates between manic episodes (extreme elation/impulsivity) and depressive episodes.'
+            },
+            pyqs: [
+              {
+                year: 'CBSE 2024',
+                prompt: 'Differentiate between positive and negative symptoms of schizophrenia with two examples of each.',
+                answer: 'Positive = pathological excesses (delusions of persecution, auditory hallucinations); Negative = pathological deficits (alogia, flat affect, avolition).'
+              },
+              {
+                year: 'Set A 2026–27',
+                prompt: 'Describe positive, negative, and psychomotor symptoms of schizophrenia (OR) differentiate Major Depressive Disorder and Bipolar Disorder.',
+                answer: 'Give all 3 Schizophrenia buckets clearly; MDD = unipolar persistent sadness/anhedonia vs Bipolar = alternating mania and depression.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        num: '4',
+        chapterId: 'psy-ch-5',
+        chapterName: 'Therapeutic Approaches (Ch 5 — 9 Marks)',
+        isBackup: false,
+        items: [
+          {
+            id: 'psy-4m-4-1',
+            code: '4.1',
+            title: 'Behaviour Therapy (Systematic Desensitisation, Token Economy, Aversive) & Cognitive Therapy (Ellis RET, Beck, CBT)',
+            isBackup: false,
+            simpleExplain:
+              'Behaviour therapy unlearns faulty habits through conditioning (like pairing deep relaxation with a fear ladder), while Cognitive therapy repairs irrational "must/should" beliefs and negative core schemas.',
+            howToSolve: [
+              'Behaviour Therapy Techniques (Learn ALL 5!): (1) Systematic Desensitisation (Wolpe — build anxiety hierarchy + teach deep muscle relaxation → Principle of Reciprocal Inhibition: relaxation & anxiety cannot coexist!); (2) Token Economy (operant positive reinforcement tokens traded for rewards); (3) Aversive Conditioning (pairing unwanted habit like alcohol with unpleasant stimulus); (4) Differential Reinforcement (reward wanted habit while ignoring unwanted); (5) Modelling (learning via role model).',
+              'Cognitive Therapies: (1) Albert Ellis — Rational Emotive Therapy (RET): ABC analysis (Antecedent → Irrational "must/should" Belief → Consequence) challenged by gentle non-directive disputing; (2) Aaron Beck’s Cognitive Therapy: Childhood negative core schemas → cognitive distortions → automatic negative thoughts → repaired by Cognitive Restructuring; (3) CBT: Short, bio-psycho-social blend of cognitive restructuring + behavioural techniques (highly effective for anxiety, depression, panic).',
+              'Humanistic–Existential Therapy (Rotation / OR): Carl Rogers’ Client-Centred Therapy (Non-directive, Empathy, Unconditional Positive Regard, Warmth → Self-actualisation); Viktor Frankl’s Logotherapy (finding meaning in life, existential anxiety); Fritz Perls’ Gestalt Therapy (here-and-now awareness & bodily expression).'
+            ],
+            equations: [
+              'Systematic Desensitisation = Fear Hierarchy + Deep Relaxation (Principle: Reciprocal Inhibition)',
+              'Ellis RET = A (Antecedent) → B (Irrational Belief) → C (Consequence) → Disputing B'
+            ],
+            sampleQuestion: {
+              marks: '6M Sample',
+              prompt: 'Explain Albert Ellis’s Rational Emotive Therapy (RET) and Aaron Beck’s Cognitive Therapy. How does Wolpe’s Systematic Desensitisation treat specific phobias?',
+              answer: '• Ellis RET uses ABC analysis to dispute irrational "must/should" beliefs.\n• Beck fixes childhood negative core schemas & cognitive distortions through cognitive restructuring.\n• Systematic Desensitisation builds an anxiety hierarchy and pairs each step with deep muscle relaxation (Reciprocal Inhibition).'
+            },
+            pyqs: [
+              {
+                year: 'CBSE 2024',
+                prompt: 'Explain Carl Rogers’ Client-Centred Therapy and Viktor Frankl’s Logotherapy under the Humanistic–Existential approach.',
+                answer: 'Rogers uses non-directive empathy & unconditional positive regard to foster self-actualisation; Frankl’s Logotherapy helps clients find spiritual/life meaning to overcome existential anxiety.'
+              },
+              {
+                year: 'Set A 2026–27',
+                prompt: 'Manoj fears lifts; therapist teaches relaxation, builds lift hierarchy, gradually exposes him while relaxed — name therapy, principle & working.',
+                answer: 'Systematic Desensitisation; Principle of Reciprocal Inhibition (relaxation inhibits fear across the hierarchy).'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        num: '5',
+        chapterId: 'psy-ch-7',
+        chapterName: 'Social Influence and Group Processes (Ch 7 — 6 Marks Backup 6M Rotation)',
+        isBackup: true,
+        items: [
+          {
+            id: 'psy-6m-2-4',
+            code: '5.1',
+            title: 'Tuckman’s 5 Stages of Group Formation & 4 Group Structural Elements (Roles, Norms, Status, Cohesiveness)',
+            isBackup: true,
+            simpleExplain:
+              'Unlike a random crowd, a real group has interdependence, shared goals, 4 structural elements (Roles, Norms, Status, Cohesiveness), and develops step-by-step through Tuckman’s 5 stages.',
+            howToSolve: [
+              'Tuckman’s 5 Stages (Exact Order): (1) Forming (uncertainty, getting acquainted); (2) Storming (conflict over leadership/roles); (3) Norming (norms & group identity develop); (4) Performing (structure set, working toward goal); (5) Adjourning (task complete, group disbands).',
+              '4 Elements of Group Structure: Roles (expected duties), Norms (unspoken/written rules), Status (ascribed by seniority vs achieved by talent), Cohesiveness ("we-feeling" binding members — extreme cohesiveness risks Groupthink!).',
+              'Why People Join Groups: Security, Status, Self-esteem, Satisfaction of psychological/social needs, Goal achievement, Knowledge & Information.'
+            ],
+            sampleQuestion: {
+              marks: '6M Sample',
+              prompt: 'Explain Tuckman’s five stages of group formation and describe any four characteristics of a group with examples.',
+              answer: '• Stages: Forming, Storming, Norming, Performing, Adjourning.\n• Characteristics: Roles (captain leads), Norms (punctuality), Status (ascribed/achieved rank), Cohesiveness (team spirit / "we-feeling").'
             },
             pyqs: [
               {
                 year: 'Set A 2026–27',
-                prompt: 'Explain the stages of group formation as given by Tuckman. (OR) Define a group. Explain its characteristics — norms, roles, status and cohesiveness — with examples.',
-                answer: 'Tuckman’s 5 stages: Forming (uncertainty), Storming (intragroup conflict), Norming (rules & unity), Performing (goal execution), Adjourning (disbanding). Group characteristics: Roles (expected duties), Norms (group rules), Status (rank/prestige), Cohesiveness ("we-feeling").'
+                prompt: 'Explain the stages of group formation given by Tuckman (OR) Define a group and explain norms, roles, status, and cohesiveness.',
+                answer: 'Detail all 5 Tuckman stages sequentially OR define group + explain all 4 structural elements with concrete examples.'
               }
             ]
           }
@@ -145,39 +321,67 @@ export const PSYCHOLOGY_SAHODAYA_SECTIONS = [
     id: '4m',
     label: '4 Marks',
     fullTitle: '4-Mark Long Answer-I Questions (Section D)',
-    subtitle: '4 structured questions (~120 words, 1 with OR choice) — Ch 4 (Schizophrenia / Mood), Ch 2 (Freud), Ch 6 (Cognitive Dissonance / Balance), Ch 5 (Therapies).',
+    subtitle: '4 structured questions (~120 words, 1 with OR) — high-hit slots in Ch 3 (Stress/GAS/Coping), Ch 4 (Disorders/Causes), Ch 6 (Attitude Change/Prejudice), Ch 7 (Social Influence).',
     chapters: [
       {
         num: '1',
-        chapterId: 'psy-ch-4',
-        chapterName: 'Psychological Disorders (Ch 4)',
+        chapterId: 'psy-ch-3',
+        chapterName: 'Meeting Life Challenges (Ch 3 — 9 Marks)',
         isBackup: false,
         items: [
           {
             id: 'psy-4m-1-1',
             code: '1.1',
-            title: 'Schizophrenia (Positive, Negative, Psychomotor) & Major Depressive vs Bipolar Disorder',
+            title: 'Lazarus Cognitive Appraisal, Hans Selye’s GAS (3 Stages) & Psychoneuroimmunology (PNI)',
             isBackup: false,
             simpleExplain:
-              'Split Schizophrenia into 3 neat buckets: Positive = abnormal extras ADDED (delusions, hallucinations), Negative = normal skills MISSING (speech, emotion, drive), Psychomotor = odd frozen/rigid postures.',
+              'Stress depends on how YOU judge an event (Lazarus Primary & Secondary Appraisal). If stress drags on, your body moves through Selye’s 3 GAS stages (Alarm → Resistance → Exhaustion) and weakens immune Natural Killer cells (PNI).',
             howToSolve: [
-              'Schizophrenia — 3 Symptom Buckets:',
-              '• Positive (Excesses): Delusions (false fixed beliefs — persecution, reference, grandeur, control), Hallucinations (perceptions without stimulus — Auditory voices most common!), Formal thought disorders (derailment, neologisms).',
-              '• Negative (Deficits): Alogia (poverty of speech), Blunted/Flat affect (reduced/no emotion), Avolition (apathy / inability to start tasks), Social withdrawal.',
-              '• Psychomotor (Catatonia): Catatonic stupor (motionless/silent), Catatonic rigidity (stiff upright posture), Catatonic posturing (awkward poses held for long periods).',
-              'Major Depressive Disorder (MDD) vs Bipolar I Disorder: MDD = persistent sadness, loss of interest/pleasure, fatigue, sleep/appetite changes, worthlessness/suicidal thoughts (unipolar low mood only). Bipolar = alternating episodes of Mania (euphoric, hyper-talkative, sleepless, impulsive) AND Depression.'
+              'Lazarus Cognitive Theory of Stress: Primary Appraisal = judging an event as positive, neutral, or negative (Harm, Threat, or Challenge). Secondary Appraisal = checking whether you have the coping resources (mental, physical, social) to handle it.',
+              'Hans Selye’s GAS (3 Stages): (1) Alarm Reaction — adrenal–pituitary–cortex system triggers fight-or-flight hormones; (2) Resistance — parasympathetic system uses reserves cautiously to fight stressor; (3) Exhaustion — prolonged stress drains resources → stress-related diseases (ulcers, hypertension). Criticism: Selye gave too little role to cognitive/psychological appraisal!',
+              'Psychoneuroimmunology (PNI): Studies links between mind (stress), brain, and immune system — chronic stress reduces cytotoxic activity of Natural Killer (NK) cells & T-cells (making you prone to infections & slower healing).'
             ],
             sampleQuestion: {
               marks: '4M Sample',
-              prompt: 'Describe the positive, negative, and psychomotor symptoms of schizophrenia with two examples of each.',
-              answer:
-                '• Positive: Delusions (e.g. persecution, grandeur) and Hallucinations (e.g. auditory voices).\n• Negative: Alogia (poverty of speech), Blunted/Flat affect, Avolition (lack of drive).\n• Psychomotor: Catatonic stupor, rigidity, and awkward posturing.'
+              prompt: 'Explain Hans Selye’s General Adaptation Syndrome (GAS) with its three stages and discuss how chronic stress affects the immune system (PNI).',
+              answer: '• GAS: Alarm Reaction (fight-or-flight arousal), Resistance (sustained coping via reserves), Exhaustion (reserves depleted → illness).\n• PNI: Chronic stress releases stress hormones that reduce T-cell & Natural Killer (NK) cell activity, weakening immunity.'
             },
             pyqs: [
               {
+                year: 'CBSE 2024',
+                prompt: 'Distinguish between primary appraisal and secondary appraisal in Lazarus’s cognitive theory of stress.',
+                answer: 'Primary appraisal evaluates whether an event is harm, threat, or challenge; secondary appraisal evaluates one’s available coping abilities and resources.'
+              },
+              {
                 year: 'Set A 2026–27',
-                prompt: 'Describe the positive, negative and psychomotor symptoms of schizophrenia. (OR) Differentiate between major depressive disorder and bipolar disorder with reference to their symptoms.',
-                answer: 'Schizophrenia: Positive (delusions, hallucinations), Negative (alogia, flat affect, avolition), Psychomotor (catatonic stupor/rigidity/posturing). MDD shows persistent depressed mood/anhedonia alone; Bipolar alternates between manic episodes (euphoria, grandiosity, impulsivity) and depressive episodes.'
+                prompt: 'Explain the three stages of General Adaptation Syndrome (GAS) given by Selye.',
+                answer: 'Alarm Reaction, Resistance Stage, Exhaustion Stage.'
+              }
+            ]
+          },
+          {
+            id: 'psy-4m-1-2',
+            code: '1.2',
+            title: 'Coping Strategies (Endler & Parker vs Lazarus & Folkman) & Hardiness (3 Cs) / Life Skills',
+            isBackup: false,
+            simpleExplain:
+              'Healthy copers tackle the root problem directly (Task-oriented / Problem-focused) and build Kobasa’s Stress-Resistant "Hardiness" (Commitment, Control, Challenge) rather than avoiding the issue.',
+            howToSolve: [
+              'Endler & Parker’s 3 Coping Strategies: (1) Task-Oriented (plan, prioritise, solve root problem directly); (2) Emotion-Oriented (vent anger, maintain hope, manage feelings); (3) Avoidance-Oriented (deny/minimise stress, watch TV or phone friends instead of acting).',
+              'Lazarus & Folkman (2 Types): Problem-focused (alter the stressor itself) vs Emotion-focused (reduce emotional distress when stressor can’t be changed).',
+              'Stress-Resistant Personality (Kobasa — Hardiness = 3 Cs): Commitment (deep involvement in work/family), Control (sense of purpose & control over life), Challenge (seeing changes as growth opportunities).',
+              'Life Skills for Positive Health: Assertiveness, Time Management, Rational Thinking, Improving Relationships, Self-Care, Overcoming Unhelpful Habits (perfectionism, procrastination).'
+            ],
+            sampleQuestion: {
+              marks: '4M Sample',
+              prompt: 'Explain Endler & Parker’s three coping strategies with examples. What are the three Cs of Kobasa’s stress-resistant personality (Hardiness)?',
+              answer: '• Task-oriented (making a study timetable), Emotion-oriented (talking out feelings/staying hopeful), Avoidance-oriented (binge-watching TV instead of studying).\n• Hardiness 3 Cs: Commitment, Control, Challenge.'
+            },
+            pyqs: [
+              {
+                year: 'CBSE 2023',
+                prompt: 'How do problem-focused and emotion-focused coping strategies differ according to Lazarus and Folkman?',
+                answer: 'Problem-focused attacks the stressor directly to change the situation; emotion-focused manages internal emotional distress.'
               }
             ]
           }
@@ -185,33 +389,66 @@ export const PSYCHOLOGY_SAHODAYA_SECTIONS = [
       },
       {
         num: '2',
-        chapterId: 'psy-ch-2',
-        chapterName: 'Self and Personality (Ch 2)',
+        chapterId: 'psy-ch-6',
+        chapterName: 'Attitude and Social Cognition (Ch 6 — 8 Marks)',
         isBackup: false,
         items: [
           {
-            id: 'psy-4m-2-1',
+            id: 'psy-4m-3-1',
             code: '2.1',
-            title: 'Freud’s Structure of Personality (Id, Ego, Superego), Defence Mechanisms & 5 Stages',
+            title: 'Attitude Change Theories: Heider’s P–O–X Balance, Festinger’s Cognitive Dissonance & Mohsin’s Two-Step Concept',
             isBackup: false,
             simpleExplain:
-              'Freud pictured the mind like an iceberg: Id (unconscious pleasure-seeker) and Superego (strict moral judge) pull in opposite directions, while Ego acts as the realistic referee in the middle.',
+              'Our minds dislike inner contradiction! Whether two thoughts clash inside you (Festinger) or your feelings clash with a friend’s opinion (Heider P–O–X), the tension pushes your attitude to shift.',
             howToSolve: [
-              'Structure of Personality (Core 4M Answer): (1) Id — operates on Pleasure Principle (immediate gratification of instinctual urges, fully unconscious); (2) Ego — operates on Reality Principle (balances Id with real-world consequences, conscious/preconscious); (3) Superego — Moral branch / conscience (internalised parental rules of right & wrong, triggers guilt).',
-              '3 Levels of Consciousness: Conscious (current awareness), Preconscious (easily recalled), Unconscious (repressed wishes/memories — largest part).',
-              'Ego Defence Mechanisms (if asked): Repression (pushing painful thoughts down), Projection (blaming others for your own faults), Denial (refusing reality), Reaction Formation (acting opposite to true feeling), Rationalisation (making excuses).'
+              'Heider’s P–O–X Balance Triangle: Multiply the 3 signs (+ / −) between P (Person), O (Other), and X (Object): ALL 3 positive (+,+,+) OR 2 negative + 1 positive (−,−,+) = BALANCED! 1 negative + 2 positive (+,+,−) OR all 3 negative (−,−,−) = IMBALANCED → attitude changes to restore balance!',
+              'Festinger’s Cognitive Dissonance: Discomfort when two cognitions clash (e.g. "Pan masala causes cancer" + "I eat pan masala") → resolved by changing behaviour (quitting) OR changing cognition ("I only eat a little").',
+              'S.M. Mohsin’s Two-Step Concept: Step 1 — Target identifies with a liked/admired Source; Step 2 — Source demonstrates an attitude change, and the Target imitates it.',
+              '4 Factors Influencing Attitude Change (Classic 4M Rotation!): (1) Existing attitude (valence, extremeness, simplicity, centrality — extreme/central attitudes resist change!); (2) Source (credibility + attractiveness); (3) Message (rational vs emotional appeal, moderate fear works best); (4) Target (persuasibility, strong prejudices, self-esteem).'
+            ],
+            equations: [
+              'P–O–X Rule: (+)(+)(+) or (−)(−)(+) = BALANCED   |   (+)(+)(−) or (−)(−)(−) = IMBALANCED'
             ],
             sampleQuestion: {
               marks: '4M Sample',
-              prompt: 'Explain Freud’s structure of personality (Id, Ego, Superego) and how they interact to manage conflict.',
-              answer:
-                '• Id seeks instant pleasure without caring about rules (Pleasure Principle).\n• Superego enforces moral standards and perfection (Moral Principle).\n• Ego mediates realistically between Id, Superego, and reality (Reality Principle), using ego defence mechanisms when anxiety rises.'
+              prompt: 'Explain Fritz Heider’s P–O–X balance theory and Leon Festinger’s cognitive dissonance theory of attitude change with one example each.',
+              answer: '• Heider: P likes O (+), O supports dowry (+), P opposes dowry (−) → Imbalanced (+,+,−) → one link shifts to restore balance.\n• Festinger: Knowing smoking harms health yet smoking creates dissonance, resolved by quitting or rationalising.'
             },
             pyqs: [
               {
+                year: 'CBSE 2024',
+                prompt: 'Explain the factors that influence attitude change with reference to source characteristics and message characteristics.',
+                answer: 'Source: high credibility (expertise/trust) and physical/social attractiveness persuade more. Message: rational/emotional appeal matching motives; moderate fear appeal works better than extreme fear.'
+              },
+              {
                 year: 'Set A 2026–27',
-                prompt: 'Explain Freud’s structure of personality.',
-                answer: 'Detail Id (Pleasure Principle, instinctual unconscious urges), Ego (Reality Principle, practical executive balancing Id and reality), and Superego (Moral Principle, internalised conscience/ideals) with how their balance shapes healthy vs anxious personality.'
+                prompt: 'Explain Festinger’s cognitive dissonance theory of attitude change with an example.',
+                answer: 'Conflicting cognitions create mental discomfort (dissonance), motivating change in either belief or behaviour to restore consonance.'
+              }
+            ]
+          },
+          {
+            id: 'psy-4m-3-2',
+            code: '2.2',
+            title: 'ABC Components of Attitude, Sources of Prejudice & Strategies to Reduce Prejudice',
+            isBackup: true,
+            simpleExplain:
+              'Every attitude has 3 ABC parts (Affective feelings, Behavioural action tendency, Cognitive beliefs). When negative stereotypes harden into prejudice, education and equal-status cooperative contact break them down.',
+            howToSolve: [
+              'ABC Model + 4 Properties: Affective (emotions/feelings), Behavioural (conative action tendency), Cognitive (beliefs). Properties: Valence (+/−), Extremeness, Simplicity/Complexity (multiplexity), Centrality.',
+              '5 Sources of Prejudice: Learning (family/media), Strong Social Identity & In-group bias, Scapegoating (blaming a weaker group for frustrations), Kernel of truth concept, Self-fulfilling prophecy.',
+              'Strategies to Handle Prejudice: (1) Minimise opportunities for learning prejudice; (2) Education & accurate info; (3) Increasing equal-status cooperative intergroup contact; (4) De-emphasising narrow social identity; (5) Discouraging self-fulfilling prophecies.'
+            ],
+            sampleQuestion: {
+              marks: '4M Sample',
+              prompt: 'Explain the ABC components of attitude and discuss any four sources of prejudice.',
+              answer: '• ABC: Affective (feelings), Behavioural (tendency to act), Cognitive (thoughts/beliefs).\n• Sources: Learning, Strong social identity/in-group bias, Scapegoating, Kernel of truth, Self-fulfilling prophecy.'
+            },
+            pyqs: [
+              {
+                year: 'CBSE 2023',
+                prompt: 'Suggest four effective strategies for handling and reducing prejudice in society.',
+                answer: 'Education & information, promoting equal-status intergroup contact with superordinate goals, de-emphasising narrow group identity, discouraging self-fulfilling prophecies.'
               }
             ]
           }
@@ -219,37 +456,38 @@ export const PSYCHOLOGY_SAHODAYA_SECTIONS = [
       },
       {
         num: '3',
-        chapterId: 'psy-ch-6',
-        chapterName: 'Attitude and Social Cognition (Ch 6)',
+        chapterId: 'psy-ch-4',
+        chapterName: 'Psychological Disorders — Causes, Somatic/Dissociative & Neurodevelopmental (Ch 4)',
         isBackup: false,
         items: [
           {
-            id: 'psy-4m-3-1',
+            id: 'psy-4m-2-1',
             code: '3.1',
-            title: 'Festinger’s Cognitive Dissonance, Heider’s P–O–X Balance & Mohsin’s Two-Step Concept',
+            title: 'Causal Factors (Diathesis–Stress Model), Somatic/Dissociative & Neurodevelopmental / Eating Disorders',
             isBackup: false,
             simpleExplain:
-              'Our brains hate clashing thoughts and feelings! Whenever a belief clashes with our action (Cognitive Dissonance) or our friend’s opinion (P–O–X Imbalance), mental tension forces an attitude change.',
+              'Disorders usually need TWO ingredients: an inherited biological vulnerability (diathesis) plus a real-life trigger (stress). Know the exact distinguishing features of Dissociative, Neurodevelopmental (ADHD/Autism), and Eating disorders!',
             howToSolve: [
-              'Festinger’s Cognitive Dissonance (Direct 4M Favourite!): Occurs when two cognitions (thoughts/beliefs/actions) clash, creating uncomfortable tension → person changes one cognition or action to achieve consonance. Classic NCERT Example: Cognition 1 = "Pan masala causes mouth cancer" + Cognition 2 = "I eat pan masala" → Dissonance! Resolved by quitting pan masala OR rationalising ("I will cut down soon").',
-              'Heider’s P–O–X Balance Triangle: P (Person), O (Other), X (Object). Multiply the 3 signs: (+,+,+) or (−,−,+) = BALANCED; (+,+,−) or (−,−,−) = IMBALANCED → attitude shifts to restore balance.',
-              'Mohsin’s Two-Step Concept: Step 1 — Target identifies with an admired Source; Step 2 — Source changes their attitude, and Target copies the change.'
-            ],
-            equations: [
-              'Cognitive Dissonance: Clashing Belief + Action → Discomfort → Change Belief OR Behaviour',
-              'P–O–X Balance: (+)(+)(+) or (−)(−)(+) = Balanced   |   (+)(+)(−) or (−)(−)(−) = Imbalanced'
+              'Diathesis–Stress Model (3 Components): (1) Biological predisposition/vulnerability (genes/neurotransmitters — GABA low in anxiety, Dopamine high in schizophrenia, Serotonin low in depression!); (2) Predisposition places individual at risk; (3) Pathogenic stressors trigger onset of disorder.',
+              'Somatic Symptom vs Dissociative Disorders: Somatic = real physical complaints without medical cause (Somatic Symptom Disorder, Illness Anxiety Disorder, Conversion Disorder — sudden paralysis/blindness after trauma). Dissociative = disconnect from identity/memory (Dissociative Amnesia, Dissociative Fugue — sudden travel + new identity, DID — Multiple Personality, Depersonalisation).',
+              'Neurodevelopmental (Childhood): ADHD (Inattention + Hyperactivity/Impulsivity), Autism Spectrum Disorder (impaired social communication + restricted repetitive routines), Specific Learning Disorder (reading/writing/math deficits despite normal IQ).',
+              'Eating Disorders: Anorexia Nervosa (distorted body image, relentless starvation), Bulimia Nervosa (binge eating + purging via vomiting/laxatives), Binge Eating Disorder (uncontrolled binges WITHOUT purging).'
             ],
             sampleQuestion: {
               marks: '4M Sample',
-              prompt: 'Explain Festinger’s cognitive dissonance theory of attitude change with a clear everyday example.',
-              answer:
-                '• Leon Festinger proposed that cognitive components of an attitude must be logically consistent (consonant). When two cognitions clash (e.g. "Smoking kills" vs "I smoke daily"), psychological discomfort (dissonance) arises.\n• To reduce dissonance, the person either stops smoking (changes behaviour) or changes belief ("Only heavy smoking is dangerous").'
+              prompt: 'Explain the Diathesis–Stress model of abnormal behaviour. Differentiate between Anorexia Nervosa and Bulimia Nervosa.',
+              answer: '• Diathesis–Stress: Biological vulnerability + pathogenic stressors interact to trigger disorder.\n• Anorexia = extreme food restriction/starvation due to fear of weight gain; Bulimia = cycles of binge eating followed by compensatory purging.'
             },
             pyqs: [
               {
-                year: 'Set A 2026–27',
-                prompt: 'Explain Festinger’s cognitive dissonance theory of attitude change with an example.',
-                answer: 'State Festinger’s principle of cognitive consistency, define dissonance as mental discomfort from two conflicting cognitions, give the pan masala/smoking example, and explain both ways dissonance is resolved (changing behaviour or altering belief).'
+                year: 'CBSE 2024',
+                prompt: 'Explain any two neurodevelopmental disorders seen in children (ADHD and Autism Spectrum Disorder).',
+                answer: 'ADHD: persistent inattention + hyperactivity-impulsivity. Autism (ASD): severe deficits in social interaction/communication + restricted repetitive behaviours/interests.'
+              },
+              {
+                year: 'CBSE 2023',
+                prompt: 'Distinguish between Conversion Disorder and Dissociative Fugue.',
+                answer: 'Conversion Disorder involves sudden loss of motor/sensory function (e.g. paralysis/blindness) after trauma with no organic cause; Dissociative Fugue involves unexpected travel away from home with loss of past identity and assumption of a new one.'
               }
             ]
           }
@@ -257,37 +495,38 @@ export const PSYCHOLOGY_SAHODAYA_SECTIONS = [
       },
       {
         num: '4',
-        chapterId: 'psy-ch-5',
-        chapterName: 'Therapeutic Approaches (Ch 5)',
+        chapterId: 'psy-ch-7',
+        chapterName: 'Social Influence — Conformity, Compliance, Obedience & Social Loafing (Ch 7)',
         isBackup: false,
         items: [
           {
-            id: 'psy-4m-4-1',
+            id: 'psy-3m-4-1',
             code: '4.1',
-            title: 'Behaviour Therapy (Systematic Desensitisation + Reciprocal Inhibition) & Cognitive Therapies (RET / Beck / CBT)',
+            title: 'Conformity (Asch/Sherif), Compliance (3 Techniques), Obedience (Milgram), Social Loafing & Group Polarisation',
             isBackup: false,
             simpleExplain:
-              'You cannot feel deeply relaxed and terrified at the exact same second (Reciprocal Inhibition!). Systematic Desensitisation climbs a fear ladder step-by-step while staying relaxed until the phobia disappears.',
+              'Match any scenario in 3 seconds: Matching the group to fit in = Conformity; Saying yes to a polite request = Compliance; Following a boss’s direct order = Obedience; Slacking off in a group = Social Loafing!',
             howToSolve: [
-              'Systematic Desensitisation (Wolpe — Classic 4M Case Study!): Step 1 — Interview client & build an Anxiety Hierarchy (least scary → scariest, e.g. imagining a lift → seeing photo → standing near lift → riding it); Step 2 — Teach deep muscle relaxation; Step 3 — Pair relaxation with each step of the hierarchy one by one until anxiety vanishes.',
-              'Underlying Principle: Reciprocal Inhibition — two mutually opposing responses (relaxation and anxiety) CANNOT occur at the same time; relaxation inhibits fear.',
-              'Other High-Yield Therapies (Rotation / OR): Albert Ellis’s RET (ABC analysis: Antecedent → Irrational "must/should" Belief → Consequence → Disputing); Aaron Beck’s Cognitive Therapy (fixing negative core schemas/distortions); CBT (combines cognitive + behavioural); Carl Rogers’ Client-Centred Therapy (Non-directive, empathy, unconditional positive regard).'
-            ],
-            equations: [
-              'Systematic Desensitisation = Anxiety Hierarchy + Deep Relaxation (Principle: Reciprocal Inhibition)',
-              'Ellis RET = A (Event) → B (Irrational Belief) → C (Consequence) → Disputing B'
+              'Conformity (Sherif autokinetic effect; Solomon Asch line-judgment study): Driven by Normative influence (wanting acceptance) & Informational influence (believing group knows better). Determinants: Group size, minority dissent (even 1 ally cuts conformity sharply!), nature of task, public vs private response.',
+              'Compliance (3 Classic Techniques): (1) Foot-in-the-door (small request first → bigger request later); (2) Deadline technique ("Last day for discount!"); (3) Door-in-the-face (huge request refused → moderate real request accepted).',
+              'Obedience (Milgram shock study — Why People Obey Authority): (1) Shifting responsibility onto authority ("just following orders"); (2) Authority status symbols (uniform/rank); (3) Gradual escalation of orders; (4) Fast-paced events leaving no time to reflect.',
+              'Social Loafing (Latané) & Group Polarisation: Social loafing = less individual effort in groups (reduce by making individual work identifiable, increasing task value & cohesiveness). Group Polarisation = group choices become MORE extreme after discussion (persuasive arguments + bandwagon effect).'
             ],
             sampleQuestion: {
               marks: '4M Sample',
-              prompt: 'How does Systematic Desensitisation cure a specific phobia? Name its underlying principle and explain the three steps involved.',
-              answer:
-                '• Principle: Reciprocal Inhibition (relaxation and anxiety cannot coexist).\n• Steps: (1) Construct fear hierarchy from least to most fearful; (2) Train client in deep muscle relaxation; (3) Gradually expose client to each step while relaxed until fear is extinguished.'
+              prompt: 'Differentiate between conformity, compliance, and obedience. Explain Social Loafing and state two ways to reduce it.',
+              answer: '• Conformity = yielding to group norms; Compliance = agreeing to a request; Obedience = obeying authority’s order.\n• Social Loafing = reduced individual effort in group work due to diffused responsibility; reduce by making each member’s effort identifiable and increasing cohesiveness.'
             },
             pyqs: [
               {
+                year: 'CBSE 2024',
+                prompt: 'What is Group Polarisation? Explain why groups tend to make more extreme decisions after discussion.',
+                answer: 'Strengthening of the group’s initial tendency after discussion, due to hearing fresh supporting arguments, bandwagon effect, and desire for approval from like-minded members.'
+              },
+              {
                 year: 'Set A 2026–27',
-                prompt: 'Manoj has an intense fear of lifts. His therapist teaches deep muscle relaxation, lists lift situations from least to most fearful, and gradually exposes him while relaxed. (i) Name the therapy. (ii) State its underlying principle. (iii) Explain how it helps Manoj overcome fear.',
-                answer: '(i) Systematic Desensitisation (Behaviour therapy by Wolpe). (ii) Principle of Reciprocal Inhibition. (iii) At each step of the hierarchy, relaxation inhibits the fear response; once calm at step 1, he advances gradually until entering a real lift causes zero panic.'
+                prompt: 'A manager orders a junior employee to delete safety records; employee obeys despite feeling uneasy. Identify the process and state two factors increasing it.',
+                answer: 'Obedience. Factors: feeling authority bears responsibility, status/authority symbols, gradual escalation of orders.'
               }
             ]
           }
@@ -299,35 +538,36 @@ export const PSYCHOLOGY_SAHODAYA_SECTIONS = [
     id: '3m',
     label: '3 Marks',
     fullTitle: '3-Mark Short Answer Questions (Section C)',
-    subtitle: '4 applied short answers (~60 words, 1 with OR choice) — Ch 1 (Gardner/Sternberg), Ch 3 (Selye GAS), Ch 2 (Jung + Big Five), Ch 7 (Obedience/Conformity).',
+    subtitle: '4 crisp applied questions (~60 words) across EQ/Culture-Fair Tests, Self & Post-Freudians, Positive Health, and Psychotherapy Alliance/Rehabilitation.',
     chapters: [
       {
         num: '1',
         chapterId: 'psy-ch-1',
-        chapterName: 'Theories of Intelligence — Gardner & Sternberg (Ch 1)',
+        chapterName: 'Culture-Fair Tests & Emotional Intelligence (Ch 1)',
         isBackup: false,
         items: [
           {
             id: 'psy-3m-1-1',
             code: '1.1',
-            title: 'Gardner’s 8 Multiple Intelligences & Sternberg’s Triarchic Theory (3 Components)',
+            title: 'Verbal / Non-Verbal / Performance Tests, Culture-Fair vs Culture-Biased & Emotional Intelligence (EQ)',
             isBackup: false,
             simpleExplain:
-              'Gardner says there are 8 independent kinds of smart (not just book smarts). Sternberg groups intelligence into 3 practical pieces: Analytical (book smart), Creative (original), and Practical (street-smart).',
+              'Culture-fair tests (like Raven’s Progressive Matrices) use visual patterns instead of English/urban trivia so anyone from any background has an equal shot. EQ (Salovey & Mayer) is smartly reading and guiding emotions.',
             howToSolve: [
-              'Gardner’s 8 Intelligences (Write any 3 with 1-line meaning + profession): Linguistic (poets), Logical-Mathematical (scientists), Spatial (architects/pilots), Musical, Bodily-Kinaesthetic (athletes/surgeons), Interpersonal (counsellors), Intrapersonal (philosophers), Naturalistic (botanists).',
-              'Sternberg’s 3 Components (Triarchic Theory, 1985): (1) Componential / Analytical (Knowledge Acquisition + Meta/Planning + Performance); (2) Experiential / Creative (using past experience creatively on new problems); (3) Contextual / Practical ("street-smart" — adapting to, shaping, or selecting environments).'
+              'Types of Intelligence Tests: Verbal (needs reading/writing), Non-Verbal (pictures/patterns — Raven’s Progressive Matrices), Performance (manipulating physical blocks — Koh’s Block Design). Individual (1-on-1, sensitive) vs Group (many at once, faster).',
+              'Culture-Biased vs Culture-Fair: Culture-biased favours one Western/urban schooling group; Culture-fair uses universal non-verbal experiences.',
+              'Emotional Intelligence (Salovey & Mayer): Ability to monitor one’s own and others’ emotions, discriminate among them, and use this info to guide thinking and action (helps academic success, leadership, and stress control).'
             ],
             sampleQuestion: {
               marks: '3M Sample',
-              prompt: 'Explain the three components of Sternberg’s Triarchic Theory of Intelligence.',
-              answer: 'Componential (analytical problem-solving: knowledge acquisition, meta, performance), Experiential (creative integration of past experiences for novel tasks), Contextual (practical/street-smart adaptation, selection, or shaping of environment).'
+              prompt: 'Differentiate between verbal, non-verbal, and performance intelligence tests with one example each, and define Emotional Intelligence.',
+              answer: 'Verbal requires language; Non-verbal uses visual patterns (Raven’s Progressive Matrices); Performance manipulates objects (Koh’s Block Design). EQ = monitoring, discriminating, and using emotions to guide thought & action.'
             },
             pyqs: [
               {
-                year: 'Set A 2026–27',
-                prompt: 'Describe any three types of intelligence proposed by Gardner in his theory of multiple intelligences. (OR) Explain the three components of Sternberg’s triarchic theory of intelligence.',
-                answer: 'Gardner (any 3): e.g. Linguistic (word fluency — poets), Spatial (mental images — pilots/architects), Interpersonal (understanding others — psychologists). Sternberg: Componential (analytical), Experiential (creative), Contextual (practical).'
+                year: 'CBSE 2024',
+                prompt: 'Why are culture-fair intelligence tests preferred in a diverse country like India? Give one example.',
+                answer: 'They avoid language and urban cultural bias so children from rural or different linguistic backgrounds are assessed fairly (e.g. Raven’s Progressive Matrices).'
               }
             ]
           }
@@ -335,31 +575,32 @@ export const PSYCHOLOGY_SAHODAYA_SECTIONS = [
       },
       {
         num: '2',
-        chapterId: 'psy-ch-3',
-        chapterName: 'General Adaptation Syndrome — Selye (Ch 3)',
+        chapterId: 'psy-ch-2',
+        chapterName: 'Self, Identity, Western vs Indian Self & Post-Freudians (Ch 2)',
         isBackup: false,
         items: [
           {
             id: 'psy-3m-2-1',
             code: '2.1',
-            title: 'Hans Selye’s GAS Model (Alarm → Resistance → Exhaustion) & Coping Strategies',
+            title: 'Self-Concept, Self-Esteem, Self-Efficacy, Western vs Indian Self & Post-Freudian Theorists',
             isBackup: false,
             simpleExplain:
-              'Under prolonged stress, your body shifts through 3 stages: Alarm (adrenaline rush), Resistance (holding the fort using reserves), and Exhaustion (reserves run dry → illness).',
+              'Western culture draws a hard line between "Me" and "Others" (individualistic), whereas the Indian view sees a flexible boundary connecting self with family and nature (collectivistic).',
             howToSolve: [
-              '3 Stages of GAS (1M each = crisp 3M answer!): (1) Alarm Reaction — noxious stressor activates adrenal–pituitary–cortex system, fight-or-flight hormones surge; (2) Resistance — parasympathetic nervous system calls for cautious use of reserves as body fights back; (3) Exhaustion — prolonged stress drains physiological resources, causing stress-related diseases (hypertension, ulcers).',
-              'Bonus (Endler & Parker’s 3 Coping Strategies): Task-oriented (solve problem directly), Emotion-oriented (manage anger/hope), Avoidance-oriented (deny/distract).'
+              '4 Core Self Terms: Self-concept (how you perceive yourself), Self-esteem (value judgment of your worth), Self-efficacy (Bandura — belief you control outcomes/can succeed), Self-regulation (monitoring & delaying gratification — observation, self-instruction, self-reinforcement).',
+              'Western vs Indian View of Self: Western = clear fixed boundary between self & others, dichotomous (individualistic); Indian = shifting boundary that expands to include family/society/cosmos (collectivistic, harmonious coexistence).',
+              'Post-Freudian Theorists (1-Line Key Concept Each!): Carl Jung (Analytical Psychology — Collective Unconscious & Archetypes), Karen Horney (Basic Anxiety from disturbed parent-child ties & Optimism), Alfred Adler (Individual Psychology — Inferiority Complex & Striving for Superiority), Erik Erikson (Identity Crisis in adolescence).'
             ],
             sampleQuestion: {
               marks: '3M Sample',
-              prompt: 'Explain the three stages of General Adaptation Syndrome (GAS) proposed by Hans Selye.',
-              answer: '1. Alarm Reaction: adrenal–pituitary–cortex activation prepares body for fight-or-flight. 2. Resistance: body fights stressor using cautious physiological reserves. 3. Exhaustion: reserves deplete under continued stress, making the person prone to stress-related diseases.'
+              prompt: 'Contrast the Western and Indian cultural perspectives on Self, and name one key contribution each of Carl Jung, Alfred Adler, and Erik Erikson.',
+              answer: 'Western = rigid individual boundary; Indian = fluid boundary blending self with group/cosmos. Jung = Collective Unconscious/Archetypes; Adler = Inferiority Complex; Erikson = Identity Crisis.'
             },
             pyqs: [
               {
-                year: 'Set A 2026–27',
-                prompt: 'Explain the three stages of the General Adaptation Syndrome (GAS) given by Selye.',
-                answer: 'Alarm reaction (fight-or-flight mobilisation), Resistance (sustained coping via parasympathetic balance), and Exhaustion (depletion of bodily resources leading to stress-related illness).'
+                year: 'CBSE 2023',
+                prompt: 'Explain self-regulation and mention three psychological techniques of self-control.',
+                answer: 'Ability to organise & monitor one’s own behaviour. Techniques: Observation of own behaviour, Self-instruction, and Self-reinforcement.'
               }
             ]
           }
@@ -367,32 +608,33 @@ export const PSYCHOLOGY_SAHODAYA_SECTIONS = [
       },
       {
         num: '3',
-        chapterId: 'psy-ch-2',
-        chapterName: 'Type & Trait Theories — Jung & Big Five (Ch 2)',
+        chapterId: 'psy-ch-5',
+        chapterName: 'Psychotherapy Process, Ethics, Alternative Therapies & Rehabilitation (Ch 5)',
         isBackup: false,
         items: [
           {
             id: 'psy-3m-3-1',
             code: '3.1',
-            title: 'Jung’s Typology (Introvert vs Extravert), Big Five (OCEAN) & Assessment (16PF / Projective)',
+            title: 'Therapeutic Alliance, Ethics, Alternative Therapies (Yoga/Vipassana) & Rehabilitation of Mentally Ill',
             isBackup: false,
             simpleExplain:
-              'Carl Jung split people by where they recharge: Extraverts are outgoing and people-focused; Introverts are quiet, reflective, and prefer solitude/books. Costa & McCrae’s Big Five uses 5 core traits (OCEAN).',
+              'Therapy succeeds on a warm trusting bond (Therapeutic Alliance), strict ethics (informed consent & confidentiality), holistic options like Yoga/Vipassana, and Rehabilitation that helps recovering patients rejoin society.',
             howToSolve: [
-              'Carl Jung’s 2 Personality Types: (1) Extraverts — sociable, outgoing, drawn to action & interacting with people; (2) Introverts — quiet, reserved, prefer solitude, inner thoughts & books over crowds.',
-              'Big Five Factors (Costa & McCrae — Mnemonic OCEAN): Openness to experience (imaginative/curious), Conscientiousness (disciplined/dependable), Extraversion (outgoing/assertive), Agreeableness (helpful/cooperative), Neuroticism (anxious/emotionally unstable).',
-              'Personality Tests Quick Recall: 16PF = Raymond Cattell; EPQ = Eysenck; MMPI = Hathaway & McKinley; Projective (unconscious motives) = Rorschach Inkblot & TAT (Morgan & Murray).'
+              'Therapeutic Alliance: Trusting, confiding client–therapist bond with 2 components — (1) Contractual nature, (2) Limited duration. Marked by Empathy, Warmth, Unconditional Positive Regard.',
+              'Ethics in Psychotherapy (Any 3): Informed consent, Confidentiality, Alleviating personal distress, Integrity of practitioner–client relationship, Respect for human rights & dignity, Professional competence.',
+              'Alternative Therapies: Yoga (Ashtanga yoga asanas + pranayama; Sudarshana Kriya Yoga / SKY for depression/PTSD; Kundalini Yoga for OCD) & Meditation (Vipassana / Mindfulness — passive observation of thoughts & breath).',
+              'Rehabilitation (3 Steps): Occupational therapy (productive crafts for work discipline), Social skills training (role-play & interpersonal skills), Vocational training (job skills for self-sufficiency).'
             ],
             sampleQuestion: {
               marks: '3M Sample',
-              prompt: 'Distinguish between Jung’s Introverts and Extraverts, and list the Big Five factors of personality.',
-              answer: 'Extraverts are outgoing, sociable, and action-oriented; Introverts are quiet, reserved, and prefer solitary reflection. Big Five (OCEAN): Openness, Conscientiousness, Extraversion, Agreeableness, Neuroticism.'
+              prompt: 'Explain the three components of rehabilitation of the mentally ill, and state two ethical standards in psychotherapy.',
+              answer: 'Occupational therapy, Social skills training, and Vocational training (plus cognitive retraining). Ethics: Informed consent and strict client confidentiality.'
             },
             pyqs: [
               {
-                year: 'Set A 2026–27',
-                prompt: 'Kabir is outgoing, talkative and enjoys being with people. His friend Tara is quiet, reserved and prefers books to parties. (i) According to Jung, which type does each represent? (ii) Name the Big Five factor on which Kabir would score high.',
-                answer: '(i) According to Carl Jung, Kabir is an Extravert and Tara is an Introvert. (ii) Kabir would score high on Extraversion.'
+                year: 'CBSE 2024',
+                prompt: 'How do Yoga and Vipassana meditation serve as effective alternative therapies for psychological distress?',
+                answer: 'Sudarshana Kriya Yoga (rapid breathing) lowers depression/stress; Kundalini yoga aids OCD; Vipassana mindfulness trains non-judgmental observation of thoughts and bodily sensations.'
               }
             ]
           }
@@ -400,34 +642,37 @@ export const PSYCHOLOGY_SAHODAYA_SECTIONS = [
       },
       {
         num: '4',
-        chapterId: 'psy-ch-7',
-        chapterName: 'Social Influence — Obedience, Conformity & Compliance (Ch 7)',
-        isBackup: false,
+        chapterId: 'psy-ch-6',
+        chapterName: 'Factors Influencing Attitude Change & Types/Sources of Stress (Ch 6 & Ch 3)',
+        isBackup: true,
         items: [
           {
-            id: 'psy-3m-4-1',
+            id: 'psy-3m-4-2',
             code: '4.1',
-            title: 'Obedience (Why People Obey Authority — Milgram), Conformity (Asch) & Compliance',
-            isBackup: false,
+            title: 'Factors Influencing Attitude Change (Source, Message, Target) & 3 Types / Sources of Stress',
+            isBackup: true,
             simpleExplain:
-              'Keep the 3 social influences crystal clear: Conformity = following the GROUP norm to fit in; Compliance = saying yes to a REQUEST (even without authority); Obedience = following a direct ORDER from an AUTHORITY figure.',
+              'CBSE frequently rotates a 3-mark question on WHY an attitude changes (credible source, moderate-fear message, open target) or the 3 psychological/environmental sources of stress.',
             howToSolve: [
-              '3-Way Spotter Rule for ANY Scenario Question:',
-              '• Conformity: Changing behaviour to match group pressure / be accepted (no direct order — e.g. agreeing with seniors in canteen).',
-              '• Compliance: Agreeing to a polite/persuasive request (Foot-in-the-door, Deadline, Door-in-the-face techniques).',
-              '• Obedience: Following a direct ORDER from a boss/teacher/authority figure (even when uneasy — Milgram’s shock experiment!).',
-              'Why People Obey Authority (Write any 2–3 factors for 3M!): (1) Belief that authority takes responsibility for consequences ("I was just following orders"); (2) Authority displays visible symbols of status (uniform, title, rank); (3) Escalation of orders (starting with small orders and gradually increasing); (4) Fast-moving events leaving little time to think.'
+              'Factors Influencing Attitude Change (3 Pillars): (1) Characteristics of Existing Attitude (valence, extremeness, simplicity, centrality — simpler/extreme-free attitudes change more easily); (2) Source Characteristics (Credibility + Attractiveness); (3) Message Characteristics (Rational vs Emotional appeal, Motives activated, Mode of transmission — face-to-face beats mass media); (4) Target Characteristics (Persuasibility, strong prejudices, self-esteem, intelligence).',
+              '3 Major Types of Stress (Ch 3): Physical & Environmental (noise, crowding, pollution, disasters), Psychological (Frustration = blocked goal, Conflicts = incompatible motives, Internal pressure = high self-expectations, Social pressure), and Social (strained family/peer relationships, bereavement).',
+              '3 Sources of Stress: Life Events (major changes like moving/divorce), Hassles (daily irritants like traffic/water shortage), Traumatic Events (accidents, fires, natural disasters).'
             ],
             sampleQuestion: {
               marks: '3M Sample',
-              prompt: 'Differentiate between conformity, compliance, and obedience. Give two reasons why people obey authority figures even when orders feel wrong.',
-              answer: 'Conformity = yielding to group norms; Compliance = agreeing to a request; Obedience = following an authority’s direct order. Reasons for obedience: shifting responsibility onto authority, status symbols of authority, gradual escalation of orders.'
+              prompt: 'Explain any three factors that influence attitude change (source, message, and target characteristics), OR distinguish between Life Events, Daily Hassles, and Traumatic Events as sources of stress.',
+              answer: '• Attitude Change: Credible/attractive source, emotional/rational message via face-to-face mode, and high persuasibility/open target change attitudes faster.\n• Sources of Stress: Life Events (major planned/unplanned life shifts), Hassles (everyday petty irritants), Traumatic Events (extreme sudden shocks like accidents/disasters).'
             },
             pyqs: [
               {
-                year: 'Set A 2026–27',
-                prompt: 'A manager orders a junior employee to delete some safety records. Though uneasy, the employee does so because the order comes from his boss. (i) Identify the social influence process. (ii) State any two factors that increase this behaviour.',
-                answer: '(i) Obedience. (ii) Factors: (1) Feeling that the authority figure (manager) is responsible for the outcome, (2) Visible authority/status symbols and fear of punishment/job loss, (3) Gradual escalation of commands.'
+                year: 'CBSE 2024',
+                prompt: 'Explain the role of source characteristics and message characteristics in bringing about attitude change.',
+                answer: 'Source credibility (expertise/trustworthiness) and attractiveness increase persuasion; messages combining rational facts with moderate emotional appeal delivered face-to-face are most effective.'
+              },
+              {
+                year: 'CBSE 2023',
+                prompt: 'Describe frustration, conflict, and internal pressure as sources of psychological stress.',
+                answer: 'Frustration = blocking of needs/motives; Conflict = choosing between two or more incompatible goals; Internal pressure = unrealistic self-imposed expectations.'
               }
             ]
           }
@@ -439,35 +684,41 @@ export const PSYCHOLOGY_SAHODAYA_SECTIONS = [
     id: '2m',
     label: '2 Marks',
     fullTitle: '2-Mark Very Short Answers (Section B)',
-    subtitle: '5 crisp 2-mark definitions & differences (~30 words each) — exact slots from Ch 1, 2, 4, 5 & 6.',
+    subtitle: '6 ultra-crisp 2-mark definitions & distinctions (~30 words each) combining CBSE repeaters and Sahodaya rotations across all 7 chapters.',
     chapters: [
       {
         num: '1',
         chapterId: 'psy-ch-1',
-        chapterName: 'Aptitude vs Interest & Creativity (Ch 1)',
+        chapterName: 'Aptitude, Interest, Creativity & Talent (Ch 1)',
         isBackup: false,
         items: [
           {
             id: 'psy-2m-1-1',
             code: '1.1',
-            title: 'Aptitude vs Interest & Creativity vs Intelligence',
+            title: 'Aptitude vs Interest, Giftedness vs Talent & Creativity–Intelligence Link',
             isBackup: false,
             simpleExplain:
-              'Aptitude is your natural POTENTIAL to learn a skill with training; Interest is what you LIKE doing — both are checked together in career guidance.',
+              'Aptitude = potential to learn a skill with training; Interest = liking an activity; Giftedness = broad general brilliance; Talent = standout skill in one narrow domain.',
             howToSolve: [
-              'Aptitude vs Interest: Aptitude = underlying potential to acquire specific skills after training (e.g. mechanical aptitude); Interest = preference for engaging in one or more specific activities relative to others.',
-              'Creativity: Ability to produce novel, original, and useful ideas (divergent thinking); linked to intelligence only up to a minimum threshold.'
+              'Aptitude vs Interest: Aptitude is underlying potential to acquire a specific skill after training; Interest is preference for engaging in an activity. Both are needed for career success.',
+              'Giftedness vs Talent: Giftedness is exceptional general ability across wide areas; Talent is remarkable ability in a specific field (music, chess).',
+              'Creativity & Intelligence: Positive correlation ONLY up to a minimum IQ threshold (Terman); high IQ does not guarantee creativity (creativity requires Divergent thinking).'
             ],
             sampleQuestion: {
               marks: '2M Sample',
-              prompt: 'Differentiate between aptitude and interest with one example.',
-              answer: 'Aptitude is an individual’s underlying potential to acquire a skill after training (e.g. musical aptitude), whereas interest is a preference for engaging in a particular activity (e.g. enjoying listening to music).'
+              prompt: 'Differentiate between giftedness and talent, and explain why high IQ alone does not guarantee creativity.',
+              answer: 'Giftedness = exceptional general superior ability across wide areas vs Talent = remarkable skill in a specific field. Creativity needs divergent thinking (original ideas), so IQ correlates with creativity only up to a threshold (Terman).'
             },
             pyqs: [
               {
+                year: 'CBSE 2024',
+                prompt: 'How is creativity related to intelligence? Mention one difference between creativity tests and intelligence tests.',
+                answer: 'A certain minimum level of intelligence is needed for creativity, but beyond that high IQ does not guarantee creativity. Intelligence tests are closed-ended (convergent thinking); creativity tests are open-ended (divergent thinking).'
+              },
+              {
                 year: 'Set A 2026–27',
                 prompt: 'Differentiate between aptitude and interest.',
-                answer: 'Aptitude = potential to acquire specific skills with training; Interest = preference for choosing and engaging in a specific activity.'
+                answer: 'Aptitude is underlying potential to acquire specific skills with training; interest is a preference for engaging in a particular activity.'
               }
             ]
           }
@@ -476,7 +727,7 @@ export const PSYCHOLOGY_SAHODAYA_SECTIONS = [
       {
         num: '2',
         chapterId: 'psy-ch-2',
-        chapterName: 'Self-Concept, Self-Esteem & Self-Efficacy (Ch 2)',
+        chapterName: 'Self-Concept vs Self-Esteem & Personal vs Social Identity (Ch 2)',
         isBackup: false,
         items: [
           {
@@ -485,22 +736,27 @@ export const PSYCHOLOGY_SAHODAYA_SECTIONS = [
             title: 'Self-Concept vs Self-Esteem, Self-Efficacy & Personal vs Social Identity',
             isBackup: false,
             simpleExplain:
-              'Self-concept is WHAT you think you are (facts/views about yourself); Self-esteem is HOW GOOD/WORTHY you feel about it; Self-efficacy is believing "I can pull this task off!"',
+              'Self-concept describes WHAT you are; Self-esteem judges HOW WORTHY you feel; Self-efficacy is belief you CAN succeed. Personal identity makes you unique; Social identity links you to a group.',
             howToSolve: [
-              'Self-Concept vs Self-Esteem: Self-concept = how we perceive ourselves and our ideas about our own competencies & attributes (e.g. "I am good at maths, shy in crowds"); Self-esteem = the VALUE judgment we make about our own worth or value ("I feel proud/worthy of myself").',
-              'Self-Efficacy (Bandura): Extent to which a person believes they themselves control life outcomes and can succeed at a task.',
-              'Personal vs Social Identity: Personal identity = attributes making you unique (name, abilities); Social identity = aspects linking you to a social/cultural group (Indian, student, football team member).'
+              'Self-Concept vs Self-Esteem: Self-concept = descriptive perception of one’s own attributes/competencies; Self-esteem = evaluative judgment of one’s personal worth.',
+              'Self-Efficacy (Bandura): Extent to which a person believes they control life outcomes and can successfully perform a specific task.',
+              'Personal vs Social Identity: Personal identity = unique individual qualities (name, talents); Social identity = aspects linking a person to a social/cultural group (Indian, student).'
             ],
             sampleQuestion: {
               marks: '2M Sample',
-              prompt: 'Distinguish between self-concept and self-esteem.',
-              answer: 'Self-concept is the way we perceive ourselves and our attributes/abilities (descriptive), whereas self-esteem is the value judgment we pass on our own worth (evaluative — high or low self-worth).'
+              prompt: 'Distinguish between personal identity and social identity with one example each, and define self-efficacy.',
+              answer: 'Personal identity = unique traits differentiating you (name, artistic skill); Social identity = attributes linking you to a social group (Indian, student). Self-efficacy = belief that you can perform a task and control outcomes.'
             },
             pyqs: [
               {
+                year: 'CBSE 2023',
+                prompt: 'Differentiate between personal identity and social identity with examples.',
+                answer: 'Personal identity refers to unique qualities making a person distinct (e.g. "I am honest/a singer"); social identity connects a person to a cultural or social group (e.g. "I am a North Indian / school prefect").'
+              },
+              {
                 year: 'Set A 2026–27',
                 prompt: 'Distinguish between self-concept and self-esteem.',
-                answer: 'Self-concept refers to one’s perception and ideas about their own attributes and competencies; self-esteem is the evaluative judgment of one’s own personal worth or value.'
+                answer: 'Self-concept = perception of one’s own traits/competencies; Self-esteem = evaluative sense of personal worth.'
               }
             ]
           }
@@ -508,31 +764,32 @@ export const PSYCHOLOGY_SAHODAYA_SECTIONS = [
       },
       {
         num: '3',
-        chapterId: 'psy-ch-4',
-        chapterName: '4 Ds of Abnormal Behaviour & Delusion vs Hallucination (Ch 4)',
-        isBackup: false,
+        chapterId: 'psy-ch-3',
+        chapterName: 'Eustress vs Distress & Social Support Types (Ch 3)',
+        isBackup: true,
         items: [
           {
-            id: 'psy-2m-3-1',
+            id: 'psy-2m-6-1',
             code: '3.1',
-            title: 'The 4 Ds (Deviance, Distress, Dysfunction, Danger) & Delusion vs Hallucination',
-            isBackup: false,
+            title: 'Eustress vs Distress, Life Skills (Assertiveness/Time Management) & 3 Types of Social Support',
+            isBackup: true,
             simpleExplain:
-              'Psychologists check 4 simple D-words to tell if behaviour is abnormal: Is it unusual (Deviance), upsetting (Distress), disrupting daily life (Dysfunction), or unsafe (Danger)?',
+              'Not all stress is bad: Eustress sharpens focus for peak performance, while Distress causes wear and tear. Social support buffers stress in 3 forms: Tangible (material help), Informational (advice), and Emotional (care).',
             howToSolve: [
-              'The 4 Ds of Abnormal Behaviour: (1) Deviance — behaviour that is different, extreme, unusual, or bizarre compared to social norms; (2) Distress — behaviour that causes severe personal upset/suffering to the person or others; (3) Dysfunction — interferes with ability to carry out daily life/work/study; (4) Danger — poses risk of harm to self or others.',
-              'Delusion vs Hallucination: Delusion = false, fixed BELIEF held firmly despite clear proof against it (e.g. believing neighbours are plotting against you); Hallucination = false sensory PERCEPTION in the absence of any external stimulus (e.g. hearing voices when alone).'
+              'Eustress vs Distress: Eustress = optimal positive level of stress that enhances energy and performance (e.g. pre-match excitement); Distress = excessive negative stress causing physiological/psychological wear and tear.',
+              '3 Forms of Social Support: (1) Tangible support (money, goods, practical help); (2) Informational support (advice, study notes, guidance); (3) Emotional support (reassurance, love, empathy from loved ones).',
+              'Key Life Skills (2M): Assertiveness (communicating feelings/needs clearly & confidently without hurting others) and Time Management (prioritising realistic goals).'
             ],
             sampleQuestion: {
               marks: '2M Sample',
-              prompt: 'Explain any two of the 4 Ds used to define abnormal behaviour, and differentiate between a delusion and a hallucination.',
-              answer: 'Deviance = unusual/extreme departure from social norms; Dysfunction = disrupts daily functioning. Delusion = false fixed belief; Hallucination = false sensory perception without external stimulus.'
+              prompt: 'Differentiate between eustress and distress, and explain any two forms of social support that buffer stress.',
+              answer: 'Eustress = positive optimal arousal improving performance; Distress = harmful chronic wear and tear. Social support forms: Tangible (material/financial aid), Informational (helpful advice), Emotional (empathy/caring).'
             },
             pyqs: [
               {
-                year: 'Set A 2026–27',
-                prompt: 'Explain any two of the following in the context of abnormal behaviour: deviance, distress, dysfunction, danger. (OR) Differentiate between a delusion and a hallucination.',
-                answer: 'Deviance (different/extreme from norms), Distress (unpleasant/upsetting), Dysfunction (interferes with daily tasks), Danger (harm to self/others). Delusion = false belief; Hallucination = perception without external stimulus.'
+                year: 'CBSE 2024',
+                prompt: 'Explain tangible support and emotional support as stress buffers.',
+                answer: 'Tangible support involves material aid like money or notes during crisis; emotional support provides empathy, reassurance, and belonging from family or friends.'
               }
             ]
           }
@@ -540,31 +797,36 @@ export const PSYCHOLOGY_SAHODAYA_SECTIONS = [
       },
       {
         num: '4',
-        chapterId: 'psy-ch-5',
-        chapterName: 'Token Economy & Biomedical Therapy (Ch 5)',
+        chapterId: 'psy-ch-4',
+        chapterName: 'The 4 Ds & Delusion vs Hallucination (Ch 4)',
         isBackup: false,
         items: [
           {
-            id: 'psy-2m-4-1',
+            id: 'psy-2m-3-1',
             code: '4.1',
-            title: 'Token Economy, Therapeutic Alliance & Biomedical Therapy (ECT)',
+            title: 'The 4 Ds of Abnormal Behaviour (Deviance, Distress, Dysfunction, Danger) & Delusion vs Hallucination',
             isBackup: false,
             simpleExplain:
-              'Token economy works like earning reward stars/coupons for good habits that can later be traded for real treats — a classic operant-conditioning behaviour technique.',
+              'Abnormality is spotted by the 4 Ds: Deviance (unusual), Distress (upsetting), Dysfunction (breaks daily routine), Danger (unsafe). Delusion = false BELIEF; Hallucination = false PERCEPTION!',
             howToSolve: [
-              'Token Economy: A behaviour therapy technique based on positive reinforcement where persons with behavioural problems receive tokens/points every time they show a wanted behaviour; tokens are collected and exchanged for tangible rewards (e.g. outing, treats).',
-              'Biomedical Therapy Quick Fact: Uses medical interventions like medication or Electroconvulsive Therapy (ECT — controlled electric shock under anaesthesia for severe depression), NOT talk therapy!'
+              '4 Ds: Deviance (extreme/unusual from norms), Distress (unpleasant/upsetting), Dysfunction (interferes with daily tasks), Danger (harm to self or others).',
+              'Delusion vs Hallucination: Delusion is a false fixed belief held despite contrary evidence; Hallucination is a sensory perception without any external stimulus.'
             ],
             sampleQuestion: {
               marks: '2M Sample',
-              prompt: 'What is meant by token economy in behaviour therapy?',
-              answer: 'Token economy gives tokens as positive reinforcement whenever a client displays desired behaviour; these collected tokens can be exchanged for rewards such as treats or outings.'
+              prompt: 'Explain any two of the 4 Ds of abnormal behaviour and differentiate delusion from hallucination.',
+              answer: 'Deviance = departure from social norms; Dysfunction = interferes with daily functioning. Delusion = false belief; Hallucination = perception without external stimulus.'
             },
             pyqs: [
               {
+                year: 'CBSE 2023',
+                prompt: 'Distinguish between delusions and hallucinations with one example each.',
+                answer: 'Delusion = false fixed belief despite evidence (e.g. believing neighbours are spying); Hallucination = sensory perception without stimulus (e.g. hearing voices when alone).'
+              },
+              {
                 year: 'Set A 2026–27',
-                prompt: 'What is meant by token economy?',
-                answer: 'A behaviour therapy technique using positive reinforcement where tokens are awarded for each occurrence of a desired behaviour and later exchanged for a reward.'
+                prompt: 'Explain any two of deviance, distress, dysfunction, danger (OR) differentiate delusion and hallucination.',
+                answer: 'Give crisp 1-line definitions for each D; Delusion (false fixed belief) vs Hallucination (false perception without stimulus).'
               }
             ]
           }
@@ -572,31 +834,73 @@ export const PSYCHOLOGY_SAHODAYA_SECTIONS = [
       },
       {
         num: '5',
+        chapterId: 'psy-ch-5',
+        chapterName: 'Token Economy, ECT & Healing Factors (Ch 5)',
+        isBackup: false,
+        items: [
+          {
+            id: 'psy-2m-4-1',
+            code: '5.1',
+            title: 'Token Economy, Biomedical Therapy (ECT) & Factors Contributing to Healing in Psychotherapy',
+            isBackup: false,
+            simpleExplain:
+              'Token economy rewards positive behaviour with exchangeable tokens; ECT is a medical/biomedical shock therapy under anaesthesia; and healing depends on catharsis, alliance, and technique.',
+            howToSolve: [
+              'Token Economy: Positive reinforcement giving tokens for desired behaviour that are later traded for rewards.',
+              '4 Factors Contributing to Healing: (1) Techniques adopted by therapist, (2) Therapeutic alliance (warmth/empathy), (3) Catharsis (emotional unburdening), (4) Non-specific factors (patient motivation + therapist warmth).'
+            ],
+            sampleQuestion: {
+              marks: '2M Sample',
+              prompt: 'Define catharsis and state two factors contributing to healing in psychotherapy.',
+              answer: 'Catharsis is the process of emotional unburdening during therapy. Healing factors: specific therapeutic techniques, trusting therapeutic alliance, catharsis, and client motivation / therapist warmth.'
+            },
+            pyqs: [
+              {
+                year: 'CBSE 2024',
+                prompt: 'State any two factors that contribute to healing in psychotherapy.',
+                answer: 'Techniques adopted by the therapist, trusting therapeutic alliance, emotional unburdening (catharsis), and non-specific client/therapist factors.'
+              },
+              {
+                year: 'Set A 2026–27',
+                prompt: 'What is meant by token economy?',
+                answer: 'Behaviour therapy technique where tokens are awarded as positive reinforcement for wanted behaviours and exchanged for rewards.'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        num: '6',
         chapterId: 'psy-ch-6',
-        chapterName: 'Stereotype, Prejudice & Reduction Strategies (Ch 6)',
+        chapterName: 'Stereotype, Prejudice & Group Types (Ch 6 & Ch 7)',
         isBackup: false,
         items: [
           {
             id: 'psy-2m-5-1',
-            code: '5.1',
-            title: 'Stereotype vs Prejudice & Strategies to Reduce Prejudice',
+            code: '6.1',
+            title: 'Stereotype vs Prejudice vs Discrimination & Primary vs Secondary / In-Group vs Out-Group',
             isBackup: false,
             simpleExplain:
-              'Stereotype = a fixed mental label about an entire group ("all people from X town are dishonest"); Prejudice = negative emotional attitude built on that stereotype; Discrimination = unfair action.',
+              'Stereotype = thought, Prejudice = feeling, Discrimination = unfair action. Primary groups (family) are warm and lifelong; Secondary groups (office/party) are impersonal and goal-driven.',
             howToSolve: [
-              'Identify the Term: Fixed overgeneralised belief about all members of a group → Stereotype (Cognitive component of prejudice).',
-              'Strategies to Reduce Prejudice (Write any 1–2): (1) Education and accurate information correcting false stereotypes; (2) Increasing equal-status intergroup contact with shared cooperative goals; (3) De-emphasising narrow social identity; (4) Minimising opportunities for learning prejudice.'
+              'Stereotype / Prejudice / Discrimination: Cognitive overgeneralisation → Negative affective attitude → Unfair behavioural action.',
+              'Primary vs Secondary & In-Group vs Out-Group: Primary (pre-existing, face-to-face, warm — family) vs Secondary (impersonal, easy to leave — political party). In-group ("we", seen as diverse/favourable) vs Out-group ("they", seen negatively).'
             ],
             sampleQuestion: {
               marks: '2M Sample',
-              prompt: 'Differentiate between stereotype and prejudice, and suggest one strategy to reduce prejudice.',
-              answer: 'Stereotype is a cluster of fixed cognitive beliefs about a group; prejudice is a negative affective attitude toward that group. Strategy: promote education and equal-status cooperative intergroup contact.'
+              prompt: 'Distinguish between primary and secondary groups with one example each.',
+              answer: 'Primary groups are pre-existing with warm face-to-face ties (e.g. family); Secondary groups are impersonal, indirect, and joined for a goal (e.g. political party).'
             },
             pyqs: [
               {
+                year: 'CBSE 2024',
+                prompt: 'Differentiate between in-group and out-group, and explain how stereotype differs from prejudice.',
+                answer: 'In-group ("we") is viewed favourably and diversely while out-group ("they") is stereotyped negatively. Stereotype is the cognitive cluster of beliefs; prejudice is the negative affective attitude.'
+              },
+              {
                 year: 'Set A 2026–27',
-                prompt: 'Ankit holds the fixed belief that all people from a particular town are dishonest, although he has met only two of them. (i) What is this called? (ii) Suggest one strategy to reduce the resulting prejudice.',
-                answer: '(i) Stereotype (leading to prejudice). (ii) Strategy: Increasing positive intergroup contact / education and information to correct false generalisations.'
+                prompt: 'Ankit believes all people from a town are dishonest after meeting only two. Name this phenomenon and suggest one strategy to reduce prejudice.',
+                answer: 'Stereotype (cognitive basis of prejudice). Strategy: education & positive equal-status intergroup contact.'
               }
             ]
           }
@@ -608,40 +912,44 @@ export const PSYCHOLOGY_SAHODAYA_SECTIONS = [
     id: 'case',
     label: 'Case Studies (Sec F)',
     fullTitle: 'Case-Based Questions (Section F — 2 Cases × 3M = 6 Marks)',
-    subtitle: '2 short passages with Q30–33 (1M identification + 2M features/techniques) — almost always Ch 4 (Disorder Identification) & Ch 3 (Stress/Burnout Management).',
+    subtitle: '2 scenario passages (1M identification + 2M features/strategies) — Universal spotters for Disorders (Ch 4), Stress/Burnout (Ch 3), and Defence/Group Cases (Ch 2/7).',
     chapters: [
       {
         num: '1',
         chapterId: 'psy-ch-4',
-        chapterName: 'Case 1: Identifying Psychological Disorders from Symptoms (Ch 4)',
+        chapterName: 'Case Pattern 1: Disorder Identification Vignettes (Ch 4)',
         isBackup: false,
         items: [
           {
             id: 'psy-case-1-1',
             code: '1.1',
-            title: 'Instant Disorder Spotter: Panic Disorder vs PTSD vs GAD vs OCD vs Phobia',
+            title: 'Universal Disorder Case Spotter: Panic vs PTSD vs OCD vs GAD vs Bipolar vs ADHD/Autism',
             isBackup: false,
             simpleExplain:
-              'Section F Case 1 almost always gives a 4-line story of a student/adult and asks (1) Name the disorder [1M] and (2) Quote 2 clues from the passage [2M]. Match the exact keyword cue!',
+              'Match ANY clinical passage in 10 seconds using the signature symptom cue, then quote 2 exact phrases from the passage for guaranteed 3/3 marks!',
             howToSolve: [
-              'Panic Disorder: Sudden intense terror episodes lasting minutes WITHOUT warning — racing heart, sweating, trembling, shortness of breath, fear of dying + fear of next attack / avoiding crowds.',
-              'PTSD (Post-Traumatic Stress Disorder): Happens AFTER a major trauma (road accident, disaster) — recurrent flashbacks, nightmares, avoiding reminders, hyper-startle response.',
-              'GAD (Generalised Anxiety Disorder): Prolonged, vague, unexplained chronic worry + hypervigilance (no sudden 10-min peak attack, no single specific trigger).',
-              'OCD: Unwanted intrusive recurring thoughts (Obsessions) + repetitive rituals like handwashing/checking (Compulsions).',
-              'Always Quote 2 Exact Lines from the Passage for Q31 [2M] so you never lose a single mark!'
+              'Panic Disorder: Sudden unprovoked 10–15 min terror attacks — racing heart, sweating, trembling, breathlessness, fear of dying + fear of next attack / avoiding crowds.',
+              'PTSD: Follows major trauma (accident/disaster) — flashbacks, nightmares, avoiding reminders, hyper-startle.',
+              'OCD: Recurrent intrusive thoughts (Obsessions) + repetitive rituals like washing/checking (Compulsions).',
+              'GAD: Prolonged, diffuse, vague worry + hypervigilance (no sudden attack peak).',
+              'Bipolar I: Swings between manic euphoria/sleeplessness and deep depression. ADHD: Inattention + fidgety hyperactivity. Autism (ASD): Poor eye contact/social communication + rigid repetitive routines.'
             ],
             sampleQuestion: {
               marks: '3M Case Study',
               prompt:
-                'Ritu (16) has sudden episodes without warning where her heart races, she sweats, trembles, struggles to breathe, and feels she is about to die (lasting 10–15 min). She now worries constantly about another attack and avoids crowded places.\n(i) Identify the disorder. [1]\n(ii) State any two features in the case supporting your answer. [2]',
-              answer:
-                '• (i) Panic Disorder.\n• (ii) Supporting features: (1) Sudden recurrent episodes of intense terror with physiological symptoms (racing heart, sweating, trembling, breathlessness, fear of dying) lasting 10–15 minutes; (2) Persistent worry about future attacks and avoidance of crowded places.'
+                'Six months after surviving a highway crash, Meera still gets vivid daytime flashbacks and nightmares of the collision, refuses to sit in cars, and jumps violently at any horn sound.\n(i) Identify the disorder Meera is experiencing. [1]\n(ii) Quote two diagnostic features from the vignette supporting your answer. [2]',
+              answer: '• (i) Post-Traumatic Stress Disorder (PTSD).\n• (ii) Recurrent intrusive flashbacks/nightmares after a life-threatening trauma + persistent avoidance of trauma reminders (cars) and heightened startle response.'
             },
             pyqs: [
               {
                 year: 'Set A 2026–27',
-                prompt: 'Case 1 (Ritu, Q30–31): Identify the disorder Ritu is most likely suffering from [1] and state any two features in the case that support your answer [2].',
-                answer: 'Panic Disorder. Features: sudden unprovoked attacks of racing heart, breathlessness, trembling & fear of dying lasting 10–15 minutes; constant fear of another attack and avoidance of crowds.'
+                prompt: 'Case 1 (Ritu, Q30–31): Identify the disorder from sudden racing heart/trembling/fear of dying episodes + avoiding crowds [1] and state two supporting features [2].',
+                answer: 'Panic Disorder. Supporting features: recurrent sudden physiological terror episodes + anticipatory worry/avoidance of crowds.'
+              },
+              {
+                year: 'CBSE 2024',
+                prompt: 'Case: A student checks door locks 20 times every night due to intrusive fear of burglary, causing severe distress. Identify the disorder and distinguish its two components.',
+                answer: 'OCD. Obsession = intrusive recurring thought of burglary; Compulsion = repetitive ritual of checking locks 20 times.'
               }
             ]
           }
@@ -650,38 +958,68 @@ export const PSYCHOLOGY_SAHODAYA_SECTIONS = [
       {
         num: '2',
         chapterId: 'psy-ch-3',
-        chapterName: 'Case 2: Burnout & Stress Management Techniques (Ch 3)',
+        chapterName: 'Case Pattern 2: Stress, Burnout & Management Techniques (Ch 3)',
         isBackup: false,
         items: [
           {
             id: 'psy-case-2-1',
             code: '2.1',
-            title: 'Burnout (Physical, Emotional & Mental Exhaustion) + 6 NCERT Stress Management Techniques',
+            title: 'Burnout vs Eustress/Distress & All 6 NCERT Stress Management Techniques',
             isBackup: false,
             simpleExplain:
-              'When chronic stress drags on for months without rest, it leads to BURNOUT — feeling completely drained physically, emotionally, and mentally. Pair it with 2 clear NCERT stress management techniques for easy full 3/3 marks!',
+              'When chronic overwork leaves someone physically, emotionally, and mentally drained, the exact NCERT term is BURNOUT — and you can pick any 2 of the 6 official NCERT stress management techniques for full marks!',
             howToSolve: [
-              'Spot Burnout Instantly: Keywords = "physically, emotionally, and mentally drained/exhausted", chronic fatigue, irritability/snapping, loss of interest/motivation after prolonged overwork.',
-              '6 NCERT Stress Management Techniques (Pick ANY 2 clearly for 2M!):',
-              '1. Relaxation Techniques (deep breathing / progressive muscle relaxation starting from lower body up to facial muscles).',
-              '2. Meditation Procedures (yogic focus/mindfulness calming autonomic arousal).',
-              '3. Biofeedback (monitoring physiological heart rate/BP signals to learn voluntary relaxation).',
-              '4. Creative Visualisation (using calm positive mental imagery + setting realistic goals).',
-              '5. Cognitive Behavioural Techniques (Meichenbaum’s Stress Inoculation Training — replacing negative self-talk with rational thoughts).',
-              '6. Regular Aerobic Exercise (walking, jogging, cycling — reduces stress hormones & boosts mood/sleep).'
+              'Spot Burnout vs Eustress vs Distress: Eustress = positive optimal arousal boosting performance; Distress = harmful wear & tear; Burnout = state of physical, emotional & mental exhaustion after chronic stress.',
+              '6 Official NCERT Stress Management Techniques (Memorise ANY 3!): (1) Relaxation Techniques (deep breathing / progressive muscle relaxation); (2) Meditation Procedures (yogic/mindful calm); (3) Biofeedback (monitoring physiological HR/BP to learn relaxation); (4) Creative Visualisation (calm mental imagery + realistic goals); (5) Cognitive Behavioural Techniques (Meichenbaum’s Stress Inoculation — replacing negative self-talk); (6) Regular Aerobic Exercise (walking, jogging, swimming).'
             ],
             sampleQuestion: {
               marks: '3M Case Study',
               prompt:
-                'Karan (Class 12) sleeps only 4 hours/night for months. He feels physically and emotionally drained, has frequent headaches, lost interest in studies, and snaps at family.\n(i) Name the state of physical, emotional and mental exhaustion he is experiencing. [1]\n(ii) Suggest any two stress management techniques that could help him. [2]',
-              answer:
-                '• (i) Burnout.\n• (ii) Any two: (1) Relaxation techniques (deep breathing/muscle relaxation) to calm physiological tension and headaches; (2) Regular physical exercise and healthy sleep routine / Meditation / Cognitive behavioural techniques (replacing anxious thoughts).'
+                'After working double shifts for eight months without a break, Dev feels chronically exhausted, catches frequent colds, feels cynical about patients he once cared for, and dreads going to work.\n(i) Name the stress-induced exhaustion state Dev is experiencing, and the field studying his frequent colds under stress. [1]\n(ii) Suggest any two NCERT stress management techniques to help him recover. [2]',
+              answer: '• (i) Burnout (and Psychoneuroimmunology / PNI explains lowered immunity causing frequent colds).\n• (ii) Any two: Relaxation techniques (progressive muscle relaxation), Meditation/Yoga, Biofeedback, Creative visualisation, Cognitive behavioural techniques (Stress Inoculation), or Regular aerobic exercise.'
             },
             pyqs: [
               {
+                year: 'CBSE 2024',
+                prompt: 'Case: An executive experiencing chronic job stress develops hypertension and recurring migraines. Explain which stage of Selye’s GAS he is approaching and suggest two stress-management techniques.',
+                answer: 'Approaching Exhaustion stage (physiological resources depleted, stress-related diseases emerge). Suggest Biofeedback / Relaxation techniques / Aerobic exercise / CBT.'
+              },
+              {
                 year: 'Set A 2026–27',
-                prompt: 'Case 2 (Karan, Q32–33): Name the state of physical, emotional and mental exhaustion Karan is experiencing [1]. Suggest any two stress management techniques that could help him [2].',
-                answer: 'Burnout. Stress management techniques (any 2): Relaxation techniques (deep breathing), Meditation/Yoga, Biofeedback, Creative visualisation, Cognitive behavioural techniques, or Regular exercise.'
+                prompt: 'Case 2 (Karan, Q32–33): Name the state of physical, emotional and mental exhaustion [1] and suggest any two stress management techniques [2].',
+                answer: 'Burnout + any two NCERT stress management techniques (e.g. Relaxation techniques & Regular exercise / Meditation).'
+              }
+            ]
+          }
+        ]
+      },
+      {
+        num: '3',
+        chapterId: 'psy-ch-2',
+        chapterName: 'Case Pattern 3: Ego Defence Mechanisms & Group Dynamics Vignettes (Ch 2 & Ch 7)',
+        isBackup: true,
+        items: [
+          {
+            id: 'psy-case-3-1',
+            code: '3.1',
+            title: 'Spot Any Applied Case: Defence Mechanisms, Social Loafing & Conformity/Obedience',
+            isBackup: true,
+            simpleExplain:
+              'Board case passages also love short everyday stories testing Defence Mechanisms (blaming others = Projection; making excuses = Rationalisation) or Group Dynamics (slacking in a team = Social Loafing).',
+            howToSolve: [
+              'Defence Mechanism Cues: Making excuses for failing → Rationalisation; Accusing others of your own flaw → Projection; Acting super nice to someone you hate → Reaction Formation; Refusing to accept a medical diagnosis → Denial; Blocking out a painful memory → Repression.',
+              'Group Dynamics Cues: Team output drops per person as group gets bigger → Social Loafing; Arguing over leader → Storming; Setting rules → Norming; Publicly matching peers to fit in → Conformity; Obeying boss’s command → Obedience.'
+            ],
+            sampleQuestion: {
+              marks: '3M Case Study',
+              prompt: 'After failing a driving test, Aarav insists the instructor was biased and the car’s brakes were faulty. (i) Identify the ego defence mechanism [1]. (ii) Define it and name one other defence mechanism [2].',
+              answer: '• (i) Rationalisation.\n• (ii) Making unreasonable behaviour/failure seem logical and acceptable via excuses; other examples: Projection, Repression, Denial, Reaction formation.'
+            },
+            pyqs: [
+              {
+                year: 'CBSE 2024',
+                prompt: 'In a group tug-of-war, each student pulls with less force than when pulling alone. Identify the phenomenon and give two reasons why it occurs.',
+                answer: 'Social Loafing. Reasons: diffusion of responsibility, feeling individual effort won’t be evaluated, low group cohesiveness.'
               }
             ]
           }
@@ -694,62 +1032,72 @@ export const PSYCHOLOGY_SAHODAYA_SECTIONS = [
 export const PSYCHOLOGY_MCQ_TRAPS = [
   {
     num: 1,
-    trap: 'IQ ≥ 130 + high ability = Gifted (2.2%); Average IQ = 90–109 (~50%); Intellectual Disability = IQ < 70.',
-    why: 'Direct Q1 on Set A 2026–27! Giftedness combines high IQ/ability with creativity and commitment.'
+    trap: 'Binet & Simon gave Mental Age (1908); William Stern gave the IQ formula (1912): IQ = (MA/CA) × 100.',
+    why: 'Examiners love swapping Binet vs Stern — remember: Binet = MA, Stern = IQ formula.'
   },
   {
     num: 2,
-    trap: 'Self-efficacy (Bandura) = belief "I can perform this task & get the outcome"; Self-esteem = value judgment of self-worth.',
-    why: 'Direct Q2 on Set A 2026–27! Do not confuse self-efficacy with self-concept or self-esteem.'
+    trap: 'IQ ≥ 130 + high ability = Gifted (2.2%); Average IQ = 90–109 (~50%); Intellectual Disability = IQ < 70 (2.2%).',
+    why: 'Frequently tested directly in Section A MCQs (including Set A Q1) and NPC numericals.'
   },
   {
     num: 3,
-    trap: 'Balance theory (P–O–X) = Fritz Heider; Cognitive Dissonance = Leon Festinger; Two-Step = S.M. Mohsin.',
-    why: 'Direct Q3 on Set A 2026–27! Examiners love swapping Heider and Festinger in MCQs.'
+    trap: 'Raven’s Progressive Matrices is NON-VERBAL & CULTURE-FAIR (measures simultaneous processing); Koh’s Block Design is a PERFORMANCE test.',
+    why: 'Never classify Raven’s as verbal or culture-biased.'
   },
   {
     num: 4,
-    trap: 'Recurrent intrusive thoughts + repetitive rituals = OCD; Sudden 10-min terror attacks = Panic Disorder; Post-accident flashbacks = PTSD.',
-    why: 'Directly tested in Q4, Q13, and Case 1 on Set A 2026–27!'
+    trap: 'Self-efficacy (Bandura) = belief "I can perform this task"; Self-esteem = value judgment of self-worth; Self-concept = view of own attributes.',
+    why: 'Classic Section A confusion trap (tested in Set A Q2 & Q16).'
   },
   {
     num: 5,
-    trap: 'Biomedical therapy = Electroconvulsive Therapy (ECT) / Drugs — NOT Free Association, Token Economy, or Client-Centred Therapy.',
-    why: 'Direct Q5 on Set A 2026–27! ECT is a physical/biomedical procedure; the others are psychotherapies.'
+    trap: '16PF = Raymond Cattell; EPQ = Eysenck; Big Five (OCEAN) = Costa & McCrae; Cardinal/Central/Secondary = Allport.',
+    why: 'Match each theorist cleanly — Cattell = 16PF, Costa & McCrae = Big Five, Allport = Cardinal/Central/Secondary.'
   },
   {
     num: 6,
-    trap: 'Attitude ABC: A (Affective) = feelings/emotions; B (Behavioural) = tendency to act; C (Cognitive) = beliefs/thoughts.',
-    why: 'Direct Q6 on Set A 2026–27! Affect = Emotion/Feelings.'
+    trap: 'Social Identity = self-concept from group membership; Personal Identity = unique personal traits.',
+    why: 'Indian/student/team member = Social identity; name/height/talent = Personal identity.'
   },
   {
     num: 7,
-    trap: 'Social Identity = self-concept from belonging to a social group; Personal Identity = unique personal traits.',
-    why: 'Direct Q7 on Set A 2026–27!'
+    trap: 'Eustress = optimal positive arousal boosting performance; Chronic stress weakens immunity via lower NK cells (PNI).',
+    why: 'Watch A/R traps: "Chronic stress weakens immunity" + "Yoga reduces stress" → BOTH are true, but R does NOT explain A → Option (b)!'
   },
   {
     num: 8,
-    trap: '16PF Questionnaire = Raymond Cattell; EPQ = Eysenck; Big Five = Costa & McCrae; Cardinal/Central/Secondary = Allport.',
-    why: 'Direct Q8 on Set A 2026–27! Memorise each personality theorist’s exact test/model.'
+    trap: 'Delusion = false fixed BELIEF; Hallucination = false PERCEPTION without stimulus; Alogia & Avolition are NEGATIVE symptoms of Schizophrenia.',
+    why: 'Positive = abnormal extras ADDED (delusions, hallucinations); Negative = normal abilities MISSING.'
   },
   {
     num: 9,
-    trap: 'Eustress A/R: Beneficial BECAUSE it gives optimal arousal boosting motivation & performance → Option (a) Both true & R explains A.',
-    why: 'Direct Q9 on Set A 2026–27! Contrast with Q10: "Chronic stress weakens immunity" + "Yoga reduces stress" → BOTH are true, but R does NOT explain A → Option (b)!'
+    trap: 'Intrusive thoughts + rituals = OCD; Sudden 10-min terror attacks = Panic Disorder; Post-trauma flashbacks = PTSD; Vague chronic worry = GAD.',
+    why: 'Memorise the exact 1-line cue for each anxiety/trauma disorder.'
   },
   {
     num: 10,
-    trap: 'Carl Rogers’ Client-Centred Therapy = NON-DIRECTIVE (warmth, empathy, unconditional positive regard).',
-    why: 'Direct Q11 on Set A 2026–27! The client leads the growth; therapist never gives orders.'
+    trap: 'Biomedical therapy = Electroconvulsive Therapy (ECT) & Drugs — NOT Free Association, Token Economy, or Client-Centred Therapy.',
+    why: 'ECT is a medical/physical procedure; the others are psychotherapies.'
   },
   {
     num: 11,
-    trap: 'Unusual/original solutions despite average routine exam marks = Creativity (divergent thinking).',
-    why: 'Direct Q12 on Set A 2026–27! Creativity ≠ high routine rote marks.'
+    trap: 'Carl Rogers’ Client-Centred Therapy = NON-DIRECTIVE; Systematic Desensitisation (Wolpe) uses RECIPROCAL INHIBITION.',
+    why: 'Rogers lets the client lead growth with empathy & unconditional positive regard.'
   },
   {
     num: 12,
-    trap: 'Publicly agreeing with seniors to be accepted by the group = Conformity; Following boss’s direct order = Obedience.',
-    why: 'Direct Q14 & Q23 on Set A 2026–27! Group acceptance = Conformity; Direct authority command = Obedience.'
+    trap: 'Balance Theory (P–O–X) = Fritz Heider; Cognitive Dissonance = Leon Festinger; Two-Step = S.M. Mohsin. (−, −, +) is BALANCED!',
+    why: 'In P–O–X, ALL 3 positive OR TWO negative + ONE positive = Balanced!'
+  },
+  {
+    num: 13,
+    trap: 'Attitude ABC: Affective = feelings/emotions; Behavioural = tendency to act; Cognitive = beliefs/thoughts.',
+    why: 'Direct MCQ favourite — Affect = Emotion/Feelings.'
+  },
+  {
+    num: 14,
+    trap: 'Matching peers to fit in = Conformity (Asch); Agreeing to a request = Compliance; Following a boss’s direct order = Obedience (Milgram).',
+    why: 'Group acceptance without command = Conformity; Authority command = Obedience.'
   }
 ];
