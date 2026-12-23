@@ -33,6 +33,7 @@ export default function SubjectBlueprintGuideTab({
   chapterIndex = [],
   defaultPdfChapters = [],
   renderVisual,
+  renderDerivations,
   onJumpToChapter,
   onBackToNotes,
   extraHeaderAction
@@ -557,7 +558,10 @@ export default function SubjectBlueprintGuideTab({
                           </p>
                         )}
 
-                        {renderVisual && renderVisual(item.id)}
+                        {renderVisual && !(item.derivationIds && item.derivationIds.length > 0 && renderDerivations) && renderVisual(item.id)}
+
+                        {renderDerivations && item.derivationIds && item.derivationIds.length > 0 &&
+                          renderDerivations(item.derivationIds, false)}
 
                         {item.comparisonTable && (
                           <div className="space-y-1.5">
@@ -1083,7 +1087,11 @@ export default function SubjectBlueprintGuideTab({
                           <KeywordText text={item.simpleExplain} />
                         </p>
                       )}
-                      {renderVisual && <div className="pdf-visual">{renderVisual(item.id)}</div>}
+                      {renderVisual && !(item.derivationIds && item.derivationIds.length > 0 && renderDerivations) && (
+                        <div className="pdf-visual">{renderVisual(item.id)}</div>
+                      )}
+                      {renderDerivations && item.derivationIds && item.derivationIds.length > 0 &&
+                        renderDerivations(item.derivationIds, true)}
                       {item.comparisonTable && (
                         <ComparisonTable table={item.comparisonTable} pdfMode />
                       )}

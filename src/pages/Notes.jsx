@@ -21,6 +21,7 @@ import {
   PHYSICS_MCQ_TRAPS
 } from '../data/physicsSahodayaGuideData';
 import { PhysicsItemVisualDiagram } from '../components/study/PhysicsSahodayaVisuals';
+import PhysicsDerivationCardBlock from '../components/study/PhysicsDerivationCardBlock';
 import {
   PSYCHOLOGY_EXAM_BLUEPRINT,
   PSYCHOLOGY_CHAPTER_INDEX,
@@ -336,6 +337,13 @@ export default function Notes() {
                   chapterIndex={PHYSICS_CHAPTER_INDEX}
                   defaultPdfChapters={['phy-ch-9', 'phy-ch-10', 'phy-ch-1']}
                   renderVisual={(id) => <PhysicsItemVisualDiagram itemId={id} />}
+                  renderDerivations={(ids, pdfMode) => (
+                    <PhysicsDerivationCardBlock
+                      derivationIds={ids}
+                      defaultExpanded={true}
+                      pdfMode={pdfMode}
+                    />
+                  )}
                   onJumpToChapter={(chapterId) => handleJumpFromImportantGuide('physics', chapterId)}
                   onBackToNotes={isCleanMode ? () => session.setActiveSidebarTab('NOTES') : undefined}
                   extraHeaderAction={{
