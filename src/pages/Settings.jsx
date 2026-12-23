@@ -9,7 +9,7 @@ import { useFeedback } from '../context/FeedbackContext';
 import { isOwnerDevice } from '../hooks/useMovies';
 import { testTmdbKey } from '../api/tmdb';
 import { testRawgKey } from '../api/rawg';
-import { testYoutubeKey, YOUTUBE_API_KEY_STORAGE } from '../api/youtube';
+import { testYoutubeKey, YOUTUBE_API_KEY_STORAGE, isUsingSharedEnvYoutubeKey } from '../api/youtube';
 import SoundSettingsSection from '../components/settings/SoundSettingsSection';
 
 const STORE_LABELS = {
@@ -426,7 +426,11 @@ export default function Settings() {
             <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
               <label className="font-medium text-[var(--text-primary)]">YouTube Data API v3 Key (Music Auto-Embed &amp; Quick Play)</label>
               <span className="text-xs text-[var(--text-muted)]">
-                {youtubeKey.trim() ? 'Configured' : 'Optional · Not configured'}
+                {youtubeKey.trim()
+                  ? 'Personal key configured'
+                  : isUsingSharedEnvYoutubeKey()
+                    ? 'Using site default key'
+                    : 'Optional · Not configured'}
               </span>
             </div>
             <div className="flex flex-col sm:flex-row gap-2">

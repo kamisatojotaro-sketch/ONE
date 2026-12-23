@@ -4,12 +4,18 @@ import { getLocalAudioUrl } from '../utils/localAudioStore';
 
 const PREF_KEY = 'one_music_player_v1';
 
-function loadVolumePref() {
+function loadPrefs() {
   try {
     const raw = JSON.parse(localStorage.getItem(PREF_KEY) || '{}');
-    return typeof raw.volume === 'number' ? Math.min(1, Math.max(0, raw.volume)) : 0.75;
+    return {
+      volume: typeof raw.volume === 'number' ? Math.min(1, Math.max(0, raw.volume)) : 0.75,
+      position: raw.position && typeof raw.position.x === 'number' && typeof raw.position.y === 'number'
+        ? raw.position
+        : null,
+      videoVisible: typeof raw.videoVisible === 'boolean' ? raw.videoVisible : true,
+    };
   } catch {
-    return 0.75;
+    return { volume: 0.75, position: null, videoVisible: true };
   }
 }
 
@@ -43,20 +49,23 @@ export function resolvePlayableTrack(raw) {
 const PlayerContext = createContext(null);
 
 export function PlayerProvider({ children }) {
+  const initial = loadPrefs();
   const [currentTrack, setCurrentTrack] = useState(null);
   const [queue, setQueue] = useState([]);
-  const [volume, setVolumeState] = useState(loadVolumePref);
+  const [volume, setVolumeState] = useState(initial.volume);
   const [muted, setMuted] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [isBuffering, setIsBuffering] = useState(false);
   const [currentTime, setCurrentTime] = useState(0);
   const [duration, setDuration] = useState(0);
   const [error, setError] = useState('');
-  const [videoVisible, setVideoVisible] = useState(true);
+  const [videoVisible, setVideoVisible] = useState(initial.videoVisible);
+  const [minimized, setMinimized] = useState(false);
+  const [position, setPosition] = useState(initial.position);
 
   const audioRef = useRef(null);
   const localUrlRef = useRef(null);
-  const ytControllerRef = useRef(null); // Registered by FloatingMiniPlayer's persistent YT.Player
+  const ytControllerRef = useRef(null);
   const currentTrackRef = useRef(null);
   const queueRef = useRef([]);
 
@@ -65,11 +74,11 @@ export function PlayerProvider({ children }) {
 
   useEffect(() => {
     try {
-      localStorage.setItem(PREF_KEY, JSON.stringify({ volume }));
+      localStorage.setItem(PREF_KEY, JSON.stringify({ volume, position, videoVisible }));
     } catch {
       // Ignore storage errors.
     }
-  }, [volume]);
+  }, [volume, position, videoVisible]);
 
   const revokeLocalUrl = useCallback(() => {
     if (localUrlRef.current) {
@@ -117,6 +126,10 @@ export function PlayerProvider({ children }) {
       const cleanQueue = queueList.map(resolvePlayableTrack).filter(Boolean);
       setQueue(cleanQueue);
       queueRef.current = cleanQueue;
+    } else if (!queueRef.current.some((t) => t.id === resolved.id)) {
+      const nextQueue = [...queueRef.current, resolved];
+      setQueue(nextQueue);
+      queueRef.current = nextQueue;
     }
 
     setError('');
@@ -128,13 +141,11 @@ export function PlayerProvider({ children }) {
       stopAudioEl();
       revokeLocalUrl();
       setCurrentTrack(resolved);
-      // FloatingMiniPlayer mounts/updates the single YT.Player with autoplay
       setIsPlaying(true);
       setIsBuffering(false);
       return true;
     }
 
-    // Local audio or 30s preview via persistent <audio>
     ytControllerRef.current?.pause?.();
     let src = resolved.previewUrl || '';
     if (resolved.source === 'local') {
@@ -169,6 +180,47 @@ export function PlayerProvider({ children }) {
       setIsBuffering(false);
     }
   }, [muted, volume, revokeLocalUrl, stopAudioEl]);
+
+  const addToQueue = useCallback(async (rawTrack) => {
+    const resolved = resolvePlayableTrack(rawTrack);
+    if (!resolved) return 'invalid';
+
+    if (!currentTrackRef.current) {
+      const ok = await playTrack(resolved, [resolved]);
+      return ok ? 'playing' : 'invalid';
+    }
+
+    if (queueRef.current.some((t) => t.id === resolved.id)) {
+      return 'exists';
+    }
+
+    const nextQueue = [...queueRef.current, resolved];
+    setQueue(nextQueue);
+    queueRef.current = nextQueue;
+    return 'added';
+  }, [playTrack]);
+
+  const removeFromQueue = useCallback((index) => {
+    setQueue((prev) => {
+      const target = prev[index];
+      if (!target) return prev;
+      const next = prev.filter((_, i) => i !== index);
+      queueRef.current = next;
+      return next;
+    });
+  }, []);
+
+  const clearQueue = useCallback(() => {
+    const cur = currentTrackRef.current;
+    const next = cur ? [cur] : [];
+    setQueue(next);
+    queueRef.current = next;
+  }, []);
+
+  const jumpToQueueIndex = useCallback((index) => {
+    const target = queueRef.current[index];
+    if (target) playTrack(target);
+  }, [playTrack]);
 
   const togglePlay = useCallback(async () => {
     const track = currentTrackRef.current;
@@ -241,11 +293,14 @@ export function PlayerProvider({ children }) {
     stopAudioEl();
     revokeLocalUrl();
     setCurrentTrack(null);
+    setQueue([]);
+    queueRef.current = [];
     setIsPlaying(false);
     setIsBuffering(false);
     setCurrentTime(0);
     setDuration(0);
     setError('');
+    setMinimized(false);
   }, [stopAudioEl, revokeLocalUrl]);
 
   const value = {
@@ -260,9 +315,17 @@ export function PlayerProvider({ children }) {
     error,
     videoVisible,
     setVideoVisible,
+    minimized,
+    setMinimized,
+    position,
+    setPosition,
     setVolume,
     toggleMute,
     playTrack,
+    addToQueue,
+    removeFromQueue,
+    clearQueue,
+    jumpToQueueIndex,
     togglePlay,
     pauseGlobal,
     seekTo,

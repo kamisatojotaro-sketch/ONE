@@ -1,8 +1,9 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Play, Pause, SkipBack, SkipForward, Volume2, VolumeX,
-  Loader2, X, ChevronDown, ChevronUp, Music
+  Loader2, X, Minus, Maximize2, Video, VideoOff,
+  ListMusic, GripHorizontal, Music, Trash2
 } from 'lucide-react';
 import { usePlayer } from '../../context/PlayerContext';
 import { loadYouTubeIframeApi } from '../../utils/ytIframeApi';
@@ -27,20 +28,32 @@ export function FloatingMiniPlayer() {
     error,
     videoVisible,
     setVideoVisible,
+    minimized,
+    setMinimized,
+    position,
+    setPosition,
     setVolume,
     toggleMute,
     togglePlay,
     seekTo,
     playNext,
     playPrev,
+    removeFromQueue,
+    clearQueue,
+    jumpToQueueIndex,
     dismissPlayer,
     ytControllerRef,
     reportYtState,
   } = usePlayer();
 
+  const [showQueue, setShowQueue] = useState(false);
+  const [dragging, setDragging] = useState(false);
+  const boxRef = useRef(null);
+  const dragStateRef = useRef(null);
   const ytHostRef = useRef(null);
   const ytPlayerRef = useRef(null);
   const ytTimerRef = useRef(null);
+  const bufferTimeoutRef = useRef(null);
   const mountedVideoIdRef = useRef(null);
   const reportRef = useRef(reportYtState);
   const nextRef = useRef(playNext);
@@ -52,7 +65,78 @@ export function FloatingMiniPlayer() {
 
   const videoId = currentTrack?.source === 'youtube' ? currentTrack.videoId : null;
 
+  // Keep player clamped within viewport on resize
   useEffect(() => {
+    const onResize = () => {
+      if (!position || !boxRef.current) return;
+      const rect = boxRef.current.getBoundingClientRect();
+      const maxX = Math.max(8, window.innerWidth - rect.width - 8);
+      const maxY = Math.max(8, window.innerHeight - rect.height - 8);
+      const clampedX = Math.min(maxX, Math.max(8, position.x));
+      const clampedY = Math.min(maxY, Math.max(8, position.y));
+      if (clampedX !== position.x || clampedY !== position.y) {
+        setPosition({ x: clampedX, y: clampedY });
+      }
+    };
+    window.addEventListener('resize', onResize);
+    return () => window.removeEventListener('resize', onResize);
+  }, [position, setPosition]);
+
+  // Global pointer drag handling
+  useEffect(() => {
+    if (!dragging) return undefined;
+    const onMove = (e) => {
+      const ds = dragStateRef.current;
+      if (!ds || !boxRef.current) return;
+      const rect = boxRef.current.getBoundingClientRect();
+      const maxX = Math.max(8, window.innerWidth - rect.width - 8);
+      const maxY = Math.max(8, window.innerHeight - rect.height - 8);
+      const nextX = Math.min(maxX, Math.max(8, e.clientX - ds.offsetX));
+      const nextY = Math.min(maxY, Math.max(8, e.clientY - ds.offsetY));
+      setPosition({ x: nextX, y: nextY });
+    };
+    const onUp = () => {
+      dragStateRef.current = null;
+      setDragging(false);
+    };
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', onUp);
+    return () => {
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+      window.removeEventListener('pointercancel', onUp);
+    };
+  }, [dragging, setPosition]);
+
+  const startDrag = (e) => {
+    if (e.target.closest('button, input, a')) return;
+    const rect = boxRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    dragStateRef.current = {
+      offsetX: e.clientX - rect.left,
+      offsetY: e.clientY - rect.top,
+    };
+    setDragging(true);
+  };
+
+  // Persistent YouTube IFrame Player API lifecycle
+  useEffect(() => {
+    const clearBufferGuard = () => {
+      if (bufferTimeoutRef.current) {
+        clearTimeout(bufferTimeoutRef.current);
+        bufferTimeoutRef.current = null;
+      }
+    };
+
+    const armBufferGuard = () => {
+      clearBufferGuard();
+      // Never leave the spinner stuck forever if a stream stalls or autoplay is blocked
+      bufferTimeoutRef.current = setTimeout(() => {
+        reportRef.current({ buffering: false });
+      }, 6000);
+    };
+
     const stopTimer = () => {
       if (ytTimerRef.current) {
         clearInterval(ytTimerRef.current);
@@ -68,11 +152,12 @@ export function FloatingMiniPlayer() {
         const time = p.getCurrentTime();
         const dur = typeof p.getDuration === 'function' ? p.getDuration() : 0;
         reportRef.current({ time, dur });
-      }, 400);
+      }, 350);
     };
 
     if (!videoId) {
       stopTimer();
+      clearBufferGuard();
       mountedVideoIdRef.current = null;
       ytControllerRef.current = null;
       if (ytPlayerRef.current?.destroy) {
@@ -82,18 +167,21 @@ export function FloatingMiniPlayer() {
       return undefined;
     }
 
-    // Reuse existing YT.Player instance when switching songs so it feels instant
     if (ytPlayerRef.current && typeof ytPlayerRef.current.loadVideoById === 'function') {
       if (mountedVideoIdRef.current !== videoId) {
         mountedVideoIdRef.current = videoId;
-        ytPlayerRef.current.loadVideoById(videoId);
         reportRef.current({ time: 0, dur: 0, err: '', buffering: true });
+        armBufferGuard();
+        ytPlayerRef.current.loadVideoById(videoId);
+        ytPlayerRef.current.playVideo?.();
       }
       return undefined;
     }
 
     let cancelled = false;
     mountedVideoIdRef.current = videoId;
+    reportRef.current({ buffering: true, err: '' });
+    armBufferGuard();
 
     loadYouTubeIframeApi()
       .then((YT) => {
@@ -104,18 +192,20 @@ export function FloatingMiniPlayer() {
 
         ytPlayerRef.current = new YT.Player(node, {
           videoId,
-          host: 'https://www.youtube-nocookie.com',
-          width: '100%',
-          height: '126',
+          width: '240',
+          height: '135',
           playerVars: {
             autoplay: 1,
             rel: 0,
             playsinline: 1,
+            enablejsapi: 1,
             origin: window.location.origin,
           },
           events: {
             onReady: (ev) => {
               if (cancelled) return;
+              clearBufferGuard();
+              reportRef.current({ buffering: false });
               const v = volRef.current;
               ev.target.setVolume(v.muted ? 0 : Math.round(v.volume * 100));
               ytControllerRef.current = {
@@ -132,19 +222,28 @@ export function FloatingMiniPlayer() {
                   }
                 },
               };
+              try {
+                ev.target.playVideo?.();
+              } catch {
+                // Ignore autoplay refusal; Play button stays clickable
+              }
             },
             onStateChange: (ev) => {
               if (cancelled) return;
               const S = YT.PlayerState;
               if (ev.data === S.PLAYING) {
+                clearBufferGuard();
                 reportRef.current({ playing: true, buffering: false, err: '' });
                 startTimer();
               } else if (ev.data === S.BUFFERING) {
                 reportRef.current({ buffering: true });
-              } else if (ev.data === S.PAUSED) {
+                armBufferGuard();
+              } else if (ev.data === S.PAUSED || ev.data === S.CUED || ev.data === -1) {
+                clearBufferGuard();
                 reportRef.current({ playing: false, buffering: false });
                 stopTimer();
               } else if (ev.data === S.ENDED) {
+                clearBufferGuard();
                 stopTimer();
                 if (queue.length > 1) {
                   nextRef.current();
@@ -153,13 +252,21 @@ export function FloatingMiniPlayer() {
                 }
               }
             },
-            onError: () => {
+            onError: (ev) => {
               if (cancelled) return;
+              clearBufferGuard();
               stopTimer();
+              const code = ev?.data;
+              const msg =
+                code === 101 || code === 150
+                  ? 'Embed blocked by owner — pick an audio/lyric video.'
+                  : code === 100
+                    ? 'Video unavailable — try another result.'
+                    : 'Embed failed — try another result.';
               reportRef.current({
                 playing: false,
                 buffering: false,
-                err: 'Video blocks embeds — try another result.',
+                err: msg,
               });
             },
           },
@@ -167,6 +274,7 @@ export function FloatingMiniPlayer() {
       })
       .catch(() => {
         if (!cancelled) {
+          clearBufferGuard();
           reportRef.current({ playing: false, buffering: false, err: 'YouTube player failed to load.' });
         }
       });
@@ -174,12 +282,13 @@ export function FloatingMiniPlayer() {
     return () => {
       cancelled = true;
       stopTimer();
+      clearBufferGuard();
     };
   }, [videoId, ytControllerRef]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Destroy player only on full unmount
   useEffect(() => () => {
     if (ytTimerRef.current) clearInterval(ytTimerRef.current);
+    if (bufferTimeoutRef.current) clearTimeout(bufferTimeoutRef.current);
     ytControllerRef.current = null;
     if (ytPlayerRef.current?.destroy) {
       try { ytPlayerRef.current.destroy(); } catch { /* ignore */ }
@@ -190,6 +299,7 @@ export function FloatingMiniPlayer() {
   if (!currentTrack) return null;
 
   const isYoutube = currentTrack.source === 'youtube';
+  const showVideoFrame = isYoutube && videoVisible && !minimized;
   const sourceLabel =
     currentTrack.source === 'youtube'
       ? 'YT Music Embed'
@@ -197,153 +307,318 @@ export function FloatingMiniPlayer() {
         ? 'Local Audio'
         : '30s Preview';
 
+  const posStyle = position
+    ? { left: `${position.x}px`, top: `${position.y}px`, bottom: 'auto', right: 'auto' }
+    : undefined;
+  const defaultAnchorClass = position
+    ? ''
+    : 'bottom-[68px] left-3 right-20 md:bottom-[76px] md:left-4 md:right-auto';
+
+  const queueOpenDown = Boolean(position && position.y < 220);
+
   return (
     <div
+      ref={boxRef}
+      style={posStyle}
       role="region"
       aria-label="Floating music mini player"
-      className="fixed bottom-[68px] left-3 right-20 md:bottom-[76px] md:left-4 md:right-auto md:w-56 z-40 rounded-2xl bg-[var(--bg-surface)]/95 backdrop-blur-md border border-[var(--border-default)] shadow-xl overflow-hidden transition-all duration-200"
+      className={`fixed ${defaultAnchorClass} ${minimized ? 'w-auto max-w-[230px]' : 'md:w-60'} z-40 rounded-2xl bg-[var(--bg-surface)]/95 backdrop-blur-md border border-[var(--border-default)] shadow-xl select-none ${dragging ? 'opacity-90 cursor-grabbing' : ''}`}
     >
-      {/* Keep the live YouTube iframe mounted continuously so audio never skips across routes */}
+      {/* Persistent YouTube iframe host — kept at real 240×135 viewport size (never 1px/offscreen)
+          so browsers & YouTube don't stall BUFFERING when video is hidden or minimized */}
       {isYoutube && (
         <div
           className={
-            videoVisible
-              ? 'w-full h-[126px] bg-black overflow-hidden border-b border-[var(--border-subtle)]'
-              : 'w-px h-px overflow-hidden opacity-0 pointer-events-none absolute -left-96'
+            showVideoFrame
+              ? 'w-full h-[135px] bg-black overflow-hidden rounded-t-2xl border-b border-[var(--border-subtle)] [&_iframe]:w-full [&_iframe]:h-full'
+              : 'w-[240px] h-[135px] fixed bottom-0 left-0 opacity-[0.004] pointer-events-none -z-10 overflow-hidden'
           }
         >
-          <div ref={ytHostRef} className="w-full h-[126px]" />
+          <div ref={ytHostRef} className="w-full h-[135px]" />
         </div>
       )}
 
-      <div className="p-2.5 flex flex-col gap-2">
-        <div className="flex items-center gap-2 min-w-0">
-          {!isYoutube && (
-            <div className="w-8 h-8 rounded-lg overflow-hidden shrink-0 border border-[var(--border-default)] bg-[var(--bg-elevated)]">
-              <CoverImage src={currentTrack.coverUrl} alt={currentTrack.title} fallbackIcon={Music} fallbackText="" iconSize={14} />
-            </div>
-          )}
-
+      {/* Minimized compact pill */}
+      {minimized ? (
+        <div
+          onPointerDown={startDrag}
+          onDoubleClick={() => setPosition(null)}
+          title="Drag to move · Double-click to reset"
+          className="flex items-center gap-1.5 px-2 py-1.5 cursor-grab active:cursor-grabbing"
+        >
+          <GripHorizontal size={12} className="text-[var(--text-muted)] shrink-0" />
           <button
             type="button"
             data-sfx="none"
             onClick={togglePlay}
             aria-label={isPlaying ? 'Pause' : 'Play'}
-            className="w-8 h-8 rounded-full bg-[var(--accent-primary)] hover:bg-[var(--accent-primary-hover)] text-white flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+            className="w-7 h-7 rounded-full bg-[var(--accent-primary)] hover:bg-[var(--accent-primary-hover)] text-white flex items-center justify-center shrink-0 cursor-pointer"
           >
             {isBuffering ? (
-              <Loader2 size={14} className="animate-spin" />
+              <Loader2 size={12} className="animate-spin" />
             ) : isPlaying ? (
-              <Pause size={14} />
+              <Pause size={12} />
             ) : (
-              <Play size={14} className="ml-0.5" />
+              <Play size={12} className="ml-0.5" />
             )}
           </button>
-
-          <Link to="/music" className="min-w-0 flex-1 group">
-            <div className="font-serif text-xs font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] truncate transition-colors leading-tight">
-              {currentTrack.title}
+          <span className="font-serif text-xs font-medium text-[var(--text-primary)] truncate max-w-[92px]">
+            {currentTrack.title}
+          </span>
+          <button
+            type="button"
+            data-sfx="none"
+            onClick={() => setMinimized(false)}
+            aria-label="Expand player"
+            title="Expand"
+            className="p-1 rounded-full text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] cursor-pointer shrink-0"
+          >
+            <Maximize2 size={12} />
+          </button>
+          <button
+            type="button"
+            data-sfx="close"
+            onClick={dismissPlayer}
+            aria-label="Close player"
+            title="Close"
+            className="p-1 rounded-full text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] cursor-pointer shrink-0"
+          >
+            <X size={12} />
+          </button>
+        </div>
+      ) : (
+        <div className="p-2.5 flex flex-col gap-2">
+          {/* Drag header strip + Video / Minimise / Close buttons */}
+          <div
+            onPointerDown={startDrag}
+            onDoubleClick={() => setPosition(null)}
+            title="Drag to move · Double-click to reset position"
+            className="flex items-center justify-between gap-1 cursor-grab active:cursor-grabbing border-b border-[var(--border-subtle)] pb-1.5"
+          >
+            <div className="flex items-center gap-1 text-[10px] text-[var(--text-muted)] min-w-0">
+              <GripHorizontal size={13} className="shrink-0" />
+              <span className="truncate uppercase tracking-wider">{sourceLabel}</span>
             </div>
-            <div className="text-[10px] text-[var(--text-muted)] truncate leading-tight">
-              {error ? (
-                <span className="text-red-400">{error}</span>
-              ) : (
-                `${currentTrack.artist || sourceLabel}`
+
+            <div className="flex items-center gap-0.5 shrink-0">
+              {isYoutube && (
+                <button
+                  type="button"
+                  data-sfx="none"
+                  onClick={() => setVideoVisible((v) => !v)}
+                  aria-label={videoVisible ? 'Hide video (audio only)' : 'Show video'}
+                  title={videoVisible ? 'Hide video (audio only)' : 'Show video'}
+                  className={`p-1 rounded-full hover:bg-[var(--bg-elevated)] cursor-pointer ${
+                    videoVisible ? 'text-[var(--accent-primary)]' : 'text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+                  }`}
+                >
+                  {videoVisible ? <Video size={12} /> : <VideoOff size={12} />}
+                </button>
               )}
-            </div>
-          </Link>
-
-          <div className="flex items-center shrink-0">
-            {isYoutube && (
               <button
                 type="button"
                 data-sfx="none"
-                onClick={() => setVideoVisible((v) => !v)}
-                aria-label={videoVisible ? 'Hide video' : 'Show video'}
-                title={videoVisible ? 'Minimize video' : 'Show video'}
+                onClick={() => { setShowQueue(false); setMinimized(true); }}
+                aria-label="Minimise player"
+                title="Minimise"
                 className="p-1 rounded-full text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] cursor-pointer"
               >
-                {videoVisible ? <ChevronDown size={13} /> : <ChevronUp size={13} />}
+                <Minus size={12} />
               </button>
+              <button
+                type="button"
+                data-sfx="close"
+                onClick={dismissPlayer}
+                aria-label="Stop and close mini player"
+                title="Close"
+                className="p-1 rounded-full text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] cursor-pointer"
+              >
+                <X size={12} />
+              </button>
+            </div>
+          </div>
+
+          {/* Track info + Play button */}
+          <div className="flex items-center gap-2 min-w-0">
+            {(!isYoutube || !videoVisible) && (
+              <div className="w-8 h-8 rounded-lg overflow-hidden shrink-0 border border-[var(--border-default)] bg-[var(--bg-elevated)]">
+                <CoverImage src={currentTrack.coverUrl} alt={currentTrack.title} fallbackIcon={Music} fallbackText="" iconSize={14} />
+              </div>
             )}
+
             <button
               type="button"
-              data-sfx="close"
-              onClick={dismissPlayer}
-              aria-label="Stop and close mini player"
-              className="p-1 rounded-full text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] cursor-pointer"
+              data-sfx="none"
+              onClick={togglePlay}
+              aria-label={isPlaying ? 'Pause' : 'Play'}
+              className="w-8 h-8 rounded-full bg-[var(--accent-primary)] hover:bg-[var(--accent-primary-hover)] text-white flex items-center justify-center shrink-0 transition-colors cursor-pointer"
             >
-              <X size={13} />
+              {isBuffering ? (
+                <Loader2 size={14} className="animate-spin" />
+              ) : isPlaying ? (
+                <Pause size={14} />
+              ) : (
+                <Play size={14} className="ml-0.5" />
+              )}
             </button>
+
+            <Link to="/music" className="min-w-0 flex-1 group">
+              <div className="font-serif text-xs font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] truncate transition-colors leading-tight">
+                {currentTrack.title}
+              </div>
+              <div className="text-[10px] text-[var(--text-muted)] truncate leading-tight">
+                {error ? (
+                  <span className="text-red-400">{error}</span>
+                ) : (
+                  currentTrack.artist || sourceLabel
+                )}
+              </div>
+            </Link>
           </div>
+
+          {/* Seek bar */}
+          {duration > 0 && (
+            <div className="flex items-center gap-1.5">
+              <span className="text-[9px] font-mono text-[var(--text-muted)] tabular-nums">{fmtTime(currentTime)}</span>
+              <input
+                type="range"
+                min="0"
+                max={duration}
+                step="0.5"
+                value={Math.min(currentTime, duration)}
+                onChange={(e) => seekTo(parseFloat(e.target.value))}
+                aria-label="Seek"
+                className="flex-1 h-1 accent-[var(--accent-primary)] cursor-pointer"
+              />
+              <span className="text-[9px] font-mono text-[var(--text-muted)] tabular-nums">{fmtTime(duration)}</span>
+            </div>
+          )}
+
+          {/* Transport + Queue + Volume row */}
+          <div className="flex items-center justify-between gap-1.5 pt-1 border-t border-[var(--border-subtle)]">
+            <div className="flex items-center gap-0.5">
+              <button
+                type="button"
+                data-sfx="none"
+                disabled={queue.length < 2}
+                onClick={playPrev}
+                aria-label="Previous track"
+                className="p-1 rounded-full text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] cursor-pointer disabled:opacity-35 disabled:cursor-default"
+              >
+                <SkipBack size={12} />
+              </button>
+              <button
+                type="button"
+                data-sfx="none"
+                disabled={queue.length < 2}
+                onClick={playNext}
+                aria-label="Next track"
+                className="p-1 rounded-full text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] cursor-pointer disabled:opacity-35 disabled:cursor-default"
+              >
+                <SkipForward size={12} />
+              </button>
+              <button
+                type="button"
+                data-sfx="none"
+                onClick={() => setShowQueue((q) => !q)}
+                aria-label="Toggle queue"
+                title={`Queue (${queue.length})`}
+                className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[10px] cursor-pointer transition-colors ${
+                  showQueue
+                    ? 'bg-[var(--accent-primary)]/15 text-[var(--accent-primary)]'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]'
+                }`}
+              >
+                <ListMusic size={12} />
+                {queue.length > 0 && <span className="font-mono">{queue.length}</span>}
+              </button>
+            </div>
+
+            <div className="flex items-center gap-1 flex-1 min-w-0 justify-end">
+              <button
+                type="button"
+                data-sfx="none"
+                onClick={toggleMute}
+                aria-label={muted ? 'Unmute' : 'Mute'}
+                className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer shrink-0"
+              >
+                {muted || volume === 0 ? <VolumeX size={12} /> : <Volume2 size={12} />}
+              </button>
+              <input
+                type="range"
+                min="0"
+                max="1"
+                step="0.05"
+                value={muted ? 0 : volume}
+                onChange={(e) => setVolume(parseFloat(e.target.value))}
+                aria-label="Volume"
+                className="w-full max-w-[68px] h-1 accent-[var(--accent-primary)] cursor-pointer"
+              />
+            </div>
+          </div>
+
+          {/* Queue Popover */}
+          {showQueue && (
+            <div
+              className={`absolute left-0 right-0 ${
+                queueOpenDown ? 'top-full mt-2' : 'bottom-full mb-2'
+              } rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-2xl p-2.5 max-h-56 flex flex-col gap-2 z-50`}
+            >
+              <div className="flex items-center justify-between gap-2 px-1">
+                <span className="text-[10px] uppercase tracking-wider font-semibold text-[var(--text-muted)]">
+                  Queue ({queue.length})
+                </span>
+                {queue.length > 1 && (
+                  <button
+                    type="button"
+                    data-sfx="none"
+                    onClick={clearQueue}
+                    className="inline-flex items-center gap-1 text-[10px] text-[var(--text-muted)] hover:text-red-400 cursor-pointer"
+                  >
+                    <Trash2 size={10} /> Clear
+                  </button>
+                )}
+              </div>
+              <div className="overflow-y-auto space-y-1 pr-0.5">
+                {queue.map((item, idx) => {
+                  const isCurrent = item.id === currentTrack.id;
+                  return (
+                    <div
+                      key={`${item.id}-${idx}`}
+                      className={`flex items-center gap-2 px-2 py-1.5 rounded-lg text-xs transition-colors ${
+                        isCurrent
+                          ? 'bg-[var(--accent-primary)]/15 text-[var(--accent-primary)]'
+                          : 'hover:bg-[var(--bg-elevated)] text-[var(--text-primary)]'
+                      }`}
+                    >
+                      <button
+                        type="button"
+                        data-sfx="none"
+                        onClick={() => jumpToQueueIndex(idx)}
+                        className="flex-1 min-w-0 text-left cursor-pointer"
+                      >
+                        <div className="font-serif truncate font-medium leading-tight">{item.title}</div>
+                        <div className="text-[10px] text-[var(--text-muted)] truncate leading-tight">{item.artist}</div>
+                      </button>
+                      {!isCurrent && (
+                        <button
+                          type="button"
+                          data-sfx="none"
+                          onClick={() => removeFromQueue(idx)}
+                          aria-label="Remove from queue"
+                          className="p-0.5 text-[var(--text-muted)] hover:text-red-400 cursor-pointer shrink-0"
+                        >
+                          <X size={11} />
+                        </button>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
         </div>
-
-        {/* Tiny seek bar */}
-        {duration > 0 && (
-          <div className="flex items-center gap-1.5">
-            <span className="text-[9px] font-mono text-[var(--text-muted)] tabular-nums">{fmtTime(currentTime)}</span>
-            <input
-              type="range"
-              min="0"
-              max={duration}
-              step="0.5"
-              value={Math.min(currentTime, duration)}
-              onChange={(e) => seekTo(parseFloat(e.target.value))}
-              aria-label="Seek"
-              className="flex-1 h-1 accent-[var(--accent-primary)] cursor-pointer"
-            />
-            <span className="text-[9px] font-mono text-[var(--text-muted)] tabular-nums">{fmtTime(duration)}</span>
-          </div>
-        )}
-
-        {/* Transport + Volume row */}
-        <div className="flex items-center justify-between gap-2 pt-1 border-t border-[var(--border-subtle)]">
-          <div className="flex items-center gap-1">
-            <button
-              type="button"
-              data-sfx="none"
-              disabled={queue.length < 2}
-              onClick={playPrev}
-              aria-label="Previous track"
-              className="p-1 rounded-full text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] cursor-pointer disabled:opacity-35 disabled:cursor-default"
-            >
-              <SkipBack size={12} />
-            </button>
-            <button
-              type="button"
-              data-sfx="none"
-              disabled={queue.length < 2}
-              onClick={playNext}
-              aria-label="Next track"
-              className="p-1 rounded-full text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] cursor-pointer disabled:opacity-35 disabled:cursor-default"
-            >
-              <SkipForward size={12} />
-            </button>
-          </div>
-
-          <div className="flex items-center gap-1.5 flex-1 min-w-0 justify-end">
-            <button
-              type="button"
-              data-sfx="none"
-              onClick={toggleMute}
-              aria-label={muted ? 'Unmute' : 'Mute'}
-              className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer shrink-0"
-            >
-              {muted || volume === 0 ? <VolumeX size={12} /> : <Volume2 size={12} />}
-            </button>
-            <input
-              type="range"
-              min="0"
-              max="1"
-              step="0.05"
-              value={muted ? 0 : volume}
-              onChange={(e) => setVolume(parseFloat(e.target.value))}
-              aria-label="Volume"
-              className="w-full max-w-[82px] h-1 accent-[var(--accent-primary)] cursor-pointer"
-            />
-          </div>
-        </div>
-      </div>
+      )}
     </div>
   );
 }

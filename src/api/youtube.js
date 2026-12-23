@@ -6,10 +6,22 @@ const YT_SEARCH_BASE = 'https://www.googleapis.com/youtube/v3/search';
 export function getYoutubeKey() {
   if (typeof window === 'undefined') return '';
   try {
-    return (localStorage.getItem(YOUTUBE_API_KEY_STORAGE) || '').trim();
+    const personal = (localStorage.getItem(YOUTUBE_API_KEY_STORAGE) || '').trim();
+    if (personal) return personal;
   } catch {
-    return '';
+    // Ignore storage errors.
   }
+  return (import.meta.env?.VITE_YOUTUBE_API_KEY || '').trim();
+}
+
+export function isUsingSharedEnvYoutubeKey() {
+  if (typeof window === 'undefined') return false;
+  try {
+    if ((localStorage.getItem(YOUTUBE_API_KEY_STORAGE) || '').trim()) return false;
+  } catch {
+    // Ignore storage errors.
+  }
+  return Boolean((import.meta.env?.VITE_YOUTUBE_API_KEY || '').trim());
 }
 
 function decodeHtmlEntities(str) {

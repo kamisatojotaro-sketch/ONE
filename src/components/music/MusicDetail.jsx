@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import {
   X, Star, Play, Pause, Trash2, Music, Upload, Link2, ExternalLink,
-  Copy, Check, AlignLeft, FileText, Disc3, Sparkles, Loader2, Minimize2
+  Copy, Check, AlignLeft, FileText, Disc3, Sparkles, Loader2, Minimize2, ListPlus
 } from 'lucide-react';
 import { CustomSelect } from '../shared/CustomSelect';
 import CoverImage from '../shared/CoverImage';
@@ -48,7 +48,7 @@ export function MusicDetail({ track, isOpen, onClose, onUpdate, onDelete }) {
   const localUrlRef = useRef(null);
   const ytControlRef = useRef(null);
   const { confirm, toast } = useFeedback();
-  const { playTrack, pauseGlobal, currentTrack: miniTrack, currentTime: miniTime, duration: miniDuration, isPlaying: miniPlaying, seekTo: miniSeek } = usePlayer();
+  const { playTrack, addToQueue, pauseGlobal, currentTrack: miniTrack, currentTime: miniTime, duration: miniDuration, isPlaying: miniPlaying, seekTo: miniSeek } = usePlayer();
 
   // Reset UI only when opening/switching to a different track
   useEffect(() => {
@@ -179,6 +179,18 @@ export function MusicDetail({ track, isOpen, onClose, onUpdate, onDelete }) {
       el.volume = 0.75;
       el.play().then(() => setIsPlayingAudio(true)).catch(() => toast('Playback unavailable.', 'error'));
     }
+  };
+
+  const handleAddToQueue = async () => {
+    const playable = resolvePlayableTrack({ ...latestRef.current, hasLocalAudio: formData.hasLocalAudio });
+    if (!playable) {
+      toast('Add a YouTube link or upload a local audio file first.', 'info');
+      return;
+    }
+    const res = await addToQueue(playable);
+    if (res === 'playing') toast(`Playing "${playable.title}" in mini player!`);
+    else if (res === 'added') toast(`Added "${playable.title}" to queue!`);
+    else if (res === 'exists') toast('Already in queue.', 'info');
   };
 
   const handlePlayInMiniBar = async () => {
@@ -475,15 +487,26 @@ export function MusicDetail({ track, isOpen, onClose, onUpdate, onDelete }) {
                   )}
 
                   {(isLocalSource || parsedLink?.kind === 'youtube' || Boolean(formData.previewUrl)) && (
-                    <button
-                      type="button"
-                      data-sfx="none"
-                      onClick={handlePlayInMiniBar}
-                      title="Keep playing in bottom-left mini player while studying Notes"
-                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-black/45 hover:bg-black/65 border border-white/20 text-white text-xs backdrop-blur-xs transition-colors cursor-pointer"
-                    >
-                      <Minimize2 size={12} /> Mini Bar
-                    </button>
+                    <>
+                      <button
+                        type="button"
+                        data-sfx="none"
+                        onClick={handlePlayInMiniBar}
+                        title="Keep playing in floating mini player while studying Notes"
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-black/45 hover:bg-black/65 border border-white/20 text-white text-xs backdrop-blur-xs transition-colors cursor-pointer"
+                      >
+                        <Minimize2 size={12} /> Mini Bar
+                      </button>
+                      <button
+                        type="button"
+                        data-sfx="none"
+                        onClick={handleAddToQueue}
+                        title="Add song to Up Next queue"
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-black/45 hover:bg-black/65 border border-white/20 text-white text-xs backdrop-blur-xs transition-colors cursor-pointer"
+                      >
+                        <ListPlus size={12} /> Queue
+                      </button>
+                    </>
                   )}
 
                   {parsedLink?.openUrl && (

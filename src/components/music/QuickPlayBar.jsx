@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Search, Play, Plus, Loader2, X, Music, Key, ExternalLink } from 'lucide-react';
+import { Search, Play, Plus, Loader2, X, Music, Key, ExternalLink, ListPlus } from 'lucide-react';
 import { getYoutubeKey, searchYoutubeMusic } from '../../api/youtube';
 import { parseMusicLink } from '../../utils/musicEmbeds';
 import { usePlayer, resolvePlayableTrack } from '../../context/PlayerContext';
@@ -8,7 +8,7 @@ import { useFeedback } from '../../context/FeedbackContext';
 import CoverImage from '../shared/CoverImage';
 
 export function QuickPlayBar({ tracks = [], onSaveTrack, onClose }) {
-  const { playTrack, currentTrack } = usePlayer();
+  const { playTrack, addToQueue, currentTrack } = usePlayer();
   const { toast } = useFeedback();
   const [query, setQuery] = useState('');
   const [results, setResults] = useState([]);
@@ -75,6 +75,13 @@ export function QuickPlayBar({ tracks = [], onSaveTrack, onClose }) {
       externalUrl: parsedLink.openUrl,
     });
     toast('Playing in bottom-left mini player!');
+  };
+
+  const handleQueue = async (item) => {
+    const res = await addToQueue(item);
+    if (res === 'playing') toast(`Playing "${item.title}"`);
+    else if (res === 'added') toast(`Added "${item.title}" to queue`);
+    else if (res === 'exists') toast('Already in queue', 'info');
   };
 
   const handleSave = async (item) => {
@@ -234,6 +241,16 @@ export function QuickPlayBar({ tracks = [], onSaveTrack, onClose }) {
                 </button>
                 <button
                   type="button"
+                  data-sfx="none"
+                  onClick={() => handleQueue(item)}
+                  title="Add to queue"
+                  aria-label="Add to queue"
+                  className="p-1.5 rounded-lg border border-[var(--border-default)] text-[var(--text-secondary)] hover:text-[var(--accent-primary)] hover:border-[var(--accent-primary)] cursor-pointer shrink-0"
+                >
+                  <ListPlus size={13} />
+                </button>
+                <button
+                  type="button"
                   onClick={() => handleSave(item)}
                   title="Save to Music library"
                   aria-label="Save to Music library"
@@ -257,22 +274,40 @@ export function QuickPlayBar({ tracks = [], onSaveTrack, onClose }) {
             {playableLibrary.map((t) => {
               const active = currentTrack?.id === t.id;
               return (
-                <button
+                <div
                   key={t.id}
-                  type="button"
-                  data-sfx="none"
-                  onClick={() => playTrack(t, playableLibrary)}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs whitespace-nowrap transition-colors cursor-pointer shrink-0 border ${
+                  className={`inline-flex items-center rounded-full text-xs whitespace-nowrap shrink-0 border overflow-hidden ${
                     active
                       ? 'bg-[var(--accent-primary)] text-white border-[var(--accent-primary)]'
-                      : 'bg-[var(--bg-elevated)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:text-[var(--text-primary)]'
+                      : 'bg-[var(--bg-elevated)] text-[var(--text-secondary)] border-[var(--border-subtle)]'
                   }`}
                 >
-                  <Play size={10} /> {t.title}
-                  <span className="text-[9px] opacity-75 uppercase">
-                    {t.source === 'youtube' ? 'YT' : t.source === 'local' ? 'Local' : '30s'}
-                  </span>
-                </button>
+                  <button
+                    type="button"
+                    data-sfx="none"
+                    onClick={() => playTrack(t, playableLibrary)}
+                    className="inline-flex items-center gap-1.5 pl-3 pr-2 py-1 hover:text-[var(--text-primary)] cursor-pointer"
+                  >
+                    <Play size={10} /> {t.title}
+                    <span className="text-[9px] opacity-75 uppercase">
+                      {t.source === 'youtube' ? 'YT' : t.source === 'local' ? 'Local' : '30s'}
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    data-sfx="none"
+                    onClick={() => handleQueue(t)}
+                    title={`Queue "${t.title}"`}
+                    aria-label={`Queue ${t.title}`}
+                    className={`pr-2.5 pl-1 py-1 border-l cursor-pointer ${
+                      active
+                        ? 'border-white/25 hover:bg-white/10'
+                        : 'border-[var(--border-subtle)] hover:text-[var(--accent-primary)]'
+                    }`}
+                  >
+                    <ListPlus size={11} />
+                  </button>
+                </div>
               );
             })}
           </div>
