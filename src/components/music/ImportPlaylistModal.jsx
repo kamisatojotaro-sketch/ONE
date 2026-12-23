@@ -6,10 +6,7 @@ import { CustomSelect } from '../shared/CustomSelect';
 import { parsePlaylistContent } from '../../utils/playlistImport';
 import { getYoutubeKey, extractYoutubePlaylistId, fetchYoutubePlaylistItems } from '../../api/youtube';
 import { useFeedback } from '../../context/FeedbackContext';
-
-function trackKey(t) {
-  return `${(t.title || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()}|${(t.artist || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()}`;
-}
+import { isDuplicateTrack } from '../../utils/trackDedupe';
 
 export function ImportPlaylistModal({ isOpen, onClose, existingTracks = [], existingPlaylists = [], onImportBulk }) {
   const { toast } = useFeedback();
@@ -50,25 +47,22 @@ export function ImportPlaylistModal({ isOpen, onClose, existingTracks = [], exis
     return map;
   }, [existingTracks]);
 
-  const existingSet = useMemo(() => new Set(existingTracks.map(trackKey)), [existingTracks]);
-
   const previewStats = useMemo(() => {
     if (!parsed) return { total: 0, dupes: 0, fresh: [] };
-    const seenBatch = new Set();
+    const seen = [...existingTracks];
     const fresh = [];
     let dupes = 0;
 
     for (const t of parsed.tracks) {
-      const k = trackKey(t);
-      if (skipDupes && (existingSet.has(k) || seenBatch.has(k))) {
+      if (skipDupes && seen.some((s) => isDuplicateTrack(s, t))) {
         dupes++;
         continue;
       }
-      seenBatch.add(k);
+      seen.push(t);
       fresh.push(t);
     }
     return { total: parsed.tracks.length, dupes, fresh };
-  }, [parsed, skipDupes, existingSet]);
+  }, [parsed, skipDupes, existingTracks]);
 
   const handleFile = async (file) => {
     if (!file) return;
@@ -148,11 +142,12 @@ export function ImportPlaylistModal({ isOpen, onClose, existingTracks = [], exis
         localAudioName: '',
         localAudioSize: 0,
       }));
-      await onImportBulk(payload);
+      const created = await onImportBulk(payload);
+      const count = Array.isArray(created) ? created.length : payload.length;
       toast(
         targetName
-          ? `Imported ${payload.length} track${payload.length === 1 ? '' : 's'} into "${targetName}"!`
-          : `Imported ${payload.length} track${payload.length === 1 ? '' : 's'}!`
+          ? `Imported ${count} unique track${count === 1 ? '' : 's'} into "${targetName}"!`
+          : `Imported ${count} unique track${count === 1 ? '' : 's'}!`
       );
       onClose();
     } catch (err) {

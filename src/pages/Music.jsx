@@ -13,6 +13,7 @@ import { MusicStats } from '../components/music/MusicStats';
 import { QuickPlayBar } from '../components/music/QuickPlayBar';
 import { CustomSelect } from '../components/shared/CustomSelect';
 import { saveLocalAudio } from '../utils/localAudioStore';
+import { findDuplicateIdsToRemove } from '../utils/trackDedupe';
 
 const CUSTOM_PLAYLISTS_KEY = 'one_music_playlists_v1';
 
@@ -83,7 +84,7 @@ export default function MusicPage() {
       localAudioName: '',
       localAudioSize: 0,
     });
-    if (localFile && created?.id) {
+    if (localFile && created?.id && created._status === 'added') {
       const meta = await saveLocalAudio(created.id, localFile);
       await updateTrack(created.id, {
         hasLocalAudio: true,
@@ -92,6 +93,21 @@ export default function MusicPage() {
       });
     }
     return created;
+  };
+
+  const duplicateIds = useMemo(() => findDuplicateIdsToRemove(tracks), [tracks]);
+
+  const handleCleanDuplicates = async () => {
+    if (duplicateIds.length === 0) return;
+    const ok = await confirm({
+      title: `Remove ${duplicateIds.length} duplicate song${duplicateIds.length === 1 ? '' : 's'}?`,
+      message: 'We keep the best copy of each track (local audio, embeds, covers, notes & plays) and delete extra duplicates.',
+      confirmLabel: 'Remove Duplicates',
+      danger: true,
+    });
+    if (!ok) return;
+    await deleteTracksBulk(duplicateIds);
+    toast(`Removed ${duplicateIds.length} duplicate${duplicateIds.length === 1 ? '' : 's'}!`);
   };
 
   const handlePlayCard = async (track) => {
@@ -383,6 +399,16 @@ export default function MusicPage() {
             </button>
           )}
         </div>
+
+        {duplicateIds.length > 0 && playlistFilter === 'ALL' && (
+          <button
+            type="button"
+            onClick={handleCleanDuplicates}
+            className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/35 text-amber-300 text-xs font-medium cursor-pointer hover:bg-amber-500/25 touch-manipulation shrink-0"
+          >
+            <Trash2 size={11} /> Remove {duplicateIds.length} Duplicate{duplicateIds.length === 1 ? '' : 's'}
+          </button>
+        )}
 
         {playlistFilter !== 'ALL' && (
           <div className="flex flex-wrap items-center gap-1.5 shrink-0">

@@ -300,7 +300,7 @@ export function AddMusicModal({ isOpen, onClose, onAdd, playlists = [], defaultP
         }
       }
 
-      await onAdd(
+      const created = await onAdd(
         {
           ...formData,
           title: formData.title.trim(),
@@ -312,7 +312,13 @@ export function AddMusicModal({ isOpen, onClose, onAdd, playlists = [], defaultP
         },
         pendingFile
       );
-      toast(resolvedUrl && !formData.externalUrl.trim() ? `Added "${formData.title.trim()}" with YouTube embed!` : `Added "${formData.title.trim()}"!`);
+      if (created?._status === 'duplicate') {
+        toast(`"${formData.title.trim()}" is already in your library.`, 'info');
+      } else if (created?._status === 'moved_to_playlist') {
+        toast(`"${formData.title.trim()}" was already in your library — added to "${formData.playlist}"!`);
+      } else {
+        toast(resolvedUrl && !formData.externalUrl.trim() ? `Added "${formData.title.trim()}" with YouTube embed!` : `Added "${formData.title.trim()}"!`);
+      }
       onClose();
     } catch (err) {
       toast(err?.message || 'Failed to save track.', 'error');

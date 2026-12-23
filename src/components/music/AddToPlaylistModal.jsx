@@ -5,6 +5,7 @@ import CoverImage from '../shared/CoverImage';
 import { useFeedback } from '../../context/FeedbackContext';
 import { getYoutubeKey, searchYoutubeMusic } from '../../api/youtube';
 import { searchLyricsOptions } from '../../api/lrclib';
+import { findDuplicateInList } from '../../utils/trackDedupe';
 
 export function AddToPlaylistModal({
   isOpen,
@@ -134,8 +135,14 @@ export function AddToPlaylistModal({
 
   const handleAddOnlineItem = async (item) => {
     if (addedKeys.has(item.key)) return;
+    const existingDup = findDuplicateInList(item, tracks);
+    if (existingDup && (existingDup.playlist || '').trim() === playlistName) {
+      setAddedKeys((prev) => new Set(prev).add(item.key));
+      toast(`"${item.title}" is already in "${playlistName}".`, 'info');
+      return;
+    }
     try {
-      await onAddNewTrack({
+      const res = await onAddNewTrack({
         title: item.title,
         artist: item.artist || 'Unknown Artist',
         album: item.album || '',
@@ -151,7 +158,13 @@ export function AddToPlaylistModal({
         notes: '',
       });
       setAddedKeys((prev) => new Set(prev).add(item.key));
-      toast(`Added "${item.title}" to "${playlistName}"!`);
+      if (res?._status === 'duplicate') {
+        toast(`"${item.title}" is already in "${playlistName}".`, 'info');
+      } else if (res?._status === 'moved_to_playlist') {
+        toast(`Moved "${item.title}" into "${playlistName}" (no duplicate created)!`);
+      } else {
+        toast(`Added "${item.title}" to "${playlistName}"!`);
+      }
     } catch (err) {
       toast(err?.message || 'Could not add track.', 'error');
     }
@@ -283,7 +296,9 @@ export function AddToPlaylistModal({
 
             <div className="max-h-72 overflow-y-auto rounded-xl border border-[var(--border-default)] bg-[var(--bg-base)] divide-y divide-[var(--border-subtle)]">
               {onlineResults.length > 0 ? onlineResults.map((item) => {
-                const isAdded = addedKeys.has(item.key);
+                const existingDup = findDuplicateInList(item, tracks);
+                const alreadyInThisPlaylist = Boolean(existingDup && (existingDup.playlist || '').trim() === playlistName);
+                const isAdded = addedKeys.has(item.key) || alreadyInThisPlaylist;
                 return (
                   <div key={item.key} className="px-3 py-2 flex items-center gap-3">
                     <div className="w-10 h-10 rounded-lg overflow-hidden shrink-0 bg-[var(--bg-elevated)] border border-[var(--border-subtle)]">
@@ -293,6 +308,7 @@ export function AddToPlaylistModal({
                       <div className="font-serif text-sm text-[var(--text-primary)] truncate">{item.title}</div>
                       <div className="text-[11px] text-[var(--text-muted)] truncate">
                         {item.artist} · {item.kindLabel}
+                        {existingDup && !alreadyInThisPlaylist ? ' · in library' : ''}
                       </div>
                     </div>
                     <button
@@ -305,7 +321,7 @@ export function AddToPlaylistModal({
                           : 'bg-[var(--accent-primary)] hover:bg-[var(--accent-primary-hover)] text-white'
                       }`}
                     >
-                      {isAdded ? <><Check size={12} /> Added</> : <><Plus size={12} /> Add</>}
+                      {isAdded ? <><Check size={12} /> {alreadyInThisPlaylist ? 'In List' : 'Added'}</> : <><Plus size={12} /> {existingDup ? 'Move' : 'Add'}</>}
                     </button>
                   </div>
                 );

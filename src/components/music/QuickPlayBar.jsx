@@ -5,6 +5,7 @@ import { getYoutubeKey, searchYoutubeMusic } from '../../api/youtube';
 import { parseMusicLink } from '../../utils/musicEmbeds';
 import { usePlayer, resolvePlayableTrack } from '../../context/PlayerContext';
 import { useFeedback } from '../../context/FeedbackContext';
+import { findDuplicateInList } from '../../utils/trackDedupe';
 import CoverImage from '../shared/CoverImage';
 
 export function QuickPlayBar({ tracks = [], onSaveTrack, onClose }) {
@@ -86,8 +87,12 @@ export function QuickPlayBar({ tracks = [], onSaveTrack, onClose }) {
 
   const handleSave = async (item) => {
     if (!onSaveTrack) return;
+    if (findDuplicateInList(item, tracks)) {
+      toast(`"${item.title}" is already in your library.`, 'info');
+      return;
+    }
     try {
-      await onSaveTrack({
+      const saved = await onSaveTrack({
         title: item.title,
         artist: item.artist,
         album: '',
@@ -101,7 +106,11 @@ export function QuickPlayBar({ tracks = [], onSaveTrack, onClose }) {
         playCount: 1,
         notes: '',
       });
-      toast(`Saved "${item.title}" to Music!`);
+      if (saved?._status === 'duplicate') {
+        toast(`"${item.title}" is already in your library.`, 'info');
+      } else {
+        toast(`Saved "${item.title}" to Music!`);
+      }
     } catch {
       toast('Could not save track.', 'error');
     }

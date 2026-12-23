@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { getDB } from '../db';
 import { deleteLocalAudio } from '../utils/localAudioStore';
+import { isDuplicateTrack } from '../utils/trackDedupe';
 
 export function useMusic() {
   const [tracks, setTracks] = useState([]);
@@ -33,6 +34,21 @@ export function useMusic() {
   const addTrack = async (trackData) => {
     try {
       const db = await getDB();
+      const existingAll = (await db.getAll('music_events')) || [];
+      const dup = existingAll.find((item) => isDuplicateTrack(item, trackData));
+      if (dup) {
+        const targetPlaylist = (trackData.playlist || '').trim();
+        const dupPlaylist = (dup.playlist || '').trim();
+        // If user wants it inside a different playlist, assign it cleanly instead of creating a duplicate
+        if (targetPlaylist && targetPlaylist !== dupPlaylist) {
+          const moved = { ...dup, playlist: targetPlaylist, updatedAt: new Date().toISOString() };
+          await db.put('music_events', moved);
+          await refreshTracks();
+          return { ...moved, _status: 'moved_to_playlist' };
+        }
+        return { ...dup, _status: 'duplicate' };
+      }
+
       const id = crypto.randomUUID();
       const now = new Date().toISOString();
       const newTrack = {
@@ -43,7 +59,7 @@ export function useMusic() {
       };
       await db.put('music_events', newTrack);
       await refreshTracks();
-      return newTrack;
+      return { ...newTrack, _status: 'added' };
     } catch (error) {
       console.error('Error adding track:', error);
       throw error;
@@ -53,18 +69,23 @@ export function useMusic() {
   const addTracksBulk = async (trackList) => {
     if (!Array.isArray(trackList) || trackList.length === 0) return [];
     const db = await getDB();
+    const existingAll = (await db.getAll('music_events')) || [];
+    const seen = [...existingAll];
     const tx = db.transaction('music_events', 'readwrite');
     const now = Date.now();
     const created = [];
     for (let i = 0; i < trackList.length; i++) {
+      const candidate = trackList[i];
+      if (seen.some((item) => isDuplicateTrack(item, candidate))) continue;
       const iso = new Date(now - i).toISOString();
       const item = {
-        ...trackList[i],
+        ...candidate,
         id: crypto.randomUUID(),
         createdAt: iso,
         updatedAt: iso,
       };
       await tx.store.put(item);
+      seen.push(item);
       created.push(item);
     }
     await tx.done;
