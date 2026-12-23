@@ -1,6 +1,8 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Gamepad2, Plus, Search, Filter } from 'lucide-react';
 import { useGames } from '../hooks/useGames';
+import { useFeedback } from '../context/FeedbackContext';
 import { GameCard } from '../components/games/GameCard';
 import { AddGameModal } from '../components/games/AddGameModal';
 import { GameDetail } from '../components/games/GameDetail';
@@ -11,12 +13,40 @@ const FILTER_TABS = ['All', 'Playing', 'Completed', 'Backlog', 'On Hold', 'Dropp
 
 export default function Games() {
   const { games, loading, addGame, updateGame, deleteGame } = useGames();
+  const { toast } = useFeedback();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [selectedGame, setSelectedGame] = useState(null);
-  
+
   const [filter, setFilter] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState('date_desc');
+
+  // Deep-link support: /games?add=1 or /games?open=<id>
+  useEffect(() => {
+    if (searchParams.get('add') === '1') {
+      setIsAddModalOpen(true);
+      const next = new URLSearchParams(searchParams);
+      next.delete('add');
+      setSearchParams(next, { replace: true });
+    }
+    const openId = searchParams.get('open');
+    if (openId && games.length > 0) {
+      const found = games.find((g) => g.id === openId);
+      if (found) {
+        setSelectedGame(found);
+        const next = new URLSearchParams(searchParams);
+        next.delete('open');
+        setSearchParams(next, { replace: true });
+      }
+    }
+  }, [searchParams, setSearchParams, games]);
+
+  const handleIncrementHour = async (game) => {
+    const nextHours = (parseFloat(game.hoursPlayed) || 0) + 1;
+    await updateGame(game.id, { hoursPlayed: nextHours });
+    toast(`${game.title}: ${nextHours}h logged`);
+  };
 
   const filteredAndSortedGames = useMemo(() => {
     let result = [...games];
@@ -126,7 +156,7 @@ export default function Games() {
       {filteredAndSortedGames.length > 0 ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredAndSortedGames.map(game => (
-            <GameCard key={game.id} game={game} onClick={setSelectedGame} />
+            <GameCard key={game.id} game={game} onClick={setSelectedGame} onIncrementHour={handleIncrementHour} />
           ))}
         </div>
       ) : (
@@ -150,10 +180,11 @@ export default function Games() {
         </div>
       )}
 
-      {/* Mobile FAB */}
-      <button 
+      {/* Mobile FAB (cleared above fixed bottom nav) */}
+      <button
         onClick={() => setIsAddModalOpen(true)}
-        className="md:hidden fixed bottom-6 right-6 z-40 bg-[var(--accent-primary)] text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:bg-[var(--accent-primary-hover)] active:scale-95 transition-all"
+        aria-label="Add Game"
+        className="md:hidden fixed bottom-20 right-4 z-40 bg-[var(--accent-primary)] text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:bg-[var(--accent-primary-hover)] active:scale-95 transition-all cursor-pointer"
       >
         <Plus size={24} />
       </button>

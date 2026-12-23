@@ -150,6 +150,7 @@ export default function ConsoleNavigationSFX() {
       const explicit = target.closest('[data-sfx]');
       if (explicit) {
         const mode = explicit.getAttribute('data-sfx');
+        if (mode === 'none') return;
         if (mode === 'close') {
           markEvent('close');
           playCloseSound();

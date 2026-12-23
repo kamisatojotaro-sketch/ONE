@@ -35,17 +35,17 @@ export default function MovieStats({ movies }) {
   if (movies.length === 0) return null;
 
   return (
-    <div className={`grid grid-cols-2 ${totalWatching > 0 ? 'md:grid-cols-3 lg:grid-cols-5' : 'md:grid-cols-4'} gap-4 mb-8`}>
+    <div className={`grid grid-cols-2 sm:grid-cols-3 ${totalWatching > 0 ? 'xl:grid-cols-5' : 'lg:grid-cols-4'} gap-3 sm:gap-4 mb-8`}>
       {statCards.map((stat, idx) => {
         const Icon = stat.icon;
         return (
-          <div key={idx} className="bg-[var(--bg-surface)] p-4 rounded-2xl border border-[var(--border-color)] flex items-center gap-4">
-            <div className={`p-3 bg-[var(--bg-elevated)] rounded-xl ${stat.color}`}>
+          <div key={idx} className="bg-[var(--bg-surface)] p-4 rounded-2xl border border-[var(--border-default)] flex items-center gap-3.5 min-w-0">
+            <div className={`p-2.5 bg-[var(--bg-elevated)] rounded-xl shrink-0 ${stat.color}`}>
               <Icon size={20} />
             </div>
-            <div>
-              <p className="text-xs text-[var(--text-secondary)] uppercase tracking-wider">{stat.label}</p>
-              <p className={`font-serif text-xl text-[var(--text-primary)] ${stat.isText ? 'truncate max-w-[80px]' : ''}`}>
+            <div className="min-w-0">
+              <p className="text-[11px] text-[var(--text-secondary)] uppercase tracking-wider truncate">{stat.label}</p>
+              <p className="font-serif text-xl text-[var(--text-primary)] truncate">
                 {stat.value}
               </p>
             </div>

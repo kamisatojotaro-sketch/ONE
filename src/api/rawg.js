@@ -30,3 +30,15 @@ export const getGameDetails = async (id) => {
     return null;
   }
 };
+
+export const testRawgKey = async (keyOverride) => {
+  const apiKey = (keyOverride ?? getRawgApiKey() ?? '').trim();
+  if (!apiKey) return { ok: false, error: 'Enter a RAWG API key first.' };
+  try {
+    const res = await fetch(`${RAWG_BASE_URL}/games?key=${encodeURIComponent(apiKey)}&page_size=1`);
+    if (!res.ok) return { ok: false, error: `Invalid RAWG key (${res.status})` };
+    return { ok: true };
+  } catch (err) {
+    return { ok: false, error: err.message };
+  }
+};

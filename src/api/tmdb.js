@@ -1,37 +1,45 @@
 const TMDB_BASE_URL = 'https://api.themoviedb.org/3';
 const TMDB_IMAGE_BASE_URL = 'https://image.tmdb.org/t/p';
 
-const getApiKey = () => localStorage.getItem('tmdb_api_key');
+export const getTmdbApiKey = () => (localStorage.getItem('tmdb_api_key') || '').trim();
 
-export const searchMovies = async (query, page = 1) => {
-  const apiKey = getApiKey();
+const isBearerToken = (key) => key.startsWith('eyJ') && key.length > 60;
+
+const tmdbFetch = async (path, keyOverride = null) => {
+  const apiKey = (keyOverride ?? getTmdbApiKey()).trim();
   if (!apiKey) throw new Error('TMDB API key not found');
-  if (!query) return { results: [] };
 
-  const response = await fetch(
-    `${TMDB_BASE_URL}/search/movie?api_key=${apiKey}&query=${encodeURIComponent(query)}&page=${page}`
-  );
+  const sep = path.includes('?') ? '&' : '?';
+  const headers = isBearerToken(apiKey)
+    ? { Authorization: `Bearer ${apiKey}`, accept: 'application/json' }
+    : { accept: 'application/json' };
+  const url = isBearerToken(apiKey)
+    ? `${TMDB_BASE_URL}${path}`
+    : `${TMDB_BASE_URL}${path}${sep}api_key=${encodeURIComponent(apiKey)}`;
 
+  const response = await fetch(url, { headers });
   if (!response.ok) {
-    throw new Error('Failed to search movies');
+    throw new Error(response.status === 401 ? 'Invalid TMDB API key or token (401)' : `TMDB error (${response.status})`);
   }
-
   return response.json();
 };
 
+export const searchMovies = async (query, page = 1) => {
+  if (!query) return { results: [] };
+  return tmdbFetch(`/search/movie?query=${encodeURIComponent(query)}&page=${page}`);
+};
+
 export const getMovieDetails = async (id) => {
-  const apiKey = getApiKey();
-  if (!apiKey) throw new Error('TMDB API key not found');
+  return tmdbFetch(`/movie/${id}?append_to_response=credits`);
+};
 
-  const response = await fetch(
-    `${TMDB_BASE_URL}/movie/${id}?api_key=${apiKey}&append_to_response=credits`
-  );
-
-  if (!response.ok) {
-    throw new Error('Failed to fetch movie details');
+export const testTmdbKey = async (keyOverride) => {
+  try {
+    await tmdbFetch('/configuration', keyOverride);
+    return { ok: true };
+  } catch (err) {
+    return { ok: false, error: err.message };
   }
-
-  return response.json();
 };
 
 export const getImageUrl = (path, size = 'w500') => {

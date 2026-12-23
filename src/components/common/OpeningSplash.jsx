@@ -38,7 +38,25 @@ export default function OpeningSplash() {
   const playIntroAudio = () => {
     const audio = audioRef.current;
     if (!audio || startedRef.current || finishedRef.current) return;
-    audio.volume = 1.0;
+    let introEnabled = true;
+    let introVolume = 1.0;
+    try {
+      const raw = localStorage.getItem('one_sfx_prefs_v1');
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed?.intro?.enabled === false) introEnabled = false;
+        if (typeof parsed?.intro?.volume === 'number') {
+          introVolume = Math.min(1, Math.max(0, parsed.intro.volume));
+        }
+      }
+    } catch {
+      // Ignore preference read errors.
+    }
+    if (!introEnabled || introVolume <= 0) {
+      handleAudioEnded();
+      return;
+    }
+    audio.volume = introVolume;
     try {
       audio.currentTime = 0;
     } catch {

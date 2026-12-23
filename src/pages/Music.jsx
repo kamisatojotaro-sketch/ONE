@@ -1,6 +1,8 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { Music, Plus, Search, Filter } from 'lucide-react';
 import { useMusic } from '../hooks/useMusic';
+import { useFeedback } from '../context/FeedbackContext';
 import { MusicCard } from '../components/music/MusicCard';
 import { AddMusicModal } from '../components/music/AddMusicModal';
 import { MusicDetail } from '../components/music/MusicDetail';
@@ -11,12 +13,40 @@ const FILTER_TABS = ['All', 'Listening', 'Loved', 'On Repeat', 'Archived'];
 
 export default function MusicPage() {
   const { tracks, loading, addTrack, updateTrack, deleteTrack } = useMusic();
+  const { toast } = useFeedback();
+  const [searchParams, setSearchParams] = useSearchParams();
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [selectedTrack, setSelectedTrack] = useState(null);
-  
+
   const [filter, setFilter] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState('date_desc');
+
+  // Deep-link support: /music?add=1 or /music?open=<id>
+  useEffect(() => {
+    if (searchParams.get('add') === '1') {
+      setIsAddModalOpen(true);
+      const next = new URLSearchParams(searchParams);
+      next.delete('add');
+      setSearchParams(next, { replace: true });
+    }
+    const openId = searchParams.get('open');
+    if (openId && tracks.length > 0) {
+      const found = tracks.find((t) => t.id === openId);
+      if (found) {
+        setSelectedTrack(found);
+        const next = new URLSearchParams(searchParams);
+        next.delete('open');
+        setSearchParams(next, { replace: true });
+      }
+    }
+  }, [searchParams, setSearchParams, tracks]);
+
+  const handleIncrementPlay = async (track) => {
+    const nextPlays = (parseInt(track.playCount, 10) || 0) + 1;
+    await updateTrack(track.id, { playCount: nextPlays });
+    toast(`${track.title}: ${nextPlays} plays`);
+  };
 
   const filteredAndSortedTracks = useMemo(() => {
     let result = [...tracks];
@@ -131,7 +161,7 @@ export default function MusicPage() {
       {filteredAndSortedTracks.length > 0 ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredAndSortedTracks.map(track => (
-            <MusicCard key={track.id} track={track} onClick={setSelectedTrack} />
+            <MusicCard key={track.id} track={track} onClick={setSelectedTrack} onIncrementPlay={handleIncrementPlay} />
           ))}
         </div>
       ) : (
@@ -155,10 +185,11 @@ export default function MusicPage() {
         </div>
       )}
 
-      {/* Mobile FAB */}
-      <button 
+      {/* Mobile FAB (cleared above fixed bottom nav) */}
+      <button
         onClick={() => setIsAddModalOpen(true)}
-        className="md:hidden fixed bottom-6 right-6 z-40 bg-[var(--accent-primary)] text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:bg-[var(--accent-primary-hover)] active:scale-95 transition-all"
+        aria-label="Add Track"
+        className="md:hidden fixed bottom-20 right-4 z-40 bg-[var(--accent-primary)] text-white w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:bg-[var(--accent-primary-hover)] active:scale-95 transition-all cursor-pointer"
       >
         <Plus size={24} />
       </button>
