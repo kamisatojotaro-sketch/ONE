@@ -122,7 +122,7 @@ export function extractYoutubePlaylistId(rawUrl) {
 }
 
 // Uses playlistItems (1 quota unit per 50 tracks — much cheaper than search!).
-export async function fetchYoutubePlaylistItems(playlistId, { maxTracks = 150, signal } = {}) {
+export async function fetchYoutubePlaylistItems(playlistId, { maxTracks = 1000, signal } = {}) {
   const key = getYoutubeKey();
   if (!key) throw new Error('Add a YouTube Data API v3 key in Settings first.');
   if (!playlistId) throw new Error('Invalid YouTube playlist URL.');

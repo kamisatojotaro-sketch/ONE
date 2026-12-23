@@ -95,7 +95,7 @@ export function ImportPlaylistModal({ isOpen, onClose, existingTracks = [], onIm
 
     setFetchingUrl(true);
     try {
-      const tracks = await fetchYoutubePlaylistItems(listId, { maxTracks: 150 });
+      const tracks = await fetchYoutubePlaylistItems(listId, { maxTracks: 1000 });
       if (tracks.length === 0) throw new Error('No playable videos found in this playlist.');
       setParsed({
         formatLabel: 'YouTube Music Playlist',
@@ -226,7 +226,7 @@ export function ImportPlaylistModal({ isOpen, onClose, existingTracks = [], onIm
                 />
                 <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
                   <span>
-                    Imports up to 150 playable tracks (costs only ~1 quota unit per 50 songs).
+                    Imports up to 1,000 playable tracks (costs only ~1 quota unit per 50 songs).
                     {!getYoutubeKey() && (
                       <> <Link to="/settings" onClick={onClose} className="text-[var(--accent-primary)] hover:underline">Add YouTube API key →</Link></>
                     )}
