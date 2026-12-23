@@ -160,58 +160,68 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
           {
             id: '5m-1-4',
             code: '1.4',
-            title: 'Acidity Order, pKa, Ring Directing & Boiling Point Rules (ANY Acid)',
+            title: 'Acidity Order, pKa, Ring Directing & Boiling Point Rules',
+            marksTag: '4 Marks • 4 Points',
             isBackup: false,
-            simpleExplain:
-              'Every carboxylic acid reasoning question obeys ONE core idea: whatever spreads out the negative charge on –COO⁻ makes the acid stronger (lower pKa).',
-            howToSolve: [
-              'Rule 1 (Group Type): Electron-Withdrawing Groups (EWG: –NO₂ > –CN > –F > –Cl > –Br > –I) pull negative charge away → stabilise –COO⁻ → STRONGER acid (LOWER pKa). Electron-Donating Groups (EDG: –CH₃, –C₂H₅, –OCH₃) push charge onto –COO⁻ → WEAKER acid (HIGHER pKa).',
-              'Rule 2 (Number & Distance — "DNP" check): More EWG atoms (Cl₃CCOOH > Cl₂CHCOOH > ClCH₂COOH) AND closer to –COOH (α-position > β-position) = stronger acid.',
-              'Rule 3 (Aromatic Directing): Any ring substituent with a double/triple bond to a more electronegative atom (–COOH, –CHO, –COR, –NO₂, –CN) pulls electrons out of ortho & para (−R effect) → deactivates ring & directs electrophiles to META.',
-              'Rule 4 (Boiling Point Comparison): Carboxylic acids > Alcohols > Aldehydes/Ketones > Ethers > Alkanes (of similar mass) because carboxylic acids form strong H-bonded DIMERS.'
+            askedAs:
+              'Account for: (i) Chloroacetic acid has lower pKa than acetic acid, (ii) Benzoic acid is meta-directing, (iii) Carboxylic acids have higher BP than alcohols of similar mass.',
+            answerLabel: 'Answer (4 Key Rules — Match 1 Point per Reason)',
+            answerPoints: [
+              '==Electron-Withdrawing Groups (EWG: –NO₂ > –CN > –F > –Cl > –Br > –I)== pull negative charge away via ==−I effect==, ==stabilising the carboxylate ion (–COO⁻)== → ==stronger acid (lower pKa)==. ==Electron-Donating Groups (–CH₃, –OCH₃)== push electrons (+I) → ==weaker acid (higher pKa)==.',
+              '==Number & Distance rule==: More EWG atoms (Cl₃CCOOH > Cl₂CHCOOH > ClCH₂COOH) AND closer to –COOH (==α-position > β-position==) produce a stronger ==−I effect== and lower pKa.',
+              '==Aromatic Meta-Directing==: The ==–COOH group== withdraws electron density from ==ortho and para positions (−R effect)==, deactivating the ring and leaving the ==meta position== relatively electron-rich for electrophilic substitution.',
+              '==Boiling Point Order==: ==Carboxylic acids > Alcohols > Aldehydes/Ketones > Alkanes== of comparable mass, because carboxylic acids form strong ==intermolecular H-bonded dimers==.'
             ],
             points: [
-              'Watch out for the phrasing trap: "Stronger acid" = "HIGHER Ka" = "LOWER pKa". Always double-check whether the question asks for increasing or decreasing order!'
+              'Trap check: "==Stronger acid==" = "==higher Ka==" = "==lower pKa==". Always verify increasing vs decreasing order!'
             ],
             sampleQuestion: {
               marks: '3M Sample',
               prompt: 'Arrange in increasing order of acidic strength with reason: CH₃COOH, ClCH₂COOH, FCH₂COOH, Cl₂CHCOOH.',
               answer:
-                'CH₃COOH < ClCH₂COOH < FCH₂COOH < Cl₂CHCOOH. More electronegative F pulls harder than one Cl (−I), and two Cl atoms exert an even stronger combined −I effect, best stabilising the carboxylate ion.'
+                '==CH₃COOH < ClCH₂COOH < FCH₂COOH < Cl₂CHCOOH==. More electronegative F pulls harder than one Cl (==−I effect==), and two Cl atoms exert a stronger combined −I effect, best stabilising the ==carboxylate ion==.'
             },
             pyqs: [
               {
                 year: 'Sahodaya 2026',
                 prompt: 'Account for: (i) Chloroacetic acid has lower pKa than acetic acid, (ii) Electrophilic substitution in benzoic acid takes place at meta position, (iii) Carboxylic acids have higher BP than alcohols of similar mass.',
                 answer:
-                  '(i) −I effect of Cl stabilises ClCH₂COO⁻ (stronger acid = lower pKa).\n(ii) −R effect of –COOH withdraws electron density from ortho & para, leaving meta relatively electron-rich.\n(iii) Stronger intermolecular H-bonding forms stable dimers in carboxylic acids.'
+                  '(i) ==−I effect of Cl== stabilises ClCH₂COO⁻ (stronger acid = lower pKa).\n(ii) ==−R effect of –COOH== withdraws electrons from ortho & para, directing to ==meta==.\n(iii) Strong ==intermolecular H-bonding (dimers)== in carboxylic acids.'
               }
             ]
           },
           {
             id: '5m-1-5',
             code: '1.5',
-            title: 'Nucleophilic Addition Reactivity (Compare ANY Aldehydes & Ketones)',
+            title: 'Nucleophilic Addition Reactivity: Aldehydes vs Ketones',
+            marksTag: '2 Marks • Differentiate',
             isBackup: true,
-            simpleExplain:
-              'A nucleophile attacks the δ+ carbon of C=O. To rank ANY set of aldehydes and ketones, simply check TWO factors in order:',
-            howToSolve: [
-              'Factor 1 — Steric Hindrance (Crowding): Fewer and smaller groups around C=O = faster attack (HCHO > aliphatic aldehydes > methyl ketones > bulky ketones).',
-              'Factor 2 — Electronic Push (+I / +R): Alkyl groups push electrons (+I) and reduce the δ+ charge on C=O. On aromatic aldehydes/ketones (like benzaldehyde/acetophenone), the benzene ring pushes electrons by resonance (+R), making them LESS reactive than similar aliphatic ones; an EWG like –NO₂ on the ring speeds it back up!'
+            askedAs:
+              'Why are aldehydes more reactive than ketones towards nucleophilic addition? Why is benzaldehyde less reactive than propanal?',
+            comparisonTable: {
+              headers: ['Aspect', 'Aldehydes (R–CHO)', 'Ketones (R–CO–R)'],
+              rows: [
+                ['Steric hindrance', 'Only ==one alkyl group== → ==less crowded==, easier nucleophilic attack.', '==Two bulky alkyl groups== → ==greater steric hindrance==, slower attack.'],
+                ['Electronic effect (+I)', 'Only one +I group → ==higher δ⁺ charge (more electrophilic)== carbonyl carbon.', 'Two +I groups → ==reduces δ⁺ charge (less electrophilic)== carbonyl carbon.']
+              ]
+            },
+            answerLabel: 'Aromatic Aldehyde Note',
+            answerPoints: [
+              '==Benzaldehyde== is less reactive than ==propanal== because the benzene ring donates electron density to C=O by ==resonance (+R effect)==, reducing its electrophilicity.'
             ],
             points: [
-              'Universal reactivity ladder: HCHO > CH₃CHO > CH₃CH₂CHO > C₆H₅CHO > CH₃COCH₃ > CH₃COC₂H₅ > C₆H₅COCH₃ > C₆H₅COC₆H₅.'
+              'Reactivity ladder: ==HCHO > CH₃CHO > CH₃CH₂CHO > C₆H₅CHO > CH₃COCH₃ > CH₃COC₂H₅ > C₆H₅COCH₃ > C₆H₅COC₆H₅==.'
             ],
             sampleQuestion: {
               marks: '2M Sample',
               prompt: 'Arrange ethanal, propanal, propanone, and butanone in increasing order of reactivity towards HCN addition.',
-              answer: 'Butanone < Propanone < Propanal < Ethanal (less steric crowding + fewer +I alkyl groups = higher reactivity).'
+              answer: '==Butanone < Propanone < Propanal < Ethanal== (less ==steric crowding== + fewer ==+I alkyl groups== = higher reactivity).'
             },
             pyqs: [
               {
                 year: 'CBSE 2023',
                 prompt: 'Why is benzaldehyde less reactive than propanal in nucleophilic addition reactions?',
-                answer: 'The benzene ring donates electron density to the carbonyl carbon by resonance (+R effect), reducing its electrophilicity compared to propanal.'
+                answer: 'The benzene ring donates electron density to the carbonyl carbon by ==resonance (+R effect)==, reducing its electrophilicity compared to propanal.'
               }
             ]
           }
@@ -305,15 +315,17 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
           {
             id: '5m-2-3',
             code: '2.3',
-            title: 'Corrosion & Commercial Cells (ANY Battery or Rusting Question)',
+            title: 'Corrosion & Commercial Cells (Mercury, Lead Storage & Fuel Cell)',
+            marksTag: '3–5 Marks • 4 Points',
             isBackup: true,
-            simpleExplain:
-              'Every cell or corrosion question follows one universal rule: Anode = Oxidation (loses e⁻) and Cathode = Reduction (gains e⁻). Remember the 4 board cells below:',
-            howToSolve: [
-              'Primary Cell (non-rechargeable — use once): Dry cell (Zn anode, MnO₂/C cathode — clocks/torches) & Mercury cell (Zn–Hg anode, HgO cathode — watches/transistors; constant 1.35 V because overall reaction involves no ions in solution).',
-              'Secondary Cell (rechargeable — reverse current restores reactants): Lead storage battery (Pb anode, PbO₂ cathode, 38% H₂SO₄ electrolyte — both electrodes form PbSO₄ during discharge; reverse the equation for charging!).',
-              'Fuel Cell (continuous fuel supply): H₂–O₂ fuel cell (2H₂ + O₂ → 2H₂O; ~70% efficiency, pollution-free, used in Apollo spacecraft).',
-              'Corrosion (electrochemical oxidation of metal in moist air): Metal oxidises at anode (M → Mⁿ⁺ + ne⁻); O₂ reduces at cathode (acidic: O₂ + 4H⁺ + 4e⁻ → 2H₂O; neutral/moist: O₂ + 2H₂O + 4e⁻ → 4OH⁻).'
+            askedAs:
+              'Write the anode, cathode, and overall reactions for Lead storage battery, H₂–O₂ fuel cell, Mercury cell, or corrosion of iron/zinc.',
+            answerLabel: 'Answer (4 Key Cell Types)',
+            answerPoints: [
+              '==Mercury Cell (Primary — non-rechargeable)==: Zn–Hg anode, HgO cathode; used in watches/transistors. Gives ==constant 1.35 V== because the overall reaction involves ==no ions in solution==.',
+              '==Lead Storage Battery (Secondary — rechargeable)==: Pb anode, PbO₂ cathode, 38% H₂SO₄ electrolyte. Both electrodes convert to ==PbSO₄ during discharge==; reverse current restores them during charging.',
+              '==H₂–O₂ Fuel Cell==: Converts chemical energy of fuel directly into electricity (==~70% efficiency==, ==pollution-free== — only byproduct is water; used in Apollo spacecraft).',
+              '==Corrosion (electrochemical oxidation)==: Metal oxidises at anode (==M → Mⁿ⁺ + ne⁻==); O₂ reduces at cathode (acidic: O₂ + 4H⁺ + 4e⁻ → 2H₂O; moist/neutral: O₂ + 2H₂O + 4e⁻ → 4OH⁻).'
             ],
             equations: [
               'Lead Storage (Discharging): Anode: Pb + SO₄²⁻ → PbSO₄ + 2e⁻  |  Cathode: PbO₂ + SO₄²⁻ + 4H⁺ + 2e⁻ → PbSO₄ + 2H₂O',
@@ -325,19 +337,19 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
               marks: '3M Sample',
               prompt: 'Write the anode, cathode, and overall reactions occurring in a Lead Storage Battery when it is in use (discharging).',
               answer:
-                'Anode: Pb(s) + SO₄²⁻(aq) → PbSO₄(s) + 2e⁻\nCathode: PbO₂(s) + SO₄²⁻(aq) + 4H⁺(aq) + 2e⁻ → PbSO₄(s) + 2H₂O(l)\nOverall: Pb + PbO₂ + 2H₂SO₄ → 2PbSO₄ + 2H₂O.'
+                'Anode: ==Pb(s) + SO₄²⁻(aq) → PbSO₄(s) + 2e⁻==\nCathode: ==PbO₂(s) + SO₄²⁻(aq) + 4H⁺(aq) + 2e⁻ → PbSO₄(s) + 2H₂O(l)==\nOverall: ==Pb + PbO₂ + 2H₂SO₄ → 2PbSO₄ + 2H₂O==.'
             },
             pyqs: [
               {
                 year: 'Sahodaya 2026',
                 prompt: 'Name the cell generally used in transistors. Write its anode and cathode reactions. Why does its cell potential stay constant?',
                 answer:
-                  'Mercury cell. Anode: Zn(Hg) + 2OH⁻ → ZnO + H₂O + 2e⁻; Cathode: HgO + H₂O + 2e⁻ → Hg + 2OH⁻. Potential stays constant (1.35 V) because the overall reaction involves no ions in solution.'
+                  '==Mercury cell==. Anode: Zn(Hg) + 2OH⁻ → ZnO + H₂O + 2e⁻; Cathode: HgO + H₂O + 2e⁻ → Hg + 2OH⁻. Potential stays constant (1.35 V) because the overall reaction involves ==no ions in solution==.'
               },
               {
                 year: 'CBSE 2023',
                 prompt: 'Write two advantages of H₂–O₂ fuel cell over ordinary thermal power plants.',
-                answer: '(1) Much higher efficiency (~70% vs ~40%), (2) Pollution-free (only byproduct is water).'
+                answer: '(1) ==Higher efficiency (~70% vs ~40%)==, (2) ==Pollution-free== (only byproduct is water).'
               }
             ]
           }
@@ -468,56 +480,59 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
           {
             id: '5m-4-1',
             code: '4.1',
-            title: 'Universal Transition Metal Reasoning Key (Answer ANY "Give Reason")',
+            title: 'Transition Metal Reasoning (Variable Oxidation, Colour, Catalysis, Alloys)',
+            marksTag: '5 Marks • 5 Points',
             isBackup: false,
-            simpleExplain:
-              'Almost every d-block "Give reason" question maps directly to one of these 7 core causes:',
-            howToSolve: [
-              'Variable oxidation states → Nearly equal energy of (n−1)d and ns orbitals.',
-              'Coloured ions → Incomplete d-orbitals allow d–d transitions (d⁰ like Sc³⁺/Ti⁴⁺ and d¹⁰ like Cu⁺/Zn²⁺ = colourless).',
-              'Good catalysts → Multiple oxidation states (form intermediates) + large surface area for adsorption.',
-              'High melting point / ΔaH → Strong metallic bonding using BOTH ns and unpaired (n−1)d electrons (Zn, Cd, Hg have NO unpaired d-e⁻ → soft, low MP, NOT transition metals).',
-              'Complexes / Interstitial compounds / Alloys → Small size + high charge + vacant d-orbitals (complexes); small H/C/N trapped in lattice voids (interstitial); similar atomic radii (alloys).',
-              'E° Anomalies (Why Cr²⁺ is reducing while Mn³⁺ is oxidising): Cr²⁺ (d⁴) wants to lose 1 e⁻ to reach stable half-filled t₂g³ (Cr³⁺); Mn³⁺ (d⁴) wants to gain 1 e⁻ to reach stable half-filled d⁵ (Mn²⁺)!'
+            askedAs:
+              'Give reasons why transition metals show variable oxidation states, form coloured ions, act as catalysts, have high melting points, and form complexes/interstitial compounds.',
+            answerLabel: 'Answer (5 Key Points)',
+            answerPoints: [
+              '==Variable oxidation states==: Small energy difference between ==(n−1)d and ns orbitals== allows both sets of electrons to participate in bonding.',
+              '==Coloured ions==: ==Incompletely filled d-orbitals== allow ==d–d transitions== by absorbing visible light. Ions with ==d⁰ (Sc³⁺, Ti⁴⁺)== or ==d¹⁰ (Cu⁺, Zn²⁺)== are ==colourless==.',
+              '==Catalytic activity==: Ability to adopt ==multiple oxidation states== (forming unstable intermediates) and provide a ==large surface area== for reactant adsorption.',
+              '==High melting point & ΔaH==: Strong metallic bonding involving both ==ns and unpaired (n−1)d electrons==. ==Zn, Cd, Hg== have full d¹⁰ (no unpaired d-e⁻) → low MP, ==not regarded as transition elements==.',
+              '==Complexes, Interstitials & Alloys==: Small size, high charge & ==vacant d-orbitals== form complexes; small ==H, C, N atoms== trapped in lattice voids form ==interstitial compounds==; similar atomic radii form ==alloys==.'
             ],
             sampleQuestion: {
               marks: '3M Sample',
               prompt: 'Give reasons: (i) Transition metals show variable oxidation states, (ii) Zn, Cd and Hg are not regarded as transition metals, (iii) Cu⁺ is colourless in aqueous solution.',
               answer:
-                '(i) Small energy difference between (n−1)d and ns orbitals.\n(ii) Full d¹⁰ configuration in both ground state and common +2 ionic state.\n(iii) Cu⁺ is 3d¹⁰ (no unpaired d-electrons for d–d transition).'
+                '(i) Small energy difference between ==(n−1)d and ns orbitals==.\n(ii) Full ==d¹⁰ configuration== in ground state and common +2 ionic state.\n(iii) Cu⁺ is ==3d¹⁰== (no unpaired d-electrons for ==d–d transition==).'
             },
             pyqs: [
               {
                 year: 'CBSE 2024',
                 prompt: 'Why do transition metals form a large number of complex compounds and interstitial compounds?',
                 answer:
-                  'Complexes: Small ionic size, high nuclear charge, and vacant d-orbitals to accept ligand lone pairs. Interstitial compounds: Small atoms (H, C, N) get trapped inside voids of their crystal lattices.'
+                  'Complexes: ==Small ionic size, high nuclear charge, and vacant d-orbitals==. Interstitial compounds: ==Small atoms (H, C, N) trapped inside crystal lattice voids==.'
               }
             ]
           },
           {
             id: '5m-4-2',
             code: '4.2',
-            title: 'Lanthanoid Contraction: Cause & ALL Consequences',
+            title: 'Lanthanoid Contraction: Cause & Consequences',
+            marksTag: '3 Marks • 3 Points',
             isBackup: false,
-            simpleExplain:
-              'Whenever a question mentions Zr/Hf, Nb/Ta, La(OH)₃ vs Lu(OH)₃, or why lanthanoids are hard to separate, the answer is ALWAYS Lanthanoid Contraction:',
-            howToSolve: [
-              'Cause: Poor shielding effect of 4f electrons against steadily increasing nuclear charge from La (57) to Lu (71) pulls outer electrons closer.',
-              'Consequence 1 (4d ≈ 5d radii): Pairs like Zr/Hf and Nb/Ta have nearly identical sizes and similar properties, making them hard to separate.',
-              'Consequence 2 (Basicity drops): Smaller Ln³⁺ size makes Ln–OH more covalent (Fajans’ rule), so basicity decreases from La(OH)₃ (most basic) to Lu(OH)₃ (least basic).'
+            askedAs:
+              'What is lanthanoid contraction? State its cause and two important consequences (e.g. Zr/Hf similar radii, basicity of Ln(OH)₃).',
+            answerLabel: 'Answer (3 Key Points)',
+            answerPoints: [
+              '==Definition & Cause==: The steady decrease in atomic and ionic radii from ==La (57) to Lu (71)== due to ==poor shielding effect of 4f electrons== against steadily increasing nuclear charge.',
+              '==Consequence 1 (4d ≈ 5d radii)==: Pairs of 4d and 5d metals like ==Zr and Hf== (and ==Nb/Ta==) have ==almost identical atomic radii== and similar chemical properties, making them hard to separate.',
+              '==Consequence 2 (Basicity drops)==: Decreasing Ln³⁺ size increases ==covalent character of the Ln–OH bond== (Fajans’ rule), so basicity decreases from ==La(OH)₃ (most basic) to Lu(OH)₃ (least basic)==.'
             ],
             sampleQuestion: {
               marks: '2M Sample',
               prompt: 'What is lanthanoid contraction? Why do Zr (4d) and Hf (5d) have almost identical atomic radii?',
               answer:
-                'Steady decrease in atomic/ionic radii from La to Lu due to poor shielding by 4f electrons. Because 14 lanthanoids come just before Hf, lanthanoid contraction cancels the expected down-the-group size increase, making Zr ≈ Hf.'
+                'Steady decrease in radii from La to Lu due to ==poor shielding by 4f electrons==. It cancels the expected size increase down the group, making ==Zr ≈ Hf==.'
             },
             pyqs: [
               {
                 year: 'CBSE 2023',
                 prompt: 'Which is more basic: La(OH)₃ or Lu(OH)₃? Give reason.',
-                answer: 'La(OH)₃ is more basic. Due to lanthanoid contraction, Lu³⁺ is smaller so Lu–OH bond is more covalent and releases OH⁻ less easily.'
+                answer: '==La(OH)₃== is more basic. Due to ==lanthanoid contraction==, Lu³⁺ is smaller so Lu–OH bond is ==more covalent== and releases OH⁻ less easily.'
               }
             ]
           },
@@ -683,13 +698,23 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
           {
             id: '4m-1-2',
             code: '1.2',
-            title: 'Henry’s Law & Raoult’s Law (ANY Gas-Solubility or Deviation Question)',
+            title: 'Henry’s Law & Raoult’s Law (Positive vs Negative Deviations)',
+            marksTag: '4 Marks • Compare + Rules',
             isBackup: true,
-            simpleExplain:
-              'Two simple laws explain every non-colligative Solutions question:',
-            howToSolve: [
-              'Henry’s Law (p = KH × x): Higher KH = LOWER gas solubility; higher temperature = higher KH = LOWER gas solubility (explains cold water for fish & fizzy drinks going flat when warm); higher pressure = MORE gas dissolves (explains scuba diver bends → dilute air with He, and high-altitude anoxia).',
-              'Raoult’s Law Deviation Check: Ask "Are the new A–B bonds weaker or stronger than A–A & B–B?" Weaker A–B (e.g. ethanol + acetone / ethanol + water) → molecules escape easily → Positive deviation → ΔHmix > 0, ΔVmix > 0 → Minimum-boiling azeotrope. Stronger A–B (e.g. chloroform + acetone forming new H-bonds, HNO₃ + water) → Negative deviation → ΔHmix < 0, ΔVmix < 0 → Maximum-boiling azeotrope.'
+            askedAs:
+              'State Henry’s law and its applications. Differentiate positive and negative deviation from Raoult’s law with examples and azeotropes.',
+            comparisonTable: {
+              headers: ['Aspect', 'Positive Deviation', 'Negative Deviation'],
+              rows: [
+                ['A–B vs A–A / B–B', 'New ==A–B interactions are weaker== → molecules escape easily.', 'New ==A–B interactions are stronger== (new H-bonds) → less escape.'],
+                ['ΔHmix & ΔVmix', '==ΔHmix > 0== (endothermic), ==ΔVmix > 0==.', '==ΔHmix < 0== (exothermic), ==ΔVmix < 0==.'],
+                ['Azeotrope & Example', '==Minimum-boiling azeotrope== (e.g. ==ethanol + acetone / water==).', '==Maximum-boiling azeotrope== (e.g. ==chloroform + acetone, HNO₃ + water==).']
+              ]
+            },
+            answerLabel: 'Henry’s Law (p = KH × x)',
+            answerPoints: [
+              'Higher ==KH== or higher ==temperature== means ==lower gas solubility== (so aquatic life prefers ==cold water==, and fizzy drinks go flat when warm).',
+              'Higher ==pressure== dissolves ==more gas== — explains ==scuba diver bends== (air diluted with ==He==) and ==anoxia== at high altitude.'
             ],
             equations: [
               'Henry’s Law: p = KH × x   |   Raoult’s Law (ideal): Ptotal = P°A xA + P°B xB'
@@ -698,13 +723,13 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
               marks: '2M Sample',
               prompt: 'Why are aquatic species more comfortable in cold water than in warm water? Which type of azeotrope is formed by ethanol + water?',
               answer:
-                'Cold water has lower KH, so more O₂ stays dissolved. Ethanol + water shows positive deviation from Raoult’s law and forms a minimum-boiling azeotrope.'
+                'Cold water has ==lower KH==, so ==more O₂ stays dissolved==. Ethanol + water shows ==positive deviation== and forms a ==minimum-boiling azeotrope==.'
             },
             pyqs: [
               {
                 year: 'CBSE 2024',
                 prompt: 'What type of deviation from Raoult’s law is shown by a mixture of chloroform and acetone? Give reason.',
-                answer: 'Negative deviation — chloroform and acetone form new H-bonds with each other, making A–B attractions stronger and lowering vapour pressure.'
+                answer: '==Negative deviation== — chloroform and acetone form ==new H-bonds==, making A–B attractions stronger and lowering vapour pressure.'
               }
             ]
           }
@@ -719,14 +744,17 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
           {
             id: '4m-2-1',
             code: '2.1',
-            title: 'Phenol Acidity & Aromatic Electrophilic Reactions (ANY Substituted Phenol)',
+            title: 'Phenol Acidity, Kolbe’s & Reimer–Tiemann Reactions',
+            marksTag: '4 Marks • 4 Points',
             isBackup: false,
-            simpleExplain:
-              'Phenoxide ion is resonance-stabilised (alkoxide ion is not), so phenols are ALWAYS stronger acids than alcohols—and ring substituents predictably shift acidity up or down:',
-            howToSolve: [
-              'Ranking Acidity of ANY Phenol/Alcohol: EWG on ring (–NO₂, –CN, –Cl, especially at ortho/para) stabilises phenoxide → STRONGER acid. EDG on ring (–CH₃, –OCH₃) destabilises phenoxide → WEAKER acid. Alcohols (no resonance) are ALWAYS weaker than phenols (and 1° > 2° > 3° among alcohols).',
-              'Ortho/Para Activation: –OH pushes electrons strongly into the ring (+R), directing incoming electrophiles to ortho/para (conc. HNO₃ → Picric acid; Br₂/H₂O → 2,4,6-tribromophenol; Br₂/CS₂ → p-bromophenol).',
-              'Name Reactions to Lock: Kolbe (CO₂ → Salicylic acid) and Reimer–Tiemann (CHCl₃/NaOH → Salicylaldehyde).'
+            askedAs:
+              'Why are phenols more acidic than alcohols? Arrange substituted phenols by acidity. Write Kolbe’s and Reimer–Tiemann reactions.',
+            answerLabel: 'Answer (4 Key Points)',
+            answerPoints: [
+              '==Phenoxide ion== is ==resonance-stabilised== (negative charge delocalised into benzene ring), whereas alkoxide ion is not — so ==phenols are stronger acids than alcohols== (alcohol order: 1° > 2° > 3°).',
+              '==EWG on phenol ring (–NO₂, –CN, –Cl)== especially at ==ortho/para== stabilises phenoxide → ==stronger acid==; ==EDG (–CH₃, –OCH₃)== destabilises it → ==weaker acid==.',
+              '==Ortho/Para activation==: –OH activates the ring via ==+R effect== (conc. HNO₃ → ==picric acid==; Br₂/H₂O → ==2,4,6-tribromophenol==; Br₂/CS₂ → ==p-bromophenol==).',
+              '==Key Name Reactions==: ==Kolbe’s reaction== (CO₂ → ==salicylic acid==) and ==Reimer–Tiemann reaction== (CHCl₃/aq. NaOH → ==salicylaldehyde==).'
             ],
             equations: [
               'Kolbe’s Reaction: Phenol + NaOH → C₆H₅ONa —(i. CO₂; ii. H⁺)→ Salicylic acid (2-hydroxybenzoic acid)',
@@ -736,13 +764,13 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
               marks: '3M Sample',
               prompt: 'Arrange ethanol, phenol, p-nitrophenol, and p-methoxyphenol in decreasing order of acidic strength and write Reimer–Tiemann reaction.',
               answer:
-                'Order: p-nitrophenol > phenol > p-methoxyphenol > ethanol.\nReimer–Tiemann: Phenol + CHCl₃ + aq. NaOH —(H⁺)→ Salicylaldehyde.'
+                'Order: ==p-nitrophenol > phenol > p-methoxyphenol > ethanol==.\nReimer–Tiemann: ==Phenol + CHCl₃ + aq. NaOH —(H⁺)→ Salicylaldehyde==.'
             },
             pyqs: [
               {
                 year: 'Sahodaya 2026',
                 prompt: 'Write the chemical equation involved in Kolbe’s reaction.',
-                answer: 'Phenol + NaOH → C₆H₅ONa —(i. CO₂; ii. H⁺)→ 2-Hydroxybenzoic acid (Salicylic acid).'
+                answer: '==Phenol + NaOH → C₆H₅ONa —(i. CO₂; ii. H⁺)→ 2-Hydroxybenzoic acid (Salicylic acid)==.'
               }
             ]
           },
@@ -780,40 +808,44 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
           {
             id: '4m-2-3',
             code: '2.3',
-            title: 'Alcohol Oxidation & Dehydration Map (ANY 1°, 2°, 3° Alcohol)',
+            title: 'Oxidation of 1°, 2°, 3° Alcohols & Lucas Test',
+            marksTag: '3 Marks • 4 Points',
             isBackup: false,
-            simpleExplain:
-              'Check whether the alcohol is 1°, 2°, or 3° and match the reagent strength:',
-            howToSolve: [
-              '1° Alcohol (R–CH₂OH): Mild oxidiser (PCC, anhyd. CrO₃, or Cu/573 K) → Aldehyde (R–CHO). Strong oxidiser (alk. KMnO₄ or acidified K₂Cr₂O₇) → Carboxylic acid (R–COOH).',
-              '2° Alcohol (R₂CH–OH): CrO₃, PCC, or Cu/573 K → Ketone (R₂C=O).',
-              '3° Alcohol (R₃C–OH): Has NO α-H on the C–OH carbon → resists normal oxidation! Over heated Cu at 573 K, it undergoes dehydration to form an ALKENE.',
-              'Lucas Test (conc. HCl + anhyd. ZnCl₂ to distinguish 1°/2°/3° alcohols): 3° → immediate turbidity; 2° → turbidity in ~5 min; 1° → no turbidity at room temp.'
+            askedAs:
+              'Name the reagents for oxidation of 1° alcohol to aldehyde vs carboxylic acid. Why do tertiary alcohols resist oxidation? Distinguish 1°, 2°, 3° alcohols.',
+            answerLabel: 'Answer (4 Key Points)',
+            answerPoints: [
+              '==1° Alcohol (R–CH₂OH)==: Mild oxidiser (==PCC, anhyd. CrO₃, or Cu/573 K==) → ==aldehyde (R–CHO)==. Strong oxidiser (==alk. KMnO₄ or acidified K₂Cr₂O₇==) → ==carboxylic acid (R–COOH)==.',
+              '==2° Alcohol (R₂CH–OH)==: ==CrO₃, PCC, or Cu/573 K== → ==ketone (R₂C=O)==.',
+              '==3° Alcohol (R₃C–OH)==: Has ==no α-H on the C–OH carbon== → ==resists oxidation==. Over heated ==Cu at 573 K==, it undergoes ==dehydration to form an alkene==.',
+              '==Lucas Test (conc. HCl + anhyd. ZnCl₂)==: ==3° alcohol== → immediate turbidity; ==2° alcohol== → turbidity in ~5 min; ==1° alcohol== → no turbidity at room temperature.'
             ],
             sampleQuestion: {
               marks: '2M Sample',
               prompt: 'Name the reagent used to convert: (i) Butan-1-ol to Butanal, (ii) Butan-1-ol to Butanoic acid.',
-              answer: '(i) PCC (or anhydrous CrO₃).  (ii) Alkaline KMnO₄ (or acidified K₂Cr₂O₇).'
+              answer: '(i) ==PCC== (or anhydrous CrO₃).  (ii) ==Alkaline KMnO₄== (or acidified K₂Cr₂O₇).'
             },
             pyqs: [
               {
                 year: 'Sahodaya 2026',
                 prompt: 'Why are tertiary alcohols resistant to oxidation? What product is formed when tert-butyl alcohol is heated over Cu at 573 K?',
-                answer: 'They lack an α-hydrogen on the C–OH carbon. Over Cu at 573 K, they undergo dehydration to form an alkene (2-methylpropene).'
+                answer: 'They ==lack an α-hydrogen== on the C–OH carbon. Over Cu at 573 K, they undergo ==dehydration to form an alkene== (2-methylpropene).'
               }
             ]
           },
           {
             id: '4m-2-4',
             code: '2.4',
-            title: 'Acid-Catalysed Dehydration & Hydration Mechanisms (443 K vs 413 K)',
+            title: 'Acid-Catalysed Dehydration of Ethanol (443 K vs 413 K)',
+            marksTag: '3 Marks • 3 Steps',
             isBackup: true,
-            simpleExplain:
-              'Alcohol dehydration (443 K) and alkene hydration are exact mirror opposites of the same 3-step carbocation mechanism:',
-            howToSolve: [
-              'Dehydration of Alcohol → Alkene (conc. H₂SO₄, 443 K): (1) Protonate –OH → –OH₂⁺, (2) Loss of H₂O (slow) → carbocation, (3) Loss of H⁺ → alkene.',
-              'Temperature Trap (conc. H₂SO₄): Higher temp (443 K) → Alkene (ethene); Lower temp (413 K, excess ethanol) → Ether (ethoxyethane via SN2).',
-              'Hydration of Alkene → Alcohol (dil. H₂SO₄): Exact reverse — (1) Protonate C=C → more stable carbocation, (2) H₂O attacks carbocation, (3) Deprotonate → alcohol.'
+            askedAs:
+              'Write the mechanism of acid-catalysed dehydration of ethanol to ethene at 443 K. What happens at 413 K?',
+            answerLabel: 'Answer (3 Mechanism Steps)',
+            answerPoints: [
+              '==Step 1 (Protonation)==: Ethanol is protonated by H⁺ to form the ==ethyl oxonium ion (CH₃–CH₂–OH₂⁺)==.',
+              '==Step 2 (Carbocation formation — slow, RDS)==: Oxonium ion loses H₂O to form ==ethyl carbocation (CH₃–CH₂⁺)==.',
+              '==Step 3 (Deprotonation)==: Loss of H⁺ forms ==ethene (CH₂=CH₂)== at ==443 K==. At ==413 K== (with excess ethanol), intermolecular dehydration forms ==ethoxyethane (ether)==.'
             ],
             equations: [
               'Step 1: CH₃–CH₂–OH + H⁺ ⇌ CH₃–CH₂–OH₂⁺',
@@ -823,7 +855,7 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
             sampleQuestion: {
               marks: '3M Sample',
               prompt: 'Write the mechanism of acid-catalysed dehydration of ethanol to yield ethene at 443 K.',
-              answer: 'Write the 3 steps above: Protonation → Carbocation formation (slow step) → Deprotonation to ethene.'
+              answer: 'Write the 3 steps above: ==Protonation → Carbocation formation (slow step) → Deprotonation to ethene==.'
             },
             pyqs: [
               {
@@ -1233,27 +1265,28 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
           {
             id: '3m-4-1',
             code: '4.1',
-            title: 'Oxides vs Fluorides, Catalysis & Lanthanoid Contraction (ANY d-Block Reason)',
+            title: 'Oxides vs Fluorides, Catalysis & Lanthanoid Contraction',
+            marksTag: '3 Marks • 3 Points',
             isBackup: false,
-            simpleExplain:
-              'These 4 universal principles cover almost every 3-mark reasoning question from Ch 4:',
-            howToSolve: [
-              'Highest Oxidation State in Oxides vs Fluorides: Oxygen can form multiple (pπ–dπ) bonds with metals (stabilising +7 in Mn₂O₇, +8 in OsO₄), whereas fluorine forms ONLY single bonds (caps Mn at MnF₄).',
-              'Catalytic Property: Variable oxidation states (form intermediates) + large surface area for adsorption.',
-              'Lanthanoid Contraction: Poor shielding by 4f electrons causes radii to shrink from La → Lu, making 4d & 5d pairs (Zr/Hf) almost identical in size and making hydroxide basicity drop.',
-              'Oxidation State Stability: Half-filled (d⁵ like Mn²⁺, t₂g³ like Cr³⁺) and full (d¹⁰) states are extra stable.'
+            askedAs:
+              'Account for: (i) Highest fluoride of Mn is MnF₄ whereas highest oxide is Mn₂O₇, (ii) Transition metals act as catalysts, (iii) Lanthanoid contraction.',
+            answerLabel: 'Answer (3 Key Points)',
+            answerPoints: [
+              '==Oxides vs Fluorides==: ==Oxygen forms multiple (pπ–dπ) bonds== with transition metals (stabilising +7 in ==Mn₂O₇==), whereas ==fluorine forms only single bonds== (capping Mn at ==MnF₄==).',
+              '==Catalytic property==: Ability to show ==variable oxidation states== (forming reaction intermediates) and provide a ==large surface area== for reactant adsorption.',
+              '==Lanthanoid contraction==: ==Poor shielding by 4f electrons== shrinks radii from La to Lu, giving 4d & 5d pairs (==Zr/Hf==) nearly identical radii and decreasing basicity of hydroxides.'
             ],
             sampleQuestion: {
               marks: '2M Sample',
               prompt: 'Why is the highest oxidation state of a transition metal usually exhibited in its oxide rather than its fluoride?',
-              answer: 'Oxygen can form multiple bonds (pπ–dπ) with transition metals (e.g. Mn₂O₇ has +7), whereas fluorine can only form single bonds (MnF₄ has +4).'
+              answer: '==Oxygen forms multiple bonds (pπ–dπ)== with metals (Mn₂O₇ has +7), whereas ==fluorine forms only single bonds== (MnF₄ has +4).'
             },
             pyqs: [
               {
                 year: 'Sahodaya 2026',
                 prompt: 'Account for: (i) Highest fluoride of Mn is MnF₄ whereas highest oxide is Mn₂O₇, (ii) Transition metals show catalytic properties.',
                 answer:
-                  '(i) Oxygen forms multiple bonds with Mn; fluorine forms only single bonds.\n(ii) Variable oxidation states (form intermediates) and large surface area.'
+                  '(i) ==Oxygen forms multiple bonds== with Mn; ==fluorine forms only single bonds==.\n(ii) ==Variable oxidation states== (form intermediates) and ==large surface area==.'
               }
             ]
           },
@@ -1334,14 +1367,16 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
             id: '3m-5-2',
             code: '5.2',
             title: 'Halogen Exchange & Coupling Reactions (Finkelstein, Swarts, Wurtz–Fittig, Sandmeyer)',
+            marksTag: '3 Marks • 4 Reactions',
             isBackup: false,
-            simpleExplain:
-              'Know what job each named reaction performs so you can apply it to ANY alkyl or aryl halide:',
-            howToSolve: [
-              'Want an Iodide (R–I)? → Finkelstein (R–Cl/Br + NaI in dry acetone; NaCl/NaBr precipitates out, driving the reaction forward).',
-              'Want a Fluoride (R–F)? → Swarts (R–Cl/Br + AgF or Hg₂F₂).',
-              'Want to join two chains? → Wurtz (2 R–X + 2Na → R–R); Wurtz–Fittig (Ar–X + R–X + 2Na → Ar–R); Fittig (2 Ar–X + 2Na → Biphenyl) — all in dry ether.',
-              'Want to replace –N₂⁺Cl⁻ on benzene? → Sandmeyer (Cu₂Cl₂/HCl → Cl; Cu₂Br₂/HBr → Br; CuCN/KCN → CN).'
+            askedAs:
+              'Write equations for Finkelstein, Swarts, Wurtz–Fittig, and Sandmeyer reactions. Why is dry acetone used in Finkelstein?',
+            answerLabel: 'Answer (4 Named Reactions)',
+            answerPoints: [
+              '==Finkelstein reaction== (to make ==alkyl iodides R–I==): R–Cl/Br + ==NaI in dry acetone== → R–I + NaX. ==Dry acetone precipitates NaCl/NaBr==, driving the equilibrium forward (Le Chatelier’s principle).',
+              '==Swarts reaction== (to make ==alkyl fluorides R–F==): R–Cl/Br + ==AgF / Hg₂F₂== → R–F + AgX.',
+              '==Wurtz–Fittig reaction== (aryl + alkyl chain in ==dry ether==): Ar–X + R–X + 2Na → ==Ar–R== + 2NaX. (==Fittig== joins 2 Ar–X → biphenyl; ==Wurtz== joins 2 R–X → alkane.)',
+              '==Sandmeyer reaction== (replace ==–N₂⁺Cl⁻==): + ==Cu₂Cl₂/HCl== → Ar–Cl; + ==Cu₂Br₂/HBr== → Ar–Br; + ==CuCN/KCN== → Ar–CN.'
             ],
             equations: [
               'Finkelstein: R–Cl/Br + NaI —(dry acetone)→ R–I + NaX   |   Swarts: R–Cl/Br + AgF → R–F + AgX',
@@ -1352,13 +1387,13 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
               marks: '2M Sample',
               prompt: 'Write equations for: (i) Swarts reaction to make ethyl fluoride, (ii) Wurtz–Fittig reaction to make toluene.',
               answer:
-                '(i) CH₃CH₂Br + AgF → CH₃CH₂F + AgBr.\n(ii) C₆H₅Br + CH₃Br + 2Na —(dry ether)→ C₆H₅CH₃ + 2NaBr.'
+                '(i) ==CH₃CH₂Br + AgF → CH₃CH₂F + AgBr==.\n(ii) ==C₆H₅Br + CH₃Br + 2Na —(dry ether)→ C₆H₅CH₃ + 2NaBr==.'
             },
             pyqs: [
               {
                 year: 'CBSE 2023',
                 prompt: 'Why is dry acetone used as a solvent in Finkelstein reaction?',
-                answer: 'NaCl / NaBr precipitates out in dry acetone, shifting equilibrium forward (Le Chatelier’s principle) to give high yield of R–I.'
+                answer: '==NaCl / NaBr precipitates out in dry acetone==, shifting equilibrium forward (==Le Chatelier’s principle==) to give high yield of R–I.'
               }
             ]
           }
@@ -1373,26 +1408,34 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
           {
             id: '3m-6-1',
             code: '6.1',
-            title: 'Rank Basicity & pKb of ANY Amines (Gas vs Water & Aromatic)',
+            title: 'Basicity & pKb Order of Amines (Gas vs Aqueous & Aromatic)',
+            marksTag: '3 Marks • Compare + Rules',
             isBackup: false,
-            simpleExplain:
-              'Basicity = how easily nitrogen shares its lone pair with H⁺. Remember: Stronger base = HIGHER Kb = LOWER pKb!',
-            howToSolve: [
-              '1. Gas Phase (only +I push matters): ALWAYS 3° > 2° > 1° > NH₃.',
-              '2. Aqueous Phase (+I, H-bond solvation & steric crowding compete): Methylamines → 213 [(CH₃)₂NH > CH₃NH₂ > (CH₃)₃N > NH₃]; Ethylamines → 231 [(C₂H₅)₂NH > (C₂H₅)₃N > C₂H₅NH₂ > NH₃]. Notice 2° is ALWAYS #1 in water!',
-              '3. Aromatic vs Aliphatic: Aliphatic amines > NH₃ > Aniline (aniline’s lone pair spreads into the benzene ring by resonance, making it much weaker / higher pKb).',
-              '4. Substituted Anilines: EDG (–CH₃, –OCH₃) INCREASES basicity; EWG (–NO₂, –Cl) DECREASES basicity.'
+            askedAs:
+              'Arrange given amines in order of basic strength / pKb in aqueous or gas phase. Why is pKb of aniline higher than methylamine?',
+            comparisonTable: {
+              headers: ['Medium / Group', 'Basic Strength Order', 'Main Factor'],
+              rows: [
+                ['Gas phase', '==3° > 2° > 1° > NH₃==', 'Only ==+I inductive push== matters.'],
+                ['Water — Methylamines', '==2° > 1° > 3° > NH₃ (213)==', '+I effect + ==H-bond solvation== + steric crowding.'],
+                ['Water — Ethylamines', '==2° > 3° > 1° > NH₃ (231)==', 'Bigger ethyl groups make +I beat solvation between 3° & 1°.']
+              ]
+            },
+            answerLabel: 'Aromatic vs Aliphatic Rule',
+            answerPoints: [
+              '==Aniline is weaker (higher pKb)== than aliphatic amines because its ==N lone pair is delocalised into the benzene ring by resonance==.',
+              'On substituted anilines: ==EDG (–CH₃, –OCH₃)== ==increases basicity==; ==EWG (–NO₂, –Cl)== ==decreases basicity==.'
             ],
             sampleQuestion: {
               marks: '2M Sample',
               prompt: 'Arrange in increasing order of basic strength in aqueous solution: C₆H₅NH₂, C₂H₅NH₂, (C₂H₅)₂NH, (C₂H₅)₃N.',
-              answer: 'C₆H₅NH₂ < C₂H₅NH₂ < (C₂H₅)₃N < (C₂H₅)₂NH  (Aniline weakest; ethylamines follow 231 order).'
+              answer: '==C₆H₅NH₂ < C₂H₅NH₂ < (C₂H₅)₃N < (C₂H₅)₂NH== (aniline weakest; ethylamines follow ==231== order).'
             },
             pyqs: [
               {
                 year: 'CBSE 2024',
                 prompt: 'Why is pKb of aniline higher than that of methylamine?',
-                answer: 'Higher pKb means weaker base. In aniline, the nitrogen lone pair is delocalised into the benzene ring by resonance, whereas in methylamine the +I effect of –CH₃ increases electron density on N.'
+                answer: 'Higher pKb means ==weaker base==. In aniline, the ==N lone pair is delocalised into the benzene ring by resonance==, whereas +I effect of –CH₃ increases electron density on N in methylamine.'
               }
             ]
           },
@@ -1805,27 +1848,36 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
           {
             id: '2m-4-1',
             code: '4.1',
-            title: 'Distinguish ANY Amines (Hinsberg, Azo Dye) & Aniline Reasoning',
+            title: 'Hinsberg Test (1°, 2°, 3° Amines) & Aniline Reasoning',
+            marksTag: '2 Marks • Compare + Reasons',
             isBackup: false,
-            simpleExplain:
-              'Master Hinsberg’s test (separates ANY 1°, 2°, 3° amine) plus the 3 classic aniline behaviour reasons:',
-            howToSolve: [
-              'Hinsberg Test (C₆H₅SO₂Cl): 1° amine → sulphonamide SOLUBLE in KOH (still has acidic N–H); 2° amine → sulphonamide INSOLUBLE in KOH (no N–H); 3° amine → NO reaction.',
-              'Aliphatic 1° vs Aromatic 1° (e.g. ethylamine vs aniline): Azo dye test (NaNO₂/HCl at 0–5 °C + β-naphthol) → Aniline gives brilliant orange-red dye; ethylamine gives N₂ gas bubbles + alcohol.',
-              'Aniline Reasoning: (1) No Friedel–Crafts → basic aniline forms a salt with Lewis acid AlCl₃ (C₆H₅NH₂⁺–AlCl₃⁻), strongly deactivating the ring. (2) Insoluble in water → bulky hydrophobic phenyl group prevents H-bonding (small aliphatic amines H-bond & dissolve). (3) Nitration gives 47% meta → in strong acid, aniline protonates to meta-directing anilinium ion (–NH₃⁺).'
+            askedAs:
+              'How do you distinguish 1°, 2°, and 3° amines using Hinsberg reagent? Why does aniline not undergo Friedel–Crafts reaction?',
+            comparisonTable: {
+              headers: ['Amine Class', 'Reaction with Hinsberg Reagent (C₆H₅SO₂Cl)', 'Solubility in aq. KOH'],
+              rows: [
+                ['==1° Amine (R–NH₂)==', 'Forms ==N-alkylbenzenesulphonamide== (has acidic N–H).', '==SOLUBLE== in aq. KOH.'],
+                ['==2° Amine (R₂NH)==', 'Forms ==N,N-dialkylbenzenesulphonamide== (no acidic H).', '==INSOLUBLE== in aq. KOH.'],
+                ['==3° Amine (R₃N)==', '==NO reaction== with Hinsberg reagent.', '—']
+              ]
+            },
+            answerLabel: 'Key Aniline Reasons',
+            answerPoints: [
+              '==No Friedel–Crafts==: Basic aniline forms a salt with Lewis acid ==AlCl₃ (C₆H₅NH₂⁺–AlCl₃⁻)==, giving N a positive charge that ==strongly deactivates the ring==.',
+              '==Insoluble in water==: Bulky ==hydrophobic phenyl group== blocks H-bonding with water (unlike ethylamine). Nitration gives ==47% meta== due to ==anilinium ion (–NH₃⁺)==.'
             ],
             sampleQuestion: {
               marks: '2M Sample',
               prompt: 'How will you distinguish between ethylamine (1°), diethylamine (2°), and triethylamine (3°) using Hinsberg reagent?',
               answer:
-                'Add C₆H₅SO₂Cl: Ethylamine gives precipitate soluble in KOH; Diethylamine gives precipitate insoluble in KOH; Triethylamine gives no reaction.'
+                'Add ==C₆H₅SO₂Cl==: Ethylamine gives precipitate ==soluble in KOH==; Diethylamine gives precipitate ==insoluble in KOH==; Triethylamine gives ==no reaction==.'
             },
             pyqs: [
               {
                 year: 'CBSE 2024',
                 prompt: 'Give reasons: (i) Aniline does not undergo Friedel–Crafts reaction, (ii) Ethylamine is soluble in water whereas aniline is not.',
                 answer:
-                  '(i) Aniline forms a salt with Lewis acid AlCl₃, creating a positively charged deactivating group on the ring.\n(ii) Ethylamine forms H-bonds with water; in aniline the large hydrophobic phenyl group blocks H-bonding.'
+                  '(i) Aniline forms a ==salt with Lewis acid AlCl₃==, strongly deactivating the ring.\n(ii) Ethylamine ==forms H-bonds with water==; aniline has a large ==hydrophobic phenyl group==.'
               }
             ]
           }
