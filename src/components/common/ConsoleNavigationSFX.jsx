@@ -173,7 +173,7 @@ export default function ConsoleNavigationSFX() {
       ).trim();
       const text = (btn.textContent || '').replace(/\s+/g, ' ').trim();
 
-      // Close / Back / Revert buttons (including icon-only X buttons inside modals)
+      // Close / Back / Revert / Collapse buttons (including icon-only X buttons inside modals)
       const isModalCloseBtn =
         btn.closest('.fixed.inset-0.z-50') &&
         !text &&
@@ -181,6 +181,7 @@ export default function ConsoleNavigationSFX() {
       if (
         isModalCloseBtn ||
         btn.querySelector('svg.lucide-arrow-left') ||
+        btn.querySelector('svg.lucide-chevron-up') ||
         CLOSE_LABEL_RE.test(label) ||
         CLOSE_TEXT_RE.test(text)
       ) {
@@ -189,11 +190,13 @@ export default function ConsoleNavigationSFX() {
         return;
       }
 
-      // Open / Launch / Expand / Add buttons
+      // Open / Launch / Expand / Add / Chapter & Subchapter cards
       if (
         OPEN_LABEL_RE.test(label) ||
         OPEN_LABEL_RE.test(text.slice(0, 40)) ||
-        btn.querySelector('svg.lucide-plus, svg.lucide-chevron-down')
+        btn.querySelector(
+          'svg.lucide-plus, svg.lucide-chevron-down, svg.lucide-chevron-right, svg.lucide-arrow-right, svg.lucide-external-link'
+        )
       ) {
         if (!recentlyTriggered('close')) {
           markEvent('open');
@@ -241,19 +244,19 @@ export default function ConsoleNavigationSFX() {
     };
   }, [navigate]);
 
-  // Subtle close sound when backing out from a deeper /notes/* route to a parent /notes route
+  // Open sound when drilling deeper into subjects/chapters/subchapters; close sound when backing out
   useEffect(() => {
     const prev = prevPathnameRef.current;
     const curr = location.pathname;
     prevPathnameRef.current = curr;
-    if (
-      prev.startsWith('/notes/') &&
-      curr.startsWith('/notes') &&
-      curr.length < prev.length &&
-      performance.now() - lastEventKindRef.current.time > 260
-    ) {
+    if (performance.now() - lastEventKindRef.current.time <= 260) return;
+
+    if (prev.startsWith('/notes/') && curr.startsWith('/notes') && curr.length < prev.length) {
       lastEventKindRef.current = { kind: 'close', time: performance.now() };
       playCloseSound();
+    } else if (prev.startsWith('/notes') && curr.startsWith('/notes/') && curr.length > prev.length) {
+      lastEventKindRef.current = { kind: 'open', time: performance.now() };
+      playOpenSound();
     }
   }, [location.pathname]);
 

@@ -32,6 +32,7 @@
     --bg-hero-gradient: linear-gradient(135deg, #FBECE4, #FAF6F0, #E4EAE1);
     
     --border-default: #E8DFD0;
+    --border-color: #E8DFD0;
     --border-subtle: #F0E8DC;
     
     --text-primary: #3D3329;
@@ -75,6 +76,7 @@
     --bg-hero-gradient: linear-gradient(135deg, #2A3325, #1E2619, #171E13);
     
     --border-default: #4A5A42;
+    --border-color: #4A5A42;
     --border-subtle: #3A4A33;
     
     --text-primary: #E8E0D4;

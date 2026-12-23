@@ -11,9 +11,9 @@ const SOUND_PATHS = {
 };
 
 const SOUND_VOLUMES = {
-  open: 0.72,
-  close: 0.72,
-  scroll: 0.6,
+  open: 0.3,
+  close: 0.3,
+  scroll: 0.22,
 };
 
 const MIN_INTERVAL_MS = {
