@@ -14,9 +14,22 @@ function findVisibleBrandLogo() {
   return null;
 }
 
+function isIntroSplashEnabled() {
+  if (typeof window === 'undefined') return true;
+  try {
+    const raw = localStorage.getItem('one_sfx_prefs_v1');
+    if (!raw) return true;
+    const parsed = JSON.parse(raw);
+    return parsed?.intro?.splashEnabled !== false;
+  } catch {
+    return true;
+  }
+}
+
 export default function OpeningSplash() {
-  const [overlayVisible, setOverlayVisible] = useState(true);
-  const [audioDone, setAudioDone] = useState(false);
+  const [introEnabled] = useState(() => isIntroSplashEnabled());
+  const [overlayVisible, setOverlayVisible] = useState(() => introEnabled);
+  const [audioDone, setAudioDone] = useState(() => !introEnabled);
   // Phases: 'enter' -> 'reveal' -> 'move' -> 'fade' -> 'done'
   const [phase, setPhase] = useState('enter');
   const [moveStyle, setMoveStyle] = useState(null);
@@ -100,6 +113,7 @@ export default function OpeningSplash() {
   }, []);
 
   useEffect(() => {
+    if (!introEnabled) return undefined;
     const timers = [];
     const prefersReduced =
       typeof window !== 'undefined' &&
@@ -177,9 +191,9 @@ export default function OpeningSplash() {
     return () => {
       timers.forEach((t) => clearTimeout(t));
     };
-  }, []);
+  }, [introEnabled]);
 
-  if (!overlayVisible && audioDone) return null;
+  if (!introEnabled || (!overlayVisible && audioDone)) return null;
 
   const isBlack = phase === 'enter';
   const isWordmarkVisible = phase === 'reveal' || phase === 'move' || phase === 'fade';

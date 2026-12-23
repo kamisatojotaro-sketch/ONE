@@ -12,6 +12,7 @@ import PortionsTabContent from '../components/study/PortionsTabContent';
 import PyqTabContent from '../components/study/PyqTabContent';
 import McqTabContent from '../components/study/McqTabContent';
 import TestMakerTabContent from '../components/study/TestMakerTabContent';
+import CleanTestMaker from '../components/study/CleanTestMaker';
 import ChemistrySahodayaGuideTab from '../components/study/ChemistrySahodayaGuideTab';
 import BiologySahodayaGuideTab from '../components/study/BiologySahodayaGuideTab';
 import SubjectBlueprintGuideTab from '../components/study/SubjectBlueprintGuideTab';
@@ -104,7 +105,9 @@ export default function Notes() {
       : isCleanMode
         ? session.activeSidebarTab === 'SAHODAYA_GUIDE' && hasImportantGuide
           ? 'SAHODAYA_GUIDE'
-          : 'NOTES'
+          : session.activeSidebarTab === 'TEST_MAKER'
+            ? 'TEST_MAKER'
+            : 'NOTES'
         : session.activeSidebarTab === 'SAHODAYA_GUIDE' && !hasImportantGuide
           ? 'NOTES'
           : session.activeSidebarTab;
@@ -559,15 +562,22 @@ export default function Notes() {
                 />
               )}
 
-              {/* Tab 4: Custom Test Maker */}
+              {/* Tab 4: Custom Test Maker (Calm Clean UI in D Version, Full UI in Non-D) */}
               {effectiveSidebarTab === 'TEST_MAKER' && (
-                <TestMakerTabContent
-                  selectedSubject={session.selectedSubject}
-                  selectedChapter={session.selectedChapter}
-                  onJumpToChapter={handleJumpToChapter}
-                  getPriority={session.getPriority}
-                  onSetPriority={session.setItemPriority}
-                />
+                isCleanMode ? (
+                  <CleanTestMaker
+                    selectedSubject={session.selectedSubject}
+                    onBackToNotes={() => session.setActiveSidebarTab('NOTES')}
+                  />
+                ) : (
+                  <TestMakerTabContent
+                    selectedSubject={session.selectedSubject}
+                    selectedChapter={session.selectedChapter}
+                    onJumpToChapter={handleJumpToChapter}
+                    getPriority={session.getPriority}
+                    onSetPriority={session.setItemPriority}
+                  />
+                )
               )}
 
               {/* Tab 5: NOTES (Default NCERT Structured Notes) */}
@@ -583,6 +593,9 @@ export default function Notes() {
                       onDownloadChapterPdf={handleDownloadChapterPdf}
                       onOpenImportantGuide={
                         hasImportantGuide ? () => session.setActiveSidebarTab('SAHODAYA_GUIDE') : undefined
+                      }
+                      onOpenTestMaker={
+                        isCleanMode ? () => session.setActiveSidebarTab('TEST_MAKER') : undefined
                       }
                       onOpenCustomPdfModal={() => {
                         const syllabus = getSubjectSyllabus(session.selectedSubject, isCleanMode);

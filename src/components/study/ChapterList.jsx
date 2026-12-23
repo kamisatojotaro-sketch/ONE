@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react';
-import { CheckCircle2, ChevronRight, AlertCircle, Sparkles, BookOpen, Target, ArrowDownUp, Filter, Flame, FileDown } from 'lucide-react';
+import { CheckCircle2, ChevronRight, AlertCircle, Sparkles, BookOpen, Target, ArrowDownUp, Filter, Flame, FileDown, Sliders } from 'lucide-react';
 import { getSubjectSyllabus } from '../../data/ncertSyllabus';
 import PriorityBadge from './PriorityBadge';
 import { getDefaultPriority } from '../../data/priorityData';
@@ -16,6 +16,7 @@ export default function ChapterList({
   onDownloadChapterPdf,
   onOpenCustomPdfModal,
   onOpenImportantGuide,
+  onOpenTestMaker,
   completedSections = [],
   completedPortionChapters = [],
   getPriority,
@@ -109,9 +110,17 @@ export default function ChapterList({
 
   return (
     <div className="space-y-4 sm:space-y-6">
-      {/* Clean 2-Way Split Top Action Bar (Left: Important Questions & Blueprint | Right: PDF Download of Chapters) */}
-      {(onOpenImportantGuide || onOpenCustomPdfModal) && (
-        <div className={`grid grid-cols-1 ${onOpenImportantGuide && onOpenCustomPdfModal ? 'sm:grid-cols-2' : ''} gap-2.5 sm:gap-3`}>
+      {/* Clean Split Top Action Bar (Important | Test Maker in D Version | PDF Download) */}
+      {(onOpenImportantGuide || onOpenTestMaker || onOpenCustomPdfModal) && (
+        <div
+          className={`grid grid-cols-1 ${
+            [onOpenImportantGuide, onOpenTestMaker, onOpenCustomPdfModal].filter(Boolean).length === 3
+              ? 'sm:grid-cols-3'
+              : [onOpenImportantGuide, onOpenTestMaker, onOpenCustomPdfModal].filter(Boolean).length === 2
+                ? 'sm:grid-cols-2'
+                : ''
+          } gap-2.5 sm:gap-3`}
+        >
           {onOpenImportantGuide && (
             <button
               type="button"
@@ -122,6 +131,22 @@ export default function ChapterList({
                 <Sparkles size={16} className="text-[var(--accent-primary)] shrink-0" />
                 <span className="font-serif text-sm sm:text-base font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors truncate">
                   Important Questions &amp; Blueprint
+                </span>
+              </div>
+              <ChevronRight size={16} className="text-[var(--text-muted)] group-hover:text-[var(--accent-primary)] group-hover:translate-x-0.5 transition-all shrink-0" />
+            </button>
+          )}
+
+          {onOpenTestMaker && (
+            <button
+              type="button"
+              onClick={onOpenTestMaker}
+              className="flex items-center justify-between gap-3 px-4 py-3.5 sm:px-5 sm:py-4 rounded-2xl bg-[var(--bg-elevated)] border border-[var(--border-default)] hover:border-[var(--accent-primary)] hover:shadow-xs transition-all cursor-pointer group text-left touch-manipulation"
+            >
+              <div className="flex items-center gap-2.5 min-w-0">
+                <Sliders size={16} className="text-[var(--accent-primary)] shrink-0" />
+                <span className="font-serif text-sm sm:text-base font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors truncate">
+                  Test Maker
                 </span>
               </div>
               <ChevronRight size={16} className="text-[var(--text-muted)] group-hover:text-[var(--accent-primary)] group-hover:translate-x-0.5 transition-all shrink-0" />

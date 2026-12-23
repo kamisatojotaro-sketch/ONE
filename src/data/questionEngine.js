@@ -3695,7 +3695,7 @@ export function synthesizeSubtopicPYQs(subtopicId, seed = 1) {
       chapterName: `Ch ${chapter.number}: ${chapter.title}`,
       subtopicId: subchapter.id,
       year: p.year || 'CBSE Board Examination (High-Yield Pattern)',
-      question: p.question.endsWith('?') ? p.question : p.question + '?',
+      question: /[?.!]$/.test(p.question.trim()) ? p.question.trim() : `${p.question.trim()}?`,
       solution: p.solution || 'Refer to NCERT textbook Class 12 standard solution.'
     });
   };
