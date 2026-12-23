@@ -1,5 +1,6 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { createPortal } from 'react-dom';
+import { useLocation, useNavigate, useNavigationType } from 'react-router-dom';
 import { Sparkles, Layers, Check, BookOpen } from 'lucide-react';
 import { useStudySession } from '../hooks/useStudySession';
 import SubjectGrid from '../components/study/SubjectGrid';
@@ -35,8 +36,46 @@ import PhysicsImportantQuestionsModal from '../components/study/PhysicsImportant
 import BiologyImportantQuestionsModal from '../components/study/BiologyImportantQuestionsModal';
 import WolframEngine from '../components/calculator/WolframEngine';
 
+const TAB_TO_SLUG = {
+  SAHODAYA_GUIDE: 'important',
+  PYQ: 'pyq',
+  MCQ: 'mcq',
+  PORTIONS: 'portions',
+  TEST_MAKER: 'test-maker',
+  CALCULATOR: 'calculator'
+};
+
+const SLUG_TO_TAB = {
+  important: 'SAHODAYA_GUIDE',
+  pyq: 'PYQ',
+  mcq: 'MCQ',
+  portions: 'PORTIONS',
+  'test-maker': 'TEST_MAKER',
+  calculator: 'CALCULATOR'
+};
+
+function buildNotesPath(subject, tab, chapterId, subchapterId) {
+  if (!subject) return '/notes';
+  if (tab && TAB_TO_SLUG[tab]) {
+    return `/notes/${encodeURIComponent(subject)}/${TAB_TO_SLUG[tab]}`;
+  }
+  if (chapterId && subchapterId) {
+    return `/notes/${encodeURIComponent(subject)}/${encodeURIComponent(chapterId)}/${encodeURIComponent(subchapterId)}`;
+  }
+  if (chapterId) {
+    return `/notes/${encodeURIComponent(subject)}/${encodeURIComponent(chapterId)}`;
+  }
+  return `/notes/${encodeURIComponent(subject)}`;
+}
+
 export default function Notes() {
   const session = useStudySession();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const navigationType = useNavigationType();
+  const isFirstMountRef = useRef(true);
+  const lastSyncedPathRef = useRef(null);
+  const awaitingPopSyncRef = useRef(false);
 
   // Notes Version Prompt State ('D' = Clean UI, 'NON_D' = Full UI)
   // Remembers the user's chosen version across visits in localStorage so it only prompts if no version has been chosen yet
@@ -70,6 +109,111 @@ export default function Notes() {
           ? 'NOTES'
           : session.activeSidebarTab;
   const showVersionPrompt = isVersionPromptOpen || !session.notesVersion;
+
+  // Two-way URL <-> Session sync so every subject/chapter/subchapter has its own URL
+  // e.g. /notes/physics, /notes/physics/important, /notes/physics/phy-ch-9/phy-9-1
+  useEffect(() => {
+    const pathname = location.pathname.replace(/\/+$/, '') || '/notes';
+    if (!pathname.startsWith('/notes')) return;
+
+    const isPop = navigationType === 'POP';
+    // Ignore pathname changes that we just pushed from state sync (unless it's a real POP Back/Forward!)
+    if (!isFirstMountRef.current && !isPop && pathname === lastSyncedPathRef.current) {
+      return;
+    }
+
+    const rawSegments = pathname.slice('/notes'.length).split('/').filter(Boolean);
+    const segments = rawSegments.map((s) => {
+      try { return decodeURIComponent(s); } catch { return s; }
+    });
+
+    if (segments.length === 0) {
+      if (isFirstMountRef.current) {
+        isFirstMountRef.current = false;
+        // On fresh load at bare /notes, reflect saved session in URL (replace) so nothing is lost
+        const savedPath = buildNotesPath(
+          session.selectedSubject,
+          effectiveSidebarTab,
+          session.selectedChapter,
+          session.selectedSubchapter
+        );
+        lastSyncedPathRef.current = savedPath;
+        if (savedPath !== '/notes') {
+          navigate(savedPath, { replace: true });
+        }
+        return;
+      }
+      // User navigated back to /notes via Back button or sidebar
+      awaitingPopSyncRef.current = true;
+      lastSyncedPathRef.current = '/notes';
+      session.setSelectedSubject(null);
+      return;
+    }
+
+    isFirstMountRef.current = false;
+    const [subjSeg, secondSeg, thirdSeg] = segments;
+    const validSubject = getSubjectSyllabus(subjSeg, isCleanMode);
+    if (!validSubject) {
+      awaitingPopSyncRef.current = true;
+      lastSyncedPathRef.current = '/notes';
+      session.setSelectedSubject(null);
+      navigate('/notes', { replace: true });
+      return;
+    }
+
+    awaitingPopSyncRef.current = true;
+    lastSyncedPathRef.current = pathname;
+    if (secondSeg && SLUG_TO_TAB[secondSeg]) {
+      session.jumpToLocation({ subjectId: subjSeg, tab: SLUG_TO_TAB[secondSeg] });
+    } else if (secondSeg) {
+      session.jumpToLocation({
+        subjectId: subjSeg,
+        chapterId: secondSeg,
+        subchapterId: thirdSeg || null,
+        tab: 'NOTES'
+      });
+    } else {
+      session.jumpToLocation({
+        subjectId: subjSeg,
+        chapterId: null,
+        subchapterId: null,
+        tab: 'NOTES'
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location.pathname, location.key]);
+
+  // Push clean nested URL whenever user changes subject / tab / chapter / subchapter
+  useEffect(() => {
+    if (isFirstMountRef.current) return;
+    const targetPath = buildNotesPath(
+      session.selectedSubject,
+      effectiveSidebarTab,
+      session.selectedChapter,
+      session.selectedSubchapter
+    );
+    const currentPath = location.pathname.replace(/\/+$/, '') || '/notes';
+
+    // While a Back/Forward (POP) state update is settling, never push a stale URL back onto history!
+    if (awaitingPopSyncRef.current) {
+      if (targetPath === currentPath) {
+        awaitingPopSyncRef.current = false;
+      }
+      return;
+    }
+
+    if (targetPath !== currentPath) {
+      lastSyncedPathRef.current = targetPath;
+      navigate(targetPath);
+    }
+  }, [
+    session.selectedSubject,
+    effectiveSidebarTab,
+    session.selectedChapter,
+    session.selectedSubchapter,
+    location.pathname,
+    navigate
+  ]);
 
   const handleChooseVersion = (version) => {
     session.setNotesVersion(version);
@@ -241,7 +385,10 @@ export default function Notes() {
       {!session.selectedSubject ? (
         <SubjectGrid
           isCleanMode={isCleanMode}
-          onSelectSubject={session.setSelectedSubject}
+          onSelectSubject={(subjKey) => {
+            session.setSelectedSubject(subjKey);
+            session.setActiveSidebarTab('NOTES');
+          }}
           onSelectSubjectAndTab={(subjKey, tab) => {
             session.setSelectedSubject(subjKey);
             const normalizedTab = tab === 'SAMPLE_PAPER' ? 'NOTES' : tab;
