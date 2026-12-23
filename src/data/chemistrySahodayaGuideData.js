@@ -838,34 +838,201 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
       {
         num: '3',
         chapterId: 'chem-ch-10',
-        chapterName: 'Biomolecules (Ch 10)',
-        isBackup: true,
+        chapterName: 'Biomolecules — Carbohydrates (Ch 10)',
+        isBackup: false,
         items: [
           {
             id: '4m-3-1',
-            code: '3.1',
-            title: 'Proteins, Denaturation & Nucleic Acids (ANY Biomolecules Case Study)',
-            isBackup: true,
-            simpleExplain:
-              'Keep these 4 clean contrast pairs ready—they answer virtually every Biomolecules passage question:',
-            howToSolve: [
-              'Fibrous vs Globular Proteins: Fibrous = thread-like, insoluble in water (keratin, myosin). Globular = spherical/folded, soluble in water (insulin, albumins, Haemoglobin — the oxygen-carrier protein).',
-              'Denaturation Rule: Heat or pH change breaks H-bonds → destroys 2° & 3° structures (loses biological activity, e.g. boiled egg, curdled milk), while 1° structure (amino acid sequence / peptide bonds) stays INTACT.',
-              'Nucleoside vs Nucleotide: Nucleoside = Base + Sugar; Nucleotide = Base + Sugar + Phosphate (joined by phosphodiester linkage).',
-              'DNA vs RNA & Complementarity: DNA = deoxyribose, double strand, A–T–G–C; RNA = ribose, single strand, A–U–G–C. DNA strands are complementary (not identical) because H-bonding pairs A=T (2 H-bonds) and G≡C (3 H-bonds).'
+            code: '1.1',
+            title: 'Structural Proofs of Open-Chain D-Glucose',
+            marksTag: '4 Marks • 4 Points',
+            isBackup: false,
+            askedAs:
+              'Write the reaction of D-glucose with HI, Br₂ water, acetic anhydride, or conc. HNO₃ and state what each proves.',
+            answerLabel: 'Answer (4 Key Reactions — Write 1 Point per Reagent)',
+            answerPoints: [
+              '==HI + heat (prolonged)== → forms ==n-hexane==, proving all ==6 carbon atoms== are linked in a ==straight unbranched chain==.',
+              '==Br₂ water (mild oxidising agent)== → forms ==gluconic acid==, proving the carbonyl group is an ==aldehyde (–CHO)== group.',
+              '==Acetic anhydride ((CH₃CO)₂O)== → forms ==glucose pentaacetate==, proving the presence of ==five –OH groups== attached to different carbon atoms.',
+              '==Conc. HNO₃ (strong oxidising agent)== → forms ==saccharic acid (dicarboxylic acid)==, proving the presence of one ==primary alcoholic (–CH₂OH)== group (plus HCN/NH₂OH proves a ==carbonyl >C=O== group).'
+            ],
+            equations: [
+              'D-Glucose + HI —(Δ)→ n-Hexane (6-C straight chain)',
+              'D-Glucose + Br₂ water → Gluconic acid (–CHO group)',
+              'D-Glucose + (CH₃CO)₂O → Glucose pentaacetate (5 –OH groups)',
+              'D-Glucose + conc. HNO₃ → Saccharic acid (1° –CH₂OH group)'
             ],
             sampleQuestion: {
               marks: '3M Sample',
-              prompt: '(i) Differentiate fibrous and globular proteins (1 point + 1 example each). (ii) Which level of protein structure stays intact during denaturation?',
+              prompt: 'Write the products formed when D-glucose reacts with: (i) HI, heat (ii) Br₂ water (iii) conc. HNO₃. What does each prove?',
               answer:
-                '(i) Fibrous = thread-like, insoluble (keratin); Globular = spherical, soluble (insulin/haemoglobin).\n(ii) Primary (1°) structure stays intact; 2° and 3° structures are destroyed.'
+                '(i) ==n-hexane== → 6 carbons in a ==straight chain==.\n(ii) ==Gluconic acid== → ==aldehyde (–CHO)== group.\n(iii) ==Saccharic acid== → ==primary alcohol (–CH₂OH)== group.'
             },
             pyqs: [
               {
                 year: 'Sahodaya 2026',
-                prompt: 'Name the oxygen-carrier protein in the human body and its shape. Explain why the two strands of DNA are complementary, not identical.',
+                prompt: 'How do you explain: (a) Presence of a straight chain in glucose? (b) Presence of five –OH groups attached to different carbon atoms?',
                 answer:
-                  'Haemoglobin (globular protein). DNA strands are complementary because H-bonding only pairs Adenine with Thymine (A=T) and Guanine with Cytosine (G≡C).'
+                  '(a) Prolonged heating with ==HI== gives ==n-hexane==.\n(b) Acetylation with ==acetic anhydride== gives ==glucose pentaacetate==.'
+              }
+            ]
+          },
+          {
+            id: '4m-3-2',
+            code: '1.2',
+            title: 'Limitations of Open-Chain Structure of Glucose',
+            marksTag: '3 Marks • 3 Points',
+            isBackup: false,
+            askedAs:
+              'Give two or three reactions that open-chain glucose cannot explain. Why does glucose not give Schiff’s test or react with NaHSO₃?',
+            answerLabel: 'Answer (3 Key Points)',
+            answerPoints: [
+              'Despite having a ==–CHO group==, D-glucose does ==not give Schiff’s test== and does ==not form the hydrogen sulphite addition product== with ==NaHSO₃== (nor 2,4-DNP test).',
+              '==Glucose pentaacetate== does ==not react with hydroxylamine (NH₂OH)==, proving there is ==no free –CHO group== left in the molecule.',
+              'D-glucose exists in ==two crystalline forms (α and β)== with different melting points and specific rotations (showing ==mutarotation==), proving the –CHO group forms a ==cyclic hemiacetal (pyranose) ring== with C-5 –OH.'
+            ],
+            sampleQuestion: {
+              marks: '2M Sample',
+              prompt: 'Why does glucose pentaacetate fail to react with NH₂OH, even though glucose does?',
+              answer:
+                'Because the ==–CHO group== is locked in a ==cyclic hemiacetal ring== with the C-5 –OH group, so ==no free aldehyde group== is available to react with ==NH₂OH==.'
+            },
+            pyqs: [
+              {
+                year: 'CBSE 2024',
+                prompt: 'State two reactions of D-glucose which cannot be explained by its open-chain structure.',
+                answer:
+                  '(1) Does ==not give Schiff’s test== or react with ==NaHSO₃==.\n(2) ==Pentaacetate of glucose== does ==not react with NH₂OH==.'
+              }
+            ]
+          },
+          {
+            id: '4m-3-3',
+            code: '1.3',
+            title: 'Haworth Pyranose Structure & Anomers (α-D vs β-D-Glucose)',
+            marksTag: '3 Marks • 3 Points',
+            isBackup: false,
+            askedAs:
+              'Draw the pyranose structure of α-D-(+)-glucose or β-D-(+)-glucose. What are anomers?',
+            answerLabel: 'Answer (3 Key Points)',
+            answerPoints: [
+              '==Anomers== are a pair of ==cyclic stereoisomers== of glucose (or sugars) that differ ==only in the configuration of –OH at the C-1 (anomeric) carbon==.',
+              'In ==α-D-(+)-glucopyranose==, the ==–OH group at C-1 points DOWN== (below the ring, trans to –CH₂OH at C-5).',
+              'In ==β-D-(+)-glucopyranose==, the ==–OH group at C-1 points UP== (above the ring, cis to –CH₂OH at C-5). Both are ==6-membered pyranose rings== (5 C + 1 O).'
+            ],
+            sampleQuestion: {
+              marks: '2M Sample',
+              prompt: 'Define anomers with a suitable example from glucose.',
+              answer:
+                '==Anomers== differ only in configuration at the ==C-1 (anomeric) carbon== — e.g. ==α-D-(+)-glucose== (C-1 –OH down) and ==β-D-(+)-glucose== (C-1 –OH up).'
+            },
+            pyqs: [
+              {
+                year: 'Sahodaya 2026',
+                prompt: 'Draw the pyranose structure of α-D-(+)-Glucose.',
+                answer:
+                  'Draw the 6-membered ==pyranose ring== with O at top-right, ==CH₂OH UP== at C-5, and ==–OH DOWN== at C-1 (C-2 down, C-3 up, C-4 down).'
+              }
+            ]
+          },
+          {
+            id: '4m-3-4',
+            code: '1.4',
+            title: 'Reducing vs Non-Reducing Sugars & Invert Sugar',
+            marksTag: '3 Marks • Compare + Define',
+            isBackup: false,
+            askedAs:
+              'Differentiate reducing and non-reducing sugars. Why is sucrose a non-reducing sugar? What is invert sugar?',
+            comparisonTable: {
+              headers: ['Aspect', 'Reducing Sugars', 'Non-Reducing Sugars'],
+              rows: [
+                ['Tollens’ / Fehling’s test', '==Reduce== Tollens’ reagent and Fehling’s solution.', '==Do NOT reduce== Tollens’ reagent or Fehling’s solution.'],
+                ['Free carbonyl group', 'Have a ==free aldehyde (–CHO)== or ==ketone (–C=O)== group.', 'Reducing groups (C-1 of glucose & C-2 of fructose) are ==bonded in glycosidic linkage==.'],
+                ['Examples', 'All ==monosaccharides== (glucose, fructose), ==maltose==, ==lactose==.', '==Sucrose== (table sugar), ==starch==, ==cellulose==.']
+              ]
+            },
+            answerLabel: 'Why Sucrose Is Non-Reducing & What Is Invert Sugar',
+            answerPoints: [
+              '==Sucrose== is ==non-reducing== because the ==C-1 reducing group of α-D-glucose== and ==C-2 reducing group of β-D-fructose== are linked together via a ==glycosidic bond==, leaving no free carbonyl group.',
+              '==Invert sugar== is the ==equimolar mixture of D-glucose and D-fructose== obtained by hydrolysis of sucrose. The optical rotation ==inverts from dextrorotatory (+66.5°) to laevorotatory (−92.4° vs +52.5°)==.'
+            ],
+            sampleQuestion: {
+              marks: '2M Sample',
+              prompt: 'Why is sucrose called a non-reducing sugar, and why is its hydrolysed product called invert sugar?',
+              answer:
+                'Both ==C-1 (glucose)== and ==C-2 (fructose)== are locked in the ==glycosidic linkage== (no free –CHO/–C=O). Hydrolysis reverses optical rotation from ==dextro to laevo==, giving ==invert sugar==.'
+            },
+            pyqs: [
+              {
+                year: 'CBSE 2023',
+                prompt: 'Which disaccharide is non-reducing: sucrose, maltose, or lactose? Why?',
+                answer:
+                  '==Sucrose== — because its ==glycosidic bond== involves the reducing groups of both glucose (C-1) and fructose (C-2).'
+              }
+            ]
+          },
+          {
+            id: '4m-3-5',
+            code: '1.5',
+            title: 'Disaccharides Hydrolysis & Glycosidic Linkage',
+            marksTag: '3 Marks • 4 Points',
+            isBackup: false,
+            askedAs:
+              'Write the hydrolysis products of sucrose, maltose, and lactose. Define glycosidic linkage.',
+            answerLabel: 'Answer (4 Key Points)',
+            answerPoints: [
+              '==Glycosidic linkage==: The ==oxide (–O–) linkage== formed between two monosaccharide units by the ==loss of a water molecule (H₂O)==.',
+              '==Sucrose== + H₂O → ==α-D-glucose== + ==β-D-fructose== (non-reducing; C1–C2 linkage).',
+              '==Maltose== + H₂O → ==two units of α-D-glucose== (reducing; C1–C4 linkage).',
+              '==Lactose== + H₂O → ==β-D-galactose== + ==β-D-glucose== (reducing; C1–C4 linkage).'
+            ],
+            equations: [
+              'Sucrose —(H₂O / H⁺)→ α-D-Glucose + β-D-Fructose',
+              'Maltose —(H₂O / H⁺)→ α-D-Glucose + α-D-Glucose',
+              'Lactose —(H₂O / H⁺)→ β-D-Galactose + β-D-Glucose'
+            ],
+            sampleQuestion: {
+              marks: '2M Sample',
+              prompt: 'Name the hydrolysis products of lactose and define glycosidic linkage.',
+              answer:
+                'Lactose gives ==β-D-galactose + β-D-glucose==. ==Glycosidic linkage== is the ==ether/oxide (–O–) bond== joining two monosaccharide units by losing H₂O.'
+            },
+            pyqs: [
+              {
+                year: 'Sahodaya 2026',
+                prompt: 'What are the hydrolysis products of lactose?',
+                answer: '==β-D-galactose== and ==β-D-glucose==.'
+              }
+            ]
+          },
+          {
+            id: '4m-3-6',
+            code: '1.6',
+            title: 'Amylose vs Amylopectin',
+            marksTag: '2 Marks • Differentiate',
+            isBackup: false,
+            askedAs:
+              'Give two structural differences between amylose and amylopectin.',
+            comparisonTable: {
+              headers: ['Aspect', 'Amylose', 'Amylopectin'],
+              rows: [
+                ['Chain structure', 'Long ==unbranched (linear)== chain of α-D-glucose units.', '==Branched-chain== polymer of α-D-glucose units.'],
+                ['Glycosidic linkage', 'Only ==C1–C4== glycosidic linkages.', '==C1–C4== in main chain and ==C1–C6== at branch points.'],
+                ['Solubility & % in starch', '==Water-soluble==; forms ==15–20%== of starch.', '==Water-insoluble==; forms ==80–85%== of starch.']
+              ]
+            },
+            sampleQuestion: {
+              marks: '2M Sample',
+              prompt: 'Write two differences between amylose and amylopectin (component of starch).',
+              answer:
+                '(1) ==Amylose== is ==unbranched (C1–C4 only)==; ==Amylopectin== is ==branched (C1–C4 & C1–C6)==.\n(2) ==Amylose== is ==water-soluble (15–20%)==; ==Amylopectin== is ==water-insoluble (80–85%)==.'
+            },
+            pyqs: [
+              {
+                year: 'Sahodaya 2026',
+                prompt: 'Give one structural difference between amylose and amylopectin.',
+                answer:
+                  '==Amylose== is a ==linear (unbranched)== polymer with C1–C4 linkages; ==Amylopectin== is a ==branched== polymer with C1–C4 and C1–C6 linkages.'
               }
             ]
           }
@@ -1273,38 +1440,235 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
       {
         num: '7',
         chapterId: 'chem-ch-10',
-        chapterName: 'Biomolecules (Ch 10)',
+        chapterName: 'Biomolecules — Amino Acids, Proteins & Nucleic Acids (Ch 10)',
         isBackup: false,
         items: [
           {
             id: '3m-7-1',
-            code: '7.1',
-            title: 'Carbohydrates, Glucose Proofs & Vitamins (Complete Reference)',
+            code: '2.1',
+            title: 'Essential vs Non-Essential Amino Acids & Zwitterion',
+            marksTag: '3 Marks • Compare + Points',
             isBackup: false,
-            simpleExplain:
-              'Know what each reagent proves about glucose, how disaccharides hydrolyse, and the 7 board vitamin deficiency pairs:',
-            howToSolve: [
-              'Glucose Reagent Proofs: + HI/heat → n-hexane (6-C straight chain); + HCN or NH₂OH → cyanohydrin/oxime (carbonyl group); + Br₂ water → gluconic acid (aldehyde –CHO); + acetic anhydride → pentaacetate (5 –OH groups on different carbons); + conc. HNO₃ → saccharic acid (1° –CH₂OH group).',
-              'Disaccharides & Starch: Sucrose (non-reducing) → α-D-glucose + β-D-fructose; Maltose → two α-D-glucose; Lactose → β-D-galactose + β-D-glucose. Starch = Amylose (unbranched C1–C4, water-soluble, 15–20%) + Amylopectin (branched C1–C4 & C1–C6, water-insoluble, 80–85%).',
-              'Vitamin Deficiencies (Fat-soluble A, D, E, K vs Water-soluble B, C): Vit A → Night blindness; B₁ → Beriberi; B₆ → Convulsions; B₁₂ → Pernicious anaemia; C → Scurvy; D → Rickets; K → Increased blood clotting time.'
+            askedAs:
+              'Differentiate essential and non-essential amino acids with examples. Why are amino acids amphoteric and high-melting? Name the optically inactive amino acid.',
+            comparisonTable: {
+              headers: ['Aspect', 'Essential Amino Acids', 'Non-Essential Amino Acids'],
+              rows: [
+                ['Body synthesis', '==Cannot be synthesised== in the human body; must be taken in ==diet==.', '==Can be synthesised== inside the human body.'],
+                ['Examples', '==Valine, Leucine, Lysine== (10 total).', '==Glycine, Alanine, Glutamic acid== (10 total).']
+              ]
+            },
+            answerLabel: 'Why Amino Acids Are Amphoteric & High-Melting',
+            answerPoints: [
+              'In aqueous solution, amino acids form a dipolar ==zwitterion (⁺H₃N–CH(R)–COO⁻)== because –COOH loses H⁺ and –NH₂ gains H⁺.',
+              'Due to ==both acidic (–NH₃⁺) and basic (–COO⁻) centres==, amino acids are ==amphoteric== (react with both acids and bases).',
+              'Strong ==electrostatic forces between zwitterions== give them ==high melting points== and ==water solubility==. ==Glycine== is the only ==optically inactive== natural α-amino acid (has no chiral carbon).'
             ],
             sampleQuestion: {
-              marks: '3M Sample',
-              prompt: 'Write the reactions of D-glucose with: (i) HI (heat), (ii) Br₂ water, (iii) Acetic anhydride. What does each prove?',
+              marks: '2M Sample',
+              prompt: 'Why do amino acids behave like salts (high melting point, water-soluble) rather than simple amines or acids?',
               answer:
-                '(i) Gives n-hexane → 6 carbons in straight chain.\n(ii) Gives gluconic acid → presence of –CHO aldehyde group.\n(iii) Gives glucose pentaacetate → five –OH groups on different carbons.'
+                'Because they exist as dipolar ==zwitterions (⁺H₃N–CH(R)–COO⁻)== held together by strong ==ionic/electrostatic attractions==.'
+            },
+            pyqs: [
+              {
+                year: 'CBSE 2024',
+                prompt: 'Name the only optically inactive naturally occurring α-amino acid and state why it is optically inactive.',
+                answer: '==Glycine== — its α-carbon is attached to two H atoms, so it has ==no chiral carbon==.'
+              }
+            ]
+          },
+          {
+            id: '3m-7-2',
+            code: '2.2',
+            title: 'Fibrous vs Globular Proteins & Peptide Linkage',
+            marksTag: '3 Marks • Differentiate',
+            isBackup: false,
+            askedAs:
+              'Differentiate fibrous and globular proteins with examples. Define peptide linkage.',
+            comparisonTable: {
+              headers: ['Aspect', 'Fibrous Proteins', 'Globular Proteins'],
+              rows: [
+                ['Shape & structure', 'Polypeptide chains run ==parallel== and are held by H and disulphide bonds into ==fibre-like (thread)== structures.', 'Polypeptide chains ==coil around== to give a ==spherical (compact)== shape.'],
+                ['Solubility in water', 'Generally ==insoluble in water==.', 'Usually ==soluble in water==.'],
+                ['Examples', '==Keratin== (hair, wool, silk), ==myosin== (muscles).', '==Insulin==, ==albumins==, ==haemoglobin== (oxygen carrier).']
+              ]
+            },
+            answerLabel: 'Peptide Linkage Definition',
+            answerPoints: [
+              '==Peptide linkage== is the ==amide bond (–CO–NH–)== formed between the ==–COOH group== of one α-amino acid and the ==–NH₂ group== of another, with elimination of one ==H₂O molecule==.'
+            ],
+            sampleQuestion: {
+              marks: '2M Sample',
+              prompt: 'Differentiate fibrous and globular proteins (1 structural point + 1 example each).',
+              answer:
+                '==Fibrous==: parallel thread-like, ==insoluble== (==keratin, myosin==). ==Globular==: folded spherical, ==soluble== (==insulin, haemoglobin==).'
             },
             pyqs: [
               {
                 year: 'Sahodaya 2026',
-                prompt: '(i) Give one structural difference between amylose and amylopectin. (ii) Name the vitamins whose deficiency causes: (a) Increased blood clotting time, (b) Convulsions.',
+                prompt: 'Name the protein and its shape present as the oxygen carrier in the human body.',
+                answer: '==Haemoglobin== — ==globular== protein.'
+              }
+            ]
+          },
+          {
+            id: '3m-7-3',
+            code: '2.3',
+            title: 'Denaturation of Proteins',
+            marksTag: '3 Marks • 3 Points',
+            isBackup: false,
+            askedAs:
+              'What is denaturation of proteins? Give an example. Which structure stays intact during denaturation? Where does the water go after boiling an egg?',
+            answerLabel: 'Answer (3 Key Points)',
+            answerPoints: [
+              'When a native protein undergoes ==physical change (heat)== or ==chemical change (pH change)==, its ==hydrogen bonds are disturbed==, causing globules to unfold and helices to uncoil — the protein loses its ==biological activity==. This is ==denaturation== (e.g. ==coagulation of egg white== on boiling, ==curdling of milk== by lactic acid).',
+              'During denaturation, ==secondary (2°) and tertiary (3°) structures are destroyed==, while the ==primary (1°) structure (amino acid sequence & peptide bonds) remains intact==.',
+              'On boiling an egg, the ==water present in the egg is absorbed (bound) by the unfolded, coagulated protein chains via H-bonding==.'
+            ],
+            sampleQuestion: {
+              marks: '2M Sample',
+              prompt: 'Which level of protein structure remains intact during denaturation? Give one everyday example.',
+              answer:
+                '==Primary (1°) structure== stays intact; 2° and 3° structures are lost. Example: ==boiling of egg white== or ==curdling of milk==.'
+            },
+            pyqs: [
+              {
+                year: 'Sahodaya 2026',
+                prompt: 'What is the effect of denaturation on the structure of proteins?',
                 answer:
-                  '(i) Amylose is unbranched (C1–C4 only, water-soluble); Amylopectin is branched (C1–C4 and C1–C6, water-insoluble).\n(ii) (a) Vitamin K, (b) Vitamin B₆.'
+                  '==2° and 3° structures are destroyed== (protein unfolds and loses biological activity), while ==1° structure remains intact==.'
+              }
+            ]
+          },
+          {
+            id: '3m-7-4',
+            code: '2.4',
+            title: 'Secondary Structure of Proteins: α-Helix vs β-Pleated Sheet',
+            marksTag: '2 Marks • Differentiate',
+            isBackup: false,
+            askedAs:
+              'Differentiate between α-helix and β-pleated sheet structure of proteins.',
+            comparisonTable: {
+              headers: ['Aspect', 'α-Helix Structure', 'β-Pleated Sheet Structure'],
+              rows: [
+                ['Folding pattern', 'Single polypeptide chain coils into a ==right-handed spiral (screw)==.', 'Polypeptide chains lie ==side by side (stretched out)== like a pleated sheet.'],
+                ['H-bonding type', '==Intramolecular H-bonds== between ==–NH== of one turn and ==–C=O== of adjacent turn in the same chain.', '==Intermolecular H-bonds== between adjacent parallel/antiparallel peptide chains.']
+              ]
+            },
+            sampleQuestion: {
+              marks: '2M Sample',
+              prompt: 'State one structural difference between α-helix and β-pleated sheet structures of proteins.',
+              answer:
+                '==α-Helix== is a ==right-handed spiral== stabilised by ==intramolecular H-bonds==; ==β-pleated sheet== has stretched chains held side-by-side by ==intermolecular H-bonds==.'
+            },
+            pyqs: [
+              {
+                year: 'CBSE 2023',
+                prompt: 'Which type of bonding stabilises the α-helix structure of proteins?',
+                answer: '==Intramolecular hydrogen bonding== between ==–NH== and ==–C=O== groups of the same polypeptide chain.'
+              }
+            ]
+          },
+          {
+            id: '3m-7-5',
+            code: '4.1',
+            title: 'Nucleoside vs Nucleotide & Phosphodiester Linkage',
+            marksTag: '2 Marks • Differentiate',
+            isBackup: false,
+            askedAs:
+              'Differentiate between a nucleoside and a nucleotide. Name the linkage joining nucleotides.',
+            comparisonTable: {
+              headers: ['Aspect', 'Nucleoside', 'Nucleotide'],
+              rows: [
+                ['Composition', '==Nitrogenous base + Pentose sugar== (no phosphate).', '==Nitrogenous base + Pentose sugar + Phosphate group==.'],
+                ['Bond / Unit', 'Sugar + Base linked at C-1′ carbon.', 'Formed by linking ==phosphoric acid== to C-5′ of nucleoside; monomer of DNA/RNA.']
+              ]
+            },
+            answerLabel: 'Linkage Joining Nucleotides',
+            answerPoints: [
+              'Nucleotides are joined together by ==phosphodiester linkage== between the ==5′ and 3′ carbon atoms== of the pentose sugars.'
+            ],
+            sampleQuestion: {
+              marks: '2M Sample',
+              prompt: 'What is the difference between a nucleoside and a nucleotide? Name the bond linking two nucleotides.',
+              answer:
+                '==Nucleoside== = Base + Sugar. ==Nucleotide== = Base + Sugar + Phosphate. Joined by ==phosphodiester linkage==.'
+            },
+            pyqs: [
+              {
+                year: 'CBSE 2024',
+                prompt: 'Name the linkage which holds two nucleotides together in a polynucleotide chain.',
+                answer: '==Phosphodiester linkage== (between 5′ and 3′ carbons of pentose sugar).'
+              }
+            ]
+          },
+          {
+            id: '3m-7-6',
+            code: '4.2',
+            title: 'DNA vs RNA & Complete Hydrolysis Products',
+            marksTag: '3 Marks • Differentiate',
+            isBackup: false,
+            askedAs:
+              'Give two structural differences between DNA and RNA. Write the products of complete hydrolysis of DNA or RNA.',
+            comparisonTable: {
+              headers: ['Aspect', 'DNA (Deoxyribonucleic Acid)', 'RNA (Ribonucleic Acid)'],
+              rows: [
+                ['Pentose sugar', 'Contains ==β-D-2-deoxyribose== sugar.', 'Contains ==β-D-ribose== sugar.'],
+                ['Nitrogenous bases', '==Adenine (A), Guanine (G), Cytosine (C), Thymine (T)==.', '==Adenine (A), Guanine (G), Cytosine (C), Uracil (U)==.'],
+                ['Strand structure', 'Usually ==double-stranded helix==.', 'Usually ==single-stranded==.']
+              ]
+            },
+            answerLabel: 'Products of Complete Hydrolysis',
+            answerPoints: [
+              'Complete hydrolysis of ==DNA or RNA== yields three products: a ==pentose sugar== (deoxyribose or ribose), ==phosphoric acid (H₃PO₄)==, and ==nitrogenous heterocyclic bases==.'
+            ],
+            sampleQuestion: {
+              marks: '2M Sample',
+              prompt: 'Write the three products obtained on complete hydrolysis of DNA.',
+              answer:
+                '(1) ==β-D-2-deoxyribose sugar==, (2) ==Phosphoric acid (H₃PO₄)==, and (3) ==Nitrogenous bases (A, G, C, T)==.'
+            },
+            pyqs: [
+              {
+                year: 'CBSE 2024',
+                prompt: 'Write two structural differences between DNA and RNA.',
+                answer:
+                  '(1) Sugar: ==deoxyribose (DNA)== vs ==ribose (RNA)==.\n(2) Base: ==Thymine (DNA)== vs ==Uracil (RNA)== (and DNA is double-stranded, RNA is single-stranded).'
+              }
+            ]
+          },
+          {
+            id: '3m-7-7',
+            code: '4.3',
+            title: 'Complementary Strands of DNA',
+            marksTag: '2 Marks • 3 Points',
+            isBackup: false,
+            askedAs:
+              'The two strands of DNA are not identical but are complementary. Explain.',
+            answerLabel: 'Answer (3 Key Points)',
+            answerPoints: [
+              'The two strands of DNA are held together by ==specific hydrogen bonding== between nitrogenous bases — ==never between identical bases==.',
+              '==Adenine (A)== pairs exclusively with ==Thymine (T)== through ==2 hydrogen bonds (A = T)==.',
+              '==Guanine (G)== pairs exclusively with ==Cytosine (C)== through ==3 hydrogen bonds (G ≡ C)== — so knowing one strand automatically fixes the sequence of the other (==complementary, not identical==).'
+            ],
+            sampleQuestion: {
+              marks: '2M Sample',
+              prompt: 'If one DNA strand has the sequence 5′-ATGCAT-3′, write the complementary strand and explain why the two strands are complementary.',
+              answer:
+                'Complementary strand: ==3′-TACGTA-5′==. They are complementary because H-bonding pairs only ==A=T (2 H-bonds)== and ==G≡C (3 H-bonds)==.'
+            },
+            pyqs: [
+              {
+                year: 'Sahodaya 2026',
+                prompt: 'The two strands of DNA are not identical but are complementary. Explain.',
+                answer:
+                  'Specific H-bonding pairs ==Adenine with Thymine (A=T, 2 H-bonds)== and ==Guanine with Cytosine (G≡C, 3 H-bonds)==, so the sequences complement rather than copy each other.'
               }
             ]
           }
         ]
-      }
+      },
     ]
   },
 
@@ -1323,14 +1687,22 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
           {
             id: '2m-1-1',
             code: '1.1',
-            title: 'Order vs Molecularity, Rate Factors, Pseudo-First-Order & Units of k',
+            title: 'Order vs Molecularity, Pseudo-First-Order & Units of k',
+            marksTag: '2 Marks • Differentiate',
             isBackup: false,
-            simpleExplain:
-              'Keep these 4 quick checks in mind to answer ANY 2-mark theory question from Chemical Kinetics:',
-            howToSolve: [
-              'Order vs Molecularity Check: Order = experimental sum of concentration powers (can be 0, fraction, or integer; works for elementary & complex reactions). Molecularity = theoretical count of colliding species in an elementary step (positive integer 1, 2, 3 ONLY; meaningless for complex reactions).',
-              'Pseudo-First-Order Check: Whenever one reactant (usually water) is in huge excess so its concentration barely changes, a 2nd-order reaction behaves like 1st order (e.g. acid hydrolysis of ethyl acetate, inversion of cane sugar).',
-              'Units of k Shortcut: Always use (mol L⁻¹)¹⁻ⁿ s⁻¹ → n=0: mol L⁻¹ s⁻¹; n=1: s⁻¹; n=2: L mol⁻¹ s⁻¹. Rate factors: Concentration, Temperature, Catalyst, Surface area.'
+            askedAs:
+              'Write two differences between order of reaction and molecularity of reaction. What is a pseudo-first-order reaction?',
+            comparisonTable: {
+              headers: ['Aspect', 'Order of Reaction', 'Molecularity of Reaction'],
+              rows: [
+                ['Nature & value', '==Experimental== quantity; can be ==zero, fractional, or integer==.', '==Theoretical== concept; always a ==positive whole number (1, 2, 3)==.'],
+                ['Reaction type', 'Applies to ==both elementary and complex== reactions.', 'Applies ==only to elementary (single-step)== reactions; meaningless for complex ones.']
+              ]
+            },
+            answerLabel: 'Pseudo-First-Order & Units of k',
+            answerPoints: [
+              '==Pseudo-first-order reaction==: A higher-order reaction that behaves like ==first order== because one reactant (usually ==water==) is in ==large excess== (e.g. ==acid hydrolysis of ethyl acetate==, ==inversion of cane sugar==).',
+              '==Units of k==: Formula ==(mol L⁻¹)¹⁻ⁿ s⁻¹== → Zero order: ==mol L⁻¹ s⁻¹==; First order: ==s⁻¹==; Second order: ==L mol⁻¹ s⁻¹==.'
             ],
             sampleQuestion: {
               marks: '2M Sample',
@@ -1462,31 +1834,93 @@ export const CHEMISTRY_SAHODAYA_SECTIONS = [
       {
         num: '5',
         chapterId: 'chem-ch-10',
-        chapterName: 'Biomolecules (Ch 10)',
-        isBackup: true,
+        chapterName: 'Biomolecules — Vitamins, Enzymes & Hormones (Ch 10)',
+        isBackup: false,
         items: [
           {
             id: '2m-5-1',
-            code: '5.1',
-            title: 'Vitamin Storage Rules & Cyclic Structure of Glucose (ANY 2M Reason)',
-            isBackup: true,
-            simpleExplain:
-              'Two evergreen Biomolecules concepts that get twisted into multiple 1M/2M questions:',
-            howToSolve: [
-              'Vitamin Storage Rule: Fat-soluble vitamins (A, D, E, K) are stored in liver & adipose tissue. Water-soluble vitamins (B-complex & C) are excreted in urine so they CANNOT be stored and must be taken regularly in diet — EXCEPT Vitamin B₁₂ (stored in the liver!).',
-              'Why Glucose Fails Open-Chain Tests: Glucose does NOT give Schiff’s test, NaHSO₃ addition, or 2,4-DNP test, and its pentaacetate does not react with NH₂OH — all because the –CHO group is locked in a cyclic hemiacetal (pyranose) ring with C-5 –OH (explaining α and β anomers!).'
+            code: '3.1',
+            title: 'Vitamin Storage Rules (Water-Soluble vs Fat-Soluble)',
+            marksTag: '2 Marks • 2 Points',
+            isBackup: false,
+            askedAs:
+              'Why cannot Vitamin C be stored in our body? Which water-soluble vitamin is stored in the liver?',
+            answerLabel: 'Answer (2 Key Points)',
+            answerPoints: [
+              '==Vitamin C== (and B-complex vitamins) is ==water-soluble==, so excess amounts are ==readily excreted in urine== and ==cannot be stored== — it must be supplied regularly in the diet.',
+              '==Exception: Vitamin B₁₂== is the only ==water-soluble vitamin stored in the liver==. Fat-soluble vitamins (==A, D, E, K==) are stored in the ==liver and adipose (fat-storing) tissues==.'
             ],
             sampleQuestion: {
               marks: '2M Sample',
-              prompt: 'Despite having an aldehyde group, glucose does not react with NaHSO₃ or Schiff’s reagent. Why? Why must Vitamin C be supplied regularly in our diet?',
+              prompt: 'Why must Vitamin C be supplied regularly in diet? Name the water-soluble vitamin stored in the liver.',
               answer:
-                'Glucose exists mainly as a cyclic hemiacetal (pyranose) ring with no free –CHO group. Vitamin C is water-soluble and excreted in urine, so it cannot be stored in the body.'
+                'Vitamin C is ==water-soluble== and ==excreted in urine==. Exception stored in liver: ==Vitamin B₁₂==.'
             },
             pyqs: [
               {
                 year: 'CBSE 2023',
                 prompt: 'Which water-soluble vitamin IS stored in our body (liver)?',
-                answer: 'Vitamin B₁₂ (exception among water-soluble B-complex vitamins).'
+                answer: '==Vitamin B₁₂== (exception among water-soluble B-complex vitamins).'
+              }
+            ]
+          },
+          {
+            id: '2m-5-2',
+            code: '3.2',
+            title: 'Vitamin Deficiency Diseases (Complete 7-Disease Reference)',
+            marksTag: '2 Marks • Match Table',
+            isBackup: false,
+            askedAs:
+              'Name the vitamin whose deficiency causes night blindness, beriberi, convulsions, pernicious anaemia, scurvy, rickets, or increased blood clotting time.',
+            comparisonTable: {
+              headers: ['Vitamin (Type)', 'Deficiency Disease', 'Key Exam Tip'],
+              rows: [
+                ['==Vitamin A== (Fat-soluble)', '==Night blindness== (xerophthalmia)', 'Hardening of cornea; vision in dim light.'],
+                ['==Vitamin B₁== (Water-soluble)', '==Beriberi==', 'Loss of appetite, retarded growth.'],
+                ['==Vitamin B₆== (Water-soluble)', '==Convulsions==', 'Tested in Sahodaya 2026!'],
+                ['==Vitamin B₁₂== (Water-soluble)', '==Pernicious anaemia==', 'RBC deficiency; stored in liver.'],
+                ['==Vitamin C== (Water-soluble)', '==Scurvy==', 'Bleeding gums; excreted in urine.'],
+                ['==Vitamin D== (Fat-soluble)', '==Rickets== (children) / Osteomalacia (adults)', 'Bone deformities & soft bones.'],
+                ['==Vitamin K== (Fat-soluble)', '==Increased blood clotting time==', 'Tested in Sahodaya 2026!']
+              ]
+            },
+            sampleQuestion: {
+              marks: '2M Sample',
+              prompt: 'Name the vitamin whose deficiency causes: (a) Pernicious anaemia, (b) Scurvy.',
+              answer: '(a) ==Vitamin B₁₂==.  (b) ==Vitamin C==.'
+            },
+            pyqs: [
+              {
+                year: 'Sahodaya 2026',
+                prompt: 'Name the vitamin responsible for: (a) Increased blood clotting time, (b) Convulsions.',
+                answer: '(a) ==Vitamin K==.  (b) ==Vitamin B₆==.'
+              }
+            ]
+          },
+          {
+            id: '2m-5-3',
+            code: '5.1',
+            title: 'Enzymes & Hormone Roles (Blood Glucose & Goitre)',
+            marksTag: '2 Marks • Backup',
+            isBackup: true,
+            askedAs:
+              'What are enzymes? Name the hormones that balance blood glucose level or cause goitre when deficient.',
+            answerLabel: 'Answer (3 Key Points)',
+            answerPoints: [
+              '==Enzymes== are ==biocatalysts== (mostly ==globular proteins==) that speed up biochemical reactions in living organisms — they are ==highly specific== and needed only in tiny amounts.',
+              '==Insulin== (lowers high blood glucose) and ==glucagon== (raises low blood glucose) work together to ==balance blood glucose level==.',
+              'Deficiency of iodine-containing ==thyroxine== (from thyroid gland) causes ==goitre== (enlargement of the thyroid gland) and lethargy.'
+            ],
+            sampleQuestion: {
+              marks: '2M Sample',
+              prompt: 'Name the pair of hormones that regulates blood glucose level, and the hormone linked to goitre.',
+              answer: 'Blood glucose: ==Insulin== & ==Glucagon==. Goitre: deficiency of ==Thyroxine==.'
+            },
+            pyqs: [
+              {
+                year: 'CBSE 2023',
+                prompt: 'What are enzymes? Why are they called biocatalysts?',
+                answer: '==Enzymes== are ==globular proteins== that speed up biological reactions under mild physiological conditions without being consumed.'
               }
             ]
           }

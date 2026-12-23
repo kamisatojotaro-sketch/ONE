@@ -17,6 +17,7 @@ import {
   SlidersHorizontal
 } from 'lucide-react';
 import { VisualEquationsList } from './ChemistrySahodayaVisuals';
+import { KeywordDisclaimerBar } from './KeywordText';
 
 export default function SubjectBlueprintGuideTab({
   subjectName,
@@ -360,6 +361,8 @@ export default function SubjectBlueprintGuideTab({
             )}
           </div>
         </div>
+
+        <KeywordDisclaimerBar compact />
 
         {/* Compact 70-Mark Blueprint Strip */}
         {blueprint.length > 0 && (

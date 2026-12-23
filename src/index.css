@@ -120,6 +120,20 @@
   }
 }
 
+/* Soft marker-style keyword highlight for Important Questions & Blueprint guides */
+.kw-mark {
+  background-color: #FEF08A;
+  color: #1F2937;
+  font-weight: 700;
+  padding: 0 3px;
+  border-radius: 3px;
+}
+
+.dark .kw-mark {
+  background-color: rgba(234, 179, 8, 0.28);
+  color: #FEF08A;
+}
+
 /* Beautiful Editorial Math Fractions */
 .math-fraction {
   display: inline-flex;

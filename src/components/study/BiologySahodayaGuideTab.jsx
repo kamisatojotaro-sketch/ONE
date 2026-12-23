@@ -19,6 +19,7 @@ import {
 import { BIOLOGY_SAHODAYA_SECTIONS, BIOLOGY_MCQ_TRAPS } from '../../data/biologySahodayaGuideData';
 import { VisualEquationsList } from './ChemistrySahodayaVisuals';
 import { BiologyItemVisualDiagram } from './BiologySahodayaVisuals';
+import { KeywordDisclaimerBar } from './KeywordText';
 
 const STORAGE_KEY = 'bio-sahodaya-guide-completed-v1';
 
@@ -453,6 +454,9 @@ export default function BiologySahodayaGuideTab({ onJumpToChapter, onBackToNotes
             <p className="text-xs sm:text-sm text-[var(--text-secondary)] max-w-2xl leading-relaxed">
               Universal step-by-step methods, custom visual diagrams, key flows &amp; formulas, sample questions, and real PYQs so you can solve any variation.
             </p>
+            <div className="pt-1">
+              <KeywordDisclaimerBar compact />
+            </div>
           </div>
 
           <div className="flex flex-col items-start sm:items-end gap-1.5 shrink-0">

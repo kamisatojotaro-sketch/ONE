@@ -183,7 +183,10 @@ const ITEM_TO_VISUAL_ID = {
   '3m-4-2': 'redox-electron-cross',
   '3m-5-1': 'sn1-vs-sn2-visual',
   '3m-6-2': 'amines-diazonium-hub',
-  '3m-7-1': 'glucose-proofs-map',
+  '4m-3-1': 'glucose-proofs-map',
+  '4m-3-3': 'haworth-glucose-anomers',
+  '3m-7-1': 'zwitterion-peptide-bond',
+  '3m-7-7': 'dna-base-pairing',
   '2m-2-1': 'd-orbital-unpaired-chart'
 };
 
@@ -205,7 +208,10 @@ const VISUAL_TITLES = {
   'alcohol-oxidation-map': 'Visual Map: 1°, 2°, 3° Alcohol Oxidation & Dehydration',
   'sn1-vs-sn2-visual': 'Visual Mechanism: SN2 Backside Inversion vs SN1 Carbocation',
   'amines-diazonium-hub': 'Visual Hub: Benzenediazonium Chloride (7 Direct Conversions)',
-  'glucose-proofs-map': 'Visual Map: 4 Reactions That Prove D-Glucose Structure',
+  'glucose-proofs-map': 'Visual Map: 4 Reactions That Prove Open-Chain D-Glucose Structure',
+  'haworth-glucose-anomers': 'Visual Structure: Haworth Pyranose Rings — α-D-(+)-Glucose vs β-D-(+)-Glucose (Anomers)',
+  'zwitterion-peptide-bond': 'Visual Structure: Amino Acid Zwitterion & Peptide Linkage (–CO–NH–)',
+  'dna-base-pairing': 'Visual Diagram: DNA Complementary Double Strand (A=T & G≡C H-Bonds)',
   'd-orbital-unpaired-chart': 'Visual Strip: 3d¹ to 3d¹⁰ Box Filling & Unpaired Electrons (n)'
 };
 
@@ -899,6 +905,124 @@ function renderDiagramSvg(visualId) {
           <text x="634" y="112" textAnchor="middle" fill="#6D28D9" fontSize="11" fontWeight="700">+ conc. HNO₃ → Saccharic acid</text>
           <text x="634" y="132" textAnchor="middle" fill="#334155" fontSize="10">Proves 1° alcohol (–CH₂OH)</text>
           <line x1="462" y1="88" x2="522" y2="120" stroke="#7C3AED" strokeWidth="1.8" />
+        </svg>
+      );
+
+    case 'haworth-glucose-anomers':
+      return (
+        <svg viewBox="0 0 760 212" className="w-full h-auto" role="img" aria-label="Haworth Pyranose Structures of alpha and beta D-Glucose">
+          {/* Left card: alpha-D-Glucose */}
+          <rect x="14" y="10" width="352" height="192" rx="12" fill="#EFF6FF" stroke="#60A5FA" strokeWidth="1.8" />
+          <text x="190" y="30" textAnchor="middle" fill="#1E40AF" fontSize="11.5" fontWeight="700">α-D-(+)-Glucopyranose (C-1 –OH DOWN)</text>
+          {/* Hexagon ring: O at top-right */}
+          <polygon points="105,116 142,80 214,80 252,116 224,152 132,152" fill="#FFFFFF" stroke="#1E3A8A" strokeWidth="2.4" />
+          <rect x="202" y="69" width="22" height="20" rx="4" fill="#EFF6FF" />
+          <text x="213" y="84" textAnchor="middle" fill="#DC2626" fontSize="13" fontWeight="700">O</text>
+          {/* C labels */}
+          <text x="263" y="114" fill="#1E3A8A" fontSize="9.5" fontWeight="700">C1</text>
+          <text x="234" y="164" fill="#475569" fontSize="9" fontWeight="600">C2</text>
+          <text x="116" y="164" fill="#475569" fontSize="9" fontWeight="600">C3</text>
+          <text x="86" y="120" fill="#475569" fontSize="9" fontWeight="600">C4</text>
+          <text x="114" y="83" fill="#475569" fontSize="9" fontWeight="600">C5</text>
+          {/* C5 CH2OH UP */}
+          <line x1="142" y1="80" x2="142" y2="57" stroke="#1E3A8A" strokeWidth="1.8" />
+          <text x="142" y="51" textAnchor="middle" fill="#0F172A" fontSize="9.8" fontWeight="700">CH₂OH</text>
+          {/* C1 H UP, OH DOWN (highlighted) */}
+          <line x1="252" y1="116" x2="252" y2="87" stroke="#1E3A8A" strokeWidth="1.8" />
+          <text x="252" y="81" textAnchor="middle" fill="#334155" fontSize="10" fontWeight="700">H</text>
+          <line x1="252" y1="116" x2="252" y2="142" stroke="#DC2626" strokeWidth="2.2" />
+          <rect x="234" y="142" width="38" height="20" rx="5" fill="#FEF08A" stroke="#CA8A04" strokeWidth="1.2" />
+          <text x="253" y="156" textAnchor="middle" fill="#991B1B" fontSize="10.5" fontWeight="700">OH</text>
+          <text x="190" y="188" textAnchor="middle" fill="#1E40AF" fontSize="9.8" fontWeight="700">Anomeric C-1: –OH is BELOW ring (trans to CH₂OH)</text>
+
+          {/* Right card: beta-D-Glucose */}
+          <rect x="394" y="10" width="352" height="192" rx="12" fill="#ECFDF5" stroke="#34D399" strokeWidth="1.8" />
+          <text x="570" y="30" textAnchor="middle" fill="#065F46" fontSize="11.5" fontWeight="700">β-D-(+)-Glucopyranose (C-1 –OH UP)</text>
+          <polygon points="485,116 522,80 594,80 632,116 604,152 512,152" fill="#FFFFFF" stroke="#065F46" strokeWidth="2.4" />
+          <rect x="582" y="69" width="22" height="20" rx="4" fill="#ECFDF5" />
+          <text x="593" y="84" textAnchor="middle" fill="#DC2626" fontSize="13" fontWeight="700">O</text>
+          {/* C labels */}
+          <text x="643" y="114" fill="#065F46" fontSize="9.5" fontWeight="700">C1</text>
+          <text x="614" y="164" fill="#475569" fontSize="9" fontWeight="600">C2</text>
+          <text x="496" y="164" fill="#475569" fontSize="9" fontWeight="600">C3</text>
+          <text x="466" y="120" fill="#475569" fontSize="9" fontWeight="600">C4</text>
+          <text x="494" y="83" fill="#475569" fontSize="9" fontWeight="600">C5</text>
+          {/* C5 CH2OH UP */}
+          <line x1="522" y1="80" x2="522" y2="57" stroke="#065F46" strokeWidth="1.8" />
+          <text x="522" y="51" textAnchor="middle" fill="#0F172A" fontSize="9.8" fontWeight="700">CH₂OH</text>
+          {/* C1 OH UP (highlighted), H DOWN */}
+          <line x1="632" y1="116" x2="632" y2="87" stroke="#059669" strokeWidth="2.2" />
+          <rect x="614" y="65" width="38" height="20" rx="5" fill="#FEF08A" stroke="#CA8A04" strokeWidth="1.2" />
+          <text x="633" y="79" textAnchor="middle" fill="#065F46" fontSize="10.5" fontWeight="700">OH</text>
+          <line x1="632" y1="116" x2="632" y2="142" stroke="#065F46" strokeWidth="1.8" />
+          <text x="632" y="157" textAnchor="middle" fill="#334155" fontSize="10" fontWeight="700">H</text>
+          <text x="570" y="188" textAnchor="middle" fill="#065F46" fontSize="9.8" fontWeight="700">Anomeric C-1: –OH is ABOVE ring (cis to CH₂OH)</text>
+        </svg>
+      );
+
+    case 'zwitterion-peptide-bond':
+      return (
+        <svg viewBox="0 0 760 142" className="w-full h-auto" role="img" aria-label="Zwitterion and Peptide Linkage Formation">
+          {/* Zwitterion box */}
+          <rect x="14" y="12" width="268" height="118" rx="12" fill="#FFF7ED" stroke="#FB923C" strokeWidth="1.8" />
+          <text x="148" y="34" textAnchor="middle" fill="#9A3412" fontSize="11" fontWeight="700">ZWITTERION (Dipolar Ion in Water)</text>
+          <rect x="34" y="48" width="228" height="36" rx="8" fill="#FFFFFF" stroke="#FDBA74" />
+          <text x="148" y="71" textAnchor="middle" fill="#0F172A" fontSize="12.5" fontWeight="700">⁺H₃N — CH(R) — COO⁻</text>
+          <text x="148" y="102" textAnchor="middle" fill="#9A3412" fontSize="9.8" fontWeight="600">Has both + and − charges → neutral overall</text>
+          <text x="148" y="118" textAnchor="middle" fill="#475569" fontSize="9.5">Amphoteric • High melting point • Water-soluble</text>
+
+          {/* Peptide linkage box */}
+          <rect x="304" y="12" width="442" height="118" rx="12" fill="#ECFDF5" stroke="#34D399" strokeWidth="1.8" />
+          <text x="525" y="34" textAnchor="middle" fill="#065F46" fontSize="11" fontWeight="700">PEPTIDE LINKAGE (Condensation: −H₂O)</text>
+          <text x="525" y="66" textAnchor="middle" fill="#334155" fontSize="11" fontWeight="600">
+            <tspan>H₂N–CH(R₁)–CO</tspan>
+            <tspan fill="#DC2626" fontWeight="700">[OH + H]</tspan>
+            <tspan>HN–CH(R₂)–COOH</tspan>
+          </text>
+          <text x="525" y="86" textAnchor="middle" fill="#059669" fontSize="10.5" fontWeight="700">↓  loses H₂O</text>
+          <rect x="342" y="94" width="366" height="28" rx="7" fill="#FFFFFF" stroke="#6EE7B7" />
+          <text x="525" y="113" textAnchor="middle" fill="#0F172A" fontSize="11.2" fontWeight="700">
+            <tspan>H₂N–CH(R₁)–</tspan>
+            <tspan fill="#059669">[CO–NH]</tspan>
+            <tspan>–CH(R₂)–COOH  (Peptide bond)</tspan>
+          </text>
+        </svg>
+      );
+
+    case 'dna-base-pairing':
+      return (
+        <svg viewBox="0 0 760 156" className="w-full h-auto" role="img" aria-label="DNA Complementary Base Pairing">
+          <rect x="14" y="10" width="732" height="136" rx="12" fill="#F8FAFC" stroke="#CBD5E1" strokeWidth="1.8" />
+          <text x="380" y="30" textAnchor="middle" fill="#0F172A" fontSize="11.5" fontWeight="700">DNA COMPLEMENTARY STRANDS (Antiparallel: 5′→3′ and 3′→5′)</text>
+          {/* Left backbone */}
+          <rect x="48" y="46" width="84" height="80" rx="8" fill="#EFF6FF" stroke="#3B82F6" strokeWidth="1.8" />
+          <text x="90" y="70" textAnchor="middle" fill="#1E40AF" fontSize="10.5" fontWeight="700">5′ End</text>
+          <text x="90" y="92" textAnchor="middle" fill="#334155" fontSize="9.5">Sugar–P</text>
+          <text x="90" y="114" textAnchor="middle" fill="#1E40AF" fontSize="10.5" fontWeight="700">3′ End</text>
+          {/* Right backbone */}
+          <rect x="628" y="46" width="84" height="80" rx="8" fill="#ECFDF5" stroke="#10B981" strokeWidth="1.8" />
+          <text x="670" y="70" textAnchor="middle" fill="#065F46" fontSize="10.5" fontWeight="700">3′ End</text>
+          <text x="670" y="92" textAnchor="middle" fill="#334155" fontSize="9.5">Sugar–P</text>
+          <text x="670" y="114" textAnchor="middle" fill="#065F46" fontSize="10.5" fontWeight="700">5′ End</text>
+          {/* Base Pair 1: A = T (2 H-bonds) */}
+          <rect x="172" y="48" width="90" height="32" rx="7" fill="#DBEAFE" stroke="#2563EB" strokeWidth="1.6" />
+          <text x="217" y="69" textAnchor="middle" fill="#1E3A8A" fontSize="12" fontWeight="700">Adenine (A)</text>
+          <line x1="262" y1="60" x2="498" y2="60" stroke="#DC2626" strokeWidth="2" strokeDasharray="5 4" />
+          <line x1="262" y1="68" x2="498" y2="68" stroke="#DC2626" strokeWidth="2" strokeDasharray="5 4" />
+          <rect x="315" y="51" width="130" height="24" rx="5" fill="#FEF2F2" stroke="#FCA5A5" />
+          <text x="380" y="67" textAnchor="middle" fill="#991B1B" fontSize="9.8" fontWeight="700">2 H-bonds (A = T)</text>
+          <rect x="498" y="48" width="90" height="32" rx="7" fill="#DCFCE7" stroke="#16A34A" strokeWidth="1.6" />
+          <text x="543" y="69" textAnchor="middle" fill="#166534" fontSize="12" fontWeight="700">Thymine (T)</text>
+          {/* Base Pair 2: G ≡ C (3 H-bonds) */}
+          <rect x="172" y="92" width="90" height="32" rx="7" fill="#FEF3C7" stroke="#D97706" strokeWidth="1.6" />
+          <text x="217" y="113" textAnchor="middle" fill="#92400E" fontSize="12" fontWeight="700">Guanine (G)</text>
+          <line x1="262" y1="101" x2="498" y2="101" stroke="#7C3AED" strokeWidth="1.8" strokeDasharray="5 4" />
+          <line x1="262" y1="108" x2="498" y2="108" stroke="#7C3AED" strokeWidth="1.8" strokeDasharray="5 4" />
+          <line x1="262" y1="115" x2="498" y2="115" stroke="#7C3AED" strokeWidth="1.8" strokeDasharray="5 4" />
+          <rect x="315" y="96" width="130" height="24" rx="5" fill="#F5F3FF" stroke="#C4B5FD" />
+          <text x="380" y="112" textAnchor="middle" fill="#5B21B6" fontSize="9.8" fontWeight="700">3 H-bonds (G ≡ C)</text>
+          <rect x="498" y="92" width="90" height="32" rx="7" fill="#FCE7F3" stroke="#DB2777" strokeWidth="1.6" />
+          <text x="543" y="113" textAnchor="middle" fill="#9D174D" fontSize="12" fontWeight="700">Cytosine (C)</text>
         </svg>
       );
 
