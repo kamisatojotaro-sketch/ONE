@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Search, Play, Plus, Loader2, X, Music, Key, ExternalLink, ListPlus } from 'lucide-react';
-import { getYoutubeKey, searchYoutubeMusic } from '../../api/youtube';
+import { Search, Play, Plus, Loader2, X, Music, Key, ExternalLink, ListPlus, ListMusic } from 'lucide-react';
+import { getYoutubeKey, searchYoutubeMusic, extractYoutubePlaylistId, fetchYoutubePlaylistItems } from '../../api/youtube';
 import { parseMusicLink } from '../../utils/musicEmbeds';
 import { usePlayer, resolvePlayableTrack } from '../../context/PlayerContext';
 import { useFeedback } from '../../context/FeedbackContext';
@@ -14,23 +14,43 @@ export function QuickPlayBar({ tracks = [], onSaveTrack, onClose }) {
   const [query, setQuery] = useState('');
   const [results, setResults] = useState([]);
   const [searching, setSearching] = useState(false);
+  const [loadingYtPlaylist, setLoadingYtPlaylist] = useState(false);
   const [searchError, setSearchError] = useState('');
   const hasYtKey = Boolean(getYoutubeKey());
 
+  const pastedPlaylistId = useMemo(() => extractYoutubePlaylistId(query), [query]);
+
   const parsedLink = useMemo(() => {
+    if (pastedPlaylistId) return null;
     const q = query.trim();
     if (!/^https?:\/\//i.test(q) && !/^(music\.youtube\.com|www\.youtube\.com|youtu\.be|youtube\.com)\//i.test(q)) {
       return null;
     }
     return parseMusicLink(q);
-  }, [query]);
+  }, [query, pastedPlaylistId]);
+
+  const playablePlaylists = useMemo(() => {
+    const map = new Map();
+    tracks.forEach((t) => {
+      const name = (t.playlist || '').trim();
+      if (!name) return;
+      const resolved = resolvePlayableTrack(t);
+      if (!resolved) return;
+      const list = map.get(name) || [];
+      list.push(resolved);
+      map.set(name, list);
+    });
+    return Array.from(map.entries())
+      .map(([name, items]) => ({ name, items }))
+      .sort((a, b) => a.name.localeCompare(b.name));
+  }, [tracks]);
 
   const playableLibrary = useMemo(() => {
     return tracks.map(resolvePlayableTrack).filter(Boolean).slice(0, 12);
   }, [tracks]);
 
   useEffect(() => {
-    if (!hasYtKey || parsedLink) {
+    if (!hasYtKey || parsedLink || pastedPlaylistId) {
       setResults([]);
       setSearchError('');
       return undefined;
@@ -62,7 +82,37 @@ export function QuickPlayBar({ tracks = [], onSaveTrack, onClose }) {
       clearTimeout(timer);
       controller.abort();
     };
-  }, [query, hasYtKey, parsedLink]);
+  }, [query, hasYtKey, parsedLink, pastedPlaylistId]);
+
+  const handlePlayPastedPlaylist = async () => {
+    if (!pastedPlaylistId) return;
+    if (!hasYtKey) {
+      toast('Add a free YouTube API key in Settings to play YouTube playlist URLs.', 'info');
+      return;
+    }
+    setLoadingYtPlaylist(true);
+    setSearchError('');
+    try {
+      const items = await fetchYoutubePlaylistItems(pastedPlaylistId, { maxTracks: 200 });
+      const playable = items.map(resolvePlayableTrack).filter(Boolean);
+      if (playable.length === 0) {
+        setSearchError('No playable tracks found in this playlist.');
+        return;
+      }
+      playTrack(playable[0], playable);
+      toast(`Playing playlist (${playable.length} tracks) in mini player!`);
+    } catch (err) {
+      setSearchError(err?.message || 'Could not load YouTube playlist.');
+    } finally {
+      setLoadingYtPlaylist(false);
+    }
+  };
+
+  const handlePlaySavedPlaylist = (pl) => {
+    if (!pl?.items?.length) return;
+    playTrack(pl.items[0], pl.items);
+    toast(`Playing "${pl.name}" (${pl.items.length} tracks)!`);
+  };
 
   const handlePlayPastedLink = () => {
     if (!parsedLink || parsedLink.kind !== 'youtube' || !parsedLink.id) return;
@@ -160,7 +210,7 @@ export function QuickPlayBar({ tracks = [], onSaveTrack, onClose }) {
       </div>
 
       {/* Zero-key setup hint when no YT key */}
-      {!hasYtKey && !parsedLink && (
+      {!hasYtKey && !parsedLink && !pastedPlaylistId && (
         <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-xs text-[var(--text-secondary)]">
           <span className="inline-flex items-center gap-1.5">
             <Key size={13} className="text-[var(--accent-primary)] shrink-0" />
@@ -170,6 +220,33 @@ export function QuickPlayBar({ tracks = [], onSaveTrack, onClose }) {
             Open Settings →
           </Link>
         </div>
+      )}
+
+      {/* Pasted YouTube Playlist URL action */}
+      {pastedPlaylistId && (
+        <button
+          type="button"
+          data-sfx="none"
+          disabled={loadingYtPlaylist}
+          onClick={handlePlayPastedPlaylist}
+          className="w-full flex items-center justify-between gap-3 p-3 rounded-xl bg-[var(--bg-elevated)] border border-[var(--accent-primary)]/50 hover:border-[var(--accent-primary)] text-left cursor-pointer transition-colors disabled:opacity-60"
+        >
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-10 h-10 rounded-lg bg-[var(--accent-primary)]/15 text-[var(--accent-primary)] flex items-center justify-center shrink-0">
+              <ListMusic size={18} />
+            </div>
+            <div className="min-w-0">
+              <div className="font-serif text-sm font-semibold text-[var(--text-primary)] truncate">
+                Play YouTube Playlist in Mini Bar
+              </div>
+              <div className="text-[11px] text-[var(--text-muted)] truncate">{query.trim()}</div>
+            </div>
+          </div>
+          <span className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[var(--accent-primary)] text-white text-xs font-medium shrink-0">
+            {loadingYtPlaylist ? <Loader2 size={12} className="animate-spin" /> : <Play size={12} />}
+            {loadingYtPlaylist ? 'Loading…' : 'Play All'}
+          </span>
+        </button>
       )}
 
       {/* Pasted YouTube link action */}
@@ -273,8 +350,32 @@ export function QuickPlayBar({ tracks = [], onSaveTrack, onClose }) {
         </div>
       )}
 
+      {/* Playable Saved Playlists strip */}
+      {playablePlaylists.length > 0 && results.length === 0 && !parsedLink && !pastedPlaylistId && (
+        <div className="space-y-1.5">
+          <div className="text-[10px] uppercase tracking-wider text-[var(--text-muted)] font-medium">
+            Play a playlist
+          </div>
+          <div className="flex flex-wrap items-center gap-1.5">
+            {playablePlaylists.map((pl) => (
+              <button
+                key={pl.name}
+                type="button"
+                data-sfx="none"
+                onClick={() => handlePlaySavedPlaylist(pl)}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-[var(--accent-primary)]/12 border border-[var(--accent-primary)]/35 text-[var(--text-primary)] hover:bg-[var(--accent-primary)] hover:text-white cursor-pointer transition-colors touch-manipulation"
+              >
+                <ListMusic size={12} />
+                <span>{pl.name}</span>
+                <span className="text-[10px] font-mono opacity-75">({pl.items.length})</span>
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+
       {/* Quick strip of playable saved tracks */}
-      {playableLibrary.length > 0 && results.length === 0 && !parsedLink && (
+      {playableLibrary.length > 0 && results.length === 0 && !parsedLink && !pastedPlaylistId && (
         <div className="space-y-1.5">
           <div className="text-[10px] uppercase tracking-wider text-[var(--text-muted)] font-medium">
             Play from your library

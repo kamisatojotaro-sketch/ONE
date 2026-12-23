@@ -443,7 +443,7 @@ export default function MusicPage() {
       <div className="flex flex-col lg:flex-row gap-4 justify-between items-center mb-8 bg-[var(--bg-surface)] p-2 rounded-2xl border border-[var(--border-default)] shadow-sm">
         
         {/* Tabs */}
-        <div className="flex overflow-x-auto w-full lg:w-auto gap-1 no-scrollbar p-1">
+        <div className="flex overflow-x-auto w-full lg:w-auto gap-1 scrollbar-none touch-pan-x p-1">
           {FILTER_TABS.map(tab => (
             <button
               key={tab}

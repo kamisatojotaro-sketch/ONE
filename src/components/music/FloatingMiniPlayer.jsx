@@ -1,9 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import {
   Play, Pause, SkipBack, SkipForward, Volume2, VolumeX,
   Loader2, X, Minus, Maximize2, Video, VideoOff,
-  ListMusic, GripHorizontal, Music, Trash2, ChevronUp, ChevronDown
+  ListMusic, GripHorizontal, GripVertical, Music, Trash2, ChevronUp, ChevronDown
 } from 'lucide-react';
 import { usePlayer } from '../../context/PlayerContext';
 import { loadYouTubeIframeApi } from '../../utils/ytIframeApi';
@@ -51,8 +52,13 @@ export function FloatingMiniPlayer() {
 
   const [showQueue, setShowQueue] = useState(false);
   const [dragging, setDragging] = useState(false);
-  const [dragQueueIdx, setDragQueueIdx] = useState(null);
+  const [queueDrag, setQueueDrag] = useState(null); // { fromIdx, overIdx } | null
+  const [isMobile, setIsMobile] = useState(() =>
+    typeof window !== 'undefined' ? window.matchMedia('(max-width: 767px)').matches : false
+  );
   const boxRef = useRef(null);
+  const queueListRef = useRef(null);
+  const queueDragRef = useRef(null);
   const dragStateRef = useRef(null);
   const ytHostRef = useRef(null);
   const ytPlayerRef = useRef(null);
@@ -304,6 +310,113 @@ export function FloatingMiniPlayer() {
     ytPlayerRef.current = null;
   }, [ytControllerRef]);
 
+  // Track mobile breakpoint so the queue renders as a full-width viewport sheet on small screens
+  // (avoids clipping inside the narrow mini player and backdrop-blur containing block).
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)');
+    const onChange = (e) => setIsMobile(e.matches);
+    setIsMobile(mq.matches);
+    mq.addEventListener?.('change', onChange);
+    return () => mq.removeEventListener?.('change', onChange);
+  }, []);
+
+  // Reset queue UI if player is dismissed
+  useEffect(() => {
+    if (!currentTrack) {
+      setShowQueue(false);
+      queueDragRef.current = null;
+      setQueueDrag(null);
+    }
+  }, [currentTrack]);
+
+  // Scroll the active track into view when opening the queue and close on Escape
+  useEffect(() => {
+    if (!showQueue || !currentTrack) return undefined;
+    const activeEl = queueListRef.current?.querySelector('[data-queue-current="true"]');
+    activeEl?.scrollIntoView({ block: 'nearest' });
+    const onKey = (e) => {
+      if (e.key === 'Escape') setShowQueue(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [showQueue, currentTrack]);
+
+  // Pointer-based queue reordering (works on both touchscreens and mouse; HTML5 DnD does not fire on mobile)
+  useEffect(() => {
+    if (!queueDrag) return undefined;
+
+    const findTargetIndex = (clientY) => {
+      const container = queueListRef.current;
+      if (!container) return queueDragRef.current?.overIdx ?? queueDragRef.current?.fromIdx ?? 0;
+      const rows = container.querySelectorAll('[data-queue-row-idx]');
+      if (!rows.length) return 0;
+
+      const listRect = container.getBoundingClientRect();
+      // Auto-scroll when dragging near top/bottom edge of the list
+      if (clientY < listRect.top + 36) {
+        container.scrollTop -= 10;
+      } else if (clientY > listRect.bottom - 36) {
+        container.scrollTop += 10;
+      }
+
+      for (let i = 0; i < rows.length; i += 1) {
+        const rect = rows[i].getBoundingClientRect();
+        const mid = rect.top + rect.height / 2;
+        if (clientY < mid) {
+          return Number(rows[i].dataset.queueRowIdx);
+        }
+      }
+      return Number(rows[rows.length - 1].dataset.queueRowIdx);
+    };
+
+    const onMove = (e) => {
+      const current = queueDragRef.current;
+      if (!current) return;
+      const overIdx = findTargetIndex(e.clientY);
+      if (overIdx !== current.overIdx) {
+        queueDragRef.current = { ...current, overIdx };
+        setQueueDrag({ ...current, overIdx });
+      }
+    };
+
+    const preventTouchScroll = (e) => {
+      e.preventDefault();
+    };
+
+    const finishDrag = (commit) => {
+      const current = queueDragRef.current;
+      queueDragRef.current = null;
+      setQueueDrag(null);
+      if (commit && current && current.overIdx !== null && current.overIdx !== current.fromIdx) {
+        moveQueueItem(current.fromIdx, current.overIdx);
+      }
+    };
+
+    const onUp = () => finishDrag(true);
+    const onCancel = () => finishDrag(false);
+
+    window.addEventListener('pointermove', onMove);
+    window.addEventListener('pointerup', onUp);
+    window.addEventListener('pointercancel', onCancel);
+    window.addEventListener('touchmove', preventTouchScroll, { passive: false });
+
+    return () => {
+      window.removeEventListener('pointermove', onMove);
+      window.removeEventListener('pointerup', onUp);
+      window.removeEventListener('pointercancel', onCancel);
+      window.removeEventListener('touchmove', preventTouchScroll);
+    };
+  }, [Boolean(queueDrag), moveQueueItem]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  const startQueueDrag = (e, idx) => {
+    if (queue.length < 2) return;
+    e.preventDefault();
+    e.stopPropagation();
+    const state = { fromIdx: idx, overIdx: idx };
+    queueDragRef.current = state;
+    setQueueDrag(state);
+  };
+
   if (!currentTrack) return null;
 
   const isYoutube = currentTrack.source === 'youtube';
@@ -323,6 +436,145 @@ export function FloatingMiniPlayer() {
     : 'bottom-[68px] left-3 right-20 md:bottom-[76px] md:left-4 md:right-auto';
 
   const queueOpenDown = Boolean(position && position.y < 220);
+
+  const queuePanelContent = showQueue ? (
+    <div
+      role="dialog"
+      aria-label="Playback queue"
+      onPointerDown={(e) => e.stopPropagation()}
+      className={
+        isMobile
+          ? 'fixed inset-x-3 bottom-[calc(4rem+env(safe-area-inset-bottom)+0.5rem)] max-h-[62dvh] rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-2xl p-3 flex flex-col gap-2 z-[60]'
+          : `absolute left-0 ${queueOpenDown ? 'top-full mt-2' : 'bottom-full mb-2'} w-80 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-2xl p-2.5 max-h-72 flex flex-col gap-2 z-50`
+      }
+    >
+      <div className="flex items-center justify-between gap-2 px-1 shrink-0">
+        <div className="min-w-0">
+          <span className="text-[11px] uppercase tracking-wider font-semibold text-[var(--text-muted)]">
+            Queue ({queue.length})
+          </span>
+          {queue.length > 1 && (
+            <span className="ml-2 text-[10px] text-[var(--text-muted)]/80">
+              Drag handle or tap arrows
+            </span>
+          )}
+        </div>
+        <div className="flex items-center gap-1.5 shrink-0">
+          {queue.length > 1 && (
+            <button
+              type="button"
+              data-sfx="none"
+              onClick={clearQueue}
+              className="inline-flex items-center gap-1 px-1.5 py-1 rounded-md text-[10px] text-[var(--text-muted)] hover:text-red-400 hover:bg-[var(--bg-elevated)] cursor-pointer touch-manipulation"
+            >
+              <Trash2 size={11} /> Clear
+            </button>
+          )}
+          <button
+            type="button"
+            data-sfx="close"
+            onClick={() => setShowQueue(false)}
+            aria-label="Close queue"
+            className="p-1.5 md:p-1 rounded-full text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] cursor-pointer touch-manipulation"
+          >
+            <X size={14} />
+          </button>
+        </div>
+      </div>
+
+      <div
+        ref={queueListRef}
+        className="overflow-y-auto overscroll-contain space-y-1 pr-0.5 flex-1 min-h-0"
+      >
+        {queue.map((item, idx) => {
+          const isCurrent = item.id === currentTrack.id;
+          const isDragged = queueDrag?.fromIdx === idx;
+          const isDropBefore =
+            queueDrag && queueDrag.overIdx === idx && queueDrag.fromIdx > idx;
+          const isDropAfter =
+            queueDrag && queueDrag.overIdx === idx && queueDrag.fromIdx < idx;
+          return (
+            <div
+              key={`${item.id}-${idx}`}
+              data-queue-row-idx={idx}
+              data-queue-current={isCurrent ? 'true' : undefined}
+              className={`flex items-center gap-1.5 px-1.5 py-1.5 rounded-lg text-xs transition-colors border-y-2 ${
+                isDropBefore
+                  ? 'border-t-[var(--accent-primary)] border-b-transparent'
+                  : isDropAfter
+                    ? 'border-b-[var(--accent-primary)] border-t-transparent'
+                    : 'border-transparent'
+              } ${
+                isDragged
+                  ? 'opacity-55 bg-[var(--bg-elevated)] ring-1 ring-[var(--accent-primary)]'
+                  : isCurrent
+                    ? 'bg-[var(--accent-primary)]/15 text-[var(--accent-primary)]'
+                    : 'hover:bg-[var(--bg-elevated)] text-[var(--text-primary)]'
+              }`}
+            >
+              {queue.length > 1 && (
+                <button
+                  type="button"
+                  data-sfx="none"
+                  onPointerDown={(e) => startQueueDrag(e, idx)}
+                  aria-label={`Drag to reorder ${item.title}`}
+                  title="Drag to reorder"
+                  className="p-2 -ml-1 md:p-1 md:ml-0 rounded text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-grab active:cursor-grabbing shrink-0 touch-none select-none"
+                >
+                  <GripVertical size={15} className="md:w-3.5 md:h-3.5" />
+                </button>
+              )}
+              <button
+                type="button"
+                data-sfx="none"
+                onClick={() => jumpToQueueIndex(idx)}
+                className="flex-1 min-w-0 text-left cursor-pointer py-0.5 touch-manipulation"
+              >
+                <div className="font-serif truncate font-medium leading-tight">{item.title}</div>
+                <div className="text-[10px] text-[var(--text-muted)] truncate leading-tight">{item.artist}</div>
+              </button>
+              <div className="flex items-center gap-0.5 shrink-0">
+                <button
+                  type="button"
+                  data-sfx="none"
+                  disabled={idx === 0}
+                  onClick={() => moveQueueItem(idx, idx - 1)}
+                  aria-label="Move up in queue"
+                  title="Move up"
+                  className="min-w-8 min-h-8 md:min-w-6 md:min-h-6 flex items-center justify-center rounded-md text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-base)] cursor-pointer disabled:opacity-25 disabled:cursor-default touch-manipulation"
+                >
+                  <ChevronUp size={15} className="md:w-3.5 md:h-3.5" />
+                </button>
+                <button
+                  type="button"
+                  data-sfx="none"
+                  disabled={idx === queue.length - 1}
+                  onClick={() => moveQueueItem(idx, idx + 1)}
+                  aria-label="Move down in queue"
+                  title="Move down"
+                  className="min-w-8 min-h-8 md:min-w-6 md:min-h-6 flex items-center justify-center rounded-md text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-base)] cursor-pointer disabled:opacity-25 disabled:cursor-default touch-manipulation"
+                >
+                  <ChevronDown size={15} className="md:w-3.5 md:h-3.5" />
+                </button>
+                {!isCurrent && (
+                  <button
+                    type="button"
+                    data-sfx="none"
+                    onClick={() => removeFromQueue(idx)}
+                    aria-label="Remove from queue"
+                    title="Remove"
+                    className="min-w-8 min-h-8 md:min-w-6 md:min-h-6 flex items-center justify-center rounded-md text-[var(--text-muted)] hover:text-red-400 hover:bg-[var(--bg-base)] cursor-pointer shrink-0 touch-manipulation"
+                  >
+                    <X size={13} className="md:w-3 md:h-3" />
+                  </button>
+                )}
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  ) : null;
 
   return (
     <div
@@ -561,104 +813,20 @@ export function FloatingMiniPlayer() {
             </div>
           </div>
 
-          {/* Queue Popover (drag rows or use Up/Down arrows to reorder) */}
-          {showQueue && (
-            <div
-              className={`absolute left-0 ${
-                queueOpenDown ? 'top-full mt-2' : 'bottom-full mb-2'
-              } w-full md:w-72 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-2xl p-2.5 max-h-64 flex flex-col gap-2 z-50`}
-            >
-              <div className="flex items-center justify-between gap-2 px-1">
-                <span className="text-[10px] uppercase tracking-wider font-semibold text-[var(--text-muted)]">
-                  Queue ({queue.length})
-                </span>
-                {queue.length > 1 && (
-                  <button
-                    type="button"
-                    data-sfx="none"
-                    onClick={clearQueue}
-                    className="inline-flex items-center gap-1 text-[10px] text-[var(--text-muted)] hover:text-red-400 cursor-pointer"
-                  >
-                    <Trash2 size={10} /> Clear
-                  </button>
-                )}
-              </div>
-              <div className="overflow-y-auto space-y-1 pr-0.5">
-                {queue.map((item, idx) => {
-                  const isCurrent = item.id === currentTrack.id;
-                  return (
-                    <div
-                      key={`${item.id}-${idx}`}
-                      draggable
-                      onDragStart={() => setDragQueueIdx(idx)}
-                      onDragOver={(e) => e.preventDefault()}
-                      onDrop={() => {
-                        if (dragQueueIdx !== null && dragQueueIdx !== idx) {
-                          moveQueueItem(dragQueueIdx, idx);
-                        }
-                        setDragQueueIdx(null);
-                      }}
-                      onDragEnd={() => setDragQueueIdx(null)}
-                      className={`flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-xs transition-colors ${
-                        dragQueueIdx === idx ? 'opacity-50' : ''
-                      } ${
-                        isCurrent
-                          ? 'bg-[var(--accent-primary)]/15 text-[var(--accent-primary)]'
-                          : 'hover:bg-[var(--bg-elevated)] text-[var(--text-primary)]'
-                      }`}
-                    >
-                      <button
-                        type="button"
-                        data-sfx="none"
-                        onClick={() => jumpToQueueIndex(idx)}
-                        className="flex-1 min-w-0 text-left cursor-pointer"
-                      >
-                        <div className="font-serif truncate font-medium leading-tight">{item.title}</div>
-                        <div className="text-[10px] text-[var(--text-muted)] truncate leading-tight">{item.artist}</div>
-                      </button>
-                      <div className="flex items-center gap-0.5 shrink-0">
-                        <button
-                          type="button"
-                          data-sfx="none"
-                          disabled={idx === 0}
-                          onClick={() => moveQueueItem(idx, idx - 1)}
-                          aria-label="Move up in queue"
-                          title="Move up"
-                          className="p-0.5 rounded text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-base)] cursor-pointer disabled:opacity-25 disabled:cursor-default touch-manipulation"
-                        >
-                          <ChevronUp size={12} />
-                        </button>
-                        <button
-                          type="button"
-                          data-sfx="none"
-                          disabled={idx === queue.length - 1}
-                          onClick={() => moveQueueItem(idx, idx + 1)}
-                          aria-label="Move down in queue"
-                          title="Move down"
-                          className="p-0.5 rounded text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-base)] cursor-pointer disabled:opacity-25 disabled:cursor-default touch-manipulation"
-                        >
-                          <ChevronDown size={12} />
-                        </button>
-                        {!isCurrent && (
-                          <button
-                            type="button"
-                            data-sfx="none"
-                            onClick={() => removeFromQueue(idx)}
-                            aria-label="Remove from queue"
-                            title="Remove"
-                            className="p-0.5 rounded text-[var(--text-muted)] hover:text-red-400 cursor-pointer shrink-0 touch-manipulation"
-                          >
-                            <X size={11} />
-                          </button>
-                        )}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          )}
+          {/* Queue Popover (desktop inline; mobile viewport-portaled bottom sheet with touch drag + arrows) */}
+          {showQueue && !isMobile && queuePanelContent}
         </div>
+      )}
+      {showQueue && isMobile && typeof document !== 'undefined' && createPortal(
+        <>
+          <div
+            aria-hidden="true"
+            onClick={() => setShowQueue(false)}
+            className="fixed inset-0 bg-black/45 backdrop-blur-[1px] z-[55]"
+          />
+          {queuePanelContent}
+        </>,
+        document.body
       )}
     </div>
   );
