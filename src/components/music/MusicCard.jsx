@@ -1,5 +1,5 @@
 import React from 'react';
-import { Star, Play, Music, Plus } from 'lucide-react';
+import { Star, Play, Pause, Music, ListPlus } from 'lucide-react';
 import CoverImage from '../shared/CoverImage';
 
 const getStatusStyles = (status) => {
@@ -28,7 +28,7 @@ const formatLabel = (str) => {
   return str.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase());
 };
 
-export function MusicCard({ track, onClick, onIncrementPlay }) {
+export function MusicCard({ track, onClick, onPlay, onAddToQueue, isCurrentPlaying = false }) {
   return (
     <div
       onClick={() => onClick(track)}
@@ -102,19 +102,43 @@ export function MusicCard({ track, onClick, onIncrementPlay }) {
             </div>
           )}
         </div>
-        {onIncrementPlay && (
-          <button
-            type="button"
-            onClick={(e) => {
-              e.stopPropagation();
-              onIncrementPlay(track);
-            }}
-            className="inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-[var(--bg-elevated)] border border-[var(--border-default)] text-[var(--text-secondary)] hover:bg-[var(--accent-primary)] hover:text-white hover:border-[var(--accent-primary)] transition-colors cursor-pointer"
-            title="Add +1 play"
-          >
-            <Plus size={11} /> 1 Play
-          </button>
-        )}
+        <div className="flex items-center gap-1.5 shrink-0">
+          {onAddToQueue && (
+            <button
+              type="button"
+              data-sfx="none"
+              onClick={(e) => {
+                e.stopPropagation();
+                onAddToQueue(track);
+              }}
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-medium bg-[var(--bg-elevated)] border border-[var(--border-default)] text-[var(--text-secondary)] hover:text-[var(--accent-primary)] hover:border-[var(--accent-primary)] transition-colors cursor-pointer touch-manipulation"
+              title="Add to queue"
+              aria-label={`Add ${track.title} to queue`}
+            >
+              <ListPlus size={12} /> Queue
+            </button>
+          )}
+          {onPlay && (
+            <button
+              type="button"
+              data-sfx="none"
+              onClick={(e) => {
+                e.stopPropagation();
+                onPlay(track);
+              }}
+              className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold border transition-colors cursor-pointer touch-manipulation ${
+                isCurrentPlaying
+                  ? 'bg-[var(--accent-primary)] text-white border-[var(--accent-primary)]'
+                  : 'bg-[var(--bg-elevated)] border-[var(--border-default)] text-[var(--text-primary)] hover:bg-[var(--accent-primary)] hover:text-white hover:border-[var(--accent-primary)]'
+              }`}
+              title={isCurrentPlaying ? 'Pause' : 'Play in mini player'}
+              aria-label={isCurrentPlaying ? `Pause ${track.title}` : `Play ${track.title}`}
+            >
+              {isCurrentPlaying ? <Pause size={11} /> : <Play size={11} />}
+              {isCurrentPlaying ? 'Pause' : 'Play'}
+            </button>
+          )}
+        </div>
       </div>
 
       {track.notes && (

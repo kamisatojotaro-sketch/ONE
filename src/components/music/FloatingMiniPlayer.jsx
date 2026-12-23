@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import {
   Play, Pause, SkipBack, SkipForward, Volume2, VolumeX,
   Loader2, X, Minus, Maximize2, Video, VideoOff,
-  ListMusic, GripHorizontal, Music, Trash2
+  ListMusic, GripHorizontal, Music, Trash2, ChevronUp, ChevronDown
 } from 'lucide-react';
 import { usePlayer } from '../../context/PlayerContext';
 import { loadYouTubeIframeApi } from '../../utils/ytIframeApi';
@@ -43,6 +43,7 @@ export function FloatingMiniPlayer() {
     removeFromQueue,
     clearQueue,
     jumpToQueueIndex,
+    moveQueueItem,
     dismissPlayer,
     ytControllerRef,
     reportYtState,
@@ -50,6 +51,7 @@ export function FloatingMiniPlayer() {
 
   const [showQueue, setShowQueue] = useState(false);
   const [dragging, setDragging] = useState(false);
+  const [dragQueueIdx, setDragQueueIdx] = useState(null);
   const boxRef = useRef(null);
   const dragStateRef = useRef(null);
   const ytHostRef = useRef(null);
@@ -557,12 +559,12 @@ export function FloatingMiniPlayer() {
             </div>
           </div>
 
-          {/* Queue Popover */}
+          {/* Queue Popover (drag rows or use Up/Down arrows to reorder) */}
           {showQueue && (
             <div
-              className={`absolute left-0 right-0 ${
+              className={`absolute left-0 ${
                 queueOpenDown ? 'top-full mt-2' : 'bottom-full mb-2'
-              } rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-2xl p-2.5 max-h-56 flex flex-col gap-2 z-50`}
+              } w-full md:w-72 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-2xl p-2.5 max-h-64 flex flex-col gap-2 z-50`}
             >
               <div className="flex items-center justify-between gap-2 px-1">
                 <span className="text-[10px] uppercase tracking-wider font-semibold text-[var(--text-muted)]">
@@ -585,7 +587,19 @@ export function FloatingMiniPlayer() {
                   return (
                     <div
                       key={`${item.id}-${idx}`}
-                      className={`flex items-center gap-2 px-2 py-1.5 rounded-lg text-xs transition-colors ${
+                      draggable
+                      onDragStart={() => setDragQueueIdx(idx)}
+                      onDragOver={(e) => e.preventDefault()}
+                      onDrop={() => {
+                        if (dragQueueIdx !== null && dragQueueIdx !== idx) {
+                          moveQueueItem(dragQueueIdx, idx);
+                        }
+                        setDragQueueIdx(null);
+                      }}
+                      onDragEnd={() => setDragQueueIdx(null)}
+                      className={`flex items-center gap-1.5 px-2 py-1.5 rounded-lg text-xs transition-colors ${
+                        dragQueueIdx === idx ? 'opacity-50' : ''
+                      } ${
                         isCurrent
                           ? 'bg-[var(--accent-primary)]/15 text-[var(--accent-primary)]'
                           : 'hover:bg-[var(--bg-elevated)] text-[var(--text-primary)]'
@@ -600,17 +614,42 @@ export function FloatingMiniPlayer() {
                         <div className="font-serif truncate font-medium leading-tight">{item.title}</div>
                         <div className="text-[10px] text-[var(--text-muted)] truncate leading-tight">{item.artist}</div>
                       </button>
-                      {!isCurrent && (
+                      <div className="flex items-center gap-0.5 shrink-0">
                         <button
                           type="button"
                           data-sfx="none"
-                          onClick={() => removeFromQueue(idx)}
-                          aria-label="Remove from queue"
-                          className="p-0.5 text-[var(--text-muted)] hover:text-red-400 cursor-pointer shrink-0"
+                          disabled={idx === 0}
+                          onClick={() => moveQueueItem(idx, idx - 1)}
+                          aria-label="Move up in queue"
+                          title="Move up"
+                          className="p-0.5 rounded text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-base)] cursor-pointer disabled:opacity-25 disabled:cursor-default touch-manipulation"
                         >
-                          <X size={11} />
+                          <ChevronUp size={12} />
                         </button>
-                      )}
+                        <button
+                          type="button"
+                          data-sfx="none"
+                          disabled={idx === queue.length - 1}
+                          onClick={() => moveQueueItem(idx, idx + 1)}
+                          aria-label="Move down in queue"
+                          title="Move down"
+                          className="p-0.5 rounded text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-base)] cursor-pointer disabled:opacity-25 disabled:cursor-default touch-manipulation"
+                        >
+                          <ChevronDown size={12} />
+                        </button>
+                        {!isCurrent && (
+                          <button
+                            type="button"
+                            data-sfx="none"
+                            onClick={() => removeFromQueue(idx)}
+                            aria-label="Remove from queue"
+                            title="Remove"
+                            className="p-0.5 rounded text-[var(--text-muted)] hover:text-red-400 cursor-pointer shrink-0 touch-manipulation"
+                          >
+                            <X size={11} />
+                          </button>
+                        )}
+                      </div>
                     </div>
                   );
                 })}

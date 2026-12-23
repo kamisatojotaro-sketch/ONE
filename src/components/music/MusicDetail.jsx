@@ -32,7 +32,7 @@ function formatTime(sec) {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 }
 
-export function MusicDetail({ track, isOpen, onClose, onUpdate, onDelete }) {
+export function MusicDetail({ track, isOpen, onClose, onUpdate, onDelete, playlists = [] }) {
   const [formData, setFormData] = useState({});
   const [rightTab, setRightTab] = useState('details'); // 'details' | 'lyrics'
   const [isPlayingAudio, setIsPlayingAudio] = useState(false);
@@ -618,6 +618,22 @@ export function MusicDetail({ track, isOpen, onClose, onUpdate, onDelete }) {
                     />
                   </div>
                 </div>
+
+                {playlists.length > 0 && (
+                  <div className="flex-1 min-w-[130px]">
+                    <label className="text-xs text-[var(--text-muted)] uppercase tracking-wider block mb-1">Playlist</label>
+                    <CustomSelect
+                      value={formData.playlist || ''}
+                      onChange={(e) => handleChange('playlist', e.target.value, true)}
+                      className="text-sm px-3 py-1.5 rounded-lg border border-[var(--border-default)] bg-[var(--bg-base)] text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-primary)] w-full cursor-pointer"
+                    >
+                      <option value="">None</option>
+                      {playlists.map((pl) => (
+                        <option key={pl} value={pl}>{pl}</option>
+                      ))}
+                    </CustomSelect>
+                  </div>
+                )}
               </div>
 
               {/* Source link & local audio attachment */}

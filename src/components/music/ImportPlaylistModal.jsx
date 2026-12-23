@@ -11,12 +11,14 @@ function trackKey(t) {
   return `${(t.title || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()}|${(t.artist || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()}`;
 }
 
-export function ImportPlaylistModal({ isOpen, onClose, existingTracks = [], onImportBulk }) {
+export function ImportPlaylistModal({ isOpen, onClose, existingTracks = [], existingPlaylists = [], onImportBulk }) {
   const { toast } = useFeedback();
   const [tab, setTab] = useState('file'); // 'file' | 'url'
   const [playlistUrl, setPlaylistUrl] = useState('');
   const [fetchingUrl, setFetchingUrl] = useState(false);
   const [parsed, setParsed] = useState(null); // { formatLabel, playlistName, tracks }
+  const [destMode, setDestMode] = useState('new'); // 'new' | 'existing'
+  const [selectedExistingPlaylist, setSelectedExistingPlaylist] = useState('');
   const [playlistName, setPlaylistName] = useState('');
   const [defaultStatus, setDefaultStatus] = useState('listening');
   const [skipDupes, setSkipDupes] = useState(true);
@@ -30,12 +32,23 @@ export function ImportPlaylistModal({ isOpen, onClose, existingTracks = [], onIm
       setPlaylistUrl('');
       setFetchingUrl(false);
       setParsed(null);
+      setDestMode('new');
+      setSelectedExistingPlaylist(existingPlaylists[0] || '');
       setPlaylistName('');
       setError('');
       setImporting(false);
       setDragOver(false);
     }
-  }, [isOpen]);
+  }, [isOpen, existingPlaylists]);
+
+  const playlistCounts = useMemo(() => {
+    const map = {};
+    existingTracks.forEach((t) => {
+      const name = (t.playlist || '').trim();
+      if (name) map[name] = (map[name] || 0) + 1;
+    });
+    return map;
+  }, [existingTracks]);
 
   const existingSet = useMemo(() => new Set(existingTracks.map(trackKey)), [existingTracks]);
 
@@ -114,7 +127,8 @@ export function ImportPlaylistModal({ isOpen, onClose, existingTracks = [], onIm
     if (!parsed || previewStats.fresh.length === 0 || importing) return;
     setImporting(true);
     try {
-      const cleanName = playlistName.trim();
+      const isExisting = destMode === 'existing' && selectedExistingPlaylist;
+      const targetName = isExisting ? selectedExistingPlaylist : playlistName.trim();
       const payload = previewStats.fresh.map((t) => ({
         title: t.title,
         artist: t.artist || 'Unknown Artist',
@@ -128,13 +142,18 @@ export function ImportPlaylistModal({ isOpen, onClose, existingTracks = [], onIm
         rating: Number(t.rating) || 0,
         playCount: Number(t.playCount) || 0,
         notes: '',
-        playlist: t.playlist || cleanName || '',
+        // Always route into the chosen existing playlist when selected; otherwise keep JSON playlist name or typed name.
+        playlist: isExisting ? targetName : (t.playlist || targetName || ''),
         hasLocalAudio: false,
         localAudioName: '',
         localAudioSize: 0,
       }));
       await onImportBulk(payload);
-      toast(`Imported ${payload.length} track${payload.length === 1 ? '' : 's'}!`);
+      toast(
+        targetName
+          ? `Imported ${payload.length} track${payload.length === 1 ? '' : 's'} into "${targetName}"!`
+          : `Imported ${payload.length} track${payload.length === 1 ? '' : 's'}!`
+      );
       onClose();
     } catch (err) {
       toast(err?.message || 'Import failed.', 'error');
@@ -268,15 +287,59 @@ export function ImportPlaylistModal({ isOpen, onClose, existingTracks = [], onIm
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <div>
-                <label className="block text-xs text-[var(--text-secondary)] mb-1">Playlist Name</label>
-                <input
-                  type="text"
-                  value={playlistName}
-                  onChange={(e) => setPlaylistName(e.target.value)}
-                  placeholder="e.g. Late Night Study"
-                  className="w-full px-3 py-2 rounded-lg bg-[var(--bg-base)] border border-[var(--border-default)] text-sm text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-primary)]"
-                />
+              <div className="space-y-1.5">
+                <div className="flex items-center justify-between gap-2">
+                  <label className="block text-xs text-[var(--text-secondary)]">Destination Playlist</label>
+                  {existingPlaylists.length > 0 && (
+                    <div className="inline-flex rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-subtle)] p-0.5 text-[10px]">
+                      <button
+                        type="button"
+                        onClick={() => setDestMode('new')}
+                        className={`px-2 py-0.5 rounded-md cursor-pointer transition-colors ${
+                          destMode === 'new' ? 'bg-[var(--accent-primary)] text-white' : 'text-[var(--text-secondary)]'
+                        }`}
+                      >
+                        New
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setDestMode('existing');
+                          if (!selectedExistingPlaylist && existingPlaylists[0]) {
+                            setSelectedExistingPlaylist(existingPlaylists[0]);
+                          }
+                        }}
+                        className={`px-2 py-0.5 rounded-md cursor-pointer transition-colors ${
+                          destMode === 'existing' ? 'bg-[var(--accent-primary)] text-white' : 'text-[var(--text-secondary)]'
+                        }`}
+                      >
+                        Existing
+                      </button>
+                    </div>
+                  )}
+                </div>
+
+                {destMode === 'existing' && existingPlaylists.length > 0 ? (
+                  <CustomSelect
+                    value={selectedExistingPlaylist}
+                    onChange={(e) => setSelectedExistingPlaylist(e.target.value)}
+                    className="w-full px-3 py-2 rounded-lg bg-[var(--bg-base)] border border-[var(--border-default)] text-sm text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-primary)]"
+                  >
+                    {existingPlaylists.map((name) => (
+                      <option key={name} value={name}>
+                        {name} ({playlistCounts[name] || 0})
+                      </option>
+                    ))}
+                  </CustomSelect>
+                ) : (
+                  <input
+                    type="text"
+                    value={playlistName}
+                    onChange={(e) => setPlaylistName(e.target.value)}
+                    placeholder="e.g. Late Night Study"
+                    className="w-full px-3 py-2 rounded-lg bg-[var(--bg-base)] border border-[var(--border-default)] text-sm text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-primary)]"
+                  />
+                )}
               </div>
               <div>
                 <label className="block text-xs text-[var(--text-secondary)] mb-1">Default Status</label>

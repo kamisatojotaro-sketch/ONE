@@ -225,6 +225,18 @@ export function PlayerProvider({ children }) {
     if (target) playTrack(target);
   }, [playTrack]);
 
+  const moveQueueItem = useCallback((fromIndex, toIndex) => {
+    if (fromIndex === toIndex || fromIndex < 0 || toIndex < 0) return;
+    setQueue((prev) => {
+      if (fromIndex >= prev.length || toIndex >= prev.length) return prev;
+      const next = [...prev];
+      const [moved] = next.splice(fromIndex, 1);
+      next.splice(toIndex, 0, moved);
+      queueRef.current = next;
+      return next;
+    });
+  }, []);
+
   const togglePlay = useCallback(async () => {
     const track = currentTrackRef.current;
     if (!track) return;
@@ -330,6 +342,7 @@ export function PlayerProvider({ children }) {
     removeFromQueue,
     clearQueue,
     jumpToQueueIndex,
+    moveQueueItem,
     togglePlay,
     pauseGlobal,
     seekTo,

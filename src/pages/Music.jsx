@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Music, Plus, Search, Filter, Play, Upload, ListMusic } from 'lucide-react';
+import { Music, Plus, Search, Filter, Play, Upload, ListMusic, Trash2, Check } from 'lucide-react';
 import { useMusic } from '../hooks/useMusic';
 import { useFeedback } from '../context/FeedbackContext';
 import { usePlayer, resolvePlayableTrack } from '../context/PlayerContext';
@@ -11,24 +11,51 @@ import { MusicDetail } from '../components/music/MusicDetail';
 import { MusicStats } from '../components/music/MusicStats';
 import { QuickPlayBar } from '../components/music/QuickPlayBar';
 import { CustomSelect } from '../components/shared/CustomSelect';
+import Modal from '../components/shared/Modal';
 import { saveLocalAudio } from '../utils/localAudioStore';
+
+const CUSTOM_PLAYLISTS_KEY = 'one_music_playlists_v1';
+
+function loadCustomPlaylists() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(CUSTOM_PLAYLISTS_KEY) || '[]');
+    return Array.isArray(raw) ? raw.filter((s) => typeof s === 'string' && s.trim()) : [];
+  } catch {
+    return [];
+  }
+}
 
 const FILTER_TABS = ['All', 'Listening', 'Loved', 'On Repeat', 'Archived'];
 
 export default function MusicPage() {
-  const { tracks, loading, addTrack, addTracksBulk, updateTrack, deleteTrack } = useMusic();
-  const { toast } = useFeedback();
-  const { playTrack } = usePlayer();
+  const { tracks, loading, addTrack, addTracksBulk, updateTrack, updateTracksBulk, deleteTrack } = useMusic();
+  const { toast, confirm } = useFeedback();
+  const { playTrack, addToQueue, togglePlay, currentTrack, isPlaying } = usePlayer();
   const [searchParams, setSearchParams] = useSearchParams();
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
   const [isImportOpen, setIsImportOpen] = useState(false);
   const [showQuickPlay, setShowQuickPlay] = useState(false);
   const [selectedTrack, setSelectedTrack] = useState(null);
 
+  const [customPlaylists, setCustomPlaylists] = useState(loadCustomPlaylists);
+  const [creatingPlaylist, setCreatingPlaylist] = useState(false);
+  const [newPlaylistName, setNewPlaylistName] = useState('');
+  const [isAddSongsOpen, setIsAddSongsOpen] = useState(false);
+  const [addSongsSearch, setAddSongsSearch] = useState('');
+  const [pickedTrackIds, setPickedTrackIds] = useState(() => new Set());
+
   const [filter, setFilter] = useState('All');
   const [playlistFilter, setPlaylistFilter] = useState('ALL');
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState('date_desc');
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(CUSTOM_PLAYLISTS_KEY, JSON.stringify(customPlaylists));
+    } catch {
+      // Ignore storage errors.
+    }
+  }, [customPlaylists]);
 
   // Deep-link support: /music?add=1 or /music?open=<id>
   useEffect(() => {
@@ -68,19 +95,96 @@ export default function MusicPage() {
     return created;
   };
 
-  const handleIncrementPlay = async (track) => {
-    const nextPlays = (parseInt(track.playCount, 10) || 0) + 1;
-    await updateTrack(track.id, { playCount: nextPlays });
-    toast(`${track.title}: ${nextPlays} plays`);
+  const handlePlayCard = async (track) => {
+    if (currentTrack?.id === track.id) {
+      togglePlay();
+      return;
+    }
+    const playable = resolvePlayableTrack(track);
+    if (!playable) {
+      toast('Add a YouTube link or local audio file in Details to play this track.', 'info');
+      return;
+    }
+    const ok = await playTrack(playable);
+    if (ok) {
+      const nextPlays = (parseInt(track.playCount, 10) || 0) + 1;
+      updateTrack(track.id, { playCount: nextPlays }).catch(() => {});
+    }
+  };
+
+  const handleQueueCard = async (track) => {
+    const playable = resolvePlayableTrack(track);
+    if (!playable) {
+      toast('Add a YouTube link or local audio file in Details to queue this track.', 'info');
+      return;
+    }
+    const res = await addToQueue(playable);
+    if (res === 'playing') toast(`Playing "${track.title}"`);
+    else if (res === 'added') toast(`Added "${track.title}" to queue`);
+    else if (res === 'exists') toast('Already in queue', 'info');
   };
 
   const playlistNames = useMemo(() => {
-    const names = new Set();
+    const names = new Set(customPlaylists.map((n) => n.trim()).filter(Boolean));
     tracks.forEach((t) => {
       if (t.playlist && t.playlist.trim()) names.add(t.playlist.trim());
     });
     return Array.from(names).sort((a, b) => a.localeCompare(b));
-  }, [tracks]);
+  }, [tracks, customPlaylists]);
+
+  const handleCreatePlaylist = (e) => {
+    e?.preventDefault();
+    const name = newPlaylistName.trim();
+    if (!name) return;
+    if (!playlistNames.some((n) => n.toLowerCase() === name.toLowerCase())) {
+      setCustomPlaylists((prev) => [...prev, name]);
+      toast(`Created playlist "${name}"!`);
+    } else {
+      toast(`Playlist "${name}" already exists.`, 'info');
+    }
+    setPlaylistFilter(playlistNames.find((n) => n.toLowerCase() === name.toLowerCase()) || name);
+    setNewPlaylistName('');
+    setCreatingPlaylist(false);
+  };
+
+  const handleDeletePlaylist = async () => {
+    if (playlistFilter === 'ALL') return;
+    const target = playlistFilter;
+    const ok = await confirm({
+      title: `Delete playlist "${target}"?`,
+      message: 'The playlist group will be removed, but all songs stay safely in your Music library.',
+      confirmLabel: 'Delete Playlist',
+      danger: true,
+    });
+    if (!ok) return;
+    const ids = tracks.filter((t) => (t.playlist || '').trim() === target).map((t) => t.id);
+    if (ids.length > 0) {
+      await updateTracksBulk(ids, { playlist: '' });
+    }
+    setCustomPlaylists((prev) => prev.filter((n) => n.trim() !== target));
+    setPlaylistFilter('ALL');
+    toast(`Deleted playlist "${target}".`, 'info');
+  };
+
+  const availableSongsForPlaylist = useMemo(() => {
+    if (playlistFilter === 'ALL') return [];
+    const q = addSongsSearch.trim().toLowerCase();
+    return tracks.filter((t) => {
+      if ((t.playlist || '').trim() === playlistFilter) return false;
+      if (!q) return true;
+      return (t.title || '').toLowerCase().includes(q) || (t.artist || '').toLowerCase().includes(q);
+    });
+  }, [tracks, playlistFilter, addSongsSearch]);
+
+  const handleConfirmAddSongsToPlaylist = async () => {
+    if (playlistFilter === 'ALL' || pickedTrackIds.size === 0) return;
+    const ids = Array.from(pickedTrackIds);
+    await updateTracksBulk(ids, { playlist: playlistFilter });
+    toast(`Added ${ids.length} song${ids.length === 1 ? '' : 's'} to "${playlistFilter}"!`);
+    setPickedTrackIds(new Set());
+    setAddSongsSearch('');
+    setIsAddSongsOpen(false);
+  };
 
   const filteredAndSortedTracks = useMemo(() => {
     let result = [...tracks];
@@ -183,48 +287,100 @@ export default function MusicPage() {
 
       <MusicStats tracks={tracks} onOpenTrack={setSelectedTrack} />
 
-      {/* Playlist Filter Strip (shown once any playlist is imported/tagged) */}
-      {playlistNames.length > 0 && (
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none">
-            <ListMusic size={14} className="text-[var(--text-muted)] shrink-0 mr-1" />
+      {/* Playlist Strip (create, filter, add songs, delete, or play playlist) */}
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none">
+          <ListMusic size={14} className="text-[var(--text-muted)] shrink-0 mr-0.5" />
+          <button
+            type="button"
+            onClick={() => setPlaylistFilter('ALL')}
+            className={`px-3 py-1 rounded-full text-xs border whitespace-nowrap cursor-pointer transition-colors touch-manipulation ${
+              playlistFilter === 'ALL'
+                ? 'bg-[var(--accent-primary)] text-white border-[var(--accent-primary)]'
+                : 'bg-[var(--bg-surface)] text-[var(--text-secondary)] border-[var(--border-default)] hover:text-[var(--text-primary)]'
+            }`}
+          >
+            All Playlists
+          </button>
+          {playlistNames.map((name) => (
             <button
+              key={name}
               type="button"
-              onClick={() => setPlaylistFilter('ALL')}
-              className={`px-3 py-1 rounded-full text-xs border whitespace-nowrap cursor-pointer transition-colors ${
-                playlistFilter === 'ALL'
+              onClick={() => setPlaylistFilter(name)}
+              className={`px-3 py-1 rounded-full text-xs border whitespace-nowrap cursor-pointer transition-colors touch-manipulation ${
+                playlistFilter === name
                   ? 'bg-[var(--accent-primary)] text-white border-[var(--accent-primary)]'
                   : 'bg-[var(--bg-surface)] text-[var(--text-secondary)] border-[var(--border-default)] hover:text-[var(--text-primary)]'
               }`}
             >
-              All Playlists
+              {name}
             </button>
-            {playlistNames.map((name) => (
+          ))}
+
+          {creatingPlaylist ? (
+            <form onSubmit={handleCreatePlaylist} className="inline-flex items-center gap-1 shrink-0">
+              <input
+                type="text"
+                autoFocus
+                value={newPlaylistName}
+                onChange={(e) => setNewPlaylistName(e.target.value)}
+                onKeyDown={(e) => { if (e.key === 'Escape') { setCreatingPlaylist(false); setNewPlaylistName(''); } }}
+                placeholder="Playlist name…"
+                className="w-36 px-2.5 py-1 rounded-full bg-[var(--bg-base)] border border-[var(--accent-primary)] text-xs text-[var(--text-primary)] focus:outline-none"
+              />
               <button
-                key={name}
-                type="button"
-                onClick={() => setPlaylistFilter(name)}
-                className={`px-3 py-1 rounded-full text-xs border whitespace-nowrap cursor-pointer transition-colors ${
-                  playlistFilter === name
-                    ? 'bg-[var(--accent-primary)] text-white border-[var(--accent-primary)]'
-                    : 'bg-[var(--bg-surface)] text-[var(--text-secondary)] border-[var(--border-default)] hover:text-[var(--text-primary)]'
-                }`}
+                type="submit"
+                className="px-2.5 py-1 rounded-full bg-[var(--accent-primary)] text-white text-xs font-medium cursor-pointer"
               >
-                {name}
+                Create
               </button>
-            ))}
-          </div>
-          {playlistFilter !== 'ALL' && (
+              <button
+                type="button"
+                onClick={() => { setCreatingPlaylist(false); setNewPlaylistName(''); }}
+                className="px-2 py-1 text-xs text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
+              >
+                Cancel
+              </button>
+            </form>
+          ) : (
             <button
               type="button"
-              onClick={handlePlayFilteredPlaylist}
-              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--accent-primary)] text-white text-xs font-medium cursor-pointer hover:bg-[var(--accent-primary-hover)] shrink-0"
+              onClick={() => setCreatingPlaylist(true)}
+              className="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs border border-dashed border-[var(--border-default)] text-[var(--text-secondary)] hover:text-[var(--accent-primary)] hover:border-[var(--accent-primary)] whitespace-nowrap cursor-pointer transition-colors touch-manipulation"
             >
-              <Play size={11} /> Play Playlist
+              <Plus size={11} /> New Playlist
             </button>
           )}
         </div>
-      )}
+
+        {playlistFilter !== 'ALL' && (
+          <div className="flex flex-wrap items-center gap-1.5 shrink-0">
+            <button
+              type="button"
+              onClick={() => { setPickedTrackIds(new Set()); setAddSongsSearch(''); setIsAddSongsOpen(true); }}
+              className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[var(--bg-surface)] border border-[var(--border-default)] text-[var(--text-secondary)] hover:text-[var(--accent-primary)] hover:border-[var(--accent-primary)] text-xs font-medium cursor-pointer touch-manipulation"
+            >
+              <Plus size={11} /> Add Songs
+            </button>
+            <button
+              type="button"
+              onClick={handlePlayFilteredPlaylist}
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--accent-primary)] text-white text-xs font-medium cursor-pointer hover:bg-[var(--accent-primary-hover)] touch-manipulation"
+            >
+              <Play size={11} /> Play Playlist
+            </button>
+            <button
+              type="button"
+              onClick={handleDeletePlaylist}
+              title={`Delete playlist "${playlistFilter}"`}
+              aria-label={`Delete playlist ${playlistFilter}`}
+              className="p-1.5 rounded-full border border-[var(--border-default)] text-[var(--text-muted)] hover:text-red-400 hover:border-red-400/50 cursor-pointer touch-manipulation"
+            >
+              <Trash2 size={12} />
+            </button>
+          </div>
+        )}
+      </div>
 
       {/* Controls Bar */}
       <div className="flex flex-col lg:flex-row gap-4 justify-between items-center mb-8 bg-[var(--bg-surface)] p-2 rounded-2xl border border-[var(--border-default)] shadow-sm">
@@ -280,7 +436,14 @@ export default function MusicPage() {
       {filteredAndSortedTracks.length > 0 ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredAndSortedTracks.map(track => (
-            <MusicCard key={track.id} track={track} onClick={setSelectedTrack} onIncrementPlay={handleIncrementPlay} />
+            <MusicCard
+              key={track.id}
+              track={track}
+              onClick={setSelectedTrack}
+              onPlay={handlePlayCard}
+              onAddToQueue={handleQueueCard}
+              isCurrentPlaying={Boolean(currentTrack?.id === track.id && isPlaying)}
+            />
           ))}
         </div>
       ) : (
@@ -318,14 +481,90 @@ export default function MusicPage() {
         isOpen={isAddModalOpen}
         onClose={() => setIsAddModalOpen(false)}
         onAdd={handleAddTrack}
+        playlists={playlistNames}
       />
 
       <ImportPlaylistModal
         isOpen={isImportOpen}
         onClose={() => setIsImportOpen(false)}
         existingTracks={tracks}
+        existingPlaylists={playlistNames}
         onImportBulk={addTracksBulk}
       />
+
+      <Modal
+        isOpen={isAddSongsOpen && playlistFilter !== 'ALL'}
+        onClose={() => setIsAddSongsOpen(false)}
+        title={`Add Songs to "${playlistFilter}"`}
+        maxWidth="max-w-lg"
+      >
+        <div className="space-y-3">
+          <div className="relative">
+            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
+            <input
+              type="text"
+              value={addSongsSearch}
+              onChange={(e) => setAddSongsSearch(e.target.value)}
+              placeholder="Filter library songs…"
+              className="w-full pl-9 pr-3 py-2 rounded-xl bg-[var(--bg-base)] border border-[var(--border-default)] text-sm text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-primary)]"
+            />
+          </div>
+          <div className="max-h-72 overflow-y-auto rounded-xl border border-[var(--border-default)] bg-[var(--bg-base)] divide-y divide-[var(--border-subtle)]">
+            {availableSongsForPlaylist.length > 0 ? availableSongsForPlaylist.map((t) => {
+              const checked = pickedTrackIds.has(t.id);
+              return (
+                <button
+                  key={t.id}
+                  type="button"
+                  onClick={() => {
+                    setPickedTrackIds((prev) => {
+                      const next = new Set(prev);
+                      if (next.has(t.id)) next.delete(t.id);
+                      else next.add(t.id);
+                      return next;
+                    });
+                  }}
+                  className="w-full px-3 py-2 flex items-center gap-3 text-left hover:bg-[var(--bg-elevated)] cursor-pointer transition-colors"
+                >
+                  <span className={`w-4 h-4 rounded border flex items-center justify-center shrink-0 ${
+                    checked ? 'bg-[var(--accent-primary)] border-[var(--accent-primary)] text-white' : 'border-[var(--border-default)]'
+                  }`}>
+                    {checked && <Check size={11} />}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <div className="font-serif text-sm text-[var(--text-primary)] truncate">{t.title}</div>
+                    <div className="text-xs text-[var(--text-muted)] truncate">
+                      {t.artist}{t.playlist ? ` · in ${t.playlist}` : ''}
+                    </div>
+                  </div>
+                </button>
+              );
+            }) : (
+              <div className="py-8 text-xs text-center text-[var(--text-muted)]">
+                No other tracks found to add.
+              </div>
+            )}
+          </div>
+          <div className="flex justify-end gap-2 pt-1">
+            <button
+              type="button"
+              data-sfx="close"
+              onClick={() => setIsAddSongsOpen(false)}
+              className="px-4 py-2 rounded-full border border-[var(--border-default)] text-xs text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] cursor-pointer"
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              disabled={pickedTrackIds.size === 0}
+              onClick={handleConfirmAddSongsToPlaylist}
+              className="px-5 py-2 rounded-full bg-[var(--accent-primary)] text-white text-xs font-medium cursor-pointer disabled:opacity-50"
+            >
+              Add {pickedTrackIds.size || ''} Song{pickedTrackIds.size === 1 ? '' : 's'}
+            </button>
+          </div>
+        </div>
+      </Modal>
       
       <MusicDetail 
         track={selectedTrack ? (tracks.find((t) => t.id === selectedTrack.id) || selectedTrack) : null}
@@ -333,6 +572,7 @@ export default function MusicPage() {
         onClose={() => setSelectedTrack(null)}
         onUpdate={updateTrack}
         onDelete={deleteTrack}
+        playlists={playlistNames}
       />
     </div>
   );

@@ -58,7 +58,7 @@ function dedupeLrclibTracks(list) {
 const PLATFORMS = ['spotify', 'youtube_music', 'apple_music', 'soundcloud', 'local', 'other'];
 const STATUSES = ['listening', 'loved', 'on_repeat', 'archived'];
 
-export function AddMusicModal({ isOpen, onClose, onAdd }) {
+export function AddMusicModal({ isOpen, onClose, onAdd, playlists = [] }) {
   const { toast } = useFeedback();
   const [mode, setMode] = useState('search'); // 'search' | 'manual'
   const [query, setQuery] = useState('');
@@ -79,6 +79,7 @@ export function AddMusicModal({ isOpen, onClose, onAdd }) {
     genres: [],
     platform: 'spotify',
     status: 'listening',
+    playlist: '',
     rating: 0,
     playCount: 0,
     notes: ''
@@ -94,7 +95,7 @@ export function AddMusicModal({ isOpen, onClose, onAdd }) {
       setIsSaving(false);
       setFormData({
         title: '', artist: '', album: '', coverUrl: '', previewUrl: '', externalUrl: '', genres: [],
-        platform: 'spotify', status: 'listening', rating: 0, playCount: 0, notes: ''
+        platform: 'spotify', status: 'listening', playlist: '', rating: 0, playCount: 0, notes: ''
       });
     }
   }, [isOpen]);
@@ -545,6 +546,21 @@ export function AddMusicModal({ isOpen, onClose, onAdd }) {
                 <label className="block text-xs text-[var(--text-secondary)] mb-1">Genres (comma separated)</label>
                 <input type="text" value={formData.genres.join(', ')} onChange={(e) => setFormData({ ...formData, genres: e.target.value.split(',').map((s) => s.trim()).filter(Boolean) })} className="w-full bg-[var(--bg-base)] border border-[var(--border-default)] rounded-lg px-3.5 py-2 text-sm text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-primary)]" />
               </div>
+              {playlists.length > 0 && (
+                <div>
+                  <label className="block text-xs text-[var(--text-secondary)] mb-1">Playlist (optional)</label>
+                  <CustomSelect
+                    value={formData.playlist || ''}
+                    onChange={(e) => setFormData({ ...formData, playlist: e.target.value })}
+                    className="w-full bg-[var(--bg-base)] border border-[var(--border-default)] rounded-lg px-3.5 py-2 text-sm text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-primary)]"
+                  >
+                    <option value="">None</option>
+                    {playlists.map((pl) => (
+                      <option key={pl} value={pl}>{pl}</option>
+                    ))}
+                  </CustomSelect>
+                </div>
+              )}
               <div className="flex gap-3">
                 <div className="flex-1">
                   <label className="block text-xs text-[var(--text-secondary)] mb-1">Rating (0-10)</label>

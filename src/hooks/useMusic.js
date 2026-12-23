@@ -92,6 +92,25 @@ export function useMusic() {
     }
   };
 
+  const updateTracksBulk = async (ids, updates) => {
+    if (!Array.isArray(ids) || ids.length === 0) return;
+    const db = await getDB();
+    const tx = db.transaction('music_events', 'readwrite');
+    const now = new Date().toISOString();
+    for (const id of ids) {
+      const existing = await tx.store.get(id);
+      if (existing) {
+        await tx.store.put({
+          ...existing,
+          ...updates,
+          updatedAt: now,
+        });
+      }
+    }
+    await tx.done;
+    await refreshTracks();
+  };
+
   const deleteTrack = async (id) => {
     try {
       const db = await getDB();
@@ -104,5 +123,5 @@ export function useMusic() {
     }
   };
 
-  return { tracks, loading, addTrack, addTracksBulk, updateTrack, deleteTrack, refreshTracks };
+  return { tracks, loading, addTrack, addTracksBulk, updateTrack, updateTracksBulk, deleteTrack, refreshTracks };
 }
