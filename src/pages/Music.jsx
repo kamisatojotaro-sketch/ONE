@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Music, Plus, Search, Filter, Play, Upload, ListMusic, Trash2 } from 'lucide-react';
+import { Music, Plus, Search, Filter, Play, Upload, ListMusic, Trash2, X, CheckSquare } from 'lucide-react';
 import { useMusic } from '../hooks/useMusic';
 import { useFeedback } from '../context/FeedbackContext';
 import { usePlayer, resolvePlayableTrack } from '../context/PlayerContext';
@@ -28,7 +28,7 @@ function loadCustomPlaylists() {
 const FILTER_TABS = ['All', 'Listening', 'Loved', 'On Repeat', 'Archived'];
 
 export default function MusicPage() {
-  const { tracks, loading, addTrack, addTracksBulk, updateTrack, updateTracksBulk, deleteTrack } = useMusic();
+  const { tracks, loading, addTrack, addTracksBulk, updateTrack, updateTracksBulk, deleteTrack, deleteTracksBulk } = useMusic();
   const { toast, confirm } = useFeedback();
   const { playTrack, addToQueue, togglePlay, currentTrack, isPlaying } = usePlayer();
   const [searchParams, setSearchParams] = useSearchParams();
@@ -46,6 +46,7 @@ export default function MusicPage() {
   const [playlistFilter, setPlaylistFilter] = useState('ALL');
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState('date_desc');
+  const [selectedIds, setSelectedIds] = useState(() => new Set());
 
   useEffect(() => {
     try {
@@ -205,6 +206,52 @@ export default function MusicPage() {
 
     return result;
   }, [tracks, filter, playlistFilter, searchQuery, sortBy]);
+
+  const toggleSelectTrack = (id) => {
+    setSelectedIds((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  };
+
+  const selectAllVisible = () => {
+    setSelectedIds(new Set(filteredAndSortedTracks.map((t) => t.id)));
+  };
+
+  const clearSelection = () => setSelectedIds(new Set());
+
+  const handleBulkDelete = async () => {
+    const ids = Array.from(selectedIds);
+    if (ids.length === 0) return;
+
+    if (playlistFilter !== 'ALL') {
+      const target = playlistFilter;
+      const ok = await confirm({
+        title: `Remove ${ids.length} track${ids.length === 1 ? '' : 's'} from "${target}"?`,
+        message: 'They will be removed from this playlist and kept safely in your library.',
+        confirmLabel: 'Remove',
+        danger: true,
+      });
+      if (!ok) return;
+      await updateTracksBulk(ids, { playlist: '' });
+      clearSelection();
+      toast(`Removed ${ids.length} track${ids.length === 1 ? '' : 's'} from "${target}".`, 'info');
+      return;
+    }
+
+    const ok = await confirm({
+      title: `Delete ${ids.length} selected track${ids.length === 1 ? '' : 's'} from library?`,
+      message: 'Selected tracks and any attached local audio files will be permanently deleted.',
+      confirmLabel: 'Delete',
+      danger: true,
+    });
+    if (!ok) return;
+    await deleteTracksBulk(ids);
+    clearSelection();
+    toast(`Deleted ${ids.length} track${ids.length === 1 ? '' : 's'} from library.`, 'info');
+  };
 
   const handlePlayFilteredPlaylist = () => {
     const queueable = filteredAndSortedTracks.map(resolvePlayableTrack).filter(Boolean);
@@ -416,6 +463,42 @@ export default function MusicPage() {
         </div>
       </div>
 
+      {/* Bulk Selection Action Bar */}
+      {selectedIds.size > 0 && (
+        <div className="mb-4 sticky top-2 z-30 flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-[var(--bg-surface)]/95 backdrop-blur-md border border-[var(--accent-primary)]/50 shadow-lg">
+          <div className="flex items-center gap-2 text-xs">
+            <span className="font-semibold text-[var(--accent-primary)]">
+              {selectedIds.size} selected
+            </span>
+            <button
+              type="button"
+              onClick={selectAllVisible}
+              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+            >
+              <CheckSquare size={12} /> All ({filteredAndSortedTracks.length})
+            </button>
+            <button
+              type="button"
+              onClick={clearSelection}
+              className="inline-flex items-center gap-1 px-2 py-1 text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
+            >
+              <X size={12} /> Clear
+            </button>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={handleBulkDelete}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-red-500/15 border border-red-500/30 text-xs font-medium text-red-400 hover:bg-red-500/25 cursor-pointer touch-manipulation"
+            >
+              <Trash2 size={13} />
+              {playlistFilter !== 'ALL' ? 'Remove from Playlist' : 'Delete from Library'}
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Grid */}
       {filteredAndSortedTracks.length > 0 ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -427,6 +510,8 @@ export default function MusicPage() {
               onPlay={handlePlayCard}
               onAddToQueue={handleQueueCard}
               isCurrentPlaying={Boolean(currentTrack?.id === track.id && isPlaying)}
+              isSelected={selectedIds.has(track.id)}
+              onToggleSelect={toggleSelectTrack}
             />
           ))}
         </div>

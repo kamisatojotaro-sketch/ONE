@@ -1,5 +1,5 @@
 import React from 'react';
-import { Star, Play, Pause, Music, ListPlus } from 'lucide-react';
+import { Star, Play, Pause, Music, ListPlus, Check } from 'lucide-react';
 import CoverImage from '../shared/CoverImage';
 
 const getStatusStyles = (status) => {
@@ -28,24 +28,55 @@ const formatLabel = (str) => {
   return str.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase());
 };
 
-export function MusicCard({ track, onClick, onPlay, onAddToQueue, isCurrentPlaying = false }) {
+export function MusicCard({
+  track,
+  onClick,
+  onPlay,
+  onAddToQueue,
+  isCurrentPlaying = false,
+  isSelected = false,
+  onToggleSelect,
+}) {
   return (
     <div
       onClick={() => onClick(track)}
       data-sfx="open"
-      className="group flex flex-col cursor-pointer border border-[var(--border-default)] bg-[var(--bg-surface)] rounded-xl overflow-hidden hover:-translate-y-1 transition-all duration-300 shadow-sm hover:shadow-md p-4"
+      className={`group relative flex flex-col cursor-pointer border bg-[var(--bg-surface)] rounded-xl overflow-hidden hover:-translate-y-1 transition-all duration-300 shadow-sm hover:shadow-md p-4 ${
+        isSelected
+          ? 'border-[var(--accent-primary)] ring-2 ring-[var(--accent-primary)]/30'
+          : 'border-[var(--border-default)]'
+      }`}
     >
       <div className="flex gap-4">
-        {/* Cover */}
-        <div className="w-24 h-24 flex-shrink-0 rounded-lg overflow-hidden border border-[var(--border-default)] shadow-sm bg-[var(--bg-elevated)]">
+        {/* Cover + Top-Left Select Circle */}
+        <div className="relative w-24 h-24 flex-shrink-0 rounded-lg overflow-hidden border border-[var(--border-default)] shadow-sm bg-[var(--bg-elevated)]">
           <CoverImage src={track.coverUrl} alt={track.title} fallbackIcon={Music} fallbackText="" iconSize={26} />
+          {onToggleSelect && (
+            <button
+              type="button"
+              data-sfx="none"
+              onClick={(e) => {
+                e.stopPropagation();
+                onToggleSelect(track.id);
+              }}
+              aria-label={isSelected ? `Deselect ${track.title}` : `Select ${track.title}`}
+              aria-pressed={isSelected}
+              title={isSelected ? 'Deselect' : 'Select track'}
+              className={`absolute top-1.5 left-1.5 z-10 w-6 h-6 rounded-full border-2 flex items-center justify-center transition-all cursor-pointer touch-manipulation ${
+                isSelected
+                  ? 'bg-[var(--accent-primary)] border-[var(--accent-primary)] text-white shadow'
+                  : 'bg-black/45 border-white/80 hover:border-white hover:bg-black/65 backdrop-blur-xs'
+              }`}
+            >
+              {isSelected && <Check size={13} strokeWidth={3} />}
+            </button>
+          )}
         </div>
 
         {/* Info */}
         <div className="flex flex-col flex-1 min-w-0">
           <div className="flex justify-between items-start gap-2">
             <h3 className="font-serif text-lg text-[var(--text-primary)] font-medium leading-tight truncate">
-              <span className="text-[var(--text-accent)] text-sm mr-2 align-middle opacity-80">◯</span>
               {track.title}
             </h3>
             <span className={`text-[10px] px-2 py-0.5 rounded-full font-medium whitespace-nowrap shrink-0 ${getStatusStyles(track.status)}`}>

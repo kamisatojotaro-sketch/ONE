@@ -123,5 +123,19 @@ export function useMusic() {
     }
   };
 
-  return { tracks, loading, addTrack, addTracksBulk, updateTrack, updateTracksBulk, deleteTrack, refreshTracks };
+  const deleteTracksBulk = async (ids) => {
+    if (!Array.isArray(ids) || ids.length === 0) return;
+    const db = await getDB();
+    const tx = db.transaction('music_events', 'readwrite');
+    for (const id of ids) {
+      await tx.store.delete(id);
+    }
+    await tx.done;
+    for (const id of ids) {
+      await deleteLocalAudio(id);
+    }
+    await refreshTracks();
+  };
+
+  return { tracks, loading, addTrack, addTracksBulk, updateTrack, updateTracksBulk, deleteTrack, deleteTracksBulk, refreshTracks };
 }
