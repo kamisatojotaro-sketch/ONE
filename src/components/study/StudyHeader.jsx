@@ -1,4 +1,4 @@
-import { ArrowLeft, Play, Pause, RotateCcw, Clock, BookOpen, Search, Globe, Sparkles } from 'lucide-react';
+import { ArrowLeft, Play, Pause, RotateCcw, Clock, BookOpen, Search, Globe } from 'lucide-react';
 import { getSubjectSyllabus } from '../../data/ncertSyllabus';
 import { useTimer } from '../../context/TimerContext';
 import CustomSelect from '../shared/CustomSelect';
@@ -27,7 +27,7 @@ export default function StudyHeader({
       <div className="flex flex-col lg:flex-row lg:flex-wrap items-stretch lg:items-center justify-between gap-3 sm:gap-4">
         
         {/* Left Row: Back button, Dynamic Volume Progress & Mobile Search Icons */}
-        <div className="flex items-center justify-between gap-2.5 sm:gap-4 flex-1 min-w-[200px]">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-4 flex-1 min-w-0">
           <div className="flex items-center gap-2.5 sm:gap-3 flex-1 min-w-0">
             <button
               onClick={onBackToSubjects}
@@ -37,14 +37,14 @@ export default function StudyHeader({
               <ArrowLeft size={18} />
             </button>
 
-            <div className="flex-1 min-w-[100px] max-w-xs">
-              <div className="flex items-center justify-between text-xs mb-1 font-medium">
-                <span className="text-[var(--text-muted)] flex items-center gap-1.5 truncate text-[11px] sm:text-xs">
+            <div className="flex-1 min-w-0 max-w-xs">
+              <div className="flex items-center justify-between gap-2 text-xs mb-1 font-medium">
+                <span className="text-[var(--text-muted)] flex items-center gap-1.5 min-w-0 text-[11px] sm:text-xs">
                   <BookOpen size={12} className="text-[var(--accent-primary)] shrink-0" />
                   <span className="sm:hidden truncate">{subject.name}</span>
                   <span className="hidden sm:inline truncate">{subject.name} Progress</span>
                 </span>
-                <span className="text-[var(--text-primary)] font-mono ml-2 shrink-0 text-[11px] sm:text-xs">{volumeProgress}%</span>
+                <span className="text-[var(--text-primary)] font-mono shrink-0 text-[11px] sm:text-xs">{volumeProgress}%</span>
               </div>
               <div className="w-full h-1.5 sm:h-2 rounded-full bg-[var(--border-default)] overflow-hidden">
                 <div
@@ -56,22 +56,7 @@ export default function StudyHeader({
           </div>
 
           {/* Quick Mobile Search Buttons (Visible on mobile/tablet) */}
-          <div className="flex lg:hidden items-center gap-1.5 shrink-0">
-            {['biology', 'chemistry', 'physics', 'psychology'].includes(selectedSubject) && onToggleImportantGuide && (
-              <button
-                type="button"
-                onClick={onToggleImportantGuide}
-                className={`px-2.5 py-2 rounded-xl border text-xs font-medium transition-all min-h-[36px] flex items-center gap-1.5 touch-manipulation cursor-pointer ${
-                  isImportantGuideOpen
-                    ? 'bg-[var(--accent-primary)] border-[var(--accent-primary)] text-white shadow-2xs'
-                    : 'bg-[var(--bg-elevated)] border-[var(--border-default)] text-[var(--text-primary)] hover:bg-[var(--bg-surface-hover)]'
-                }`}
-                title={isImportantGuideOpen ? `Back to ${subject.name} Notes` : `Open ${subject.name} Important Questions & Blueprint`}
-              >
-                <Sparkles size={13} className={isImportantGuideOpen ? 'text-white shrink-0' : 'text-[var(--accent-primary)] shrink-0'} />
-                <span>Important</span>
-              </button>
-            )}
+          <div className="flex lg:hidden items-center justify-end gap-1.5 shrink-0">
             <button
               onClick={() => onOpenSubjectSearch && onOpenSubjectSearch(selectedSubject)}
               className="p-2 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-default)] text-[var(--accent-primary)] hover:bg-[var(--bg-surface-hover)] transition-all min-w-[36px] min-h-[36px] flex items-center justify-center touch-manipulation cursor-pointer"
@@ -93,22 +78,6 @@ export default function StudyHeader({
 
         {/* Center / Action: Full Subject Search & Universal Search Buttons (Desktop) */}
         <div className="hidden lg:flex items-center gap-2">
-          {['biology', 'chemistry', 'physics', 'psychology'].includes(selectedSubject) && onToggleImportantGuide && (
-            <button
-              type="button"
-              onClick={onToggleImportantGuide}
-              className={`flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-xl border font-medium text-xs sm:text-sm transition-all cursor-pointer ${
-                isImportantGuideOpen
-                  ? 'bg-[var(--accent-primary)] border-[var(--accent-primary)] text-white shadow-2xs'
-                  : 'bg-[var(--bg-elevated)] border-[var(--border-default)] hover:border-[var(--accent-primary)] text-[var(--text-primary)] hover:shadow-xs'
-              }`}
-              title={isImportantGuideOpen ? `Back to ${subject.name} Notes` : `Open ${subject.name} Important Questions & Blueprint`}
-            >
-              <Sparkles size={14} className={isImportantGuideOpen ? 'text-white shrink-0' : 'text-[var(--accent-primary)] shrink-0'} />
-              <span>Important</span>
-            </button>
-          )}
-
           {/* Subject Search Button */}
           <button
             onClick={() => onOpenSubjectSearch && onOpenSubjectSearch(selectedSubject)}

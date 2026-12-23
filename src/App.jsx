@@ -8,6 +8,7 @@ import Music from './pages/Music';
 import Anime from './pages/Anime';
 import Notes from './pages/Notes';
 import Settings from './pages/Settings';
+import OpeningSplash from './components/common/OpeningSplash';
 
 const IS_TEMPORARILY_DOWN = false;
 
@@ -29,6 +30,7 @@ function App() {
 
   return (
     <AppShell>
+      <OpeningSplash />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/games" element={<Games />} />

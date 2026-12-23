@@ -1004,6 +1004,14 @@ export default function ChapterDrillDown({
     selectedSubject === 'physics' ? chapterDerivations.length : chapterSectionDerivations.length;
   const currentSubDrvCount = getSubtopicDerivationCount(currentSubchapter);
 
+  // Guard: never leave a user stuck on an empty "Derivations" screen when switching
+  // from Physics Derivations into a chapter with 0 derivations (e.g. Chemistry Ch 2).
+  useEffect(() => {
+    if (chapterStudyMode === 'DERIVATIONS' && totalChapterDerivationsCount === 0) {
+      onSetChapterStudyMode?.('GENERAL');
+    }
+  }, [chapter.id, chapterStudyMode, totalChapterDerivationsCount, onSetChapterStudyMode]);
+
   const chapterImportantQuestions =
     selectedSubject === 'biology' ? getBiologyImportantQuestionsByChapter(chapter.id) : [];
   const totalChapterImportantQuestionsCount = chapterImportantQuestions.length;
@@ -1064,6 +1072,15 @@ export default function ChapterDrillDown({
           <p className="text-xs text-[var(--text-secondary)]">
             This chapter focuses on qualitative concepts, laws, or descriptive theory.
           </p>
+          <div className="pt-2">
+            <button
+              type="button"
+              onClick={() => onSetChapterStudyMode?.('GENERAL')}
+              className="px-4 py-2 rounded-xl bg-[var(--accent-primary)] text-white text-xs font-semibold cursor-pointer"
+            >
+              Back to Study Notes
+            </button>
+          </div>
         </div>
       );
     }
@@ -1403,7 +1420,7 @@ export default function ChapterDrillDown({
       </div>
 
       {/* Mode Switcher Banner: General Study vs Chapter Derivations vs Important Questions vs Quick Cheat Sheet */}
-      {(!isCleanMode || totalChapterDerivationsCount > 0 || totalChapterImportantQuestionsCount > 0) && (
+      {(!isCleanMode || chapterStudyMode !== 'GENERAL' || totalChapterDerivationsCount > 0 || totalChapterImportantQuestionsCount > 0) && (
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 sm:p-4 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-xs">
         <div className="flex items-center gap-2.5">
           <div className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${

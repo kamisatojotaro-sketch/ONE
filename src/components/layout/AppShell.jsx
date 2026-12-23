@@ -23,7 +23,7 @@ export default function AppShell({ children }) {
       {/* Sidebar for Desktop */}
       <aside className="hidden md:flex flex-col w-64 border-r border-[var(--border-default)] bg-[var(--bg-surface)] pt-8 pb-4 px-4 h-full z-10 shrink-0">
         <div className="mb-10 px-4">
-          <h1 className="font-serif text-3xl font-bold text-[var(--text-primary)]">
+          <h1 data-one-brand-logo className="font-serif text-3xl font-bold text-[var(--text-primary)] inline-block leading-none">
             ONE<span className="text-[var(--text-accent)] font-cursive text-4xl leading-none">.</span>
           </h1>
           <p className="font-cursive text-[var(--text-muted)] mt-1 text-lg">softly tracked</p>
@@ -63,7 +63,7 @@ export default function AppShell({ children }) {
         {/* Mobile Top Header */}
         <header className="md:hidden sticky top-0 z-30 flex items-center justify-between px-4 py-3 bg-[var(--bg-surface)]/95 backdrop-blur-md border-b border-[var(--border-default)]">
           <div className="flex items-center gap-1.5">
-            <h1 className="font-serif text-2xl font-bold text-[var(--text-primary)]">
+            <h1 data-one-brand-logo className="font-serif text-2xl font-bold text-[var(--text-primary)] inline-block leading-none">
               ONE<span className="text-[var(--text-accent)] font-cursive text-3xl leading-none">.</span>
             </h1>
             <span className="font-cursive text-xs text-[var(--text-muted)] mt-1">softly tracked</span>
@@ -84,9 +84,11 @@ export default function AppShell({ children }) {
           style={{ background: 'var(--bg-hero-gradient)' }}
         />
         
-        <div className="relative z-10 flex-1 min-h-full p-3.5 sm:p-6 md:p-10 max-w-7xl w-full mx-auto pb-28 md:pb-10">
+        <div className="relative z-10 flex-1 p-3.5 sm:p-6 md:p-10 max-w-7xl w-full mx-auto pb-8 md:pb-10">
           {children}
         </div>
+        {/* Guaranteed clearance spacer for fixed mobile bottom navigation */}
+        <div className="h-20 md:hidden shrink-0" aria-hidden="true" />
       </main>
 
       {/* Mobile Bottom Navigation */}

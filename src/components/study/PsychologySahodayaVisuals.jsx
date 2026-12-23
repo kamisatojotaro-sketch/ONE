@@ -422,11 +422,12 @@ export function PsychologyItemVisualDiagram({ itemId }) {
         <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#4A5D3F]">
           {PSY_VISUAL_TITLES[visualId] || 'Visual Concept Diagram'}
         </span>
-        <span className="text-[9px] font-mono font-semibold px-2 py-0.5 rounded-full bg-[#EFF3EB] text-[#4A5D3F] border border-[#D4DFC8]">
+        <span className="text-[9px] font-mono font-semibold px-2 py-0.5 rounded-full bg-[#EFF3EB] text-[#4A5D3F] border border-[#D4DFC8] whitespace-nowrap shrink-0">
           Visual Diagram
         </span>
       </div>
-      <div className="w-full overflow-x-auto">{svg}</div>
+      <div className="w-full overflow-x-auto scrollbar-none pb-1 diagram-scroll-wrap">{svg}</div>
+      <p className="sm:hidden text-[10px] font-mono text-[#64748B] text-right">Swipe diagram →</p>
     </div>
   );
 }

@@ -125,7 +125,7 @@ export default function PhysicsDerivationCardBlock({ derivationIds = [], default
                         />
                       </div>
                       {st.equation && (
-                        <div className="py-1.5 px-3 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-subtle)] overflow-x-auto text-center scrollbar-none">
+                        <div className="py-1.5 px-2.5 sm:px-3 rounded-lg bg-[var(--bg-elevated)] border border-[var(--border-subtle)] overflow-x-auto text-left sm:text-center scrollbar-none">
                           <FormattedLatex content={`$$${st.equation}$$`} />
                         </div>
                       )}
@@ -134,13 +134,15 @@ export default function PhysicsDerivationCardBlock({ derivationIds = [], default
                 </div>
               )}
 
-              {d.specialCases && d.specialCases.length > 0 && (
+              {d.specialCases && d.specialCases.filter((sc) => sc && (sc.title || sc.text || sc.equation)).length > 0 && (
                 <div className="space-y-2 pt-1">
                   <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[var(--accent-primary)] block">
                     Special Cases &amp; Graph Variation:
                   </span>
                   <div className="grid grid-cols-1 gap-2">
-                    {d.specialCases.map((sc, scIdx) => (
+                    {d.specialCases
+                      .filter((sc) => sc && (sc.title || sc.text || sc.equation))
+                      .map((sc, scIdx) => (
                       <div
                         key={scIdx}
                         className="p-3 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] space-y-1.5"
@@ -154,7 +156,7 @@ export default function PhysicsDerivationCardBlock({ derivationIds = [], default
                           dangerouslySetInnerHTML={{ __html: formatMathString(sc.text) }}
                         />
                         {sc.equation && (
-                          <div className="py-1 px-2.5 rounded-lg bg-[var(--bg-base)] border border-[var(--border-subtle)] overflow-x-auto text-center scrollbar-none">
+                          <div className="py-1 px-2.5 rounded-lg bg-[var(--bg-base)] border border-[var(--border-subtle)] overflow-x-auto text-left sm:text-center scrollbar-none">
                             <FormattedLatex content={`$$${sc.equation}$$`} />
                           </div>
                         )}
@@ -165,7 +167,7 @@ export default function PhysicsDerivationCardBlock({ derivationIds = [], default
               )}
 
               {d.finalFormula && (
-                <div className="p-3.5 rounded-xl text-center space-y-1 bg-[var(--bg-elevated)] border border-[var(--accent-primary)]/50">
+                <div className="p-3 sm:p-3.5 rounded-xl text-left sm:text-center space-y-1 bg-[var(--bg-elevated)] border border-[var(--accent-primary)]/50">
                   <span className="text-[10px] font-mono uppercase tracking-wider font-bold block text-[var(--accent-primary)]">
                     Final Boxed Formula:
                   </span>

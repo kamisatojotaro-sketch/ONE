@@ -105,7 +105,7 @@ export default function SubjectGrid({
                 <div className="text-xs sm:text-sm font-medium text-[var(--text-primary)] flex items-center gap-2 min-w-0">
                   <span className="sm:hidden truncate">Search Topics &amp; Formulas</span>
                   <span className="hidden sm:inline truncate">Universal Knowledge &amp; Topic Search</span>
-                  <span className="px-1.5 py-0.5 rounded text-[10px] bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-mono shrink-0">
+                  <span className="hidden sm:inline-flex px-1.5 py-0.5 rounded text-[10px] bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-mono shrink-0">
                     All Subjects
                   </span>
                 </div>
@@ -128,7 +128,7 @@ export default function SubjectGrid({
 
         {/* Compact Quick Tools Row (Non-D only — subject cards already have per-subject search) */}
         {!isCleanMode && (
-          <div className="flex flex-wrap items-center gap-2 text-xs">
+          <div className="flex items-center gap-2 text-xs overflow-x-auto scrollbar-none pb-0.5 sm:flex-wrap">
             <span className="text-[var(--text-muted)] text-[11px] font-medium shrink-0">
               Quick Tools:
             </span>

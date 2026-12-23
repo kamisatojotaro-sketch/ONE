@@ -390,7 +390,7 @@ export default function SubjectBlueprintGuideTab({
               <GuideSearchBar
                 value={searchQuery}
                 onChange={setSearchQuery}
-                placeholder={`Search ${subjectName} chapters, questions, keywords...`}
+                placeholder={`Search ${subjectName} chapters, topics...`}
               />
             </div>
             <h2 className="font-serif text-xl sm:text-2xl font-bold text-[var(--text-primary)]">
@@ -432,9 +432,9 @@ export default function SubjectBlueprintGuideTab({
         {/* Compact 70-Mark Blueprint Strip */}
         {blueprint.length > 0 && (
           <div className="pt-3 border-t border-[var(--border-subtle)] space-y-2">
-            <div className="flex items-center justify-between text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--text-muted)]">
+            <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--text-muted)]">
               <span>Exam Blueprint ({subjectName} {subjectCode})</span>
-              <span className="text-[var(--accent-primary)]">Total: 70 Marks • 3 Hours</span>
+              <span className="text-[var(--accent-primary)] whitespace-nowrap">Total: 70 Marks • 3 Hours</span>
             </div>
             <div className={`grid grid-cols-2 sm:grid-cols-3 ${blueprint.length === 5 ? 'lg:grid-cols-5' : 'lg:grid-cols-6'} gap-2`}>
               {blueprint.map((b) => (

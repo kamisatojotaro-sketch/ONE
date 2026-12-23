@@ -63,16 +63,16 @@ export function ComparisonTable({ table, pdfMode = false }) {
   }
 
   return (
-    <div className="w-full overflow-x-auto rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)]">
-      <table className="w-full border-collapse text-left text-xs sm:text-sm">
+    <div className="w-full overflow-x-auto scrollbar-none rounded-xl border border-[var(--border-default)] bg-[var(--bg-surface)]">
+      <table className="w-full border-collapse text-left text-[11.5px] sm:text-sm">
         <thead>
           <tr className="bg-[var(--bg-elevated)] border-b border-[var(--border-default)]">
             {table.headers.map((header, idx) => (
               <th
                 key={idx}
-                className={`px-3.5 py-2.5 font-serif font-bold text-[var(--text-primary)] ${
+                className={`px-2.5 py-2 sm:px-3.5 sm:py-2.5 font-serif font-bold text-[var(--text-primary)] ${
                   idx < table.headers.length - 1 ? 'border-r border-[var(--border-default)]' : ''
-                } ${idx === 0 ? 'w-[22%] min-w-[100px] text-center' : 'text-center'}`}
+                } ${idx === 0 ? 'w-[22%] min-w-[78px] sm:min-w-[100px] text-center' : 'text-center'}`}
               >
                 {header}
               </th>
@@ -88,7 +88,7 @@ export function ComparisonTable({ table, pdfMode = false }) {
               {row.map((cell, cIdx) => (
                 <td
                   key={cIdx}
-                  className={`px-3.5 py-2.5 align-top leading-relaxed ${
+                  className={`px-2.5 py-2 sm:px-3.5 sm:py-2.5 align-top leading-relaxed ${
                     cIdx < row.length - 1 ? 'border-r border-[var(--border-default)]' : ''
                   } ${
                     cIdx === 0
@@ -113,12 +113,12 @@ export function ComparisonTable({ table, pdfMode = false }) {
 export function KeywordDisclaimerBar({ compact = false }) {
   return (
     <div
-      className={`inline-flex items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] ${
-        compact ? 'px-2.5 py-1 text-[10.5px]' : 'px-3 py-1.5 text-[11px] sm:text-xs'
+      className={`inline-flex items-start sm:items-center gap-2 rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] ${
+        compact ? 'px-2.5 py-1.5 text-[10.5px]' : 'px-3 py-1.5 text-[11px] sm:text-xs'
       }`}
     >
-      <mark className="kw-mark text-[10px] sm:text-[11px]">keyword</mark>
-      <span>{KEYWORD_DISCLAIMER}</span>
+      <mark className="kw-mark text-[10px] sm:text-[11px] shrink-0">keyword</mark>
+      <span className="leading-snug">{KEYWORD_DISCLAIMER}</span>
     </div>
   );
 }
@@ -127,7 +127,7 @@ export function KeywordDisclaimerBar({ compact = false }) {
  * Replaces the tagline text at the top of each Important Questions & Blueprint page
  * with a clean inline search bar.
  */
-export function GuideSearchBar({ value, onChange, placeholder = 'Search chapters, questions, keywords...' }) {
+export function GuideSearchBar({ value, onChange, placeholder = 'Search chapters, topics...' }) {
   return (
     <div className="relative flex items-center w-full max-w-md">
       <Search

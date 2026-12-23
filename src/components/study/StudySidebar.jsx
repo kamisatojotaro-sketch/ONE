@@ -25,7 +25,7 @@ export default function StudySidebar({ activeTab, onTabChange, selectedSubject }
           <button
             key={tab.id}
             onClick={() => onTabChange(tab.id)}
-            className={`shrink-0 lg:shrink flex-1 lg:flex-none flex items-center justify-center lg:justify-start gap-2 sm:gap-2.5 px-2.5 py-2 lg:px-3 lg:py-2.5 rounded-xl transition-all duration-200 text-center lg:text-left font-medium cursor-pointer touch-manipulation min-w-[68px] sm:min-w-0 ${
+            className={`shrink-0 lg:flex-none flex items-center justify-center lg:justify-start gap-1.5 sm:gap-2.5 px-3 py-2 lg:px-3 lg:py-2.5 rounded-xl transition-all duration-200 text-center lg:text-left font-medium cursor-pointer touch-manipulation whitespace-nowrap ${
               isActive
                 ? 'bg-[var(--accent-primary)] text-white shadow-2xs'
                 : 'text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]'

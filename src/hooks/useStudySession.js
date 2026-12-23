@@ -192,14 +192,20 @@ export function useStudySession() {
       ...prev,
       selectedVolume: volumeId,
       selectedChapter: null,
-      selectedSubchapter: null
+      selectedSubchapter: null,
+      chapterStudyMode: 'GENERAL'
     }));
   }, []);
 
   const setSelectedChapter = useCallback((chapterId, mode = null) => {
     setSessionState(prev => {
       if (!chapterId) {
-        return { ...prev, selectedChapter: null, selectedSubchapter: null };
+        return {
+          ...prev,
+          selectedChapter: null,
+          selectedSubchapter: null,
+          chapterStudyMode: 'GENERAL'
+        };
       }
       // If selecting a chapter, find its containing volume and first subchapter
       const subject = getSubjectSyllabus(prev.selectedSubject, prev.notesVersion === 'D');
@@ -222,7 +228,7 @@ export function useStudySession() {
         selectedVolume: matchingVol,
         selectedChapter: chapterId,
         selectedSubchapter: firstSub,
-        chapterStudyMode: mode || prev.chapterStudyMode || 'GENERAL'
+        chapterStudyMode: mode || 'GENERAL'
       };
     });
   }, []);

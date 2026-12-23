@@ -514,7 +514,7 @@ export default function ChemistrySahodayaGuideTab({ onJumpToChapter, onBackToNot
               <GuideSearchBar
                 value={searchQuery}
                 onChange={setSearchQuery}
-                placeholder="Search Chemistry chapters, questions, keywords..."
+                placeholder="Search Chemistry chapters, topics..."
               />
             </div>
             <h2 className="font-serif text-xl sm:text-2xl font-bold text-[var(--text-primary)]">
@@ -543,9 +543,9 @@ export default function ChemistrySahodayaGuideTab({ onJumpToChapter, onBackToNot
 
         {/* Compact 70-Mark Exam Blueprint Strip */}
         <div className="pt-3 border-t border-[var(--border-subtle)] space-y-2">
-          <div className="flex items-center justify-between text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--text-muted)]">
+          <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--text-muted)]">
             <span>Exam Blueprint (Chemistry 043)</span>
-            <span className="text-[var(--accent-primary)]">Total: 70 Marks • 33 Questions</span>
+            <span className="text-[var(--accent-primary)] whitespace-nowrap">Total: 70 Marks • 33 Qs</span>
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2">
             {[
