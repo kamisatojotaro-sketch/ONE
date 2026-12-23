@@ -21,14 +21,25 @@ const SLOTS = [
 export default function SoundSettingsSection() {
   const { toast } = useFeedback();
   const [prefs, setPrefs] = useState(() => getSfxSettings());
+  const prefsRef = useRef(prefs);
+  prefsRef.current = prefs;
   const fileRefs = useRef({});
 
   const updatePrefs = (updater) => {
-    setPrefs((prev) => {
-      const next = typeof updater === 'function' ? updater(prev) : updater;
-      saveSfxSettings(next);
-      return next;
-    });
+    const prev = prefsRef.current;
+    const next = typeof updater === 'function' ? updater(prev) : updater;
+    prefsRef.current = next;
+    setPrefs(next);
+    saveSfxSettings(next);
+    try {
+      const stored = localStorage.getItem('one_sfx_prefs_v1');
+      if (stored !== JSON.stringify(next)) {
+        toast('Could not save sound setting — browser storage may be full or blocked.', 'error');
+      }
+    } catch {
+      toast('Could not save sound setting — browser storage may be blocked.', 'error');
+    }
+    return next;
   };
 
   const handlePresetChange = (slot, value) => {
@@ -271,27 +282,35 @@ export default function SoundSettingsSection() {
               <button
                 type="button"
                 data-sfx="none"
-                onClick={() =>
+                aria-pressed={prefs.intro.splashEnabled !== false}
+                onClick={() => {
+                  const willEnable = prefsRef.current.intro.splashEnabled === false;
                   updatePrefs((p) => ({
                     ...p,
                     intro: {
                       ...p.intro,
-                      splashEnabled: p.intro.splashEnabled === false ? true : false,
+                      splashEnabled: willEnable,
                     },
-                  }))
-                }
+                  }));
+                  toast(
+                    willEnable
+                      ? 'Opening intro turned on.'
+                      : 'Opening intro turned off for future loads.'
+                  );
+                }}
                 className={`px-3 py-1 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
                   prefs.intro.splashEnabled !== false
                     ? 'bg-[var(--accent-primary)] text-white border-[var(--accent-primary)]'
                     : 'bg-[var(--bg-surface)] text-[var(--text-secondary)] border-[var(--border-default)]'
                 }`}
               >
-                {prefs.intro.splashEnabled !== false ? 'Intro On' : 'Intro Off'}
+                {prefs.intro.splashEnabled !== false ? 'Intro: On' : 'Intro: Off'}
               </button>
               <button
                 type="button"
                 data-sfx="none"
                 disabled={prefs.intro.splashEnabled === false}
+                aria-pressed={prefs.intro.enabled}
                 onClick={() =>
                   updatePrefs((p) => ({
                     ...p,
@@ -304,7 +323,7 @@ export default function SoundSettingsSection() {
                     : 'bg-[var(--bg-surface)] text-[var(--text-secondary)] border-[var(--border-default)]'
                 }`}
               >
-                {prefs.intro.enabled ? 'Sound On' : 'Sound Muted'}
+                {prefs.intro.enabled ? 'Sound: On' : 'Sound: Muted'}
               </button>
             </div>
           </div>

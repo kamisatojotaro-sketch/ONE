@@ -105,10 +105,10 @@ export default function StudyHeader({
         </div>
 
         {/* Bottom/Right: Volume Dropdown + Timer Widget */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap items-center gap-2 sm:gap-3 shrink-0">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3 w-full lg:w-auto min-w-0">
           {/* NCERT Volume Dropdown (Only shown when a subject has multiple volumes) */}
           {subject.volumes.length > 1 && (
-            <div className="relative w-full lg:w-auto">
+            <div className="relative flex-1 min-w-[200px] sm:flex-initial lg:w-auto">
               <CustomSelect
                 value={selectedVolume || ''}
                 onChange={(e) => onSelectVolume(e.target.value)}
@@ -124,7 +124,7 @@ export default function StudyHeader({
           )}
 
           {/* Study Timer Widget */}
-          <div className="flex items-center justify-between gap-2.5 sm:gap-3 bg-[var(--bg-elevated)] border border-[var(--border-default)] px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl">
+          <div className="flex items-center justify-between gap-2 sm:gap-3 bg-[var(--bg-elevated)] border border-[var(--border-default)] px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl max-w-full shrink-0">
             <div className="flex items-center gap-2">
               <Clock size={15} className="text-[var(--accent-primary)] shrink-0" />
               {/* Minutes input */}

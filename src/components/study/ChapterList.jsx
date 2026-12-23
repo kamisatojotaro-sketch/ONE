@@ -115,7 +115,7 @@ export default function ChapterList({
         <div
           className={`grid grid-cols-1 ${
             [onOpenImportantGuide, onOpenTestMaker, onOpenCustomPdfModal].filter(Boolean).length === 3
-              ? 'sm:grid-cols-3'
+              ? 'xl:grid-cols-3'
               : [onOpenImportantGuide, onOpenTestMaker, onOpenCustomPdfModal].filter(Boolean).length === 2
                 ? 'sm:grid-cols-2'
                 : ''
@@ -125,11 +125,11 @@ export default function ChapterList({
             <button
               type="button"
               onClick={onOpenImportantGuide}
-              className="flex items-center justify-between gap-3 px-4 py-3.5 sm:px-5 sm:py-4 rounded-2xl bg-[var(--bg-elevated)] border border-[var(--border-default)] hover:border-[var(--accent-primary)] hover:shadow-xs transition-all cursor-pointer group text-left touch-manipulation"
+              className="flex items-center justify-between gap-3 px-4 py-3.5 sm:px-4 sm:py-3.5 rounded-2xl bg-[var(--bg-elevated)] border border-[var(--border-default)] hover:border-[var(--accent-primary)] hover:shadow-xs transition-all cursor-pointer group text-left touch-manipulation"
             >
               <div className="flex items-center gap-2.5 min-w-0">
                 <Sparkles size={16} className="text-[var(--accent-primary)] shrink-0" />
-                <span className="font-serif text-sm sm:text-base font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors truncate">
+                <span className="font-serif text-sm font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors leading-snug">
                   Important Questions &amp; Blueprint
                 </span>
               </div>
@@ -141,11 +141,11 @@ export default function ChapterList({
             <button
               type="button"
               onClick={onOpenTestMaker}
-              className="flex items-center justify-between gap-3 px-4 py-3.5 sm:px-5 sm:py-4 rounded-2xl bg-[var(--bg-elevated)] border border-[var(--border-default)] hover:border-[var(--accent-primary)] hover:shadow-xs transition-all cursor-pointer group text-left touch-manipulation"
+              className="flex items-center justify-between gap-3 px-4 py-3.5 sm:px-4 sm:py-3.5 rounded-2xl bg-[var(--bg-elevated)] border border-[var(--border-default)] hover:border-[var(--accent-primary)] hover:shadow-xs transition-all cursor-pointer group text-left touch-manipulation"
             >
               <div className="flex items-center gap-2.5 min-w-0">
                 <Sliders size={16} className="text-[var(--accent-primary)] shrink-0" />
-                <span className="font-serif text-sm sm:text-base font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors truncate">
+                <span className="font-serif text-sm font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors leading-snug">
                   Test Maker
                 </span>
               </div>
@@ -157,11 +157,11 @@ export default function ChapterList({
             <button
               type="button"
               onClick={() => onOpenCustomPdfModal()}
-              className="flex items-center justify-between gap-3 px-4 py-3.5 sm:px-5 sm:py-4 rounded-2xl bg-[var(--bg-elevated)] border border-[var(--border-default)] hover:border-[var(--accent-primary)] hover:shadow-xs transition-all cursor-pointer group text-left touch-manipulation"
+              className="flex items-center justify-between gap-3 px-4 py-3.5 sm:px-4 sm:py-3.5 rounded-2xl bg-[var(--bg-elevated)] border border-[var(--border-default)] hover:border-[var(--accent-primary)] hover:shadow-xs transition-all cursor-pointer group text-left touch-manipulation"
             >
               <div className="flex items-center gap-2.5 min-w-0">
                 <FileDown size={16} className="text-[var(--accent-primary)] shrink-0" />
-                <span className="font-serif text-sm sm:text-base font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors truncate">
+                <span className="font-serif text-sm font-bold text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] transition-colors leading-snug">
                   PDF Download of Chapters
                 </span>
               </div>

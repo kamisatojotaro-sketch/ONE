@@ -6,6 +6,8 @@
 import { getDB } from '../db/index.js';
 
 export const SFX_PREFS_KEY = 'one_sfx_prefs_v1';
+export const SFX_INTRO_FLAG_KEY = 'one_sfx_intro_enabled';
+export const SFX_PREFS_CHANGED_EVENT = 'one-sfx-prefs-changed';
 
 const SOUND_PATHS = {
   open: '/sfx-open.wav',
@@ -67,8 +69,16 @@ export function getSfxSettings() {
   if (typeof window === 'undefined') return base;
   try {
     const raw = localStorage.getItem(SFX_PREFS_KEY);
-    if (!raw) return base;
+    const introFlag = localStorage.getItem(SFX_INTRO_FLAG_KEY);
+    if (!raw) {
+      if (introFlag === '0') base.intro.splashEnabled = false;
+      return base;
+    }
     const parsed = JSON.parse(raw);
+    const introMerged = { ...base.intro, ...(parsed.intro || {}) };
+    if (typeof parsed?.intro?.splashEnabled !== 'boolean' && introFlag === '0') {
+      introMerged.splashEnabled = false;
+    }
     return {
       enabled: parsed.enabled !== undefined ? Boolean(parsed.enabled) : base.enabled,
       masterVolume:
@@ -80,9 +90,16 @@ export function getSfxSettings() {
         close: { ...base.slots.close, ...(parsed.slots?.close || {}) },
         scroll: { ...base.slots.scroll, ...(parsed.slots?.scroll || {}) },
       },
-      intro: { ...base.intro, ...(parsed.intro || {}) },
+      intro: introMerged,
     };
   } catch {
+    try {
+      if (localStorage.getItem(SFX_INTRO_FLAG_KEY) === '0') {
+        base.intro.splashEnabled = false;
+      }
+    } catch {
+      // Ignore storage errors.
+    }
     return base;
   }
 }
@@ -91,10 +108,23 @@ export function saveSfxSettings(next) {
   if (typeof window === 'undefined') return next;
   try {
     localStorage.setItem(SFX_PREFS_KEY, JSON.stringify(next));
+    localStorage.setItem(
+      SFX_INTRO_FLAG_KEY,
+      next?.intro?.splashEnabled === false ? '0' : '1'
+    );
   } catch {
     // Ignore storage errors.
   }
+  try {
+    window.dispatchEvent(new CustomEvent(SFX_PREFS_CHANGED_EVENT, { detail: next }));
+  } catch {
+    // Ignore event dispatch errors.
+  }
   return next;
+}
+
+export function isIntroSplashEnabled() {
+  return getSfxSettings().intro.splashEnabled !== false;
 }
 
 function getAudioContext() {
@@ -263,7 +293,11 @@ export async function resetAllSfxSettings() {
       // Ignore delete errors.
     }
   }
-  return saveSfxSettings(cloneDefaults());
+  const current = getSfxSettings();
+  const next = cloneDefaults();
+  // Preserve explicit Intro Off preference when resetting SFX sounds.
+  next.intro.splashEnabled = current.intro.splashEnabled;
+  return saveSfxSettings(next);
 }
 
 function playSynthPreset(slot, preset, volume) {

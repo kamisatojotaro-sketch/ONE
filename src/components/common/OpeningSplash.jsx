@@ -1,5 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { Volume2 } from 'lucide-react';
+import {
+  SFX_INTRO_FLAG_KEY,
+  SFX_PREFS_CHANGED_EVENT,
+  SFX_PREFS_KEY,
+  getSfxSettings,
+  isIntroSplashEnabled,
+} from '../../utils/uiSounds';
 
 const AUDIO_SRC = '/one-intro.wav';
 
@@ -14,20 +21,8 @@ function findVisibleBrandLogo() {
   return null;
 }
 
-function isIntroSplashEnabled() {
-  if (typeof window === 'undefined') return true;
-  try {
-    const raw = localStorage.getItem('one_sfx_prefs_v1');
-    if (!raw) return true;
-    const parsed = JSON.parse(raw);
-    return parsed?.intro?.splashEnabled !== false;
-  } catch {
-    return true;
-  }
-}
-
 export default function OpeningSplash() {
-  const [introEnabled] = useState(() => isIntroSplashEnabled());
+  const [introEnabled, setIntroEnabled] = useState(() => isIntroSplashEnabled());
   const [overlayVisible, setOverlayVisible] = useState(() => introEnabled);
   const [audioDone, setAudioDone] = useState(() => !introEnabled);
   // Phases: 'enter' -> 'reveal' -> 'move' -> 'fade' -> 'done'
@@ -51,21 +46,15 @@ export default function OpeningSplash() {
   const playIntroAudio = () => {
     const audio = audioRef.current;
     if (!audio || startedRef.current || finishedRef.current) return;
-    let introEnabled = true;
-    let introVolume = 1.0;
-    try {
-      const raw = localStorage.getItem('one_sfx_prefs_v1');
-      if (raw) {
-        const parsed = JSON.parse(raw);
-        if (parsed?.intro?.enabled === false) introEnabled = false;
-        if (typeof parsed?.intro?.volume === 'number') {
-          introVolume = Math.min(1, Math.max(0, parsed.intro.volume));
-        }
-      }
-    } catch {
-      // Ignore preference read errors.
-    }
-    if (!introEnabled || introVolume <= 0) {
+    const introCfg = getSfxSettings().intro;
+    const splashOn = introCfg?.splashEnabled !== false;
+    const soundOn = introCfg?.enabled !== false;
+    const introVolume =
+      typeof introCfg?.volume === 'number'
+        ? Math.min(1, Math.max(0, introCfg.volume))
+        : 1.0;
+
+    if (!splashOn || !soundOn || introVolume <= 0) {
       handleAudioEnded();
       return;
     }
@@ -100,6 +89,42 @@ export default function OpeningSplash() {
     removeGestureListeners();
     setAudioDone(true);
   };
+
+  // Stop immediately if the user disables Intro (or mutes it) while it is active or waiting.
+  useEffect(() => {
+    const syncPrefs = () => {
+      const introCfg = getSfxSettings().intro;
+      if (introCfg.splashEnabled === false) {
+        finishedRef.current = true;
+        startedRef.current = true;
+        removeGestureListeners();
+        if (audioRef.current) {
+          audioRef.current.pause();
+        }
+        setOverlayVisible(false);
+        setAudioDone(true);
+        setIntroEnabled(false);
+      } else if (introCfg.enabled === false) {
+        if (audioRef.current) {
+          audioRef.current.pause();
+        }
+        handleAudioEnded();
+      }
+    };
+
+    const onStorage = (e) => {
+      if (e.key === SFX_PREFS_KEY || e.key === SFX_INTRO_FLAG_KEY) {
+        syncPrefs();
+      }
+    };
+
+    window.addEventListener(SFX_PREFS_CHANGED_EVENT, syncPrefs);
+    window.addEventListener('storage', onStorage);
+    return () => {
+      window.removeEventListener(SFX_PREFS_CHANGED_EVENT, syncPrefs);
+      window.removeEventListener('storage', onStorage);
+    };
+  }, []);
 
   // Dedicated unmount-only cleanup so hiding the visual overlay NEVER cuts off playing audio.
   useEffect(() => {

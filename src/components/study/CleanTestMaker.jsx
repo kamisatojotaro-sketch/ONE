@@ -338,7 +338,7 @@ export default function CleanTestMaker({ selectedSubject, onBackToNotes }) {
           {/* Step 2: Clean Controls */}
           {mode === 'MCQ' ? (
             <div className="p-5 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] space-y-5">
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-[1fr_1.55fr_1fr] gap-4">
                 <div className="space-y-1.5">
                   <span className="text-xs uppercase tracking-wider text-[var(--text-muted)] block">
                     Questions
@@ -649,6 +649,10 @@ export default function CleanTestMaker({ selectedSubject, onBackToNotes }) {
             >
               <ArrowLeft size={14} /> Prev
             </button>
+
+            <span className="hidden sm:inline text-[11px] font-mono text-[var(--text-muted)]">
+              1–4 / A–D to answer · ← → to move
+            </span>
 
             {currentIdx < mcqs.length - 1 ? (
               <button

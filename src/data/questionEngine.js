@@ -3689,13 +3689,14 @@ export function synthesizeSubtopicPYQs(subtopicId, seed = 1) {
     const key = normalizeKey(p.question);
     if (seenStems.has(key)) return;
     seenStems.add(key);
+    const rawQ = p.question.trim().replace(/:\s*$/, '');
     pyqs.push({
       id: `synth-pyq-${subtopicId}-${pyqs.length + 1}`,
       chapterId: chapter.id,
       chapterName: `Ch ${chapter.number}: ${chapter.title}`,
       subtopicId: subchapter.id,
       year: p.year || 'CBSE Board Examination (High-Yield Pattern)',
-      question: /[?.!]$/.test(p.question.trim()) ? p.question.trim() : `${p.question.trim()}?`,
+      question: /[?.!\]]$/.test(rawQ) ? rawQ : `${rawQ}?`,
       solution: p.solution || 'Refer to NCERT textbook Class 12 standard solution.'
     });
   };
@@ -3722,10 +3723,17 @@ export function synthesizeSubtopicPYQs(subtopicId, seed = 1) {
 
     if (sData.reactions && sData.reactions.length > 0) {
       sData.reactions.forEach(rxn => {
+        const isChem = subjectId === 'chemistry';
         addPyq({
-          year: `CBSE Board Examination [${rxn.isNamedReaction ? 'Named Reaction' : 'Organic Synthesis'}]`,
-          question: `Write the balanced chemical equation, reaction conditions, and mechanism for "${rxn.name}".`,
-          solution: `Verified Board Model Answer:\n\n• Balanced Chemical Equation:\n${stripHtml(rxn.equation)}\n\n• Reagents & Reaction Conditions:\n${rxn.reagents || 'As specified in standard NCERT organic transformations.'}\n\n• Mechanistic Explanation:\n${stripHtml(rxn.howItWorks)}`
+          year: isChem
+            ? `CBSE Board Examination [${rxn.isNamedReaction ? 'Named Reaction' : 'Organic Synthesis'}]`
+            : 'CBSE Board Examination (Law / Principle & Working)',
+          question: isChem
+            ? `Write the balanced chemical equation, reaction conditions, and mechanism for "${rxn.name}".`
+            : `State the principle, governing relation, and key experimental observation for "${rxn.name}".`,
+          solution: isChem
+            ? `Verified Board Model Answer:\n\n• Balanced Chemical Equation:\n${stripHtml(rxn.equation)}\n\n• Reagents & Reaction Conditions:\n${rxn.reagents || 'As specified in standard NCERT organic transformations.'}\n\n• Mechanistic Explanation:\n${stripHtml(rxn.howItWorks)}`
+            : `Verified Board Model Answer:\n\n• Governing Relation / Expression:\n${stripHtml(rxn.equation)}\n\n• Key Conditions / Setup:\n${rxn.reagents || 'As specified in standard NCERT Class 12 syllabus.'}\n\n• Physical Explanation:\n${stripHtml(rxn.howItWorks)}`
         });
       });
     }
