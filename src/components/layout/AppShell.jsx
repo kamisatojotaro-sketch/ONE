@@ -4,6 +4,7 @@ import {
   Home, Gamepad2, Film, Music, Tv, BookOpen, Settings, Sun, Moon 
 } from 'lucide-react';
 import TimerAlarmOverlay from '../timer/TimerAlarmOverlay';
+import { FloatingRadioBar } from '../music/FloatingRadioBar';
 
 export default function AppShell({ children }) {
   const { isDark, toggleTheme } = useTheme();
@@ -117,6 +118,9 @@ export default function AppShell({ children }) {
           ))}
         </div>
       </nav>
+
+      {/* Global Floating Bottom-Left Study Radio Bar */}
+      <FloatingRadioBar />
 
       {/* Global Full-Screen Alarm Overlay */}
       <TimerAlarmOverlay />
