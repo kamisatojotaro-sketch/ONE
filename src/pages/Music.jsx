@@ -1,10 +1,12 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Music, Plus, Search, Filter, Play } from 'lucide-react';
+import { Music, Plus, Search, Filter, Play, Upload, ListMusic } from 'lucide-react';
 import { useMusic } from '../hooks/useMusic';
 import { useFeedback } from '../context/FeedbackContext';
+import { usePlayer, resolvePlayableTrack } from '../context/PlayerContext';
 import { MusicCard } from '../components/music/MusicCard';
 import { AddMusicModal } from '../components/music/AddMusicModal';
+import { ImportPlaylistModal } from '../components/music/ImportPlaylistModal';
 import { MusicDetail } from '../components/music/MusicDetail';
 import { MusicStats } from '../components/music/MusicStats';
 import { QuickPlayBar } from '../components/music/QuickPlayBar';
@@ -14,14 +16,17 @@ import { saveLocalAudio } from '../utils/localAudioStore';
 const FILTER_TABS = ['All', 'Listening', 'Loved', 'On Repeat', 'Archived'];
 
 export default function MusicPage() {
-  const { tracks, loading, addTrack, updateTrack, deleteTrack } = useMusic();
+  const { tracks, loading, addTrack, addTracksBulk, updateTrack, deleteTrack } = useMusic();
   const { toast } = useFeedback();
+  const { playTrack } = usePlayer();
   const [searchParams, setSearchParams] = useSearchParams();
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+  const [isImportOpen, setIsImportOpen] = useState(false);
   const [showQuickPlay, setShowQuickPlay] = useState(false);
   const [selectedTrack, setSelectedTrack] = useState(null);
 
   const [filter, setFilter] = useState('All');
+  const [playlistFilter, setPlaylistFilter] = useState('ALL');
   const [searchQuery, setSearchQuery] = useState('');
   const [sortBy, setSortBy] = useState('date_desc');
 
@@ -69,12 +74,24 @@ export default function MusicPage() {
     toast(`${track.title}: ${nextPlays} plays`);
   };
 
+  const playlistNames = useMemo(() => {
+    const names = new Set();
+    tracks.forEach((t) => {
+      if (t.playlist && t.playlist.trim()) names.add(t.playlist.trim());
+    });
+    return Array.from(names).sort((a, b) => a.localeCompare(b));
+  }, [tracks]);
+
   const filteredAndSortedTracks = useMemo(() => {
     let result = [...tracks];
 
     if (filter !== 'All') {
       const statusKey = filter.toLowerCase().replace(' ', '_');
-      result = result.filter(t => t.status === statusKey);
+      result = result.filter((t) => t.status === statusKey);
+    }
+
+    if (playlistFilter !== 'ALL') {
+      result = result.filter((t) => (t.playlist || '').trim() === playlistFilter);
     }
 
     if (searchQuery) {
@@ -99,7 +116,17 @@ export default function MusicPage() {
     });
 
     return result;
-  }, [tracks, filter, searchQuery, sortBy]);
+  }, [tracks, filter, playlistFilter, searchQuery, sortBy]);
+
+  const handlePlayFilteredPlaylist = () => {
+    const queueable = filteredAndSortedTracks.map(resolvePlayableTrack).filter(Boolean);
+    if (queueable.length === 0) {
+      toast('No playable tracks in this playlist yet (needs YouTube link, local file, or preview).', 'info');
+      return;
+    }
+    playTrack(queueable[0], queueable);
+    toast(`Playing ${queueable.length} tracks in mini player!`);
+  };
 
   if (loading) {
     return <div className="flex items-center justify-center h-full text-[var(--text-muted)] font-serif italic">Loading your library...</div>;
@@ -118,17 +145,24 @@ export default function MusicPage() {
             softly heard
           </p>
         </div>
-        <div className="flex items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setIsImportOpen(true)}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-full text-xs sm:text-sm font-medium border border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--accent-primary)] transition-colors cursor-pointer touch-manipulation"
+          >
+            <Upload size={14} /> Import
+          </button>
           <button
             type="button"
             onClick={() => setShowQuickPlay((v) => !v)}
-            className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-medium border transition-colors cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-full text-xs sm:text-sm font-medium border transition-colors cursor-pointer touch-manipulation ${
               showQuickPlay
                 ? 'bg-[var(--bg-elevated)] border-[var(--accent-primary)] text-[var(--accent-primary)]'
                 : 'bg-[var(--bg-surface)] border-[var(--border-default)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
             }`}
           >
-            <Play size={15} /> Quick Play
+            <Play size={14} /> Quick Play
           </button>
           <button
             onClick={() => setIsAddModalOpen(true)}
@@ -147,7 +181,50 @@ export default function MusicPage() {
         />
       )}
 
-      <MusicStats tracks={tracks} />
+      <MusicStats tracks={tracks} onOpenTrack={setSelectedTrack} />
+
+      {/* Playlist Filter Strip (shown once any playlist is imported/tagged) */}
+      {playlistNames.length > 0 && (
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none">
+            <ListMusic size={14} className="text-[var(--text-muted)] shrink-0 mr-1" />
+            <button
+              type="button"
+              onClick={() => setPlaylistFilter('ALL')}
+              className={`px-3 py-1 rounded-full text-xs border whitespace-nowrap cursor-pointer transition-colors ${
+                playlistFilter === 'ALL'
+                  ? 'bg-[var(--accent-primary)] text-white border-[var(--accent-primary)]'
+                  : 'bg-[var(--bg-surface)] text-[var(--text-secondary)] border-[var(--border-default)] hover:text-[var(--text-primary)]'
+              }`}
+            >
+              All Playlists
+            </button>
+            {playlistNames.map((name) => (
+              <button
+                key={name}
+                type="button"
+                onClick={() => setPlaylistFilter(name)}
+                className={`px-3 py-1 rounded-full text-xs border whitespace-nowrap cursor-pointer transition-colors ${
+                  playlistFilter === name
+                    ? 'bg-[var(--accent-primary)] text-white border-[var(--accent-primary)]'
+                    : 'bg-[var(--bg-surface)] text-[var(--text-secondary)] border-[var(--border-default)] hover:text-[var(--text-primary)]'
+                }`}
+              >
+                {name}
+              </button>
+            ))}
+          </div>
+          {playlistFilter !== 'ALL' && (
+            <button
+              type="button"
+              onClick={handlePlayFilteredPlaylist}
+              className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[var(--accent-primary)] text-white text-xs font-medium cursor-pointer hover:bg-[var(--accent-primary-hover)] shrink-0"
+            >
+              <Play size={11} /> Play Playlist
+            </button>
+          )}
+        </div>
+      )}
 
       {/* Controls Bar */}
       <div className="flex flex-col lg:flex-row gap-4 justify-between items-center mb-8 bg-[var(--bg-surface)] p-2 rounded-2xl border border-[var(--border-default)] shadow-sm">
@@ -241,6 +318,13 @@ export default function MusicPage() {
         isOpen={isAddModalOpen}
         onClose={() => setIsAddModalOpen(false)}
         onAdd={handleAddTrack}
+      />
+
+      <ImportPlaylistModal
+        isOpen={isImportOpen}
+        onClose={() => setIsImportOpen(false)}
+        existingTracks={tracks}
+        onImportBulk={addTracksBulk}
       />
       
       <MusicDetail 

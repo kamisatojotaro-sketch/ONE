@@ -50,6 +50,28 @@ export function useMusic() {
     }
   };
 
+  const addTracksBulk = async (trackList) => {
+    if (!Array.isArray(trackList) || trackList.length === 0) return [];
+    const db = await getDB();
+    const tx = db.transaction('music_events', 'readwrite');
+    const now = Date.now();
+    const created = [];
+    for (let i = 0; i < trackList.length; i++) {
+      const iso = new Date(now - i).toISOString();
+      const item = {
+        ...trackList[i],
+        id: crypto.randomUUID(),
+        createdAt: iso,
+        updatedAt: iso,
+      };
+      await tx.store.put(item);
+      created.push(item);
+    }
+    await tx.done;
+    await refreshTracks();
+    return created;
+  };
+
   const updateTrack = async (id, updates) => {
     try {
       const db = await getDB();
@@ -82,5 +104,5 @@ export function useMusic() {
     }
   };
 
-  return { tracks, loading, addTrack, updateTrack, deleteTrack, refreshTracks };
+  return { tracks, loading, addTrack, addTracksBulk, updateTrack, deleteTrack, refreshTracks };
 }

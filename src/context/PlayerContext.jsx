@@ -62,6 +62,7 @@ export function PlayerProvider({ children }) {
   const [videoVisible, setVideoVisible] = useState(initial.videoVisible);
   const [minimized, setMinimized] = useState(false);
   const [position, setPosition] = useState(initial.position);
+  const [activeLocalUrl, setActiveLocalUrl] = useState('');
 
   const audioRef = useRef(null);
   const localUrlRef = useRef(null);
@@ -85,6 +86,7 @@ export function PlayerProvider({ children }) {
       URL.revokeObjectURL(localUrlRef.current);
       localUrlRef.current = null;
     }
+    setActiveLocalUrl('');
   }, []);
 
   useEffect(() => {
@@ -158,6 +160,7 @@ export function PlayerProvider({ children }) {
       }
       revokeLocalUrl();
       localUrlRef.current = loaded.url;
+      setActiveLocalUrl(loaded.url);
       src = loaded.url;
     } else {
       revokeLocalUrl();
@@ -319,6 +322,7 @@ export function PlayerProvider({ children }) {
     setMinimized,
     position,
     setPosition,
+    activeLocalUrl,
     setVolume,
     toggleMute,
     playTrack,

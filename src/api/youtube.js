@@ -107,6 +107,73 @@ export async function findFirstYoutubeEmbed(query, signal) {
   return results[0] || null;
 }
 
+export function extractYoutubePlaylistId(rawUrl) {
+  if (!rawUrl || typeof rawUrl !== 'string') return null;
+  const trimmed = rawUrl.trim();
+  if (/^(PL|OLAK5uy_|UU|FL|RD)[A-Za-z0-9_-]{8,}$/.test(trimmed)) return trimmed;
+  try {
+    const url = new URL(/^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`);
+    if (!/youtube\.com$/i.test(url.hostname)) return null;
+    const list = url.searchParams.get('list');
+    return list && /^[A-Za-z0-9_-]{8,}$/.test(list) ? list : null;
+  } catch {
+    return null;
+  }
+}
+
+// Uses playlistItems (1 quota unit per 50 tracks — much cheaper than search!).
+export async function fetchYoutubePlaylistItems(playlistId, { maxTracks = 150, signal } = {}) {
+  const key = getYoutubeKey();
+  if (!key) throw new Error('Add a YouTube Data API v3 key in Settings first.');
+  if (!playlistId) throw new Error('Invalid YouTube playlist URL.');
+
+  const tracks = [];
+  let pageToken = '';
+
+  while (tracks.length < maxTracks) {
+    const params = new URLSearchParams({
+      part: 'snippet',
+      maxResults: '50',
+      playlistId,
+      key,
+    });
+    if (pageToken) params.set('pageToken', pageToken);
+
+    const res = await fetch(`https://www.googleapis.com/youtube/v3/playlistItems?${params.toString()}`, { signal });
+    if (!res.ok) {
+      let msg = `YouTube API error (${res.status})`;
+      try {
+        const err = await res.json();
+        if (err?.error?.message) msg = err.error.message;
+      } catch { /* ignore */ }
+      throw new Error(msg);
+    }
+
+    const data = await res.json();
+    (data.items || []).forEach((item) => {
+      const sn = item?.snippet;
+      const vid = sn?.resourceId?.videoId;
+      if (!vid || sn?.title === 'Deleted video' || sn?.title === 'Private video') return;
+      tracks.push({
+        title: decodeHtmlEntities(sn.title || 'Untitled'),
+        artist: decodeHtmlEntities(sn.videoOwnerChannelTitle || sn.channelTitle || 'YouTube').replace(/\s*-\s*Topic$/i, '').trim(),
+        album: '',
+        genres: [],
+        externalUrl: `https://music.youtube.com/watch?v=${vid}`,
+        coverUrl: sn.thumbnails?.high?.url || sn.thumbnails?.medium?.url || `https://i.ytimg.com/vi/${vid}/hqdefault.jpg`,
+        playCount: 0,
+        rating: 0,
+        platform: 'youtube_music',
+      });
+    });
+
+    if (!data.nextPageToken || tracks.length >= maxTracks) break;
+    pageToken = data.nextPageToken;
+  }
+
+  return tracks.slice(0, maxTracks);
+}
+
 export async function testYoutubeKey(rawKey) {
   const key = (rawKey || '').trim();
   if (!key) return { ok: false, error: 'Enter a YouTube API key first.' };

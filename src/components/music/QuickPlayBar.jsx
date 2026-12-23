@@ -245,18 +245,18 @@ export function QuickPlayBar({ tracks = [], onSaveTrack, onClose }) {
                   onClick={() => handleQueue(item)}
                   title="Add to queue"
                   aria-label="Add to queue"
-                  className="p-1.5 rounded-lg border border-[var(--border-default)] text-[var(--text-secondary)] hover:text-[var(--accent-primary)] hover:border-[var(--accent-primary)] cursor-pointer shrink-0"
+                  className="p-2 sm:p-1.5 rounded-lg border border-[var(--border-default)] text-[var(--text-secondary)] hover:text-[var(--accent-primary)] hover:border-[var(--accent-primary)] cursor-pointer shrink-0 touch-manipulation"
                 >
-                  <ListPlus size={13} />
+                  <ListPlus size={14} />
                 </button>
                 <button
                   type="button"
                   onClick={() => handleSave(item)}
                   title="Save to Music library"
                   aria-label="Save to Music library"
-                  className="p-1.5 rounded-lg border border-[var(--border-default)] text-[var(--text-secondary)] hover:text-[var(--accent-primary)] hover:border-[var(--accent-primary)] cursor-pointer shrink-0"
+                  className="p-2 sm:p-1.5 rounded-lg border border-[var(--border-default)] text-[var(--text-secondary)] hover:text-[var(--accent-primary)] hover:border-[var(--accent-primary)] cursor-pointer shrink-0 touch-manipulation"
                 >
-                  <Plus size={13} />
+                  <Plus size={14} />
                 </button>
               </div>
             );

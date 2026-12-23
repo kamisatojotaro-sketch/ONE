@@ -12,6 +12,7 @@ import { saveLocalAudio, getLocalAudioUrl, deleteLocalAudio, formatBytes } from 
 import { getYoutubeKey, findFirstYoutubeEmbed } from '../../api/youtube';
 import { LyricsPanel } from './LyricsPanel';
 import { YouTubeSyncEmbed } from './YouTubeSyncEmbed';
+import { WaveformSeekBar } from './WaveformSeekBar';
 
 const STATUSES = ['listening', 'loved', 'on_repeat', 'archived'];
 
@@ -343,7 +344,7 @@ export function MusicDetail({ track, isOpen, onClose, onUpdate, onDelete }) {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-2xl w-full max-w-4xl max-h-[90vh] md:h-[85vh] flex flex-col md:flex-row overflow-y-auto md:overflow-hidden shadow-2xl relative"
+        className="bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-2xl w-full max-w-4xl max-h-[92vh] md:h-[85vh] flex flex-col md:flex-row overflow-y-auto md:overflow-hidden shadow-2xl relative"
       >
         <button
           type="button"
@@ -369,14 +370,26 @@ export function MusicDetail({ track, isOpen, onClose, onUpdate, onDelete }) {
                 </button>
               </div>
               {parsedLink.kind === 'youtube' && parsedLink.id ? (
-                <YouTubeSyncEmbed
-                  videoId={parsedLink.id}
-                  title={formData.title}
-                  onTimeUpdate={setAudioTime}
-                  onDurationChange={setAudioDuration}
-                  onPlayingChange={setIsPlayingAudio}
-                  controllerRef={ytControlRef}
-                />
+                <>
+                  <YouTubeSyncEmbed
+                    videoId={parsedLink.id}
+                    title={formData.title}
+                    onTimeUpdate={setAudioTime}
+                    onDurationChange={setAudioDuration}
+                    onPlayingChange={setIsPlayingAudio}
+                    controllerRef={ytControlRef}
+                  />
+                  <WaveformSeekBar
+                    seed={`${formData.id || parsedLink.id}-${formData.title}`}
+                    barCount={44}
+                    currentTime={audioTime}
+                    duration={audioDuration}
+                    isPlaying={isPlayingAudio}
+                    onSeek={handleSeek}
+                    variant="dark"
+                    height={32}
+                  />
+                </>
               ) : (
                 <iframe
                   title={`${formData.title} player`}
@@ -437,20 +450,17 @@ export function MusicDetail({ track, isOpen, onClose, onUpdate, onDelete }) {
                         setAudioTime(0);
                       }}
                     />
-                    <div className="flex items-center gap-2">
-                      <span className="text-[10px] font-mono text-white/80 tabular-nums w-8">{formatTime(audioTime)}</span>
-                      <input
-                        type="range"
-                        min="0"
-                        max={audioDuration || 100}
-                        step="0.2"
-                        value={Math.min(audioTime, audioDuration || 100)}
-                        onChange={(e) => handleSeek(parseFloat(e.target.value))}
-                        aria-label="Seek track"
-                        className="flex-1 h-1 accent-white cursor-pointer"
-                      />
-                      <span className="text-[10px] font-mono text-white/80 tabular-nums w-8 text-right">{formatTime(audioDuration)}</span>
-                    </div>
+                    <WaveformSeekBar
+                      audioUrl={isLocalSource ? localAudio.url : (formData.previewUrl || '')}
+                      seed={`${formData.id}-${formData.title}-${formData.artist}`}
+                      barCount={44}
+                      currentTime={audioTime}
+                      duration={audioDuration}
+                      isPlaying={isPlayingAudio}
+                      onSeek={handleSeek}
+                      variant="dark"
+                      height={36}
+                    />
                   </div>
                 )}
 

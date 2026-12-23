@@ -8,6 +8,7 @@ import {
 import { usePlayer } from '../../context/PlayerContext';
 import { loadYouTubeIframeApi } from '../../utils/ytIframeApi';
 import CoverImage from '../shared/CoverImage';
+import { WaveformSeekBar } from './WaveformSeekBar';
 
 function fmtTime(sec) {
   if (!Number.isFinite(sec) || sec < 0) return '0:00';
@@ -32,6 +33,7 @@ export function FloatingMiniPlayer() {
     setMinimized,
     position,
     setPosition,
+    activeLocalUrl,
     setVolume,
     toggleMute,
     togglePlay,
@@ -344,7 +346,7 @@ export function FloatingMiniPlayer() {
           onPointerDown={startDrag}
           onDoubleClick={() => setPosition(null)}
           title="Drag to move · Double-click to reset"
-          className="flex items-center gap-1.5 px-2 py-1.5 cursor-grab active:cursor-grabbing"
+          className="flex items-center gap-1.5 px-2.5 py-2 cursor-grab active:cursor-grabbing touch-none"
         >
           <GripHorizontal size={12} className="text-[var(--text-muted)] shrink-0" />
           <button
@@ -393,7 +395,7 @@ export function FloatingMiniPlayer() {
             onPointerDown={startDrag}
             onDoubleClick={() => setPosition(null)}
             title="Drag to move · Double-click to reset position"
-            className="flex items-center justify-between gap-1 cursor-grab active:cursor-grabbing border-b border-[var(--border-subtle)] pb-1.5"
+            className="flex items-center justify-between gap-1 cursor-grab active:cursor-grabbing touch-none border-b border-[var(--border-subtle)] pb-1.5"
           >
             <div className="flex items-center gap-1 text-[10px] text-[var(--text-muted)] min-w-0">
               <GripHorizontal size={13} className="shrink-0" />
@@ -476,22 +478,20 @@ export function FloatingMiniPlayer() {
             </Link>
           </div>
 
-          {/* Seek bar */}
+          {/* Waveform Seek Bar */}
           {duration > 0 && (
-            <div className="flex items-center gap-1.5">
-              <span className="text-[9px] font-mono text-[var(--text-muted)] tabular-nums">{fmtTime(currentTime)}</span>
-              <input
-                type="range"
-                min="0"
-                max={duration}
-                step="0.5"
-                value={Math.min(currentTime, duration)}
-                onChange={(e) => seekTo(parseFloat(e.target.value))}
-                aria-label="Seek"
-                className="flex-1 h-1 accent-[var(--accent-primary)] cursor-pointer"
-              />
-              <span className="text-[9px] font-mono text-[var(--text-muted)] tabular-nums">{fmtTime(duration)}</span>
-            </div>
+            <WaveformSeekBar
+              audioUrl={currentTrack.source === 'local' ? activeLocalUrl : (currentTrack.source === 'preview' ? currentTrack.previewUrl : '')}
+              seed={`${currentTrack.id}-${currentTrack.title}`}
+              barCount={32}
+              currentTime={currentTime}
+              duration={duration}
+              isPlaying={isPlaying}
+              onSeek={seekTo}
+              variant="theme"
+              height={24}
+              compact
+            />
           )}
 
           {/* Transport + Queue + Volume row */}
