@@ -1,4 +1,5 @@
 import React from 'react';
+import { Search, X } from 'lucide-react';
 
 export const KEYWORD_DISCLAIMER =
   'Disclaimer: All highlighted words are keywords — use them in your answers.';
@@ -120,4 +121,65 @@ export function KeywordDisclaimerBar({ compact = false }) {
       <span>{KEYWORD_DISCLAIMER}</span>
     </div>
   );
+}
+
+/**
+ * Replaces the tagline text at the top of each Important Questions & Blueprint page
+ * with a clean inline search bar.
+ */
+export function GuideSearchBar({ value, onChange, placeholder = 'Search chapters, questions, keywords...' }) {
+  return (
+    <div className="relative flex items-center w-full max-w-md">
+      <Search
+        size={14}
+        className="absolute left-3 text-[var(--text-muted)] pointer-events-none shrink-0"
+      />
+      <input
+        type="text"
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={placeholder}
+        aria-label={placeholder}
+        className="w-full pl-9 pr-8 py-1.5 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-default)] text-xs sm:text-sm text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:outline-none focus:border-[var(--accent-primary)] transition-colors"
+      />
+      {value && (
+        <button
+          type="button"
+          onClick={() => onChange('')}
+          aria-label="Clear search"
+          className="absolute right-2.5 p-0.5 rounded-md text-[var(--text-muted)] hover:text-[var(--text-primary)] cursor-pointer"
+        >
+          <X size={13} />
+        </button>
+      )}
+    </div>
+  );
+}
+
+/**
+ * Returns true if an item (or its chapter name) matches a case-insensitive search query.
+ */
+export function matchesGuideSearch(item, chapterName, rawQuery) {
+  const q = String(rawQuery || '').trim().toLowerCase();
+  if (!q) return true;
+  const hay = [
+    chapterName,
+    item.code,
+    item.title,
+    item.askedAs,
+    item.simpleExplain,
+    ...(Array.isArray(item.answerPoints) ? item.answerPoints : []),
+    ...(Array.isArray(item.howToSolve) ? item.howToSolve : []),
+    ...(Array.isArray(item.points) ? item.points : []),
+    ...(Array.isArray(item.equations) ? item.equations : []),
+    item.sampleQuestion?.prompt,
+    item.sampleQuestion?.answer,
+    ...(Array.isArray(item.pyqs) ? item.pyqs.flatMap((p) => [p.year, p.prompt, p.answer]) : []),
+    ...(item.comparisonTable?.rows ? item.comparisonTable.rows.flat() : [])
+  ]
+    .filter(Boolean)
+    .join(' ')
+    .replace(/==/g, '')
+    .toLowerCase();
+  return hay.includes(q);
 }

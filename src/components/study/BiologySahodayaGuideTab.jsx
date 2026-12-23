@@ -14,12 +14,14 @@ import {
   Compass,
   FileDown,
   X,
-  SlidersHorizontal
+  SlidersHorizontal,
+  ChevronDown,
+  ChevronRight
 } from 'lucide-react';
 import { BIOLOGY_SAHODAYA_SECTIONS, BIOLOGY_MCQ_TRAPS } from '../../data/biologySahodayaGuideData';
 import { VisualEquationsList } from './ChemistrySahodayaVisuals';
 import { BiologyItemVisualDiagram } from './BiologySahodayaVisuals';
-import { KeywordText, ComparisonTable, KeywordDisclaimerBar, KEYWORD_DISCLAIMER } from './KeywordText';
+import { KeywordText, ComparisonTable, KeywordDisclaimerBar, KEYWORD_DISCLAIMER, GuideSearchBar, matchesGuideSearch } from './KeywordText';
 
 const STORAGE_KEY = 'bio-sahodaya-guide-completed-v1';
 
@@ -50,6 +52,11 @@ const PDF_SECTION_OPTIONS = [
 export default function BiologySahodayaGuideTab({ onJumpToChapter, onBackToNotes }) {
   const [activeSection, setActiveSection] = useState('ALL'); // 'ALL' | '5m' | '4m' | '3m' | '2m' | 'mcq'
   const [showBackups, setShowBackups] = useState(true);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [expandedChapters, setExpandedChapters] = useState({});
+  const toggleChapterOpen = (chKey) => {
+    setExpandedChapters((prev) => ({ ...prev, [chKey]: !prev[chKey] }));
+  };
   const [completedIds, setCompletedIds] = useState(() => {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
@@ -119,14 +126,39 @@ export default function BiologySahodayaGuideTab({ onJumpToChapter, onBackToNotes
           .filter((ch) => showBackups || !ch.isBackup)
           .map((ch) => ({
             ...ch,
-            items: ch.items.filter((it) => showBackups || !it.isBackup)
+            items: ch.items
+              .filter((it) => showBackups || !it.isBackup)
+              .filter((it) => matchesGuideSearch(it, ch.chapterName, searchQuery))
           }))
           .filter((ch) => ch.items.length > 0)
       }))
       .filter((sec) => sec.chapters.length > 0);
-  }, [activeSection, showBackups]);
+  }, [activeSection, showBackups, searchQuery]);
 
-  const showMcqs = activeSection === 'ALL' || activeSection === 'mcq';
+  const filteredMcqs = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return BIOLOGY_MCQ_TRAPS;
+    return BIOLOGY_MCQ_TRAPS.filter((m) => `${m.trap} ${m.why}`.toLowerCase().includes(q));
+  }, [searchQuery]);
+
+  const showMcqs = (activeSection === 'ALL' || activeSection === 'mcq') && filteredMcqs.length > 0;
+  const allChapterKeys = useMemo(
+    () =>
+      visibleSections.flatMap((sec) =>
+        sec.chapters.map((ch) => `${sec.id}-${ch.chapterId}-${ch.num}`)
+      ),
+    [visibleSections]
+  );
+  const allExpanded = allChapterKeys.length > 0 && allChapterKeys.every((k) => expandedChapters[k]);
+  const toggleAllChapters = () => {
+    if (allExpanded) {
+      setExpandedChapters({});
+    } else {
+      const next = {};
+      allChapterKeys.forEach((k) => { next[k] = true; });
+      setExpandedChapters(next);
+    }
+  };
 
   // Build printable blocks either by Section order or by Chapter order
   const launchPdfPrint = ({ mode, sectionIds = [], chapterIds = [], includeBackups = true, includeAnswers = true, title }) => {
@@ -473,9 +505,12 @@ export default function BiologySahodayaGuideTab({ onJumpToChapter, onBackToNotes
                 </button>
               </div>
             )}
-            <div className="inline-flex items-center gap-1.5 text-[11px] font-mono font-semibold uppercase tracking-wider text-[var(--text-accent)]">
-              <Sparkles size={13} />
-              <span>Biology (044) • Sahodaya &amp; CBSE High-Yield Guide</span>
+            <div className="pt-0.5 pb-1">
+              <GuideSearchBar
+                value={searchQuery}
+                onChange={setSearchQuery}
+                placeholder="Search Biology chapters, questions, keywords..."
+              />
             </div>
             <h2 className="font-serif text-xl sm:text-2xl font-bold text-[var(--text-primary)]">
               5M, 4M Case Study, 3M, 2M &amp; MCQ Traps — Visual Playbooks
@@ -550,21 +585,49 @@ export default function BiologySahodayaGuideTab({ onJumpToChapter, onBackToNotes
             ))}
           </div>
 
-          <button
-            type="button"
-            onClick={() => setShowBackups((v) => !v)}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer shrink-0 ${
-              showBackups
-                ? 'bg-[var(--bg-surface)] text-[var(--text-primary)] border-[var(--border-default)] hover:border-[var(--accent-primary)]'
-                : 'bg-[var(--accent-primary)] text-white border-[var(--accent-primary)] shadow-2xs'
-            }`}
-            title="Hide or show backup rotations to switch between Bare-Minimum Core and Full Guide"
-          >
-            <Filter size={13} />
-            <span>{showBackups ? 'Backups: On' : 'Core Only'}</span>
-          </button>
+          <div className="flex items-center gap-2 shrink-0">
+            {allChapterKeys.length > 0 && !searchQuery.trim() && (
+              <button
+                type="button"
+                onClick={toggleAllChapters}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer bg-[var(--bg-surface)] text-[var(--text-secondary)] border-[var(--border-default)] hover:border-[var(--accent-primary)] hover:text-[var(--text-primary)]"
+              >
+                {allExpanded ? <ChevronDown size={13} /> : <ChevronRight size={13} />}
+                <span>{allExpanded ? 'Collapse All' : 'Expand All'}</span>
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={() => setShowBackups((v) => !v)}
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all cursor-pointer shrink-0 ${
+                showBackups
+                  ? 'bg-[var(--bg-surface)] text-[var(--text-primary)] border-[var(--border-default)] hover:border-[var(--accent-primary)]'
+                  : 'bg-[var(--accent-primary)] text-white border-[var(--accent-primary)] shadow-2xs'
+              }`}
+              title="Hide or show backup rotations to switch between Bare-Minimum Core and Full Guide"
+            >
+              <Filter size={13} />
+              <span>{showBackups ? 'Backups: On' : 'Core Only'}</span>
+            </button>
+          </div>
         </div>
       </div>
+
+      {/* Empty Search State */}
+      {searchQuery.trim() && visibleSections.length === 0 && !showMcqs && (
+        <div className="p-8 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] text-center space-y-2">
+          <p className="text-sm font-semibold text-[var(--text-primary)]">
+            No matching questions found for “{searchQuery}”.
+          </p>
+          <button
+            type="button"
+            onClick={() => setSearchQuery('')}
+            className="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[var(--accent-primary)] text-white cursor-pointer"
+          >
+            Clear Search
+          </button>
+        </div>
+      )}
 
       {/* Sections: 5M, 4M Case Study, 3M, 2M */}
       {visibleSections.map((section) => (
@@ -582,20 +645,43 @@ export default function BiologySahodayaGuideTab({ onJumpToChapter, onBackToNotes
           </div>
 
           <div className="space-y-4">
-            {section.chapters.map((chapter) => (
+            {section.chapters.map((chapter) => {
+              const chKey = `${section.id}-${chapter.chapterId}-${chapter.num}`;
+              const isOpen = Boolean(searchQuery.trim()) || Boolean(expandedChapters[chKey]);
+              return (
               <div
-                key={`${section.id}-${chapter.chapterId}-${chapter.num}`}
+                key={chKey}
                 className="rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] overflow-hidden shadow-2xs"
               >
-                {/* Chapter Header */}
-                <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-3 sm:px-5 bg-[var(--bg-elevated)] border-b border-[var(--border-subtle)]">
-                  <div className="flex items-center gap-2 flex-wrap">
+                {/* Chapter Header (Dropdown Barrier) */}
+                <div
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => toggleChapterOpen(chKey)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                      e.preventDefault();
+                      toggleChapterOpen(chKey);
+                    }
+                  }}
+                  aria-expanded={isOpen}
+                  className={`flex flex-wrap items-center justify-between gap-2 px-4 py-3 sm:px-5 bg-[var(--bg-elevated)] hover:bg-[var(--bg-surface-hover)] transition-colors cursor-pointer select-none ${
+                    isOpen ? 'border-b border-[var(--border-subtle)]' : ''
+                  }`}
+                >
+                  <div className="flex items-center gap-2 flex-wrap min-w-0">
+                    <span className="text-[var(--accent-primary)] shrink-0">
+                      {isOpen ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
+                    </span>
                     <span className="text-xs font-mono font-bold px-2 py-0.5 rounded-md bg-[var(--bg-surface)] text-[var(--accent-primary)] border border-[var(--border-subtle)]">
                       {chapter.num}
                     </span>
                     <h4 className="font-serif text-base sm:text-lg font-bold text-[var(--text-primary)]">
                       {chapter.chapterName}
                     </h4>
+                    <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-[var(--bg-surface)] text-[var(--text-muted)] border border-[var(--border-subtle)]">
+                      {chapter.items.length} {chapter.items.length === 1 ? 'Q' : 'Qs'}
+                    </span>
                     {chapter.isBackup && (
                       <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-[var(--bg-surface)] text-[var(--text-muted)] border border-[var(--border-default)]">
                         Backup
@@ -606,7 +692,10 @@ export default function BiologySahodayaGuideTab({ onJumpToChapter, onBackToNotes
                   {onJumpToChapter && (
                     <button
                       type="button"
-                      onClick={() => onJumpToChapter(chapter.chapterId)}
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onJumpToChapter(chapter.chapterId);
+                      }}
                       className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--accent-primary)] border border-[var(--border-subtle)] hover:border-[var(--accent-primary)] transition-colors cursor-pointer"
                     >
                       <BookOpen size={12} />
@@ -617,6 +706,7 @@ export default function BiologySahodayaGuideTab({ onJumpToChapter, onBackToNotes
                 </div>
 
                 {/* Chapter Question Items */}
+                {isOpen && (
                 <div className="divide-y divide-[var(--border-subtle)]">
                   {chapter.items.map((item) => {
                     const isDone = completedIds.includes(item.id);
@@ -830,8 +920,10 @@ export default function BiologySahodayaGuideTab({ onJumpToChapter, onBackToNotes
                     );
                   })}
                 </div>
+                )}
               </div>
-            ))}
+              );
+            })}
           </div>
         </section>
       ))}
@@ -854,7 +946,7 @@ export default function BiologySahodayaGuideTab({ onJumpToChapter, onBackToNotes
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            {BIOLOGY_MCQ_TRAPS.map((item) => (
+            {filteredMcqs.map((item) => (
               <div
                 key={item.num}
                 className="p-4 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] space-y-2 shadow-2xs"
