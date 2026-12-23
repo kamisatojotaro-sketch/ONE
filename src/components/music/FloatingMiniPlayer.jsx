@@ -148,15 +148,18 @@ export function FloatingMiniPlayer() {
       }
     };
 
+    const reportNow = () => {
+      const p = ytPlayerRef.current;
+      if (!p) return;
+      const time = typeof p.getCurrentTime === 'function' ? p.getCurrentTime() : undefined;
+      const dur = typeof p.getDuration === 'function' ? p.getDuration() : undefined;
+      reportRef.current({ time, dur });
+    };
+
     const startTimer = () => {
       stopTimer();
-      ytTimerRef.current = setInterval(() => {
-        const p = ytPlayerRef.current;
-        if (!p || typeof p.getCurrentTime !== 'function') return;
-        const time = p.getCurrentTime();
-        const dur = typeof p.getDuration === 'function' ? p.getDuration() : 0;
-        reportRef.current({ time, dur });
-      }, 350);
+      reportNow();
+      ytTimerRef.current = setInterval(reportNow, 350);
     };
 
     if (!videoId) {
@@ -209,7 +212,8 @@ export function FloatingMiniPlayer() {
             onReady: (ev) => {
               if (cancelled) return;
               clearBufferGuard();
-              reportRef.current({ buffering: false });
+              const d = ev.target?.getDuration?.();
+              reportRef.current({ buffering: false, dur: d > 0 ? d : undefined });
               const v = volRef.current;
               ev.target.setVolume(v.muted ? 0 : Math.round(v.volume * 100));
               ytControllerRef.current = {
@@ -335,7 +339,7 @@ export function FloatingMiniPlayer() {
           className={
             showVideoFrame
               ? 'w-full h-[135px] bg-black overflow-hidden rounded-t-2xl border-b border-[var(--border-subtle)] [&_iframe]:w-full [&_iframe]:h-full'
-              : 'w-[240px] h-[135px] fixed bottom-0 left-0 opacity-[0.004] pointer-events-none -z-10 overflow-hidden'
+              : 'w-[240px] h-[135px] fixed bottom-0 left-0 opacity-0 pointer-events-none -z-10 overflow-hidden'
           }
         >
           <div ref={ytHostRef} className="w-full h-[135px]" />
@@ -480,21 +484,19 @@ export function FloatingMiniPlayer() {
             </Link>
           </div>
 
-          {/* Waveform Seek Bar */}
-          {duration > 0 && (
-            <WaveformSeekBar
-              audioUrl={currentTrack.source === 'local' ? activeLocalUrl : (currentTrack.source === 'preview' ? currentTrack.previewUrl : '')}
-              seed={`${currentTrack.id}-${currentTrack.title}`}
-              barCount={32}
-              currentTime={currentTime}
-              duration={duration}
-              isPlaying={isPlaying}
-              onSeek={seekTo}
-              variant="theme"
-              height={24}
-              compact
-            />
-          )}
+          {/* Waveform Seek Bar — always visible (don't hide while duration is loading) */}
+          <WaveformSeekBar
+            audioUrl={currentTrack.source === 'local' ? activeLocalUrl : (currentTrack.source === 'preview' ? currentTrack.previewUrl : '')}
+            seed={`${currentTrack.id}-${currentTrack.title}`}
+            barCount={30}
+            currentTime={currentTime}
+            duration={duration}
+            isPlaying={isPlaying}
+            onSeek={duration > 0 ? seekTo : undefined}
+            variant="theme"
+            height={24}
+            compact
+          />
 
           {/* Transport + Queue + Volume row */}
           <div className="flex items-center justify-between gap-1.5 pt-1 border-t border-[var(--border-subtle)]">

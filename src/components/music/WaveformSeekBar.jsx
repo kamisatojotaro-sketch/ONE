@@ -160,7 +160,7 @@ export function WaveformSeekBar({
   const timeColor = variant === 'dark' ? 'text-white/80' : 'text-[var(--text-muted)]';
 
   return (
-    <div className="flex items-center gap-2 w-full">
+    <div className="flex items-center gap-2 w-full shrink-0" style={{ minHeight: `${height}px` }}>
       {showTimes && (
         <span className={`${compact ? 'text-[9px] w-6' : 'text-[10px] w-8'} font-mono tabular-nums shrink-0 ${timeColor}`}>
           {fmtTime(scrubPct !== null ? scrubPct * duration : currentTime)}

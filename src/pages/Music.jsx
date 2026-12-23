@@ -1,17 +1,17 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Music, Plus, Search, Filter, Play, Upload, ListMusic, Trash2, Check } from 'lucide-react';
+import { Music, Plus, Search, Filter, Play, Upload, ListMusic, Trash2 } from 'lucide-react';
 import { useMusic } from '../hooks/useMusic';
 import { useFeedback } from '../context/FeedbackContext';
 import { usePlayer, resolvePlayableTrack } from '../context/PlayerContext';
 import { MusicCard } from '../components/music/MusicCard';
 import { AddMusicModal } from '../components/music/AddMusicModal';
 import { ImportPlaylistModal } from '../components/music/ImportPlaylistModal';
+import { AddToPlaylistModal } from '../components/music/AddToPlaylistModal';
 import { MusicDetail } from '../components/music/MusicDetail';
 import { MusicStats } from '../components/music/MusicStats';
 import { QuickPlayBar } from '../components/music/QuickPlayBar';
 import { CustomSelect } from '../components/shared/CustomSelect';
-import Modal from '../components/shared/Modal';
 import { saveLocalAudio } from '../utils/localAudioStore';
 
 const CUSTOM_PLAYLISTS_KEY = 'one_music_playlists_v1';
@@ -41,8 +41,6 @@ export default function MusicPage() {
   const [creatingPlaylist, setCreatingPlaylist] = useState(false);
   const [newPlaylistName, setNewPlaylistName] = useState('');
   const [isAddSongsOpen, setIsAddSongsOpen] = useState(false);
-  const [addSongsSearch, setAddSongsSearch] = useState('');
-  const [pickedTrackIds, setPickedTrackIds] = useState(() => new Set());
 
   const [filter, setFilter] = useState('All');
   const [playlistFilter, setPlaylistFilter] = useState('ALL');
@@ -166,24 +164,10 @@ export default function MusicPage() {
     toast(`Deleted playlist "${target}".`, 'info');
   };
 
-  const availableSongsForPlaylist = useMemo(() => {
-    if (playlistFilter === 'ALL') return [];
-    const q = addSongsSearch.trim().toLowerCase();
-    return tracks.filter((t) => {
-      if ((t.playlist || '').trim() === playlistFilter) return false;
-      if (!q) return true;
-      return (t.title || '').toLowerCase().includes(q) || (t.artist || '').toLowerCase().includes(q);
-    });
-  }, [tracks, playlistFilter, addSongsSearch]);
-
-  const handleConfirmAddSongsToPlaylist = async () => {
-    if (playlistFilter === 'ALL' || pickedTrackIds.size === 0) return;
-    const ids = Array.from(pickedTrackIds);
-    await updateTracksBulk(ids, { playlist: playlistFilter });
-    toast(`Added ${ids.length} song${ids.length === 1 ? '' : 's'} to "${playlistFilter}"!`);
-    setPickedTrackIds(new Set());
-    setAddSongsSearch('');
-    setIsAddSongsOpen(false);
+  const handleAssignSongsToPlaylist = async (ids, targetPlaylist) => {
+    if (!targetPlaylist || ids.length === 0) return;
+    await updateTracksBulk(ids, { playlist: targetPlaylist });
+    toast(`Added ${ids.length} song${ids.length === 1 ? '' : 's'} to "${targetPlaylist}"!`);
   };
 
   const filteredAndSortedTracks = useMemo(() => {
@@ -289,7 +273,7 @@ export default function MusicPage() {
 
       {/* Playlist Strip (create, filter, add songs, delete, or play playlist) */}
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5 overflow-x-auto scrollbar-none">
+        <div className="flex flex-wrap items-center gap-1.5">
           <ListMusic size={14} className="text-[var(--text-muted)] shrink-0 mr-0.5" />
           <button
             type="button"
@@ -357,7 +341,7 @@ export default function MusicPage() {
           <div className="flex flex-wrap items-center gap-1.5 shrink-0">
             <button
               type="button"
-              onClick={() => { setPickedTrackIds(new Set()); setAddSongsSearch(''); setIsAddSongsOpen(true); }}
+              onClick={() => setIsAddSongsOpen(true)}
               className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[var(--bg-surface)] border border-[var(--border-default)] text-[var(--text-secondary)] hover:text-[var(--accent-primary)] hover:border-[var(--accent-primary)] text-xs font-medium cursor-pointer touch-manipulation"
             >
               <Plus size={11} /> Add Songs
@@ -449,18 +433,30 @@ export default function MusicPage() {
       ) : (
         <div className="flex flex-col items-center justify-center py-20 text-center bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-2xl border-dashed">
           <Music size={48} className="text-[var(--text-muted)] mb-4 opacity-50" />
-          <h3 className="font-serif text-xl text-[var(--text-primary)] mb-2">No music found</h3>
+          <h3 className="font-serif text-xl text-[var(--text-primary)] mb-2">
+            {playlistFilter !== 'ALL' ? `"${playlistFilter}" has no songs yet` : 'No music found'}
+          </h3>
           <p className="text-[var(--text-secondary)] mb-6">
-            {searchQuery || filter !== 'All' 
-              ? "Try adjusting your filters or search terms."
-              : "Your music library is empty. Let's add your first track."}
+            {playlistFilter !== 'ALL'
+              ? 'Add songs from your library or search online straight into this playlist.'
+              : searchQuery || filter !== 'All'
+                ? 'Try adjusting your filters or search terms.'
+                : "Your music library is empty. Let's add your first track."}
           </p>
-          {(searchQuery || filter !== 'All') ? (
-            <button onClick={() => { setFilter('All'); setSearchQuery(''); }} className="text-[var(--accent-primary)] hover:underline">
+          {playlistFilter !== 'ALL' ? (
+            <button
+              type="button"
+              onClick={() => setIsAddSongsOpen(true)}
+              className="inline-flex items-center gap-1.5 bg-[var(--accent-primary)] text-white px-6 py-2 rounded-full shadow-sm hover:-translate-y-0.5 transition-transform cursor-pointer"
+            >
+              <Plus size={15} /> Add Songs to Playlist
+            </button>
+          ) : (searchQuery || filter !== 'All') ? (
+            <button onClick={() => { setFilter('All'); setSearchQuery(''); }} className="text-[var(--accent-primary)] hover:underline cursor-pointer">
               Clear filters
             </button>
           ) : (
-            <button onClick={() => setIsAddModalOpen(true)} className="bg-[var(--accent-primary)] text-white px-6 py-2 rounded-full shadow-sm hover:-translate-y-0.5 transition-transform">
+            <button onClick={() => setIsAddModalOpen(true)} className="bg-[var(--accent-primary)] text-white px-6 py-2 rounded-full shadow-sm hover:-translate-y-0.5 transition-transform cursor-pointer">
               Add your first track
             </button>
           )}
@@ -482,6 +478,7 @@ export default function MusicPage() {
         onClose={() => setIsAddModalOpen(false)}
         onAdd={handleAddTrack}
         playlists={playlistNames}
+        defaultPlaylist={playlistFilter !== 'ALL' ? playlistFilter : ''}
       />
 
       <ImportPlaylistModal
@@ -492,79 +489,14 @@ export default function MusicPage() {
         onImportBulk={addTracksBulk}
       />
 
-      <Modal
+      <AddToPlaylistModal
         isOpen={isAddSongsOpen && playlistFilter !== 'ALL'}
         onClose={() => setIsAddSongsOpen(false)}
-        title={`Add Songs to "${playlistFilter}"`}
-        maxWidth="max-w-lg"
-      >
-        <div className="space-y-3">
-          <div className="relative">
-            <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)]" />
-            <input
-              type="text"
-              value={addSongsSearch}
-              onChange={(e) => setAddSongsSearch(e.target.value)}
-              placeholder="Filter library songs…"
-              className="w-full pl-9 pr-3 py-2 rounded-xl bg-[var(--bg-base)] border border-[var(--border-default)] text-sm text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-primary)]"
-            />
-          </div>
-          <div className="max-h-72 overflow-y-auto rounded-xl border border-[var(--border-default)] bg-[var(--bg-base)] divide-y divide-[var(--border-subtle)]">
-            {availableSongsForPlaylist.length > 0 ? availableSongsForPlaylist.map((t) => {
-              const checked = pickedTrackIds.has(t.id);
-              return (
-                <button
-                  key={t.id}
-                  type="button"
-                  onClick={() => {
-                    setPickedTrackIds((prev) => {
-                      const next = new Set(prev);
-                      if (next.has(t.id)) next.delete(t.id);
-                      else next.add(t.id);
-                      return next;
-                    });
-                  }}
-                  className="w-full px-3 py-2 flex items-center gap-3 text-left hover:bg-[var(--bg-elevated)] cursor-pointer transition-colors"
-                >
-                  <span className={`w-4 h-4 rounded border flex items-center justify-center shrink-0 ${
-                    checked ? 'bg-[var(--accent-primary)] border-[var(--accent-primary)] text-white' : 'border-[var(--border-default)]'
-                  }`}>
-                    {checked && <Check size={11} />}
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <div className="font-serif text-sm text-[var(--text-primary)] truncate">{t.title}</div>
-                    <div className="text-xs text-[var(--text-muted)] truncate">
-                      {t.artist}{t.playlist ? ` · in ${t.playlist}` : ''}
-                    </div>
-                  </div>
-                </button>
-              );
-            }) : (
-              <div className="py-8 text-xs text-center text-[var(--text-muted)]">
-                No other tracks found to add.
-              </div>
-            )}
-          </div>
-          <div className="flex justify-end gap-2 pt-1">
-            <button
-              type="button"
-              data-sfx="close"
-              onClick={() => setIsAddSongsOpen(false)}
-              className="px-4 py-2 rounded-full border border-[var(--border-default)] text-xs text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] cursor-pointer"
-            >
-              Cancel
-            </button>
-            <button
-              type="button"
-              disabled={pickedTrackIds.size === 0}
-              onClick={handleConfirmAddSongsToPlaylist}
-              className="px-5 py-2 rounded-full bg-[var(--accent-primary)] text-white text-xs font-medium cursor-pointer disabled:opacity-50"
-            >
-              Add {pickedTrackIds.size || ''} Song{pickedTrackIds.size === 1 ? '' : 's'}
-            </button>
-          </div>
-        </div>
-      </Modal>
+        playlistName={playlistFilter !== 'ALL' ? playlistFilter : ''}
+        tracks={tracks}
+        onAssignExisting={handleAssignSongsToPlaylist}
+        onAddNewTrack={(data) => handleAddTrack(data, null)}
+      />
       
       <MusicDetail 
         track={selectedTrack ? (tracks.find((t) => t.id === selectedTrack.id) || selectedTrack) : null}

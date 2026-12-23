@@ -58,7 +58,7 @@ function dedupeLrclibTracks(list) {
 const PLATFORMS = ['spotify', 'youtube_music', 'apple_music', 'soundcloud', 'local', 'other'];
 const STATUSES = ['listening', 'loved', 'on_repeat', 'archived'];
 
-export function AddMusicModal({ isOpen, onClose, onAdd, playlists = [] }) {
+export function AddMusicModal({ isOpen, onClose, onAdd, playlists = [], defaultPlaylist = '' }) {
   const { toast } = useFeedback();
   const [mode, setMode] = useState('search'); // 'search' | 'manual'
   const [query, setQuery] = useState('');
@@ -97,8 +97,10 @@ export function AddMusicModal({ isOpen, onClose, onAdd, playlists = [] }) {
         title: '', artist: '', album: '', coverUrl: '', previewUrl: '', externalUrl: '', genres: [],
         platform: 'spotify', status: 'listening', playlist: '', rating: 0, playCount: 0, notes: ''
       });
+    } else if (defaultPlaylist) {
+      setFormData((prev) => ({ ...prev, playlist: prev.playlist || defaultPlaylist }));
     }
-  }, [isOpen]);
+  }, [isOpen, defaultPlaylist]);
 
   const parsedLink = useMemo(() => parseMusicLink(formData.externalUrl), [formData.externalUrl]);
 
@@ -424,7 +426,23 @@ export function AddMusicModal({ isOpen, onClose, onAdd, playlists = [] }) {
             )}
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form onSubmit={handleSubmit} className="space-y-3.5">
+            {playlists.length > 0 && (
+              <div className="flex items-center gap-3 p-2.5 rounded-xl bg-[var(--accent-primary)]/10 border border-[var(--accent-primary)]/30">
+                <label className="text-xs font-medium text-[var(--text-primary)] whitespace-nowrap">Save to Playlist:</label>
+                <CustomSelect
+                  value={formData.playlist || ''}
+                  onChange={(e) => setFormData({ ...formData, playlist: e.target.value })}
+                  className="flex-1 min-w-0 bg-[var(--bg-base)] border border-[var(--border-default)] rounded-lg px-3 py-1.5 text-xs text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-primary)]"
+                >
+                  <option value="">None (Library only)</option>
+                  {playlists.map((pl) => (
+                    <option key={pl} value={pl}>{pl}</option>
+                  ))}
+                </CustomSelect>
+              </div>
+            )}
+
             <div className="flex gap-5">
               <div className="flex-1 space-y-3">
                 <div>
@@ -546,21 +564,6 @@ export function AddMusicModal({ isOpen, onClose, onAdd, playlists = [] }) {
                 <label className="block text-xs text-[var(--text-secondary)] mb-1">Genres (comma separated)</label>
                 <input type="text" value={formData.genres.join(', ')} onChange={(e) => setFormData({ ...formData, genres: e.target.value.split(',').map((s) => s.trim()).filter(Boolean) })} className="w-full bg-[var(--bg-base)] border border-[var(--border-default)] rounded-lg px-3.5 py-2 text-sm text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-primary)]" />
               </div>
-              {playlists.length > 0 && (
-                <div>
-                  <label className="block text-xs text-[var(--text-secondary)] mb-1">Playlist (optional)</label>
-                  <CustomSelect
-                    value={formData.playlist || ''}
-                    onChange={(e) => setFormData({ ...formData, playlist: e.target.value })}
-                    className="w-full bg-[var(--bg-base)] border border-[var(--border-default)] rounded-lg px-3.5 py-2 text-sm text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-primary)]"
-                  >
-                    <option value="">None</option>
-                    {playlists.map((pl) => (
-                      <option key={pl} value={pl}>{pl}</option>
-                    ))}
-                  </CustomSelect>
-                </div>
-              )}
               <div className="flex gap-3">
                 <div className="flex-1">
                   <label className="block text-xs text-[var(--text-secondary)] mb-1">Rating (0-10)</label>
@@ -578,7 +581,7 @@ export function AddMusicModal({ isOpen, onClose, onAdd, playlists = [] }) {
               <textarea rows="2" value={formData.notes} onChange={(e) => setFormData({ ...formData, notes: e.target.value })} className="w-full bg-[var(--bg-base)] border border-[var(--border-default)] rounded-lg px-3.5 py-2 text-sm text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-primary)] resize-none" placeholder="What does this song remind you of?" />
             </div>
 
-            <div className="flex justify-end gap-3 pt-2">
+            <div className="sticky bottom-0 -mx-1 px-1 py-3 bg-[var(--bg-surface)] border-t border-[var(--border-subtle)] flex justify-end gap-3">
               <button type="button" data-sfx="close" onClick={onClose} className="px-5 py-2 rounded-full border border-[var(--border-default)] text-sm text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] cursor-pointer">
                 Cancel
               </button>
