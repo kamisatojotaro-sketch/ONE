@@ -39,7 +39,7 @@ window.addEventListener('unhandledrejection', (event) => {
 if (import.meta.env.PROD) {
   let isCheckingUpdate = false;
   const checkForDeployedUpdate = async () => {
-    if (isCheckingUpdate || document.visibilityState === 'hidden') return;
+    if (isCheckingUpdate || document.visibilityState === 'hidden' || !navigator.onLine) return;
     const currentScript = document.querySelector('script[src*="/assets/index-"]');
     const currentSrc = currentScript?.getAttribute('src');
     if (!currentSrc) return;
@@ -62,6 +62,15 @@ if (import.meta.env.PROD) {
   window.addEventListener('focus', checkForDeployedUpdate);
   document.addEventListener('visibilitychange', checkForDeployedUpdate);
   setInterval(checkForDeployedUpdate, 20000);
+
+  // Register offline Service Worker so ONE. opens even when Wi-Fi is off
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js').catch((err) => {
+        console.warn('Service worker registration failed:', err);
+      });
+    });
+  }
 }
 
 createRoot(document.getElementById('root')).render(

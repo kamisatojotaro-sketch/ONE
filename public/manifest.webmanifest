@@ -1,0 +1,23 @@
+{
+  "name": "ONE — Personal Study & Media Archive",
+  "short_name": "ONE.",
+  "description": "Track your notes, exams, music, games, movies, and anime — softly tracked and offline-first.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#1E2619",
+  "theme_color": "#1E2619",
+  "icons": [
+    {
+      "src": "/one-pfp.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/one-pfp.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
