@@ -15,7 +15,8 @@ function findVisibleBrandLogo() {
 }
 
 export default function OpeningSplash() {
-  const [shouldRender, setShouldRender] = useState(true);
+  const [overlayVisible, setOverlayVisible] = useState(true);
+  const [audioDone, setAudioDone] = useState(false);
   // Phases: 'enter' -> 'reveal' -> 'move' -> 'fade' -> 'done'
   const [phase, setPhase] = useState('enter');
   const [moveStyle, setMoveStyle] = useState(null);
@@ -24,10 +25,19 @@ export default function OpeningSplash() {
   const wordmarkRef = useRef(null);
   const audioRef = useRef(null);
   const startedRef = useRef(false);
+  const finishedRef = useRef(false);
+  const gestureCleanupRef = useRef(null);
+
+  const removeGestureListeners = () => {
+    if (gestureCleanupRef.current) {
+      gestureCleanupRef.current();
+      gestureCleanupRef.current = null;
+    }
+  };
 
   const playIntroAudio = () => {
     const audio = audioRef.current;
-    if (!audio || startedRef.current) return;
+    if (!audio || startedRef.current || finishedRef.current) return;
     audio.volume = 1.0;
     try {
       audio.currentTime = 0;
@@ -40,6 +50,7 @@ export default function OpeningSplash() {
         .then(() => {
           startedRef.current = true;
           setSoundBlocked(false);
+          removeGestureListeners();
         })
         .catch(() => {
           // Browser blocked unmuted autoplay until first user gesture.
@@ -48,12 +59,29 @@ export default function OpeningSplash() {
     } else {
       startedRef.current = true;
       setSoundBlocked(false);
+      removeGestureListeners();
     }
   };
 
-  useEffect(() => {
-    if (!shouldRender) return undefined;
+  const handleAudioEnded = () => {
+    finishedRef.current = true;
+    startedRef.current = true;
+    removeGestureListeners();
+    setAudioDone(true);
+  };
 
+  // Dedicated unmount-only cleanup so hiding the visual overlay NEVER cuts off playing audio.
+  useEffect(() => {
+    return () => {
+      removeGestureListeners();
+      if (audioRef.current) {
+        audioRef.current.pause();
+      }
+      startedRef.current = false;
+    };
+  }, []);
+
+  useEffect(() => {
     const timers = [];
     const prefersReduced =
       typeof window !== 'undefined' &&
@@ -67,16 +95,25 @@ export default function OpeningSplash() {
     };
     window.addEventListener('pointerdown', handleFirstGesture, { once: true, passive: true });
     window.addEventListener('keydown', handleFirstGesture, { once: true, passive: true });
+    gestureCleanupRef.current = () => {
+      window.removeEventListener('pointerdown', handleFirstGesture);
+      window.removeEventListener('keydown', handleFirstGesture);
+    };
+
+    const finishOverlay = () => {
+      setPhase('done');
+      setOverlayVisible(false);
+      // If autoplay never started before the splash finished, stop listening so later clicks don't trigger intro audio.
+      if (!startedRef.current) {
+        removeGestureListeners();
+        setAudioDone(true);
+      }
+    };
 
     if (prefersReduced) {
       timers.push(setTimeout(() => setPhase('reveal'), 40));
       timers.push(setTimeout(() => setPhase('fade'), 900));
-      timers.push(
-        setTimeout(() => {
-          setPhase('done');
-          setShouldRender(false);
-        }, 1450)
-      );
+      timers.push(setTimeout(finishOverlay, 1450));
     } else {
       // 1) Fade background from black (#000000) to app green (#1E2619) & reveal "ONE."
       timers.push(setTimeout(() => setPhase('reveal'), 120));
@@ -115,27 +152,16 @@ export default function OpeningSplash() {
       // 3) Fade out the splash layer smoothly right as "ONE." arrives at top-left.
       timers.push(setTimeout(() => setPhase('fade'), 4550));
 
-      // 4) Unmount completely so nothing blocks clicks or scrolling.
-      timers.push(
-        setTimeout(() => {
-          setPhase('done');
-          setShouldRender(false);
-        }, 5200)
-      );
+      // 4) Remove only the visual overlay so clicks work immediately while audio rings out naturally to its end.
+      timers.push(setTimeout(finishOverlay, 5200));
     }
 
     return () => {
       timers.forEach((t) => clearTimeout(t));
-      window.removeEventListener('pointerdown', handleFirstGesture);
-      window.removeEventListener('keydown', handleFirstGesture);
-      if (audioRef.current) {
-        audioRef.current.pause();
-      }
-      startedRef.current = false;
     };
-  }, [shouldRender]);
+  }, []);
 
-  if (!shouldRender || phase === 'done') return null;
+  if (!overlayVisible && audioDone) return null;
 
   const isBlack = phase === 'enter';
   const isWordmarkVisible = phase === 'reveal' || phase === 'move' || phase === 'fade';
@@ -143,77 +169,84 @@ export default function OpeningSplash() {
   const isFadingOut = phase === 'fade';
 
   return (
-    <div
-      data-opening-splash
-      data-phase={phase}
-      onClick={playIntroAudio}
-      aria-hidden="true"
-      className="fixed inset-0 z-[9999] flex items-center justify-center overflow-hidden select-none"
-      style={{
-        backgroundColor: isBlack ? '#000000' : '#1E2619',
-        opacity: isFadingOut ? 0 : 1,
-        pointerEvents: isFadingOut ? 'none' : 'auto',
-        transition: isFadingOut
-          ? 'opacity 600ms cubic-bezier(0.22, 1, 0.36, 1)'
-          : 'background-color 2300ms cubic-bezier(0.22, 1, 0.36, 1)',
-      }}
-    >
-      {/* Hidden native audio element for reliable mobile & desktop playback */}
-      <audio
-        ref={audioRef}
-        src={AUDIO_SRC}
-        preload="auto"
-        playsInline
-      />
+    <>
+      {/* Kept mounted outside the overlay until natural playback ends (6.33s) so sound never cuts off at 5.2s */}
+      {!audioDone && (
+        <audio
+          ref={audioRef}
+          src={AUDIO_SRC}
+          preload="auto"
+          playsInline
+          onEnded={handleAudioEnded}
+        />
+      )}
 
-      {/* Subtle ambient green glow behind the centered wordmark */}
-      <div
-        className="pointer-events-none absolute inset-0"
-        style={{
-          background:
-            'radial-gradient(circle at center, rgba(139, 159, 126, 0.16) 0%, rgba(42, 51, 37, 0.08) 38%, rgba(30, 38, 25, 0) 70%)',
-          opacity: phase === 'reveal' ? 1 : 0,
-          transition: 'opacity 1400ms cubic-bezier(0.22, 1, 0.36, 1)',
-        }}
-      />
-
-      {/* Centered "ONE." wordmark that glides to the exact top-left logo position */}
-      <div
-        ref={wordmarkRef}
-        data-opening-wordmark
-        className="relative font-serif font-bold leading-none tracking-tight text-[#E8E0D4] whitespace-nowrap will-change-transform"
-        style={{
-          fontSize: 'clamp(4.25rem, 11vw, 7.5rem)',
-          transformOrigin: 'top left',
-          opacity: isWordmarkVisible ? 1 : 0,
-          transform: isMoving && moveStyle
-            ? moveStyle.transform
-            : phase === 'enter'
-              ? 'translate3d(0, 0, 0) scale(0.92)'
-              : 'translate3d(0, 0, 0) scale(1)',
-          transition: isMoving
-            ? 'transform 1250ms cubic-bezier(0.22, 1, 0.36, 1), opacity 600ms ease'
-            : 'opacity 1600ms cubic-bezier(0.22, 1, 0.36, 1), transform 1800ms cubic-bezier(0.22, 1, 0.36, 1)',
-        }}
-      >
-        ONE
-        <span
-          className="font-cursive leading-none text-[#D4A0A0]"
-          style={{ fontSize: '1.22em' }}
-        >
-          .
-        </span>
-      </div>
-
-      {/* Subtle hint shown ONLY if browser autoplay policy blocks sound */}
-      {soundBlocked && phase === 'reveal' && (
+      {overlayVisible && phase !== 'done' && (
         <div
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[#8B9F7E]/40 bg-[#2A3325]/80 text-[#E8E0D4]/85 text-[11px] font-mono tracking-wide backdrop-blur-sm animate-pulse"
+          data-opening-splash
+          data-phase={phase}
+          onClick={playIntroAudio}
+          aria-hidden="true"
+          className="fixed inset-0 z-[9999] flex items-center justify-center overflow-hidden select-none"
+          style={{
+            backgroundColor: isBlack ? '#000000' : '#1E2619',
+            opacity: isFadingOut ? 0 : 1,
+            pointerEvents: isFadingOut ? 'none' : 'auto',
+            transition: isFadingOut
+              ? 'opacity 600ms cubic-bezier(0.22, 1, 0.36, 1)'
+              : 'background-color 2300ms cubic-bezier(0.22, 1, 0.36, 1)',
+          }}
         >
-          <Volume2 size={13} className="text-[#8B9F7E]" />
-          <span>Tap for sound</span>
+          {/* Subtle ambient green glow behind the centered wordmark */}
+          <div
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                'radial-gradient(circle at center, rgba(139, 159, 126, 0.16) 0%, rgba(42, 51, 37, 0.08) 38%, rgba(30, 38, 25, 0) 70%)',
+              opacity: phase === 'reveal' ? 1 : 0,
+              transition: 'opacity 1400ms cubic-bezier(0.22, 1, 0.36, 1)',
+            }}
+          />
+
+          {/* Centered "ONE." wordmark that glides to the exact top-left logo position */}
+          <div
+            ref={wordmarkRef}
+            data-opening-wordmark
+            className="relative font-serif font-bold leading-none tracking-tight text-[#E8E0D4] whitespace-nowrap will-change-transform"
+            style={{
+              fontSize: 'clamp(4.25rem, 11vw, 7.5rem)',
+              transformOrigin: 'top left',
+              opacity: isWordmarkVisible ? 1 : 0,
+              transform: isMoving && moveStyle
+                ? moveStyle.transform
+                : phase === 'enter'
+                  ? 'translate3d(0, 0, 0) scale(0.92)'
+                  : 'translate3d(0, 0, 0) scale(1)',
+              transition: isMoving
+                ? 'transform 1250ms cubic-bezier(0.22, 1, 0.36, 1), opacity 600ms ease'
+                : 'opacity 1600ms cubic-bezier(0.22, 1, 0.36, 1), transform 1800ms cubic-bezier(0.22, 1, 0.36, 1)',
+            }}
+          >
+            ONE
+            <span
+              className="font-cursive leading-none text-[#D4A0A0]"
+              style={{ fontSize: '1.22em' }}
+            >
+              .
+            </span>
+          </div>
+
+          {/* Subtle hint shown ONLY if browser autoplay policy blocks sound */}
+          {soundBlocked && phase === 'reveal' && (
+            <div
+              className="absolute bottom-10 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[#8B9F7E]/40 bg-[#2A3325]/80 text-[#E8E0D4]/85 text-[11px] font-mono tracking-wide backdrop-blur-sm animate-pulse"
+            >
+              <Volume2 size={13} className="text-[#8B9F7E]" />
+              <span>Tap for sound</span>
+            </div>
+          )}
         </div>
       )}
-    </div>
+    </>
   );
 }

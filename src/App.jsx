@@ -9,6 +9,7 @@ import Anime from './pages/Anime';
 import Notes from './pages/Notes';
 import Settings from './pages/Settings';
 import OpeningSplash from './components/common/OpeningSplash';
+import ConsoleNavigationSFX from './components/common/ConsoleNavigationSFX';
 
 const IS_TEMPORARILY_DOWN = false;
 
@@ -31,6 +32,7 @@ function App() {
   return (
     <AppShell>
       <OpeningSplash />
+      <ConsoleNavigationSFX />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/games" element={<Games />} />

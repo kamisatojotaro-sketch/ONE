@@ -1485,5 +1485,25 @@ export const BIOLOGY_MCQ_TRAPS = [
     "num": 10,
     "trap": "Decomposition is faster in warm, moist, well-aerated soil; Greater biodiversity increases ecosystem stability.",
     "why": "Decomposers (bacteria/fungi) require warmth, moisture, and oxygen; species-rich ecosystems have higher productivity and resilience."
+  },
+  {
+    "num": 11,
+    "trap": "pBR322 sites: ampR has PstI/PvuI; tetR has BamHI/SalI; rop has PvuII. Linear DNA cut at n sites → n+1 bands; Circular plasmid → n bands.",
+    "why": "One cut opens a circular plasmid into a single linear piece (1 band), whereas one cut splits linear DNA into two fragments (2 bands)."
+  },
+  {
+    "num": 12,
+    "trap": "Multiload 375 is COPPER-releasing (not hormone-releasing); Relaxin is secreted by the OVARY in late pregnancy; Rosie’s milk has α-lactalbumin.",
+    "why": "Frequent CBSE 2025/26 A-R traps: CuT/Cu7/Multiload 375 release Cu²⁺; Progestasert/LNG-20 release hormones. Rosie does NOT make β-lactalbumin."
+  },
+  {
+    "num": 13,
+    "trap": "Tapetum becomes multinucleate by endomitosis (not meiosis); ¹⁴N→¹⁵N for 6 generations gives 1:31 hybrid:heavy; Malaria chills are due to haemozoin.",
+    "why": "2⁶ = 64 DNA duplexes (2 hybrid : 62 heavy = 1:31). Bursting RBCs release toxic haemozoin causing recurring fever/chills every 3–4 days."
+  },
+  {
+    "num": 14,
+    "trap": "Glomus mycorrhiza absorbs phosphorus & resists drought/root pathogens; Tropical frugivorous birds/mammals have Humboldt slope Z = 1.15.",
+    "why": "Normal Z = 0.1–0.2; continents Z = 0.6–1.2; tropical frugivores Z = 1.15. Cancer diagnostics rely on biopsy, CT/MRI, and antibodies."
   }
 ];

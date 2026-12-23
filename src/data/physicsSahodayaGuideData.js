@@ -1190,5 +1190,20 @@ export const PHYSICS_MCQ_TRAPS = [
     "num": 14,
     "trap": "Two heaters (P₁, V) & (P₂, V) in series at voltage V/2 consume P₁P₂ / [4(P₁ + P₂)] (power scales as V²!).",
     "why": "Series resistance R = V²(1/P₁ + 1/P₂); halving applied voltage cuts P = V²/R to one-fourth."
+  },
+  {
+    "num": 15,
+    "trap": "Bent bar magnet: semicircular arc → m′ = 2m/π; 90° L-shape → m′ = m/√2. Rotating rod about midpoint → ΔV = 0 between opposite ends!",
+    "why": "Pole separation shrinks to 2l/π (semicircle) or l/√2 (90°). Opposite ends are both at potential ½Bω(L/2)² relative to pivot."
+  },
+  {
+    "num": 16,
+    "trap": "YDSE coincidence uses n₁λ₁ = n₂λ₂ (600 & 480 nm → 4th & 5th); Minimum real-image distance for convex lens = 4f.",
+    "why": "At u = −2f, v = +2f, total object–screen distance is D_min = 4f. Exact non-paraxial YDSE at D = d/2 uses r₂ − r₁ = (√5 − 1)D."
+  },
+  {
+    "num": 17,
+    "trap": "Laser force: absorbing = P/c, reflecting = 2P/c. 1 ppm doping of 5×10²⁸ m⁻³ Si gives n_e = 5×10²² m⁻³. Parallel Ge (0.3 V) + Si (0.7 V) clamps Si OFF!",
+    "why": "Ge conducts first and locks the common node voltage near 0.3 V, below Si’s 0.7 V knee voltage, leaving Si current ≈ 0 A."
   }
 ];

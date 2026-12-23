@@ -7,6 +7,21 @@ import { MCQ_DATABASE } from './mcqData.js';
 import { PYQ_DATABASE } from './pyqData.js';
 import { STRUCTURED_NOTES_DATA } from './structuredNotesData.js';
 import { IMPORTANT_PHYSICS_QUESTIONS } from './importantQuestionsData.js';
+import { CBSE_2026_PHYSICS_MCQS, CBSE_2026_PHYSICS_PYQS } from './cbse2026PhysicsBank.js';
+import { CBSE_2026_CHEMISTRY_MCQS, CBSE_2026_CHEMISTRY_PYQS } from './cbse2026ChemistryBank.js';
+import { CBSE_2026_BIOLOGY_MCQS, CBSE_2026_BIOLOGY_PYQS } from './cbse2026BiologyBank.js';
+
+const CBSE_2026_MCQS_BY_SUBJECT = {
+  physics: CBSE_2026_PHYSICS_MCQS,
+  chemistry: CBSE_2026_CHEMISTRY_MCQS,
+  biology: CBSE_2026_BIOLOGY_MCQS
+};
+
+const CBSE_2026_PYQS_BY_SUBJECT = {
+  physics: CBSE_2026_PHYSICS_PYQS,
+  chemistry: CBSE_2026_CHEMISTRY_PYQS,
+  biology: CBSE_2026_BIOLOGY_PYQS
+};
 
 // Subject-Specific Authentic Distractor Banks (Real syllabus concepts, ZERO sci-fi nonsense)
 export const SUBJECT_DISTRACTORS = {
@@ -133,20 +148,20 @@ function shuffleOptionsAndAdjustCorrect(options, correctIndex, qSeed, subjectId 
 
   options.forEach((opt, idx) => {
     const raw = (opt || '').trim();
-    const norm = raw.toLowerCase().replace(/[^a-z0-9]/g, '');
+    const norm = raw.toLowerCase().replace(/\s+/g, '').replace(/[.,;]+$/g, '');
     if (!norm || seenTexts.has(norm)) {
       if (idx === validCorrect) {
         cleaned.push(raw || correctText);
-        seenTexts.add(norm || correctText.toLowerCase().replace(/[^a-z0-9]/g, ''));
+        seenTexts.add(norm || correctText.toLowerCase().replace(/\s+/g, '').replace(/[.,;]+$/g, ''));
       } else {
         let replacement = subjDists[distIdx % subjDists.length];
-        let replNorm = replacement.toLowerCase().replace(/[^a-z0-9]/g, '');
+        let replNorm = replacement.toLowerCase().replace(/\s+/g, '').replace(/[.,;]+$/g, '');
         let safety = 0;
         while ((seenTexts.has(replNorm) || replNorm === norm) && safety < 25) {
           distIdx++;
           safety++;
           replacement = subjDists[distIdx % subjDists.length];
-          replNorm = replacement.toLowerCase().replace(/[^a-z0-9]/g, '');
+          replNorm = replacement.toLowerCase().replace(/\s+/g, '').replace(/[.,;]+$/g, '');
         }
         distIdx++;
         cleaned.push(replacement);
@@ -161,13 +176,13 @@ function shuffleOptionsAndAdjustCorrect(options, correctIndex, qSeed, subjectId 
   // Ensure minimum 4 options
   while (cleaned.length < 4) {
     let replacement = subjDists[distIdx % subjDists.length];
-    let replNorm = replacement.toLowerCase().replace(/[^a-z0-9]/g, '');
+    let replNorm = replacement.toLowerCase().replace(/\s+/g, '').replace(/[.,;]+$/g, '');
     let safety = 0;
     while (seenTexts.has(replNorm) && safety < 25) {
       distIdx++;
       safety++;
       replacement = subjDists[distIdx % subjDists.length];
-      replNorm = replacement.toLowerCase().replace(/[^a-z0-9]/g, '');
+      replNorm = replacement.toLowerCase().replace(/\s+/g, '').replace(/[.,;]+$/g, '');
     }
     distIdx++;
     cleaned.push(replacement);
@@ -3892,12 +3907,18 @@ export function getGeneratedMCQs(subjectId, chapterId = null, subtopicId = null,
     seenQuestions.add(key);
 
     const qSeed = seed * 43 + (result.length + 1) * 19 + hashString(mcq.question);
-    const { options: shuffledOptions, correct: shuffledCorrect } = shuffleOptionsAndAdjustCorrect(
-      mcq.options,
-      mcq.correct !== undefined ? mcq.correct : 0,
-      qSeed,
-      subjectId
-    );
+    const keepOrder = Boolean(mcq.preserveOptionOrder) || style === 'assertion';
+    const { options: shuffledOptions, correct: shuffledCorrect } = keepOrder
+      ? {
+          options: (mcq.options || []).slice(0, 4),
+          correct: (mcq.correct >= 0 && mcq.correct < 4) ? mcq.correct : 0
+        }
+      : shuffleOptionsAndAdjustCorrect(
+          mcq.options,
+          mcq.correct !== undefined ? mcq.correct : 0,
+          qSeed,
+          subjectId
+        );
 
     result.push({
       id: mcq.id || `mcq-${subjectId}-${seed}-${result.length + 1}`,
@@ -3905,6 +3926,7 @@ export function getGeneratedMCQs(subjectId, chapterId = null, subtopicId = null,
       chapterName: mcq.chapterName || getChapterTitle(mcq.chapterId || chapterId),
       subtopicId: mcq.subtopicId || (targetSubtopics ? targetSubtopics[0] : null),
       subtopicName: mcq.subtopicName || getSubtopicTitle(mcq.subtopicId || (targetSubtopics ? targetSubtopics[0] : null)),
+      year: mcq.year || null,
       question: mcq.question,
       options: shuffledOptions,
       correct: shuffledCorrect,
@@ -3915,14 +3937,20 @@ export function getGeneratedMCQs(subjectId, chapterId = null, subtopicId = null,
     return true;
   };
 
-  // 1. Curated pool matching subject
-  let pool = CURATED_MCQS.filter(q => q.subjectId === subjectId);
+  // 1. Prioritize verified CBSE 2022–2026 & SQP 2026-27 bank first, then curated & MCQ_DATABASE
+  let cbse2026Pool = [];
+  if (CBSE_2026_MCQS_BY_SUBJECT[subjectId]) {
+    cbse2026Pool = CBSE_2026_MCQS_BY_SUBJECT[subjectId].map(item => ({ ...item, subjectId }));
+    cbse2026Pool = shuffleArray(cbse2026Pool, seed);
+  }
+  let basePool = CURATED_MCQS.filter(q => q.subjectId === subjectId);
   if (MCQ_DATABASE[subjectId]) {
     MCQ_DATABASE[subjectId].forEach(item => {
-      pool.push({ ...item, subjectId });
+      basePool.push({ ...item, subjectId });
     });
   }
-  pool = shuffleArray(pool, seed);
+  basePool = shuffleArray(basePool, seed);
+  let pool = [...cbse2026Pool, ...basePool];
 
   // ==========================================================================
   // CASE A: STRICT SUBTOPIC FILTERING
@@ -4252,7 +4280,10 @@ export function getGeneratedPYQs(subjectId, chapterId = null, subtopicId = null,
     return true;
   };
 
-  let pool = PYQ_DATABASE[subjectId] ? [...PYQ_DATABASE[subjectId]] : [];
+  let cbse2026Pyqs = CBSE_2026_PYQS_BY_SUBJECT[subjectId]
+    ? shuffleArray([...CBSE_2026_PYQS_BY_SUBJECT[subjectId]], seed)
+    : [];
+  let legacyPool = PYQ_DATABASE[subjectId] ? [...PYQ_DATABASE[subjectId]] : [];
   if (subjectId === 'physics' && Array.isArray(IMPORTANT_PHYSICS_QUESTIONS)) {
     const importantPyqsMapped = IMPORTANT_PHYSICS_QUESTIONS.map(iq => ({
       id: iq.id,
@@ -4267,9 +4298,9 @@ export function getGeneratedPYQs(subjectId, chapterId = null, subtopicId = null,
       question: iq.questionPrompt,
       solution: formatImportantQuestionAsFullAnswer(iq)
     }));
-    pool = [...importantPyqsMapped, ...pool];
+    legacyPool = [...importantPyqsMapped, ...legacyPool];
   }
-  pool = shuffleArray(pool, seed);
+  let pool = [...cbse2026Pyqs, ...shuffleArray(legacyPool, seed)];
 
   // CASE A: Strict Subtopic(s) Filter
   if (targetSubtopics) {

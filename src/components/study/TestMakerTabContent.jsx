@@ -25,7 +25,7 @@ export default function TestMakerTabContent({
   const [testMode, setTestMode] = useState('MCQ'); // 'MCQ' | 'PYQ'
   const [difficultyFilter, setDifficultyFilter] = useState('ALL'); // 'ALL' | 'easy' | 'medium' | 'hard'
   const [styleFilter, setStyleFilter] = useState('ALL'); // 'ALL' | 'conceptual' | 'numerical' | 'assertion'
-  const [pyqMarksFilter, setPyqMarksFilter] = useState('ALL'); // 'ALL' | '1' | '2' | '3' | '5'
+  const [pyqMarksFilter, setPyqMarksFilter] = useState('ALL'); // 'ALL' | '1' | '2' | '3' | '4' | '5'
   const [questionCount, setQuestionCount] = useState(30); // 10 | 15 | 20 | 30
   const [seed, setSeed] = useState(1);
 
@@ -222,7 +222,7 @@ export default function TestMakerTabContent({
     if (testMode === 'MCQ') {
       text += `SECTION: MULTIPLE CHOICE QUESTIONS (${generatedMCQs.length} Qs)\n\n`;
       generatedMCQs.forEach((q, idx) => {
-        text += `Q${idx + 1}. [${(q.questionStyle || 'conceptual').toUpperCase()} | ${(q.difficulty || 'medium').toUpperCase()}] ${q.question}\n`;
+        text += `Q${idx + 1}. [${(q.questionStyle || 'conceptual').toUpperCase()} | ${(q.difficulty || 'medium').toUpperCase()}${q.year ? ` | ${q.year}` : ''}] ${q.question}\n`;
         (q.options || []).forEach((opt, oi) => {
           text += `   (${String.fromCharCode(65 + oi)}) ${opt}\n`;
         });
@@ -856,7 +856,7 @@ export default function TestMakerTabContent({
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
                 <h4 className="font-serif text-lg font-bold text-[var(--text-primary)] flex items-center gap-2">
                   <Award size={18} className="text-[var(--accent-primary)]" />
-                  Curated Board PYQs & Numericals ({generatedPYQs.length} questions)
+                  Curated Board PYQs & Numericals ({generatedPYQs.length} {generatedPYQs.length === 1 ? 'question' : 'questions'})
                 </h4>
 
                 <div className="flex flex-wrap items-center gap-2">
@@ -867,6 +867,7 @@ export default function TestMakerTabContent({
                       { id: '1', label: '1M' },
                       { id: '2', label: '2M' },
                       { id: '3', label: '3M' },
+                      { id: '4', label: '4M' },
                       { id: '5', label: '5M' }
                     ].map(mk => (
                       <button
@@ -968,7 +969,7 @@ export default function TestMakerTabContent({
                           )}
                         </div>
                         <p 
-                          className="font-serif text-sm sm:text-base font-bold text-[var(--text-primary)] leading-snug"
+                          className="font-serif text-sm sm:text-base font-bold text-[var(--text-primary)] leading-snug whitespace-pre-line"
                           dangerouslySetInnerHTML={{ __html: formatMathString(pyq.question) }}
                         />
                         <div className="pt-2 border-t border-[var(--border-subtle)] flex items-center justify-between">
@@ -1122,6 +1123,11 @@ export default function TestMakerTabContent({
                 </div>
 
                 <div className="flex items-center gap-1.5 flex-wrap">
+                  {generatedMCQs[currentQIndex].year && (
+                    <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[var(--accent-primary)]/10 text-[var(--accent-primary)] border border-[var(--accent-primary)]/25">
+                      {generatedMCQs[currentQIndex].year}
+                    </span>
+                  )}
                   {generatedMCQs[currentQIndex].questionStyle && (
                     <span className={`text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${
                       generatedMCQs[currentQIndex].questionStyle === 'assertion'
@@ -1155,7 +1161,7 @@ export default function TestMakerTabContent({
 
               {/* Question Stem with formatted typography */}
               <div 
-                className="font-serif text-base sm:text-xl font-bold text-[var(--text-primary)] leading-snug"
+                className="font-serif text-base sm:text-xl font-bold text-[var(--text-primary)] leading-snug whitespace-pre-line"
                 dangerouslySetInnerHTML={{ __html: formatMathString(generatedMCQs[currentQIndex].question) }}
               />
 

@@ -11,7 +11,7 @@ export const DEFAULT_CHAPTER_PRIORITIES = {
   'phy-ch-5': 3,  // Magnetism & Matter (Minor qualitative chapter, ~2-3 marks)
   'phy-ch-6': 6,  // Electromagnetic Induction (Faraday's Laws, Lenz's Law, Motional EMF ~4-5 marks)
   'phy-ch-7': 7,  // Alternating Current (LCR Circuit, Resonance, Transformers ~5 marks)
-  'phy-ch-8': 2,  // Electromagnetic Waves (Minor qualitative chapter, ~2-3 marks)
+  'phy-ch-8': 3,  // Electromagnetic Waves (Units V+VI = 18M; ~3M guaranteed Qs)
 
   // Physics Volume 2 (Total: 35 Marks)
   'phy-ch-9': 10, // Ray Optics & Optical Instruments (Highest weightage in Physics: ~9-10 marks!)
@@ -33,7 +33,7 @@ export const DEFAULT_CHAPTER_PRIORITIES = {
   'chem-ch-7': 6, // Alcohols, Phenols & Ethers (Named Reactions, Williamson, Acidity ~6 marks)
   'chem-ch-8': 10,// Aldehydes, Ketones & Carboxylic Acids (King of Organic: ~8-9 marks!)
   'chem-ch-9': 6, // Amines (Basicity, Diazonium Salts, Hoffmann Bromamide ~6 marks)
-  'chem-ch-10': 5,// Biomolecules (Carbohydrates, Proteins, Nucleic Acids ~7 marks)
+  'chem-ch-10': 7,// Biomolecules (CBSE 2026-27 official weightage: 7 marks!)
 
   // Biology (Total: 70 Marks)
   'bio-ch-1': 6,  // Sexual Reproduction in Flowering Plants (~6 marks)
@@ -43,7 +43,7 @@ export const DEFAULT_CHAPTER_PRIORITIES = {
   'bio-ch-5': 10, // Molecular Basis of Inheritance (Highest weightage in Biology: ~10 marks!)
   'bio-ch-6': 4,  // Evolution (Hardy-Weinberg, Darwinism ~3-4 marks)
   'bio-ch-7': 7,  // Human Health & Disease (Immunity, AIDS, Cancer ~7-8 marks)
-  'bio-ch-8': 3,  // Microbes in Human Welfare (STP, Biogas ~3 marks)
+  'bio-ch-8': 5,  // Microbes in Human Welfare (Unit VIII = 12M: Ch 7 ~7M + Ch 8 ~5M!)
   'bio-ch-9': 8,  // Biotechnology: Principles & Processes (rDNA, PCR, Restriction Enzymes ~8 marks)
   'bio-ch-10': 6, // Biotechnology & its Applications (Bt Cotton, Insulin, Gene Therapy ~5-6 marks)
   'bio-ch-11': 4, // Organisms & Populations (Growth Models, Interactions ~3-4 marks)

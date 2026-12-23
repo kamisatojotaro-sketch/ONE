@@ -15,6 +15,7 @@ export default function McqTabContent({
   const [chapterFilter, setChapterFilter] = useState(selectedChapter || 'ALL');
   const [subchapterFilter, setSubchapterFilter] = useState(selectedSubchapter || 'ALL');
   const [difficultyFilter, setDifficultyFilter] = useState('ALL'); // 'ALL' | 'easy' | 'medium' | 'hard'
+  const [styleFilter, setStyleFilter] = useState('ALL'); // 'ALL' | 'conceptual' | 'numerical' | 'assertion'
 
   // Sync when selectedChapter changes from parent
   useEffect(() => {
@@ -50,12 +51,12 @@ export default function McqTabContent({
     return [];
   }, [subject, chapterFilter]);
 
-  // Generate 20 MCQs dynamically with strict scoping and difficulty filter
+  // Generate 20 MCQs dynamically with strict scoping, difficulty, and style filter
   const mcqs = useMemo(() => {
     const chId = chapterFilter === 'ALL' ? null : chapterFilter;
     const subId = subchapterFilter === 'ALL' ? null : subchapterFilter;
-    return getGeneratedMCQs(selectedSubject, chId, subId, 20, seed, difficultyFilter);
-  }, [selectedSubject, chapterFilter, subchapterFilter, seed, difficultyFilter]);
+    return getGeneratedMCQs(selectedSubject, chId, subId, 20, seed, difficultyFilter, styleFilter);
+  }, [selectedSubject, chapterFilter, subchapterFilter, seed, difficultyFilter, styleFilter]);
 
   const handleSelectOption = (questionId, optionIdx) => {
     if (selectedAnswers[questionId] !== undefined) return; // locked once chosen
@@ -121,7 +122,7 @@ export default function McqTabContent({
         <div>
           <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[var(--bg-surface)] text-[11px] font-mono text-[var(--accent-primary)] font-semibold uppercase tracking-wider mb-1.5 border border-[var(--border-subtle)]">
             <Sparkles size={11} />
-            <span>20 Questions per Session • 1000+ Question Pool</span>
+            <span>CBSE 2022–26 & SQP 2026-27 Bank • 20 Qs / Set</span>
           </div>
           <h3 className="font-serif text-xl sm:text-2xl font-bold text-[var(--text-primary)] flex items-center gap-2">
             <CheckSquare size={20} className="text-[var(--accent-primary)] shrink-0" />
@@ -198,41 +199,70 @@ export default function McqTabContent({
         </div>
       </div>
 
-      {/* Difficulty Header Filter Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-3.5 sm:p-4 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-xs">
-        <div className="flex items-center gap-2 text-xs">
-          <span className="font-bold text-[var(--text-primary)]">Difficulty Header:</span>
-          <span className="text-[var(--text-muted)] hidden sm:inline">•</span>
-          <span className="text-[var(--text-secondary)] hidden sm:inline">Filter by question cognitive depth</span>
+      {/* Difficulty & Question Style Filter Bar */}
+      <div className="flex flex-col gap-3 p-3.5 sm:p-4 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-xs">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div className="flex items-center gap-2 text-xs">
+            <span className="font-bold text-[var(--text-primary)]">Difficulty:</span>
+            <span className="text-[var(--text-muted)] hidden sm:inline">•</span>
+            <span className="text-[var(--text-secondary)] hidden sm:inline">Filter by cognitive depth</span>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5">
+            {[
+              { id: 'ALL', label: 'All Levels', count: difficultyCounts.ALL, color: 'border-[var(--border-default)]' },
+              { id: 'easy', label: 'Easy (NCERT Core)', count: difficultyCounts.easy, color: 'text-emerald-600 dark:text-emerald-400 border-emerald-500/30' },
+              { id: 'medium', label: 'Medium (Board)', count: difficultyCounts.medium, color: 'text-amber-600 dark:text-amber-400 border-amber-500/30' },
+              { id: 'hard', label: 'Hard (HOTS)', count: difficultyCounts.hard, color: 'text-rose-600 dark:text-rose-400 border-rose-500/30' }
+            ].map(lvl => (
+              <button
+                key={lvl.id}
+                onClick={() => {
+                  setDifficultyFilter(lvl.id);
+                  setSelectedAnswers({});
+                }}
+                className={`px-2.5 py-1 rounded-lg text-xs font-medium border transition-all cursor-pointer flex items-center gap-1.5 ${
+                  difficultyFilter === lvl.id
+                    ? 'bg-[var(--accent-primary)] text-white border-[var(--accent-primary)] shadow-xs font-bold'
+                    : `bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:bg-[var(--bg-surface-hover)] ${lvl.color}`
+                }`}
+              >
+                <span>{lvl.label}</span>
+                <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${
+                  difficultyFilter === lvl.id ? 'bg-white/20 text-white' : 'bg-[var(--bg-surface)] text-[var(--text-muted)]'
+                }`}>
+                  {lvl.count}
+                </span>
+              </button>
+            ))}
+          </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5">
-          {[
-            { id: 'ALL', label: 'All Levels', count: difficultyCounts.ALL, color: 'border-[var(--border-default)]' },
-            { id: 'easy', label: 'Easy (NCERT Core)', count: difficultyCounts.easy, color: 'text-emerald-600 dark:text-emerald-400 border-emerald-500/30' },
-            { id: 'medium', label: 'Medium (Board)', count: difficultyCounts.medium, color: 'text-amber-600 dark:text-amber-400 border-amber-500/30' },
-            { id: 'hard', label: 'Hard (HOTS)', count: difficultyCounts.hard, color: 'text-rose-600 dark:text-rose-400 border-rose-500/30' }
-          ].map(lvl => (
-            <button
-              key={lvl.id}
-              onClick={() => {
-                setDifficultyFilter(lvl.id);
-                setSelectedAnswers({});
-              }}
-              className={`px-2.5 py-1 rounded-lg text-xs font-medium border transition-all cursor-pointer flex items-center gap-1.5 ${
-                difficultyFilter === lvl.id
-                  ? 'bg-[var(--accent-primary)] text-white border-[var(--accent-primary)] shadow-xs font-bold'
-                  : `bg-[var(--bg-elevated)] text-[var(--text-secondary)] hover:bg-[var(--bg-surface-hover)] ${lvl.color}`
-              }`}
-            >
-              <span>{lvl.label}</span>
-              <span className={`text-[10px] px-1.5 py-0.2 rounded-full font-mono ${
-                difficultyFilter === lvl.id ? 'bg-white/20 text-white' : 'bg-[var(--bg-surface)] text-[var(--text-muted)]'
-              }`}>
-                {lvl.count}
-              </span>
-            </button>
-          ))}
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2.5 border-t border-[var(--border-subtle)]">
+          <span className="text-xs font-bold text-[var(--text-primary)]">Question Style:</span>
+          <div className="flex flex-wrap items-center gap-1.5">
+            {[
+              { id: 'ALL', label: 'All Styles' },
+              { id: 'conceptual', label: 'Conceptual' },
+              { id: 'numerical', label: 'Numerical' },
+              { id: 'assertion', label: 'Assertion-Reason (A-R)' }
+            ].map(st => (
+              <button
+                key={st.id}
+                onClick={() => {
+                  setStyleFilter(st.id);
+                  setSelectedAnswers({});
+                }}
+                className={`px-2.5 py-1 rounded-lg text-xs font-medium border transition-all cursor-pointer ${
+                  styleFilter === st.id
+                    ? 'bg-[var(--accent-primary)] text-white border-[var(--accent-primary)] shadow-xs font-bold'
+                    : 'bg-[var(--bg-elevated)] text-[var(--text-secondary)] border-[var(--border-default)] hover:bg-[var(--bg-surface-hover)]'
+                }`}
+              >
+                {st.label}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
@@ -305,6 +335,21 @@ export default function McqTabContent({
                         {q.chapterName} {q.subtopicName ? `• ${q.subtopicName}` : ''}
                       </span>
                     )}
+                    {q.year && (
+                      <span className="text-[9px] font-mono font-bold px-2 py-0.5 rounded-full bg-[var(--accent-primary)]/10 text-[var(--accent-primary)] border border-[var(--accent-primary)]/25">
+                        {q.year}
+                      </span>
+                    )}
+                    {q.questionStyle === 'assertion' && (
+                      <span className="text-[9px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/30">
+                        Assertion-Reason
+                      </span>
+                    )}
+                    {q.questionStyle === 'numerical' && (
+                      <span className="text-[9px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-sky-500/10 text-sky-600 dark:text-sky-400 border-sky-500/30">
+                        Numerical
+                      </span>
+                    )}
                     <span className={`text-[9px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-full border ${
                       q.difficulty === 'hard'
                         ? 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/30'
@@ -315,7 +360,7 @@ export default function McqTabContent({
                       {q.difficulty === 'hard' ? 'Hard • HOTS' : q.difficulty === 'medium' ? 'Medium • Board' : 'Easy • Foundation'}
                     </span>
                   </div>
-                  <p className="font-serif text-base sm:text-lg font-bold text-[var(--text-primary)] leading-snug">
+                  <p className="font-serif text-base sm:text-lg font-bold text-[var(--text-primary)] leading-snug whitespace-pre-line">
                     {q.question}
                   </p>
                 </div>

@@ -2032,5 +2032,20 @@ export const CHEMISTRY_MCQ_TRAPS = [
     num: 10,
     trap: 'Sucrose is non-reducing; Lactose gives β-D-galactose + β-D-glucose; Proteins use peptide bonds.',
     why: 'In sucrose, both the C1 of α-D-glucose and C2 of β-D-fructose are locked in the glycosidic bond so neither can open up to reduce Tollens’/Fehling’s reagent.'
+  },
+  {
+    num: 11,
+    trap: 'MnO₄⁻ + I⁻ gives I₂ in ACIDIC medium, but IO₃⁻ (iodate) in NEUTRAL / ALKALINE medium.',
+    why: 'Classic CBSE 2025/26 trap! Acidic: 2MnO₄⁻ + 10I⁻ + 16H⁺ → 2Mn²⁺ + 5I₂ + 8H₂O. Alkaline/neutral: 2MnO₄⁻ + H₂O + I⁻ → 2MnO₂ + 2OH⁻ + IO₃⁻.'
+  },
+  {
+    num: 12,
+    trap: 'Electrolysis of aq NaCl yields Cl₂ (not O₂) at the anode due to overpotential of O₂; EDTA⁴⁻ is hexadentate (2N + 4O).',
+    why: 'Higher kinetic voltage is needed to liberate O₂, so Cl⁻ oxidises preferentially. EDTA⁴⁻ coordinates via 2 amine nitrogens and 4 carboxylate oxygens.'
+  },
+  {
+    num: 13,
+    trap: 'NaBH₄ reduces C=O selectively (spares esters); B₂H₆ reduces –COOH selectively (spares –NO₂); Fehling oxidises ALIPHATIC aldehydes only.',
+    why: 'Aromatic benzaldehyde gives positive Tollens’ test but NEGATIVE Fehling’s test — favourite board distinction trap!'
   }
 ];

@@ -15,6 +15,7 @@ export default function PyqTabContent({
   const [expandedId, setExpandedId] = useState(null);
   const [chapterFilter, setChapterFilter] = useState(selectedChapter || 'ALL');
   const [subchapterFilter, setSubchapterFilter] = useState(selectedSubchapter || 'ALL');
+  const [marksFilter, setMarksFilter] = useState('ALL'); // 'ALL' | '1' | '2' | '3' | '4' | '5'
 
   // Sync when selectedChapter or selectedSubchapter changes from parent
   useEffect(() => {
@@ -50,12 +51,12 @@ export default function PyqTabContent({
     return [];
   }, [subject, chapterFilter]);
 
-  // Fetch PYQs dynamically from engine with strict scoping
+  // Fetch PYQs dynamically from engine with strict scoping & marks filter
   const pyqs = useMemo(() => {
     const chId = chapterFilter === 'ALL' ? null : chapterFilter;
     const subId = subchapterFilter === 'ALL' ? null : subchapterFilter;
-    return getGeneratedPYQs(selectedSubject, chId, subId, 25, seed);
-  }, [selectedSubject, chapterFilter, subchapterFilter, seed]);
+    return getGeneratedPYQs(selectedSubject, chId, subId, 25, seed, marksFilter);
+  }, [selectedSubject, chapterFilter, subchapterFilter, seed, marksFilter]);
 
   const [copiedId, setCopiedId] = useState(null);
 
@@ -80,7 +81,7 @@ export default function PyqTabContent({
         <div>
           <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[var(--bg-surface)] text-[11px] font-mono text-[var(--accent-primary)] font-semibold uppercase tracking-wider mb-1.5 border border-[var(--border-subtle)]">
             <Sparkles size={11} />
-            <span>CBSE Board Examination Bank (1000+ Questions Pool)</span>
+            <span>CBSE 2022–26 & SQP 2026-27 Board Bank</span>
           </div>
           <h3 className="font-serif text-xl sm:text-2xl font-bold text-[var(--text-primary)] flex items-center gap-2">
             <Award size={20} className="text-[var(--accent-primary)] shrink-0" />
@@ -156,10 +157,37 @@ export default function PyqTabContent({
         </div>
       </div>
 
-      {/* Scope Status Bar */}
-      <div className="flex items-center justify-between px-1 text-xs text-[var(--text-muted)] font-mono">
-        <span>Showing {pyqs.length} Board Questions ({chapterFilter === 'ALL' ? 'All Chapters' : 'Active Chapter'})</span>
-        <span>Click chevron to view verified model answer</span>
+      {/* Marks Filter & Scope Status Bar */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3 sm:px-4 rounded-xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-xs">
+        <div className="flex flex-wrap items-center gap-1.5">
+          {[
+            { id: 'ALL', label: 'All Marks' },
+            { id: '1', label: '1M' },
+            { id: '2', label: '2M' },
+            { id: '3', label: '3M' },
+            { id: '4', label: '4M Case Study' },
+            { id: '5', label: '5M' }
+          ].map(mk => (
+            <button
+              key={mk.id}
+              type="button"
+              onClick={() => {
+                setMarksFilter(mk.id);
+                setExpandedId(null);
+              }}
+              className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-all cursor-pointer ${
+                marksFilter === mk.id
+                  ? 'bg-[var(--accent-primary)] text-white border-[var(--accent-primary)] shadow-2xs'
+                  : 'bg-[var(--bg-elevated)] text-[var(--text-secondary)] border-[var(--border-subtle)] hover:text-[var(--text-primary)]'
+              }`}
+            >
+              {mk.label}
+            </button>
+          ))}
+        </div>
+        <span className="text-[11px] text-[var(--text-muted)] font-mono">
+          Showing {pyqs.length} Board Qs ({chapterFilter === 'ALL' ? 'All Chapters' : 'Active Chapter'})
+        </span>
       </div>
 
       {/* Question Cards List */}
@@ -185,7 +213,7 @@ export default function PyqTabContent({
                     )}
                   </div>
                   <p 
-                    className="font-serif text-base sm:text-lg font-bold text-[var(--text-primary)] leading-relaxed"
+                    className="font-serif text-base sm:text-lg font-bold text-[var(--text-primary)] leading-relaxed whitespace-pre-line"
                     dangerouslySetInnerHTML={{ __html: formatMathString(item.question) }}
                   />
                 </div>
