@@ -7,6 +7,7 @@ import { getDB } from '../db/index.js';
 
 export const SFX_PREFS_KEY = 'one_sfx_prefs_v1';
 export const SFX_INTRO_FLAG_KEY = 'one_sfx_intro_enabled';
+export const SFX_INTRO_SEEN_KEY = 'one_sfx_intro_seen_v1';
 export const SFX_PREFS_CHANGED_EVENT = 'one-sfx-prefs-changed';
 
 const SOUND_PATHS = {
@@ -38,6 +39,7 @@ export const DEFAULT_SFX_PREFS = {
     scroll: { mode: 'default', preset: 'default', volume: 0.22, customName: '' },
   },
   intro: {
+    mode: 'first', // 'first' (default) | 'always' | 'off'
     splashEnabled: true,
     enabled: true,
     volume: 1.0,
@@ -64,6 +66,16 @@ function cloneDefaults() {
   };
 }
 
+function normalizeIntroMode(introObj, introFlag) {
+  if (introObj && ['first', 'always', 'off'].includes(introObj.mode)) {
+    return introObj.mode;
+  }
+  if (introObj?.splashEnabled === false || introFlag === '0') {
+    return 'off';
+  }
+  return 'first';
+}
+
 export function getSfxSettings() {
   const base = cloneDefaults();
   if (typeof window === 'undefined') return base;
@@ -71,14 +83,16 @@ export function getSfxSettings() {
     const raw = localStorage.getItem(SFX_PREFS_KEY);
     const introFlag = localStorage.getItem(SFX_INTRO_FLAG_KEY);
     if (!raw) {
-      if (introFlag === '0') base.intro.splashEnabled = false;
+      if (introFlag === '0') {
+        base.intro.mode = 'off';
+        base.intro.splashEnabled = false;
+      }
       return base;
     }
     const parsed = JSON.parse(raw);
     const introMerged = { ...base.intro, ...(parsed.intro || {}) };
-    if (typeof parsed?.intro?.splashEnabled !== 'boolean' && introFlag === '0') {
-      introMerged.splashEnabled = false;
-    }
+    introMerged.mode = normalizeIntroMode(parsed.intro, introFlag);
+    introMerged.splashEnabled = introMerged.mode !== 'off';
     return {
       enabled: parsed.enabled !== undefined ? Boolean(parsed.enabled) : base.enabled,
       masterVolume:
@@ -95,6 +109,7 @@ export function getSfxSettings() {
   } catch {
     try {
       if (localStorage.getItem(SFX_INTRO_FLAG_KEY) === '0') {
+        base.intro.mode = 'off';
         base.intro.splashEnabled = false;
       }
     } catch {
@@ -106,25 +121,57 @@ export function getSfxSettings() {
 
 export function saveSfxSettings(next) {
   if (typeof window === 'undefined') return next;
+  const mode = normalizeIntroMode(next?.intro, null);
+  const normalized = {
+    ...next,
+    intro: {
+      ...DEFAULT_SFX_PREFS.intro,
+      ...(next?.intro || {}),
+      mode,
+      splashEnabled: mode !== 'off',
+    },
+  };
   try {
-    localStorage.setItem(SFX_PREFS_KEY, JSON.stringify(next));
-    localStorage.setItem(
-      SFX_INTRO_FLAG_KEY,
-      next?.intro?.splashEnabled === false ? '0' : '1'
-    );
+    localStorage.setItem(SFX_PREFS_KEY, JSON.stringify(normalized));
+    localStorage.setItem(SFX_INTRO_FLAG_KEY, mode === 'off' ? '0' : '1');
   } catch {
     // Ignore storage errors.
   }
   try {
-    window.dispatchEvent(new CustomEvent(SFX_PREFS_CHANGED_EVENT, { detail: next }));
+    window.dispatchEvent(new CustomEvent(SFX_PREFS_CHANGED_EVENT, { detail: normalized }));
   } catch {
     // Ignore event dispatch errors.
   }
-  return next;
+  return normalized;
+}
+
+export function hasSeenIntro() {
+  if (typeof window === 'undefined') return false;
+  try {
+    return localStorage.getItem(SFX_INTRO_SEEN_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
+export function markIntroSeen() {
+  if (typeof window === 'undefined') return;
+  try {
+    localStorage.setItem(SFX_INTRO_SEEN_KEY, '1');
+  } catch {
+    // Ignore storage errors.
+  }
 }
 
 export function isIntroSplashEnabled() {
-  return getSfxSettings().intro.splashEnabled !== false;
+  return getSfxSettings().intro.mode !== 'off';
+}
+
+export function shouldPlayIntroOnLoad() {
+  const mode = getSfxSettings().intro.mode;
+  if (mode === 'off') return false;
+  if (mode === 'always') return true;
+  return !hasSeenIntro();
 }
 
 function getAudioContext() {
@@ -296,7 +343,10 @@ export async function resetAllSfxSettings() {
   const current = getSfxSettings();
   const next = cloneDefaults();
   // Preserve explicit Intro Off preference when resetting SFX sounds.
-  next.intro.splashEnabled = current.intro.splashEnabled;
+  if (current.intro.mode === 'off') {
+    next.intro.mode = 'off';
+    next.intro.splashEnabled = false;
+  }
   return saveSfxSettings(next);
 }
 

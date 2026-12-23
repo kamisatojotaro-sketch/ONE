@@ -27,10 +27,10 @@ export default function SoundSettingsSection() {
 
   const updatePrefs = (updater) => {
     const prev = prefsRef.current;
-    const next = typeof updater === 'function' ? updater(prev) : updater;
+    const rawNext = typeof updater === 'function' ? updater(prev) : updater;
+    const next = saveSfxSettings(rawNext);
     prefsRef.current = next;
     setPrefs(next);
-    saveSfxSettings(next);
     try {
       const stored = localStorage.getItem('one_sfx_prefs_v1');
       if (stored !== JSON.stringify(next)) {
@@ -275,41 +275,53 @@ export default function SoundSettingsSection() {
             <div>
               <h3 className="font-medium text-sm text-[var(--text-primary)]">Opening Intro (ONE.)</h3>
               <p className="text-xs text-[var(--text-muted)]">
-                Turn off the full intro animation on load, or just mute its audio.
+                Plays once on first visit by default. Switch to Always or Off anytime.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                data-sfx="none"
-                aria-pressed={prefs.intro.splashEnabled !== false}
-                onClick={() => {
-                  const willEnable = prefsRef.current.intro.splashEnabled === false;
-                  updatePrefs((p) => ({
-                    ...p,
-                    intro: {
-                      ...p.intro,
-                      splashEnabled: willEnable,
-                    },
-                  }));
-                  toast(
-                    willEnable
-                      ? 'Opening intro turned on.'
-                      : 'Opening intro turned off for future loads.'
-                  );
-                }}
-                className={`px-3 py-1 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
-                  prefs.intro.splashEnabled !== false
-                    ? 'bg-[var(--accent-primary)] text-white border-[var(--accent-primary)]'
-                    : 'bg-[var(--bg-surface)] text-[var(--text-secondary)] border-[var(--border-default)]'
-                }`}
+              <div
+                role="group"
+                aria-label="Opening intro mode"
+                className="inline-flex p-0.5 rounded-full bg-[var(--bg-surface)] border border-[var(--border-default)]"
               >
-                {prefs.intro.splashEnabled !== false ? 'Intro: On' : 'Intro: Off'}
-              </button>
+                {[
+                  { id: 'first', label: 'First Time', msg: 'Intro set to first visit only.' },
+                  { id: 'always', label: 'Always', msg: 'Intro will play every time you open ONE.' },
+                  { id: 'off', label: 'Off', msg: 'Opening intro turned off.' },
+                ].map((opt) => {
+                  const active = (prefs.intro.mode || 'first') === opt.id;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      data-sfx="none"
+                      aria-pressed={active}
+                      onClick={() => {
+                        updatePrefs((p) => ({
+                          ...p,
+                          intro: {
+                            ...p.intro,
+                            mode: opt.id,
+                            splashEnabled: opt.id !== 'off',
+                          },
+                        }));
+                        toast(opt.msg);
+                      }}
+                      className={`px-3 py-1 rounded-full text-xs font-semibold transition-colors cursor-pointer ${
+                        active
+                          ? 'bg-[var(--accent-primary)] text-white'
+                          : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                      }`}
+                    >
+                      {opt.label}
+                    </button>
+                  );
+                })}
+              </div>
               <button
                 type="button"
                 data-sfx="none"
-                disabled={prefs.intro.splashEnabled === false}
+                disabled={prefs.intro.mode === 'off'}
                 aria-pressed={prefs.intro.enabled}
                 onClick={() =>
                   updatePrefs((p) => ({
@@ -327,7 +339,7 @@ export default function SoundSettingsSection() {
               </button>
             </div>
           </div>
-          <div className={`flex items-center gap-3 ${prefs.intro.splashEnabled === false ? 'opacity-40 pointer-events-none' : ''}`}>
+          <div className={`flex items-center gap-3 ${prefs.intro.mode === 'off' ? 'opacity-40 pointer-events-none' : ''}`}>
             <span className="text-[11px] uppercase tracking-wider text-[var(--text-muted)] w-14 shrink-0">
               Volume
             </span>

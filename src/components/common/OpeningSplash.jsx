@@ -5,7 +5,8 @@ import {
   SFX_PREFS_CHANGED_EVENT,
   SFX_PREFS_KEY,
   getSfxSettings,
-  isIntroSplashEnabled,
+  markIntroSeen,
+  shouldPlayIntroOnLoad,
 } from '../../utils/uiSounds';
 
 const AUDIO_SRC = '/one-intro.wav';
@@ -22,7 +23,7 @@ function findVisibleBrandLogo() {
 }
 
 export default function OpeningSplash() {
-  const [introEnabled, setIntroEnabled] = useState(() => isIntroSplashEnabled());
+  const [introEnabled, setIntroEnabled] = useState(() => shouldPlayIntroOnLoad());
   const [overlayVisible, setOverlayVisible] = useState(() => introEnabled);
   const [audioDone, setAudioDone] = useState(() => !introEnabled);
   // Phases: 'enter' -> 'reveal' -> 'move' -> 'fade' -> 'done'
@@ -47,7 +48,7 @@ export default function OpeningSplash() {
     const audio = audioRef.current;
     if (!audio || startedRef.current || finishedRef.current) return;
     const introCfg = getSfxSettings().intro;
-    const splashOn = introCfg?.splashEnabled !== false;
+    const splashOn = introCfg?.mode !== 'off' && introCfg?.splashEnabled !== false;
     const soundOn = introCfg?.enabled !== false;
     const introVolume =
       typeof introCfg?.volume === 'number'
@@ -94,7 +95,7 @@ export default function OpeningSplash() {
   useEffect(() => {
     const syncPrefs = () => {
       const introCfg = getSfxSettings().intro;
-      if (introCfg.splashEnabled === false) {
+      if (introCfg.mode === 'off' || introCfg.splashEnabled === false) {
         finishedRef.current = true;
         startedRef.current = true;
         removeGestureListeners();
@@ -139,6 +140,8 @@ export default function OpeningSplash() {
 
   useEffect(() => {
     if (!introEnabled) return undefined;
+    // Mark first-visit intro as seen so future loads stay quiet under the default 'first' mode.
+    markIntroSeen();
     const timers = [];
     const prefersReduced =
       typeof window !== 'undefined' &&
