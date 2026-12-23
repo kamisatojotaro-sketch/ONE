@@ -17,6 +17,8 @@ const getPlatformStyles = (platform) => {
     case 'spotify': return 'text-[#1DB954] border-[#1DB954] bg-[#1DB954]/10';
     case 'youtube_music': return 'text-[#FF0000] border-[#FF0000] bg-[#FF0000]/10';
     case 'apple_music': return 'text-[#FA243C] border-[#FA243C] bg-[#FA243C]/10';
+    case 'soundcloud': return 'text-[#FF5500] border-[#FF5500] bg-[#FF5500]/10';
+    case 'local': return 'text-[var(--accent-primary)] border-[var(--accent-primary)] bg-[var(--accent-primary)]/10';
     default: return 'text-[var(--text-muted)] border-[var(--border-default)] bg-[var(--bg-elevated)]';
   }
 };
@@ -59,10 +61,20 @@ export function MusicCard({ track, onClick, onIncrementPlay }) {
             {track.album || 'Single'}
           </div>
 
-          <div className="flex items-center gap-2 mt-auto pt-2">
+          <div className="flex flex-wrap items-center gap-1.5 mt-auto pt-2">
             <span className={`text-[9px] px-1.5 py-0.5 rounded border uppercase tracking-wide font-medium ${getPlatformStyles(track.platform)}`}>
               {formatLabel(track.platform)}
             </span>
+            {track.hasLocalAudio && (
+              <span className="text-[9px] px-1.5 py-0.5 rounded border border-[var(--accent-primary)]/40 text-[var(--accent-primary)] bg-[var(--accent-primary)]/10 uppercase tracking-wide font-medium">
+                Local
+              </span>
+            )}
+            {track.externalUrl && (
+              <span className="text-[9px] px-1.5 py-0.5 rounded border border-[var(--border-default)] text-[var(--text-muted)] bg-[var(--bg-elevated)] uppercase tracking-wide font-medium">
+                Embed
+              </span>
+            )}
           </div>
         </div>
       </div>

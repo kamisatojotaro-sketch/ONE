@@ -1,11 +1,13 @@
-import React, { useState, useEffect } from 'react';
-import { Search, Loader2, Music, Edit3 } from 'lucide-react';
+import React, { useState, useEffect, useMemo } from 'react';
+import { Search, Loader2, Music, Edit3, Link2, Upload, X, CheckCircle2 } from 'lucide-react';
 import Modal from '../shared/Modal';
 import { CustomSelect } from '../shared/CustomSelect';
 import CoverImage from '../shared/CoverImage';
 import { useFeedback } from '../../context/FeedbackContext';
+import { parseMusicLink } from '../../utils/musicEmbeds';
+import { validateLocalAudioFile, formatBytes } from '../../utils/localAudioStore';
 
-const PLATFORMS = ['spotify', 'youtube_music', 'apple_music', 'other'];
+const PLATFORMS = ['spotify', 'youtube_music', 'apple_music', 'soundcloud', 'local', 'other'];
 const STATUSES = ['listening', 'loved', 'on_repeat', 'archived'];
 
 export function AddMusicModal({ isOpen, onClose, onAdd }) {
@@ -14,6 +16,8 @@ export function AddMusicModal({ isOpen, onClose, onAdd }) {
   const [query, setQuery] = useState('');
   const [results, setResults] = useState([]);
   const [isSearching, setIsSearching] = useState(false);
+  const [pendingFile, setPendingFile] = useState(null);
+  const [isSaving, setIsSaving] = useState(false);
 
   const [formData, setFormData] = useState({
     title: '',
@@ -21,6 +25,7 @@ export function AddMusicModal({ isOpen, onClose, onAdd }) {
     album: '',
     coverUrl: '',
     previewUrl: '',
+    externalUrl: '',
     genres: [],
     platform: 'spotify',
     status: 'listening',
@@ -34,12 +39,16 @@ export function AddMusicModal({ isOpen, onClose, onAdd }) {
       setMode('search');
       setQuery('');
       setResults([]);
+      setPendingFile(null);
+      setIsSaving(false);
       setFormData({
-        title: '', artist: '', album: '', coverUrl: '', previewUrl: '', genres: [],
+        title: '', artist: '', album: '', coverUrl: '', previewUrl: '', externalUrl: '', genres: [],
         platform: 'spotify', status: 'listening', rating: 0, playCount: 0, notes: ''
       });
     }
   }, [isOpen]);
+
+  const parsedLink = useMemo(() => parseMusicLink(formData.externalUrl), [formData.externalUrl]);
 
   // Free zero-key iTunes Search API for instant metadata, cover art & 30s previews
   useEffect(() => {
@@ -92,18 +101,55 @@ export function AddMusicModal({ isOpen, onClose, onAdd }) {
     setMode('manual');
   };
 
-  const handleSubmit = (e) => {
+  const handleLinkChange = (value) => {
+    const info = parseMusicLink(value);
+    setFormData((prev) => ({
+      ...prev,
+      externalUrl: value,
+      platform: info?.platform || prev.platform,
+    }));
+  };
+
+  const handlePickLocalFile = (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    const err = validateLocalAudioFile(file);
+    if (err) {
+      toast(err, 'error');
+      return;
+    }
+    setPendingFile(file);
+    setFormData((prev) => ({
+      ...prev,
+      title: prev.title || file.name.replace(/\.[^.]+$/, '').replace(/[_-]+/g, ' ').trim(),
+      platform: prev.externalUrl ? prev.platform : 'local',
+    }));
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!formData.title.trim() || !formData.artist.trim()) return;
-    onAdd({
-      ...formData,
-      title: formData.title.trim(),
-      artist: formData.artist.trim(),
-      album: formData.album.trim(),
-      coverUrl: formData.coverUrl.trim(),
-    });
-    toast(`Added "${formData.title.trim()}"!`);
-    onClose();
+    if (!formData.title.trim() || !formData.artist.trim() || isSaving) return;
+    setIsSaving(true);
+    try {
+      await onAdd(
+        {
+          ...formData,
+          title: formData.title.trim(),
+          artist: formData.artist.trim(),
+          album: formData.album.trim(),
+          coverUrl: formData.coverUrl.trim(),
+          externalUrl: formData.externalUrl.trim(),
+        },
+        pendingFile
+      );
+      toast(`Added "${formData.title.trim()}"!`);
+      onClose();
+    } catch (err) {
+      toast(err?.message || 'Failed to save track.', 'error');
+    } finally {
+      setIsSaving(false);
+    }
   };
 
   return (
@@ -127,7 +173,7 @@ export function AddMusicModal({ isOpen, onClose, onAdd }) {
               mode === 'manual' ? 'bg-[var(--accent-primary)] text-white' : 'text-[var(--text-secondary)]'
             }`}
           >
-            <Edit3 size={13} /> Details / Manual
+            <Edit3 size={13} /> Details / Link / File
           </button>
         </div>
 
@@ -178,17 +224,20 @@ export function AddMusicModal({ isOpen, onClose, onAdd }) {
                 ))}
               </div>
             ) : (
-              <div className="py-10 text-center text-xs text-[var(--text-muted)] font-serif italic">
-                {query.trim().length >= 2 && !isSearching
-                  ? 'No tracks found — try another query or switch to Manual.'
-                  : 'Powered by iTunes Search — auto-fills cover art, album, genre & 30s preview.'}
+              <div className="py-10 text-center text-xs text-[var(--text-muted)] font-serif italic space-y-1">
+                <p>
+                  {query.trim().length >= 2 && !isSearching
+                    ? 'No tracks found — try another query or switch to Details / Link / File.'
+                    : 'Auto-fills cover art, album, genre & 30s preview via iTunes Search.'}
+                </p>
+                <p className="opacity-80">You can also paste a YouTube, Spotify, or SoundCloud link or attach a local audio file on the next tab.</p>
               </div>
             )}
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="space-y-5">
+          <form onSubmit={handleSubmit} className="space-y-4">
             <div className="flex gap-5">
-              <div className="flex-1 space-y-3.5">
+              <div className="flex-1 space-y-3">
                 <div>
                   <label className="block text-xs text-[var(--text-secondary)] mb-1">Title *</label>
                   <input required type="text" value={formData.title} onChange={(e) => setFormData({ ...formData, title: e.target.value })} className="w-full bg-[var(--bg-base)] border border-[var(--border-default)] rounded-lg px-3.5 py-2 text-sm text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-primary)]" />
@@ -213,6 +262,59 @@ export function AddMusicModal({ isOpen, onClose, onAdd }) {
                   </div>
                 </div>
               )}
+            </div>
+
+            {/* Embed Link + Local Audio File */}
+            <div className="p-3.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] space-y-3">
+              <div>
+                <div className="flex items-center justify-between gap-2 mb-1">
+                  <label className="inline-flex items-center gap-1.5 text-xs text-[var(--text-secondary)]">
+                    <Link2 size={12} /> YouTube / Spotify / SoundCloud Link (optional)
+                  </label>
+                  {parsedLink && (
+                    <span className={`inline-flex items-center gap-1 text-[10px] px-2 py-0.5 rounded-full font-medium ${
+                      parsedLink.embedUrl
+                        ? 'bg-[var(--accent-primary)]/15 text-[var(--accent-primary)]'
+                        : 'bg-[var(--bg-surface)] text-[var(--text-muted)] border border-[var(--border-default)]'
+                    }`}>
+                      {parsedLink.embedUrl && <CheckCircle2 size={10} />}
+                      {parsedLink.label}
+                    </span>
+                  )}
+                </div>
+                <input
+                  type="url"
+                  value={formData.externalUrl}
+                  onChange={(e) => handleLinkChange(e.target.value)}
+                  placeholder="https://music.youtube.com/watch?v=... or open.spotify.com/track/..."
+                  className="w-full bg-[var(--bg-base)] border border-[var(--border-default)] rounded-lg px-3 py-2 text-xs text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-primary)]"
+                />
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[var(--border-subtle)]">
+                <div className="min-w-0">
+                  <div className="text-xs text-[var(--text-secondary)]">Full Local Audio (optional · stored on device)</div>
+                  <div className="text-[11px] text-[var(--text-muted)] truncate">
+                    {pendingFile ? `${pendingFile.name} (${formatBytes(pendingFile.size)})` : '.mp3, .m4a, .wav, .ogg, .flac, .aac · max 40 MB'}
+                  </div>
+                </div>
+                <div className="flex items-center gap-2 shrink-0">
+                  {pendingFile && (
+                    <button
+                      type="button"
+                      onClick={() => setPendingFile(null)}
+                      aria-label="Remove local audio file"
+                      className="p-1.5 rounded-lg border border-[var(--border-default)] text-[var(--text-muted)] hover:text-red-400 cursor-pointer"
+                    >
+                      <X size={13} />
+                    </button>
+                  )}
+                  <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent-primary)] cursor-pointer transition-colors">
+                    <Upload size={12} /> {pendingFile ? 'Replace File' : 'Upload Audio'}
+                    <input type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.opus,.flac,.aac" onChange={handlePickLocalFile} className="hidden" />
+                  </label>
+                </div>
+              </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -250,15 +352,15 @@ export function AddMusicModal({ isOpen, onClose, onAdd }) {
 
             <div>
               <label className="block text-xs text-[var(--text-secondary)] mb-1">Notes</label>
-              <textarea rows="3" value={formData.notes} onChange={(e) => setFormData({ ...formData, notes: e.target.value })} className="w-full bg-[var(--bg-base)] border border-[var(--border-default)] rounded-lg px-3.5 py-2 text-sm text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-primary)] resize-none" placeholder="What does this song remind you of?" />
+              <textarea rows="2" value={formData.notes} onChange={(e) => setFormData({ ...formData, notes: e.target.value })} className="w-full bg-[var(--bg-base)] border border-[var(--border-default)] rounded-lg px-3.5 py-2 text-sm text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-primary)] resize-none" placeholder="What does this song remind you of?" />
             </div>
 
             <div className="flex justify-end gap-3 pt-2">
               <button type="button" data-sfx="close" onClick={onClose} className="px-5 py-2 rounded-full border border-[var(--border-default)] text-sm text-[var(--text-secondary)] hover:bg-[var(--bg-elevated)] cursor-pointer">
                 Cancel
               </button>
-              <button type="submit" className="px-6 py-2 rounded-full bg-[var(--accent-primary)] text-white text-sm font-medium hover:bg-[var(--accent-primary-hover)] shadow-sm cursor-pointer">
-                Save Track
+              <button type="submit" disabled={isSaving} className="px-6 py-2 rounded-full bg-[var(--accent-primary)] text-white text-sm font-medium hover:bg-[var(--accent-primary-hover)] shadow-sm cursor-pointer disabled:opacity-60">
+                {isSaving ? 'Saving…' : 'Save Track'}
               </button>
             </div>
           </form>

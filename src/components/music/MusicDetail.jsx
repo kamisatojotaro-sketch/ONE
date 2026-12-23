@@ -1,8 +1,14 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { X, Star, Play, Pause, Trash2, Music } from 'lucide-react';
+import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import {
+  X, Star, Play, Pause, Trash2, Music, Upload, Link2, ExternalLink,
+  Copy, Check, AlignLeft, FileText, Disc3
+} from 'lucide-react';
 import { CustomSelect } from '../shared/CustomSelect';
 import CoverImage from '../shared/CoverImage';
 import { useFeedback } from '../../context/FeedbackContext';
+import { parseMusicLink, getEmbedHeight } from '../../utils/musicEmbeds';
+import { saveLocalAudio, getLocalAudioUrl, deleteLocalAudio, formatBytes } from '../../utils/localAudioStore';
+import { LyricsPanel } from './LyricsPanel';
 
 const STATUSES = ['listening', 'loved', 'on_repeat', 'archived'];
 
@@ -16,28 +22,87 @@ const getStatusStyles = (status) => {
   }
 };
 
+function formatTime(sec) {
+  if (!Number.isFinite(sec) || sec < 0) return '0:00';
+  const s = Math.floor(sec);
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+}
+
 export function MusicDetail({ track, isOpen, onClose, onUpdate, onDelete }) {
   const [formData, setFormData] = useState({});
-  const [isPlayingPreview, setIsPlayingPreview] = useState(false);
+  const [rightTab, setRightTab] = useState('details'); // 'details' | 'lyrics'
+  const [isPlayingAudio, setIsPlayingAudio] = useState(false);
+  const [audioTime, setAudioTime] = useState(0);
+  const [audioDuration, setAudioDuration] = useState(0);
+  const [localAudio, setLocalAudio] = useState(null); // { url, name, size }
+  const [showEmbed, setShowEmbed] = useState(false);
+  const [copiedLink, setCopiedLink] = useState(false);
   const dirtyRef = useRef(false);
   const latestRef = useRef({});
-  const previewRef = useRef(null);
+  const prevTrackIdRef = useRef(null);
+  const audioRef = useRef(null);
+  const localUrlRef = useRef(null);
   const { confirm, toast } = useFeedback();
 
+  // Reset UI only when opening/switching to a different track
   useEffect(() => {
-    if (track) {
+    if (!isOpen || !track) {
+      prevTrackIdRef.current = null;
+      return;
+    }
+    if (prevTrackIdRef.current !== track.id) {
+      prevTrackIdRef.current = track.id;
       setFormData(track);
       latestRef.current = track;
       dirtyRef.current = false;
-      setIsPlayingPreview(false);
+      setIsPlayingAudio(false);
+      setAudioTime(0);
+      setAudioDuration(0);
+      setShowEmbed(false);
+      setRightTab('details');
+      setCopiedLink(false);
     }
-  }, [track]);
+  }, [isOpen, track]);
+
+  // Load local IndexedDB audio blob URL if present (and revoke on cleanup)
+  useEffect(() => {
+    let active = true;
+    const revokeCurrent = () => {
+      if (localUrlRef.current) {
+        URL.revokeObjectURL(localUrlRef.current);
+        localUrlRef.current = null;
+      }
+    };
+
+    if (!isOpen || !track?.id || !track?.hasLocalAudio) {
+      revokeCurrent();
+      setLocalAudio(null);
+      return undefined;
+    }
+
+    getLocalAudioUrl(track.id).then((res) => {
+      if (!active) {
+        if (res?.url) URL.revokeObjectURL(res.url);
+        return;
+      }
+      revokeCurrent();
+      if (res?.url) localUrlRef.current = res.url;
+      setLocalAudio(res);
+    });
+
+    return () => {
+      active = false;
+      revokeCurrent();
+    };
+  }, [isOpen, track?.id, track?.hasLocalAudio]);
+
+  const parsedLink = useMemo(() => parseMusicLink(formData.externalUrl), [formData.externalUrl]);
+  const activeAudioSrc = localAudio?.url || formData.previewUrl || '';
+  const isLocalSource = Boolean(localAudio?.url);
 
   const flushAndClose = useCallback(() => {
-    if (previewRef.current) {
-      previewRef.current.pause();
-    }
-    setIsPlayingPreview(false);
+    if (audioRef.current) audioRef.current.pause();
+    setIsPlayingAudio(false);
     if (dirtyRef.current && track?.id) {
       onUpdate(track.id, latestRef.current);
       dirtyRef.current = false;
@@ -77,28 +142,97 @@ export function MusicDetail({ track, isOpen, onClose, onUpdate, onDelete }) {
     }
   };
 
-  const togglePreview = () => {
-    const el = previewRef.current;
-    if (!el) return;
-    if (isPlayingPreview) {
+  const toggleAudio = () => {
+    const el = audioRef.current;
+    if (!el || !activeAudioSrc) return;
+    if (isPlayingAudio) {
       el.pause();
-      setIsPlayingPreview(false);
+      setIsPlayingAudio(false);
     } else {
-      el.volume = 0.7;
-      el.play().then(() => setIsPlayingPreview(true)).catch(() => toast('Preview unavailable.', 'error'));
+      el.volume = 0.75;
+      el.play().then(() => setIsPlayingAudio(true)).catch(() => toast('Playback unavailable.', 'error'));
     }
+  };
+
+  const handleSeek = (timeSec) => {
+    const el = audioRef.current;
+    if (!el || !activeAudioSrc) return;
+    el.currentTime = Math.max(0, Math.min(audioDuration || timeSec, timeSec));
+    setAudioTime(el.currentTime);
+    if (!isPlayingAudio) {
+      el.volume = 0.75;
+      el.play().then(() => setIsPlayingAudio(true)).catch(() => {});
+    }
+  };
+
+  const handleUploadLocalAudio = async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    try {
+      const meta = await saveLocalAudio(track.id, file);
+      if (localUrlRef.current) URL.revokeObjectURL(localUrlRef.current);
+      const loaded = await getLocalAudioUrl(track.id);
+      if (loaded?.url) localUrlRef.current = loaded.url;
+      setLocalAudio(loaded);
+      setAudioTime(0);
+      setAudioDuration(0);
+      setIsPlayingAudio(false);
+      const patch = {
+        hasLocalAudio: true,
+        localAudioName: meta.name,
+        localAudioSize: meta.size,
+      };
+      setFormData((prev) => {
+        const next = { ...prev, ...patch };
+        latestRef.current = next;
+        return next;
+      });
+      await onUpdate(track.id, { ...latestRef.current, ...patch });
+      toast('Local audio saved on this device!');
+    } catch (err) {
+      toast(err?.message || 'Failed to attach audio file.', 'error');
+    }
+  };
+
+  const handleRemoveLocalAudio = async () => {
+    if (audioRef.current) audioRef.current.pause();
+    setIsPlayingAudio(false);
+    await deleteLocalAudio(track.id);
+    if (localUrlRef.current) {
+      URL.revokeObjectURL(localUrlRef.current);
+      localUrlRef.current = null;
+    }
+    setLocalAudio(null);
+    const patch = { hasLocalAudio: false, localAudioName: '', localAudioSize: 0 };
+    setFormData((prev) => {
+      const next = { ...prev, ...patch };
+      latestRef.current = next;
+      return next;
+    });
+    await onUpdate(track.id, { ...latestRef.current, ...patch });
+    toast('Local audio removed.', 'info');
+  };
+
+  const handleCopyForAeri = () => {
+    if (!parsedLink?.copyUrl) return;
+    navigator.clipboard?.writeText(parsedLink.copyUrl).then(() => {
+      setCopiedLink(true);
+      toast('Link copied — paste it into Aeri or YTM.');
+      setTimeout(() => setCopiedLink(false), 2000);
+    }).catch(() => toast('Could not copy link.', 'error'));
   };
 
   const handleDelete = async () => {
     const ok = await confirm({
       title: `Remove "${track.title}"?`,
-      message: 'This track will be permanently removed from your music archive.',
+      message: 'This track and any attached local audio will be permanently removed.',
       confirmLabel: 'Delete',
       danger: true,
     });
     if (!ok) return;
     dirtyRef.current = false;
-    if (previewRef.current) previewRef.current.pause();
+    if (audioRef.current) audioRef.current.pause();
     await onDelete(track.id);
     toast(`Removed "${track.title}".`, 'info');
     onClose();
@@ -106,125 +240,338 @@ export function MusicDetail({ track, isOpen, onClose, onUpdate, onDelete }) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-8 bg-black/50 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 md:p-8 bg-black/50 backdrop-blur-sm"
       onClick={flushAndClose}
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-2xl w-full max-w-4xl h-[85vh] flex flex-col md:flex-row overflow-hidden shadow-2xl relative"
+        className="bg-[var(--bg-surface)] border border-[var(--border-default)] rounded-2xl w-full max-w-4xl max-h-[90vh] md:h-[85vh] flex flex-col md:flex-row overflow-y-auto md:overflow-hidden shadow-2xl relative"
       >
         <button
           type="button"
           onClick={flushAndClose}
           aria-label="Close"
-          className="absolute top-4 right-4 z-10 p-2 bg-black/30 hover:bg-black/50 backdrop-blur-md rounded-full text-white transition-colors cursor-pointer"
+          className="absolute top-3.5 right-3.5 z-20 p-2 bg-black/40 hover:bg-black/60 backdrop-blur-md rounded-full text-white transition-colors cursor-pointer"
         >
-          <X size={20} />
+          <X size={18} />
         </button>
 
-        {/* Left column - Cover */}
-        <div className="w-full md:w-2/5 h-56 md:h-full relative bg-[var(--bg-elevated)] flex-shrink-0">
-          <CoverImage
-            src={formData.coverUrl}
-            alt={formData.title}
-            fallbackIcon={Music}
-            fallbackText="No Artwork"
-            iconSize={48}
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-transparent flex flex-col justify-end p-6">
-            <h2 className="font-serif text-2xl sm:text-3xl text-white font-medium mb-1 drop-shadow-lg leading-tight">{formData.title}</h2>
-            <p className="text-white/90 text-base sm:text-lg mb-0.5 drop-shadow-md">{formData.artist}</p>
-            <p className="text-white/70 text-xs sm:text-sm font-serif italic drop-shadow-md">{formData.album}</p>
-            {formData.previewUrl && (
-              <div className="mt-3">
-                <audio
-                  ref={previewRef}
-                  src={formData.previewUrl}
-                  onEnded={() => setIsPlayingPreview(false)}
-                />
+        {/* Left column - Cover, Local/Preview Player & Embed Toggle */}
+        <div className="w-full md:w-2/5 min-h-[240px] md:h-full relative bg-[var(--bg-elevated)] flex-shrink-0">
+          {showEmbed && parsedLink?.embedUrl ? (
+            <div className="w-full h-full flex flex-col bg-[#121610] p-4 pt-12 md:pt-6 justify-center gap-3">
+              <div className="flex items-center justify-between gap-2 text-white/80 text-xs">
+                <span className="truncate font-serif">{formData.title} · {parsedLink.label}</span>
                 <button
                   type="button"
-                  onClick={togglePreview}
-                  className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/90 text-[#1E2619] text-xs font-semibold hover:bg-white transition-colors cursor-pointer shadow"
+                  onClick={() => setShowEmbed(false)}
+                  className="px-2.5 py-1 rounded-full bg-white/10 hover:bg-white/20 text-white text-[11px] shrink-0 cursor-pointer"
                 >
-                  {isPlayingPreview ? <Pause size={13} /> : <Play size={13} />}
-                  {isPlayingPreview ? 'Pause Preview' : 'Play 30s Preview'}
+                  Show Cover
                 </button>
               </div>
-            )}
-          </div>
+              <iframe
+                title={`${formData.title} player`}
+                src={parsedLink.embedUrl}
+                width="100%"
+                height={getEmbedHeight(parsedLink.kind)}
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                loading="lazy"
+                className="rounded-xl border border-white/10 bg-black"
+              />
+              <div className="flex flex-wrap items-center gap-2 pt-1">
+                {parsedLink.openUrl && (
+                  <a
+                    href={parsedLink.openUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs transition-colors"
+                  >
+                    <ExternalLink size={12} /> Open Source
+                  </a>
+                )}
+                <button
+                  type="button"
+                  onClick={handleCopyForAeri}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs transition-colors cursor-pointer"
+                >
+                  {copiedLink ? <Check size={12} /> : <Copy size={12} />}
+                  {copiedLink ? 'Copied!' : 'Copy for Aeri'}
+                </button>
+              </div>
+            </div>
+          ) : (
+            <>
+              <CoverImage
+                src={formData.coverUrl}
+                alt={formData.title}
+                fallbackIcon={Music}
+                fallbackText="No Artwork"
+                iconSize={48}
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex flex-col justify-end p-5 sm:p-6">
+                <h2 className="font-serif text-2xl sm:text-3xl text-white font-medium mb-1 drop-shadow-lg leading-tight">{formData.title}</h2>
+                <p className="text-white/90 text-sm sm:text-base mb-0.5 drop-shadow-md">{formData.artist}</p>
+                {formData.album && (
+                  <p className="text-white/70 text-xs sm:text-sm font-serif italic drop-shadow-md">{formData.album}</p>
+                )}
+
+                {activeAudioSrc && (
+                  <div className="mt-3 space-y-1.5">
+                    <audio
+                      ref={audioRef}
+                      src={activeAudioSrc}
+                      onTimeUpdate={(e) => setAudioTime(e.currentTarget.currentTime)}
+                      onLoadedMetadata={(e) => setAudioDuration(e.currentTarget.duration || 0)}
+                      onEnded={() => {
+                        setIsPlayingAudio(false);
+                        setAudioTime(0);
+                      }}
+                    />
+                    <div className="flex items-center gap-2">
+                      <span className="text-[10px] font-mono text-white/80 tabular-nums w-8">{formatTime(audioTime)}</span>
+                      <input
+                        type="range"
+                        min="0"
+                        max={audioDuration || 100}
+                        step="0.2"
+                        value={Math.min(audioTime, audioDuration || 100)}
+                        onChange={(e) => handleSeek(parseFloat(e.target.value))}
+                        aria-label="Seek track"
+                        className="flex-1 h-1 accent-white cursor-pointer"
+                      />
+                      <span className="text-[10px] font-mono text-white/80 tabular-nums w-8 text-right">{formatTime(audioDuration)}</span>
+                    </div>
+                  </div>
+                )}
+
+                <div className="mt-3 flex flex-wrap items-center gap-2">
+                  {activeAudioSrc && (
+                    <button
+                      type="button"
+                      onClick={toggleAudio}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/95 text-[#1E2619] text-xs font-semibold hover:bg-white transition-colors cursor-pointer shadow"
+                    >
+                      {isPlayingAudio ? <Pause size={13} /> : <Play size={13} />}
+                      {isPlayingAudio
+                        ? 'Pause'
+                        : isLocalSource
+                          ? 'Play Full Track'
+                          : 'Play 30s Preview'}
+                    </button>
+                  )}
+
+                  {parsedLink?.embedUrl && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (audioRef.current) audioRef.current.pause();
+                        setIsPlayingAudio(false);
+                        setAudioTime(0);
+                        setShowEmbed(true);
+                      }}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--accent-primary)] text-white text-xs font-semibold hover:bg-[var(--accent-primary-hover)] transition-colors cursor-pointer shadow"
+                    >
+                      <Disc3 size={13} /> Embed Player
+                    </button>
+                  )}
+
+                  {parsedLink?.openUrl && (
+                    <a
+                      href={parsedLink.openUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      title="Open in source app"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-black/45 hover:bg-black/65 border border-white/20 text-white text-xs backdrop-blur-xs transition-colors"
+                    >
+                      <ExternalLink size={12} /> Open
+                    </a>
+                  )}
+
+                  {parsedLink?.copyUrl && (
+                    <button
+                      type="button"
+                      onClick={handleCopyForAeri}
+                      title="Copy link to paste into Aeri / YouTube Music"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-black/45 hover:bg-black/65 border border-white/20 text-white text-xs backdrop-blur-xs transition-colors cursor-pointer"
+                    >
+                      {copiedLink ? <Check size={12} /> : <Copy size={12} />}
+                      {copiedLink ? 'Copied' : 'Aeri'}
+                    </button>
+                  )}
+                </div>
+              </div>
+            </>
+          )}
         </div>
 
-        {/* Right column - Details & Edit */}
-        <div className="w-full md:w-3/5 p-5 sm:p-6 overflow-y-auto flex flex-col gap-5 sm:gap-6">
-          <div className="flex flex-wrap items-center gap-3 sm:gap-4 border-b border-[var(--border-subtle)] pb-4">
-            <div className="flex-1 min-w-[125px]">
-              <label className="text-xs text-[var(--text-muted)] uppercase tracking-wider block mb-1">Status</label>
-              <CustomSelect
-                value={formData.status || 'listening'}
-                onChange={(e) => handleChange('status', e.target.value, true)}
-                className={`text-sm px-3 py-1.5 rounded-lg border-none focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] font-medium appearance-none cursor-pointer w-full ${getStatusStyles(formData.status)}`}
-              >
-                {STATUSES.map((s) => (
-                  <option key={s} value={s} className="bg-[var(--bg-surface)] text-[var(--text-primary)]">
-                    {s.replace('_', ' ').replace(/\b\w/g, (l) => l.toUpperCase())}
-                  </option>
-                ))}
-              </CustomSelect>
-            </div>
-
-            <div className="flex-1 min-w-[105px]">
-              <label className="text-xs text-[var(--text-muted)] uppercase tracking-wider block mb-1">Rating</label>
-              <div className="flex items-center gap-1 bg-[var(--bg-base)] px-3 py-1.5 rounded-lg border border-[var(--border-default)]">
-                <Star size={14} className="text-[var(--badge-highly-rec-bg)]" />
-                <input
-                  type="number" min="0" max="10" step="0.5"
-                  value={formData.rating ?? 0}
-                  onChange={(e) => handleChange('rating', Math.min(10, Math.max(0, parseFloat(e.target.value) || 0)))}
-                  onBlur={handleBlur}
-                  className="w-12 bg-transparent text-sm font-medium focus:outline-none"
-                />
-                <span className="text-sm text-[var(--text-muted)]">/ 10</span>
-              </div>
-            </div>
-
-            <div className="flex-1 min-w-[105px]">
-              <label className="text-xs text-[var(--text-muted)] uppercase tracking-wider block mb-1">Plays</label>
-              <div className="flex items-center gap-1 bg-[var(--bg-base)] px-3 py-1.5 rounded-lg border border-[var(--border-default)]">
-                <Play size={14} className="text-[var(--text-muted)]" />
-                <input
-                  type="number" min="0"
-                  value={formData.playCount ?? 0}
-                  onChange={(e) => handleChange('playCount', Math.max(0, parseInt(e.target.value, 10) || 0))}
-                  onBlur={handleBlur}
-                  className="w-16 bg-transparent text-sm font-medium focus:outline-none"
-                />
-              </div>
-            </div>
+        {/* Right column - Details & Lyrics tabs */}
+        <div className="w-full md:w-3/5 p-5 sm:p-6 md:overflow-y-auto flex flex-col gap-5">
+          {/* Tab Switcher */}
+          <div className="flex items-center gap-1 p-1 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] w-fit">
+            <button
+              type="button"
+              onClick={() => setRightTab('details')}
+              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+                rightTab === 'details' ? 'bg-[var(--accent-primary)] text-white' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+              }`}
+            >
+              <FileText size={13} /> Details &amp; Notes
+            </button>
+            <button
+              type="button"
+              onClick={() => setRightTab('lyrics')}
+              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+                rightTab === 'lyrics' ? 'bg-[var(--accent-primary)] text-white' : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+              }`}
+            >
+              <AlignLeft size={13} /> Lyrics
+            </button>
           </div>
 
-          <div className="flex-1 min-h-[140px] flex flex-col">
-            <label className="text-xs text-[var(--text-muted)] uppercase tracking-wider block mb-2">Notes & Thoughts</label>
-            <textarea
-              value={formData.notes || ''}
-              onChange={(e) => handleChange('notes', e.target.value)}
-              onBlur={handleBlur}
-              placeholder="What do you feel when listening to this?"
-              className="flex-1 w-full bg-[var(--bg-base)] border border-[var(--border-default)] rounded-xl p-4 text-[var(--text-primary)] font-serif italic text-base leading-relaxed focus:outline-none focus:border-[var(--accent-primary)] resize-none"
+          {rightTab === 'details' ? (
+            <>
+              <div className="flex flex-wrap items-center gap-3 border-b border-[var(--border-subtle)] pb-4">
+                <div className="flex-1 min-w-[125px]">
+                  <label className="text-xs text-[var(--text-muted)] uppercase tracking-wider block mb-1">Status</label>
+                  <CustomSelect
+                    value={formData.status || 'listening'}
+                    onChange={(e) => handleChange('status', e.target.value, true)}
+                    className={`text-sm px-3 py-1.5 rounded-lg border-none focus:outline-none focus:ring-2 focus:ring-[var(--accent-primary)] font-medium appearance-none cursor-pointer w-full ${getStatusStyles(formData.status)}`}
+                  >
+                    {STATUSES.map((s) => (
+                      <option key={s} value={s} className="bg-[var(--bg-surface)] text-[var(--text-primary)]">
+                        {s.replace('_', ' ').replace(/\b\w/g, (l) => l.toUpperCase())}
+                      </option>
+                    ))}
+                  </CustomSelect>
+                </div>
+
+                <div className="flex-1 min-w-[105px]">
+                  <label className="text-xs text-[var(--text-muted)] uppercase tracking-wider block mb-1">Rating</label>
+                  <div className="flex items-center gap-1 bg-[var(--bg-base)] px-3 py-1.5 rounded-lg border border-[var(--border-default)]">
+                    <Star size={14} className="text-[var(--badge-highly-rec-bg)]" />
+                    <input
+                      type="number" min="0" max="10" step="0.5"
+                      value={formData.rating ?? 0}
+                      onChange={(e) => handleChange('rating', Math.min(10, Math.max(0, parseFloat(e.target.value) || 0)))}
+                      onBlur={handleBlur}
+                      className="w-12 bg-transparent text-sm font-medium focus:outline-none"
+                    />
+                    <span className="text-sm text-[var(--text-muted)]">/ 10</span>
+                  </div>
+                </div>
+
+                <div className="flex-1 min-w-[105px]">
+                  <label className="text-xs text-[var(--text-muted)] uppercase tracking-wider block mb-1">Plays</label>
+                  <div className="flex items-center gap-1 bg-[var(--bg-base)] px-3 py-1.5 rounded-lg border border-[var(--border-default)]">
+                    <Play size={14} className="text-[var(--text-muted)]" />
+                    <input
+                      type="number" min="0"
+                      value={formData.playCount ?? 0}
+                      onChange={(e) => handleChange('playCount', Math.max(0, parseInt(e.target.value, 10) || 0))}
+                      onBlur={handleBlur}
+                      className="w-16 bg-transparent text-sm font-medium focus:outline-none"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              {/* Source link & local audio attachment */}
+              <div className="p-3.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-subtle)] space-y-3">
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-1">
+                    <label className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
+                      <Link2 size={11} /> YouTube / Spotify / SoundCloud URL
+                    </label>
+                    {parsedLink && (
+                      <span className="text-[10px] text-[var(--accent-primary)] font-medium">
+                        {parsedLink.label}
+                      </span>
+                    )}
+                  </div>
+                  <input
+                    type="url"
+                    value={formData.externalUrl || ''}
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      const info = parseMusicLink(val);
+                      setFormData((prev) => {
+                        const next = {
+                          ...prev,
+                          externalUrl: val,
+                          platform: info?.platform || prev.platform,
+                        };
+                        latestRef.current = next;
+                        dirtyRef.current = true;
+                        return next;
+                      });
+                    }}
+                    onBlur={handleBlur}
+                    placeholder="Paste link for embedded full-song player…"
+                    className="w-full bg-[var(--bg-base)] border border-[var(--border-default)] rounded-lg px-3 py-1.5 text-xs text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-primary)]"
+                  />
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border-subtle)]">
+                  <div className="min-w-0">
+                    <div className="text-[11px] uppercase tracking-wider text-[var(--text-muted)]">Local Audio File</div>
+                    <div className="text-xs text-[var(--text-secondary)] truncate">
+                      {formData.hasLocalAudio
+                        ? `${formData.localAudioName || 'Attached audio'}${formData.localAudioSize ? ` (${formatBytes(formData.localAudioSize)})` : ''}`
+                        : 'None — attach .mp3/.m4a/.wav for offline full playback'}
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2 shrink-0">
+                    {formData.hasLocalAudio && (
+                      <button
+                        type="button"
+                        onClick={handleRemoveLocalAudio}
+                        className="px-2.5 py-1 rounded-lg border border-[var(--border-default)] text-[11px] text-red-400 hover:bg-red-500/10 cursor-pointer"
+                      >
+                        Remove
+                      </button>
+                    )}
+                    <label className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] text-[11px] font-medium text-[var(--text-primary)] hover:border-[var(--accent-primary)] cursor-pointer">
+                      <Upload size={11} /> {formData.hasLocalAudio ? 'Replace' : 'Upload'}
+                      <input type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.opus,.flac,.aac" onChange={handleUploadLocalAudio} className="hidden" />
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex-1 min-h-[120px] flex flex-col">
+                <label className="text-xs text-[var(--text-muted)] uppercase tracking-wider block mb-2">Notes &amp; Thoughts</label>
+                <textarea
+                  value={formData.notes || ''}
+                  onChange={(e) => handleChange('notes', e.target.value)}
+                  onBlur={handleBlur}
+                  placeholder="What do you feel when listening to this?"
+                  className="flex-1 w-full bg-[var(--bg-base)] border border-[var(--border-default)] rounded-xl p-4 text-[var(--text-primary)] font-serif italic text-base leading-relaxed focus:outline-none focus:border-[var(--accent-primary)] resize-none"
+                />
+              </div>
+
+              {formData.genres?.length > 0 && (
+                <div>
+                  <label className="text-xs text-[var(--text-muted)] uppercase tracking-wider block mb-2">Genres</label>
+                  <div className="flex flex-wrap gap-2">
+                    {formData.genres.map((g) => (
+                      <span key={g} className="text-xs px-2.5 py-1 rounded-full border border-[var(--tag-border)] text-[var(--tag-text)]">
+                        {g}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </>
+          ) : (
+            <LyricsPanel
+              track={formData}
+              currentTime={audioTime}
+              isPlaying={isPlayingAudio}
+              canSeek={Boolean(activeAudioSrc)}
+              onSeek={handleSeek}
             />
-          </div>
-
-          {formData.genres?.length > 0 && (
-            <div>
-              <label className="text-xs text-[var(--text-muted)] uppercase tracking-wider block mb-2">Genres</label>
-              <div className="flex flex-wrap gap-2">
-                {formData.genres.map((g) => (
-                  <span key={g} className="text-xs px-2.5 py-1 rounded-full border border-[var(--tag-border)] text-[var(--tag-text)]">
-                    {g}
-                  </span>
-                ))}
-              </div>
-            </div>
           )}
 
           <div className="pt-4 border-t border-[var(--border-subtle)] flex justify-between items-center mt-auto">

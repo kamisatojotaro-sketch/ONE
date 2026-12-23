@@ -1,13 +1,15 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Music, Plus, Search, Filter } from 'lucide-react';
+import { Music, Plus, Search, Filter, Radio } from 'lucide-react';
 import { useMusic } from '../hooks/useMusic';
 import { useFeedback } from '../context/FeedbackContext';
 import { MusicCard } from '../components/music/MusicCard';
 import { AddMusicModal } from '../components/music/AddMusicModal';
 import { MusicDetail } from '../components/music/MusicDetail';
 import { MusicStats } from '../components/music/MusicStats';
+import { RadioBar } from '../components/music/RadioBar';
 import { CustomSelect } from '../components/shared/CustomSelect';
+import { saveLocalAudio } from '../utils/localAudioStore';
 
 const FILTER_TABS = ['All', 'Listening', 'Loved', 'On Repeat', 'Archived'];
 
@@ -16,6 +18,7 @@ export default function MusicPage() {
   const { toast } = useFeedback();
   const [searchParams, setSearchParams] = useSearchParams();
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
+  const [showRadio, setShowRadio] = useState(false);
   const [selectedTrack, setSelectedTrack] = useState(null);
 
   const [filter, setFilter] = useState('All');
@@ -41,6 +44,24 @@ export default function MusicPage() {
       }
     }
   }, [searchParams, setSearchParams, tracks]);
+
+  const handleAddTrack = async (trackData, localFile) => {
+    const created = await addTrack({
+      ...trackData,
+      hasLocalAudio: false,
+      localAudioName: '',
+      localAudioSize: 0,
+    });
+    if (localFile && created?.id) {
+      const meta = await saveLocalAudio(created.id, localFile);
+      await updateTrack(created.id, {
+        hasLocalAudio: true,
+        localAudioName: meta.name,
+        localAudioSize: meta.size,
+      });
+    }
+    return created;
+  };
 
   const handleIncrementPlay = async (track) => {
     const nextPlays = (parseInt(track.playCount, 10) || 0) + 1;
@@ -97,13 +118,28 @@ export default function MusicPage() {
             softly heard
           </p>
         </div>
-        <button 
-          onClick={() => setIsAddModalOpen(true)}
-          className="hidden md:flex items-center gap-2 bg-[var(--accent-primary)] hover:bg-[var(--accent-primary-hover)] text-white px-5 py-2.5 rounded-full font-medium transition-colors shadow-sm"
-        >
-          <Plus size={18} /> Add Track
-        </button>
+        <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => setShowRadio((v) => !v)}
+            className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-medium border transition-colors cursor-pointer ${
+              showRadio
+                ? 'bg-[var(--bg-elevated)] border-[var(--accent-primary)] text-[var(--accent-primary)]'
+                : 'bg-[var(--bg-surface)] border-[var(--border-default)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+            }`}
+          >
+            <Radio size={16} /> Study Radio
+          </button>
+          <button
+            onClick={() => setIsAddModalOpen(true)}
+            className="hidden md:flex items-center gap-2 bg-[var(--accent-primary)] hover:bg-[var(--accent-primary-hover)] text-white px-5 py-2.5 rounded-full font-medium transition-colors shadow-sm cursor-pointer"
+          >
+            <Plus size={18} /> Add Track
+          </button>
+        </div>
       </div>
+
+      {showRadio && <RadioBar onClose={() => setShowRadio(false)} />}
 
       <MusicStats tracks={tracks} />
 
@@ -195,14 +231,14 @@ export default function MusicPage() {
       </button>
 
       {/* Modals */}
-      <AddMusicModal 
-        isOpen={isAddModalOpen} 
-        onClose={() => setIsAddModalOpen(false)} 
-        onAdd={addTrack} 
+      <AddMusicModal
+        isOpen={isAddModalOpen}
+        onClose={() => setIsAddModalOpen(false)}
+        onAdd={handleAddTrack}
       />
       
       <MusicDetail 
-        track={selectedTrack} 
+        track={selectedTrack ? (tracks.find((t) => t.id === selectedTrack.id) || selectedTrack) : null}
         isOpen={!!selectedTrack} 
         onClose={() => setSelectedTrack(null)}
         onUpdate={updateTrack}

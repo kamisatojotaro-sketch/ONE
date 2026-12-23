@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { getDB } from '../db';
+import { deleteLocalAudio } from '../utils/localAudioStore';
 
 export function useMusic() {
   const [tracks, setTracks] = useState([]);
@@ -73,6 +74,7 @@ export function useMusic() {
     try {
       const db = await getDB();
       await db.delete('music_events', id);
+      await deleteLocalAudio(id);
       await refreshTracks();
     } catch (error) {
       console.error('Error deleting track:', error);

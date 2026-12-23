@@ -1,0 +1,291 @@
+import React, { useState, useEffect, useRef } from 'react';
+import { Loader2, Search, RefreshCw, AlignLeft } from 'lucide-react';
+import { fetchLyrics, searchLyricsOptions } from '../../api/lrclib';
+
+const lyricsCache = new Map();
+
+function formatTimestamp(sec) {
+  const s = Math.max(0, Math.floor(sec || 0));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+}
+
+export function LyricsPanel({ track, currentTime = 0, isPlaying = false, canSeek = false, onSeek }) {
+  const cacheKey = `${(track?.title || '').trim().toLowerCase()}|${(track?.artist || '').trim().toLowerCase()}`;
+  const [lyrics, setLyrics] = useState(() => lyricsCache.get(cacheKey) || null);
+  const [status, setStatus] = useState(() => (lyricsCache.has(cacheKey) ? 'ready' : 'idle')); // idle | loading | ready | missing | error
+  const [showSearch, setShowSearch] = useState(false);
+  const [searchText, setSearchText] = useState('');
+  const [searchResults, setSearchResults] = useState([]);
+  const [searching, setSearching] = useState(false);
+  const listRef = useRef(null);
+  const activeLineRef = useRef(null);
+
+  useEffect(() => {
+    if (!track?.title) return undefined;
+    if (lyricsCache.has(cacheKey)) {
+      const cached = lyricsCache.get(cacheKey);
+      setLyrics(cached);
+      setStatus(cached ? 'ready' : 'missing');
+      return undefined;
+    }
+
+    const controller = new AbortController();
+    setStatus('loading');
+    setLyrics(null);
+    fetchLyrics(
+      { title: track.title, artist: track.artist, album: track.album },
+      controller.signal
+    )
+      .then((res) => {
+        lyricsCache.set(cacheKey, res);
+        setLyrics(res);
+        setStatus(res ? 'ready' : 'missing');
+      })
+      .catch((err) => {
+        if (err.name === 'AbortError') return;
+        setStatus('error');
+      });
+
+    return () => controller.abort();
+  }, [cacheKey, track?.title, track?.artist, track?.album]);
+
+  const parsedLines = lyrics?.parsedLines || [];
+  let activeIdx = -1;
+  if (parsedLines.length > 0 && (isPlaying || currentTime > 0)) {
+    for (let i = 0; i < parsedLines.length; i++) {
+      if (currentTime >= parsedLines[i].time) activeIdx = i;
+      else break;
+    }
+  }
+
+  useEffect(() => {
+    if (!isPlaying || activeIdx < 0 || !activeLineRef.current || !listRef.current) return;
+    const container = listRef.current;
+    const el = activeLineRef.current;
+    const targetTop = el.offsetTop - container.clientHeight / 2 + el.clientHeight / 2;
+    container.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
+  }, [activeIdx, isPlaying]);
+
+  const handleManualSearch = async (e) => {
+    e?.preventDefault();
+    const q = searchText.trim();
+    if (q.length < 2) return;
+    setSearching(true);
+    try {
+      const res = await searchLyricsOptions(q);
+      setSearchResults(res.slice(0, 8));
+    } catch {
+      setSearchResults([]);
+    } finally {
+      setSearching(false);
+    }
+  };
+
+  const handlePickResult = (item) => {
+    lyricsCache.set(cacheKey, item);
+    setLyrics(item);
+    setStatus('ready');
+    setShowSearch(false);
+  };
+
+  const handleRetry = () => {
+    lyricsCache.delete(cacheKey);
+    setStatus('loading');
+    fetchLyrics({ title: track.title, artist: track.artist, album: track.album })
+      .then((res) => {
+        lyricsCache.set(cacheKey, res);
+        setLyrics(res);
+        setStatus(res ? 'ready' : 'missing');
+      })
+      .catch(() => setStatus('error'));
+  };
+
+  return (
+    <div className="flex flex-col flex-1 min-h-[220px] gap-3">
+      {/* Top toolbar */}
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2 min-w-0">
+          <span className="text-[11px] uppercase tracking-wider text-[var(--text-muted)] font-medium">
+            LRCLIB Lyrics
+          </span>
+          {lyrics?.parsedLines?.length > 0 && (
+            <span className="text-[10px] px-2 py-0.5 rounded-full bg-[var(--accent-primary)]/15 text-[var(--accent-primary)] font-semibold">
+              Synced
+            </span>
+          )}
+          {lyrics?.instrumental && (
+            <span className="text-[10px] px-2 py-0.5 rounded-full bg-[var(--bg-elevated)] border border-[var(--border-subtle)] text-[var(--text-muted)]">
+              Instrumental
+            </span>
+          )}
+        </div>
+        <div className="flex items-center gap-1.5">
+          <button
+            type="button"
+            onClick={() => {
+              setShowSearch((v) => !v);
+              if (!searchText) setSearchText(`${track?.title || ''} ${track?.artist || ''}`.trim());
+            }}
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-[var(--border-default)] bg-[var(--bg-base)] text-[11px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+          >
+            <Search size={12} /> {showSearch ? 'Hide' : 'Change'}
+          </button>
+          <button
+            type="button"
+            onClick={handleRetry}
+            title="Refresh lyrics"
+            className="p-1.5 rounded-lg border border-[var(--border-default)] bg-[var(--bg-base)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
+          >
+            <RefreshCw size={12} />
+          </button>
+        </div>
+      </div>
+
+      {/* Manual search picker */}
+      {showSearch && (
+        <div className="p-3 rounded-xl bg-[var(--bg-base)] border border-[var(--border-default)] space-y-2.5">
+          <form onSubmit={handleManualSearch} className="flex gap-2">
+            <input
+              type="text"
+              value={searchText}
+              onChange={(e) => setSearchText(e.target.value)}
+              placeholder="Search song & artist on LRCLIB…"
+              className="flex-1 min-w-0 px-3 py-1.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-default)] text-xs text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-primary)]"
+            />
+            <button
+              type="submit"
+              disabled={searching}
+              className="px-3 py-1.5 rounded-lg bg-[var(--accent-primary)] text-white text-xs font-medium cursor-pointer disabled:opacity-60"
+            >
+              {searching ? <Loader2 size={13} className="animate-spin" /> : 'Search'}
+            </button>
+          </form>
+          {searchResults.length > 0 && (
+            <div className="max-h-36 overflow-y-auto space-y-1 pr-1">
+              {searchResults.map((item) => (
+                <button
+                  key={item.id || `${item.trackName}-${item.duration}`}
+                  type="button"
+                  onClick={() => handlePickResult(item)}
+                  className="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-[var(--bg-elevated)] transition-colors cursor-pointer flex items-center justify-between gap-2"
+                >
+                  <div className="min-w-0">
+                    <div className="text-xs font-medium text-[var(--text-primary)] truncate">{item.trackName}</div>
+                    <div className="text-[11px] text-[var(--text-muted)] truncate">
+                      {item.artistName}{item.albumName ? ` · ${item.albumName}` : ''}
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    {item.parsedLines.length > 0 && (
+                      <span className="text-[10px] px-1.5 py-0.5 rounded bg-[var(--accent-primary)]/15 text-[var(--accent-primary)]">
+                        Synced
+                      </span>
+                    )}
+                    {item.duration > 0 && (
+                      <span className="text-[10px] font-mono text-[var(--text-muted)]">
+                        {formatTimestamp(item.duration)}
+                      </span>
+                    )}
+                  </div>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Body */}
+      <div
+        ref={listRef}
+        className="relative flex-1 min-h-[180px] max-h-[340px] md:max-h-none overflow-y-auto rounded-xl bg-[var(--bg-base)] border border-[var(--border-default)] p-4"
+      >
+        {status === 'loading' && (
+          <div className="h-full flex flex-col items-center justify-center gap-2 text-xs text-[var(--text-muted)] py-12">
+            <Loader2 size={18} className="animate-spin text-[var(--accent-primary)]" />
+            Fetching lyrics…
+          </div>
+        )}
+
+        {status === 'error' && (
+          <div className="h-full flex flex-col items-center justify-center gap-2 text-xs text-[var(--text-muted)] py-12 text-center">
+            <AlignLeft size={20} className="opacity-50" />
+            Could not reach LRCLIB right now.
+            <button type="button" onClick={handleRetry} className="text-[var(--accent-primary)] hover:underline cursor-pointer">
+              Try again
+            </button>
+          </div>
+        )}
+
+        {status === 'missing' && (
+          <div className="h-full flex flex-col items-center justify-center gap-2 text-xs text-[var(--text-muted)] py-12 text-center">
+            <AlignLeft size={20} className="opacity-50" />
+            No lyrics found automatically.
+            <button
+              type="button"
+              onClick={() => {
+                setShowSearch(true);
+                if (!searchText) setSearchText(`${track?.title || ''} ${track?.artist || ''}`.trim());
+              }}
+              className="text-[var(--accent-primary)] hover:underline cursor-pointer"
+            >
+              Search manually
+            </button>
+          </div>
+        )}
+
+        {status === 'ready' && lyrics?.instrumental && (
+          <div className="h-full flex items-center justify-center text-sm font-serif italic text-[var(--text-muted)] py-12">
+            Instrumental track
+          </div>
+        )}
+
+        {status === 'ready' && parsedLines.length > 0 && (
+          <div className="space-y-2">
+            {parsedLines.map((line, idx) => {
+              const isActive = idx === activeIdx;
+              return (
+                <button
+                  key={`${idx}-${line.time}`}
+                  ref={isActive ? activeLineRef : undefined}
+                  type="button"
+                  onClick={() => canSeek && onSeek?.(line.time)}
+                  className={`w-full text-left flex items-baseline gap-3 px-2 py-1 rounded-lg transition-all ${
+                    canSeek ? 'cursor-pointer hover:bg-[var(--bg-elevated)]' : 'cursor-default'
+                  } ${
+                    isActive
+                      ? 'bg-[var(--accent-primary)]/15 text-[var(--text-primary)] font-semibold'
+                      : 'text-[var(--text-secondary)]'
+                  }`}
+                >
+                  <span className="text-[10px] font-mono text-[var(--text-muted)] shrink-0 tabular-nums">
+                    {formatTimestamp(line.time)}
+                  </span>
+                  <span className={`font-serif text-sm sm:text-base leading-relaxed ${isActive ? 'text-[var(--accent-primary)]' : ''}`}>
+                    {line.text || '♪'}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        )}
+
+        {status === 'ready' && parsedLines.length === 0 && lyrics?.plain && (
+          <pre className="whitespace-pre-wrap font-serif text-sm sm:text-base leading-relaxed text-[var(--text-secondary)]">
+            {lyrics.plain}
+          </pre>
+        )}
+      </div>
+
+      {status === 'ready' && (
+        <div className="text-[11px] text-[var(--text-muted)] flex items-center justify-between gap-2">
+          <span className="truncate">
+            {lyrics?.trackName} — {lyrics?.artistName}
+          </span>
+          {canSeek && parsedLines.length > 0 && (
+            <span className="shrink-0">Tap any line to jump</span>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
