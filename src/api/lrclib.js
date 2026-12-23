@@ -1,4 +1,6 @@
 // Free, zero-key synced lyrics lookup via LRCLIB (https://lrclib.net).
+// Supports duration-aware matching so Music Video cuts (e.g. 190s) don't drift
+// against shorter Album cuts (e.g. 184s).
 
 const LRCLIB_BASE = 'https://lrclib.net/api';
 const LRC_LINE_RE = /\[(\d{1,2}):(\d{2})(?:[.:](\d{1,3}))?\]/g;
@@ -34,7 +36,7 @@ function normalizeResult(item) {
     trackName: item.trackName || '',
     artistName: item.artistName || '',
     albumName: item.albumName || '',
-    duration: item.duration || 0,
+    duration: Number(item.duration) || 0,
     instrumental: Boolean(item.instrumental),
     synced,
     plain,
@@ -42,34 +44,81 @@ function normalizeResult(item) {
   };
 }
 
-export async function fetchLyrics({ title, artist, album }, signal) {
+function pickBestCandidate(results, targetDuration, targetTitle) {
+  if (!results.length) return null;
+  const syncedOnly = results.filter((r) => r.parsedLines.length > 0);
+  const pool = syncedOnly.length > 0 ? syncedOnly : results;
+
+  const cleanTitle = (targetTitle || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+
+  if (targetDuration && targetDuration > 10) {
+    // Rank primarily by closest duration so video intros match video LRC timestamps
+    const scored = pool.map((r) => {
+      const durDiff = r.duration > 0 ? Math.abs(r.duration - targetDuration) : 999;
+      const titleMatch = cleanTitle && (r.trackName || '').toLowerCase().includes(cleanTitle) ? 0 : 1;
+      const isMusicVideo = /official|music video/i.test(r.trackName) ? 0 : 1;
+      // Prefer exact duration (<= 2s diff), break ties by music-video label when track is longer cut
+      return { r, score: durDiff * 10 + titleMatch * 3 + (durDiff <= 2 ? isMusicVideo * 0.2 : 0) };
+    });
+    scored.sort((a, b) => a.score - b.score);
+    return scored[0].r;
+  }
+
+  return pool[0];
+}
+
+export async function fetchLyrics({ title, artist, album, duration }, signal) {
   const cleanTitle = (title || '').trim();
   const cleanArtist = (artist || '').trim();
+  const cleanDur = Number.isFinite(duration) && duration > 10 ? Math.round(duration) : 0;
   if (!cleanTitle) return null;
 
-  // 1) Try exact match first
-  if (cleanArtist) {
+  // 1) If we know exact playback duration, try LRCLIB exact /get with duration first
+  if (cleanArtist && cleanDur > 0) {
     try {
       const params = new URLSearchParams({
         track_name: cleanTitle,
         artist_name: cleanArtist,
+        duration: String(cleanDur),
       });
       if (album?.trim()) params.set('album_name', album.trim());
       const res = await fetch(`${LRCLIB_BASE}/get?${params.toString()}`, { signal });
       if (res.ok) {
         const data = await res.json();
         const normalized = normalizeResult(data);
-        if (normalized) return normalized;
+        if (normalized && normalized.parsedLines.length > 0 && Math.abs(normalized.duration - cleanDur) <= 2) {
+          return normalized;
+        }
       }
     } catch (err) {
       if (err.name === 'AbortError') throw err;
     }
   }
 
-  // 2) Fallback search (prioritize synced lyrics)
+  // 2) Search all cuts and pick closest duration match (prioritizes synced)
   const q = [cleanTitle, cleanArtist].filter(Boolean).join(' ');
   const results = await searchLyricsOptions(q, signal);
-  return results.find((r) => r.parsedLines.length > 0) || results[0] || null;
+  const best = pickBestCandidate(results, cleanDur, cleanTitle);
+  if (best) return best;
+
+  // 3) Fallback exact match without duration
+  if (cleanArtist) {
+    try {
+      const params = new URLSearchParams({
+        track_name: cleanTitle,
+        artist_name: cleanArtist,
+      });
+      const res = await fetch(`${LRCLIB_BASE}/get?${params.toString()}`, { signal });
+      if (res.ok) {
+        const data = await res.json();
+        return normalizeResult(data);
+      }
+    } catch (err) {
+      if (err.name === 'AbortError') throw err;
+    }
+  }
+
+  return null;
 }
 
 export async function searchLyricsOptions(query, signal) {

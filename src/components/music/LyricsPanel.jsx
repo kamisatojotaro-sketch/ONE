@@ -12,6 +12,7 @@ function formatTimestamp(sec) {
 export function LyricsPanel({
   track,
   currentTime = 0,
+  duration = 0,
   isPlaying = false,
   canSeek = false,
   syncMode = 'none',
@@ -19,9 +20,13 @@ export function LyricsPanel({
   onOpenYouTube,
   onSeek,
 }) {
-  const cacheKey = `${(track?.title || '').trim().toLowerCase()}|${(track?.artist || '').trim().toLowerCase()}`;
-  const [lyrics, setLyrics] = useState(() => lyricsCache.get(cacheKey) || null);
-  const [status, setStatus] = useState(() => (lyricsCache.has(cacheKey) ? 'ready' : 'idle')); // idle | loading | ready | missing | error
+  const durBucket = duration > 10 && (syncMode === 'local' || syncMode === 'youtube') ? Math.round(duration) : 0;
+  const cacheKey = `${(track?.title || '').trim().toLowerCase()}|${(track?.artist || '').trim().toLowerCase()}|${durBucket}`;
+  const baseKey = `${(track?.title || '').trim().toLowerCase()}|${(track?.artist || '').trim().toLowerCase()}|0`;
+  const initialCached = lyricsCache.get(cacheKey) ?? (durBucket === 0 ? lyricsCache.get(baseKey) : undefined);
+
+  const [lyrics, setLyrics] = useState(() => initialCached || null);
+  const [status, setStatus] = useState(() => (initialCached !== undefined ? (initialCached ? 'ready' : 'missing') : 'idle'));
   const [showSearch, setShowSearch] = useState(false);
   const [searchText, setSearchText] = useState('');
   const [searchResults, setSearchResults] = useState([]);
@@ -32,22 +37,25 @@ export function LyricsPanel({
 
   useEffect(() => {
     setOffsetSec(0);
-  }, [cacheKey]);
+  }, [track?.title, track?.artist]);
 
   useEffect(() => {
     if (!track?.title) return undefined;
-    if (lyricsCache.has(cacheKey)) {
-      const cached = lyricsCache.get(cacheKey);
-      setLyrics(cached);
-      setStatus(cached ? 'ready' : 'missing');
-      return undefined;
+    // Reuse cache only when its duration closely matches the active video/audio (within 2s)
+    const cached = lyricsCache.get(cacheKey) ?? (durBucket === 0 ? lyricsCache.get(baseKey) : undefined);
+    if (cached !== undefined) {
+      const durOk = !durBucket || !cached?.duration || Math.abs(cached.duration - durBucket) <= 2;
+      if (durOk) {
+        setLyrics(cached);
+        setStatus(cached ? 'ready' : 'missing');
+        return undefined;
+      }
     }
 
     const controller = new AbortController();
     setStatus('loading');
-    setLyrics(null);
     fetchLyrics(
-      { title: track.title, artist: track.artist, album: track.album },
+      { title: track.title, artist: track.artist, album: track.album, duration: durBucket || undefined },
       controller.signal
     )
       .then((res) => {
@@ -61,7 +69,7 @@ export function LyricsPanel({
       });
 
     return () => controller.abort();
-  }, [cacheKey, track?.title, track?.artist, track?.album]);
+  }, [cacheKey, baseKey, durBucket, track?.title, track?.artist, track?.album]);
 
   const parsedLines = lyrics?.parsedLines || [];
   const adjustedTime = currentTime + offsetSec;
@@ -105,8 +113,9 @@ export function LyricsPanel({
 
   const handleRetry = () => {
     lyricsCache.delete(cacheKey);
+    lyricsCache.delete(baseKey);
     setStatus('loading');
-    fetchLyrics({ title: track.title, artist: track.artist, album: track.album })
+    fetchLyrics({ title: track.title, artist: track.artist, album: track.album, duration: durBucket || undefined })
       .then((res) => {
         lyricsCache.set(cacheKey, res);
         setLyrics(res);
@@ -126,6 +135,11 @@ export function LyricsPanel({
           {lyrics?.parsedLines?.length > 0 && (
             <span className="text-[10px] px-2 py-0.5 rounded-full bg-[var(--accent-primary)]/15 text-[var(--accent-primary)] font-semibold">
               Synced
+            </span>
+          )}
+          {(syncMode === 'local' || syncMode === 'youtube') && (currentTime > 0 || duration > 0) && (
+            <span className="text-[10px] font-mono text-[var(--text-muted)] tabular-nums">
+              {formatTimestamp(currentTime)}{duration > 0 ? ` / ${formatTimestamp(duration)}` : ''}
             </span>
           )}
           {lyrics?.instrumental && (
@@ -299,23 +313,36 @@ export function LyricsPanel({
               <div className="flex items-center gap-1 font-mono">
                 <button
                   type="button"
-                  onClick={() => setOffsetSec((o) => Math.round((o - 1) * 10) / 10)}
+                  onClick={() => setOffsetSec((o) => Math.round((o - 0.5) * 10) / 10)}
                   className="px-1.5 py-0.5 rounded border border-[var(--border-default)] bg-[var(--bg-base)] hover:text-[var(--text-primary)] cursor-pointer"
-                  title="Delay lyrics by 1s"
+                  title="Delay lyrics by 0.5s"
                 >
-                  −1s
+                  −0.5s
                 </button>
-                <span className="min-w-[34px] text-center">{offsetSec > 0 ? `+${offsetSec}s` : `${offsetSec}s`}</span>
                 <button
                   type="button"
-                  onClick={() => setOffsetSec((o) => Math.round((o + 1) * 10) / 10)}
-                  className="px-1.5 py-0.5 rounded border border-[var(--border-default)] bg-[var(--bg-base)] hover:text-[var(--text-primary)] cursor-pointer"
-                  title="Advance lyrics by 1s"
+                  onClick={() => setOffsetSec(0)}
+                  className="min-w-[42px] px-1.5 py-0.5 text-center rounded border border-transparent hover:border-[var(--border-default)] cursor-pointer"
+                  title="Reset sync offset"
                 >
-                  +1s
+                  {offsetSec > 0 ? `+${offsetSec}s` : `${offsetSec}s`}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setOffsetSec((o) => Math.round((o + 0.5) * 10) / 10)}
+                  className="px-1.5 py-0.5 rounded border border-[var(--border-default)] bg-[var(--bg-base)] hover:text-[var(--text-primary)] cursor-pointer"
+                  title="Advance lyrics by 0.5s"
+                >
+                  +0.5s
                 </button>
               </div>
             </div>
+          )}
+
+          {durBucket > 0 && lyrics?.duration > 0 && Math.abs(lyrics.duration - durBucket) > 2 && (
+            <p className="text-[11px] text-amber-400">
+              Lyrics cut is {formatTimestamp(lyrics.duration)} vs track {formatTimestamp(durBucket)} — use −/+ offset or tap Change to pick the matching cut.
+            </p>
           )}
 
           {syncMode === 'preview' && parsedLines.length > 0 && (

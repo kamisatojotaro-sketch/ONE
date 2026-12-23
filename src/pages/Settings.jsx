@@ -9,6 +9,7 @@ import { useFeedback } from '../context/FeedbackContext';
 import { isOwnerDevice } from '../hooks/useMovies';
 import { testTmdbKey } from '../api/tmdb';
 import { testRawgKey } from '../api/rawg';
+import { testYoutubeKey, YOUTUBE_API_KEY_STORAGE } from '../api/youtube';
 import SoundSettingsSection from '../components/settings/SoundSettingsSection';
 
 const STORE_LABELS = {
@@ -20,7 +21,7 @@ const STORE_LABELS = {
 };
 
 const BACKUP_LOCAL_STORAGE_PREFIXES = ['one_tracker_', 'one-tracker', 'one_sfx_', 'theme', 'study_'];
-const EXCLUDED_LOCAL_KEYS = new Set(['rawg_api_key', 'tmdb_api_key']);
+const EXCLUDED_LOCAL_KEYS = new Set(['rawg_api_key', 'tmdb_api_key', YOUTUBE_API_KEY_STORAGE]);
 
 function collectLocalStorageSnapshot() {
   const snap = {};
@@ -40,10 +41,13 @@ function collectLocalStorageSnapshot() {
 export default function Settings() {
   const [rawgKey, setRawgKey] = useState(() => localStorage.getItem('rawg_api_key') || '');
   const [tmdbKey, setTmdbKey] = useState(() => localStorage.getItem('tmdb_api_key') || '');
+  const [youtubeKey, setYoutubeKey] = useState(() => localStorage.getItem(YOUTUBE_API_KEY_STORAGE) || '');
   const [showRawg, setShowRawg] = useState(false);
   const [showTmdb, setShowTmdb] = useState(false);
+  const [showYoutube, setShowYoutube] = useState(false);
   const [rawgTest, setRawgTest] = useState({ state: 'idle', msg: '' });
   const [tmdbTest, setTmdbTest] = useState({ state: 'idle', msg: '' });
+  const [youtubeTest, setYoutubeTest] = useState({ state: 'idle', msg: '' });
 
   const { isDark, toggleTheme } = useTheme();
   const { toast, confirm } = useFeedback();
@@ -76,13 +80,24 @@ export default function Settings() {
   const saveApiKeys = () => {
     const cleanRawg = rawgKey.trim();
     const cleanTmdb = tmdbKey.trim();
+    const cleanYoutube = youtubeKey.trim();
     if (cleanRawg) localStorage.setItem('rawg_api_key', cleanRawg);
     else localStorage.removeItem('rawg_api_key');
     if (cleanTmdb) localStorage.setItem('tmdb_api_key', cleanTmdb);
     else localStorage.removeItem('tmdb_api_key');
+    if (cleanYoutube) localStorage.setItem(YOUTUBE_API_KEY_STORAGE, cleanYoutube);
+    else localStorage.removeItem(YOUTUBE_API_KEY_STORAGE);
     setRawgKey(cleanRawg);
     setTmdbKey(cleanTmdb);
+    setYoutubeKey(cleanYoutube);
     toast('API keys saved!');
+  };
+
+  const handleTestYoutube = async () => {
+    setYoutubeTest({ state: 'loading', msg: 'Testing…' });
+    const res = await testYoutubeKey(youtubeKey);
+    if (res.ok) setYoutubeTest({ state: 'ok', msg: 'Valid ✓' });
+    else setYoutubeTest({ state: 'err', msg: res.error || 'Failed' });
   };
 
   const handleTestRawg = async () => {
@@ -304,7 +319,7 @@ export default function Settings() {
             <Key className="text-[var(--accent-primary)]" size={24} /> API Keys
           </h2>
           <p className="text-[var(--text-secondary)] mt-1 text-sm">
-            Games (RAWG) and Movies (TMDB v3 Key or v4 Bearer Token) use your keys. Anime (Jikan) and Music (iTunes) work with zero keys.
+            Games (RAWG) and Movies (TMDB) use your keys. Anime (Jikan) and Music search (iTunes/LRCLIB) work with zero keys — add an optional free YouTube Data API v3 key to search &amp; auto-embed full YouTube Music tracks.
           </p>
         </div>
         <div className="p-6 space-y-6">
@@ -401,6 +416,55 @@ export default function Settings() {
                   {tmdbTest.state === 'ok' && <CheckCircle2 size={13} />}
                   {tmdbTest.state === 'err' && <XCircle size={13} />}
                   {tmdbTest.msg}
+                </span>
+              )}
+            </div>
+          </div>
+
+          {/* YouTube Data API v3 Key */}
+          <div>
+            <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <label className="font-medium text-[var(--text-primary)]">YouTube Data API v3 Key (Music Auto-Embed &amp; Quick Play)</label>
+              <span className="text-xs text-[var(--text-muted)]">
+                {youtubeKey.trim() ? 'Configured' : 'Optional · Not configured'}
+              </span>
+            </div>
+            <div className="flex flex-col sm:flex-row gap-2">
+              <div className="relative flex-grow">
+                <input
+                  type={showYoutube ? 'text' : 'password'}
+                  value={youtubeKey}
+                  onChange={(e) => { setYoutubeKey(e.target.value); setYoutubeTest({ state: 'idle', msg: '' }); }}
+                  className="w-full pl-4 pr-14 py-2 bg-[var(--bg-elevated)] border border-[var(--border-default)] rounded-xl text-[var(--text-primary)] focus:border-[var(--accent-primary)] outline-none text-sm"
+                  placeholder="Enter free YouTube Data API v3 key"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowYoutube(!showYoutube)}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)] hover:text-[var(--text-primary)] text-xs font-medium cursor-pointer"
+                >
+                  {showYoutube ? 'HIDE' : 'SHOW'}
+                </button>
+              </div>
+              <button
+                type="button"
+                onClick={handleTestYoutube}
+                disabled={youtubeTest.state === 'loading'}
+                className="px-4 py-2 rounded-xl border border-[var(--border-default)] bg-[var(--bg-elevated)] text-xs font-medium text-[var(--text-primary)] hover:border-[var(--accent-primary)] transition-colors flex items-center justify-center gap-1.5 cursor-pointer shrink-0"
+              >
+                {youtubeTest.state === 'loading' && <Loader2 size={13} className="animate-spin" />}
+                Test Key
+              </button>
+            </div>
+            <div className="flex flex-wrap items-center justify-between gap-2 mt-1.5">
+              <a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noreferrer" className="text-xs text-[var(--accent-primary)] hover:underline">
+                Enable YouTube Data API v3 (free) →
+              </a>
+              {youtubeTest.msg && (
+                <span className={`text-xs flex items-center gap-1 ${youtubeTest.state === 'ok' ? 'text-emerald-600 dark:text-emerald-400' : youtubeTest.state === 'err' ? 'text-red-500' : 'text-[var(--text-muted)]'}`}>
+                  {youtubeTest.state === 'ok' && <CheckCircle2 size={13} />}
+                  {youtubeTest.state === 'err' && <XCircle size={13} />}
+                  {youtubeTest.msg}
                 </span>
               )}
             </div>

@@ -1,13 +1,15 @@
 import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
 import {
   X, Star, Play, Pause, Trash2, Music, Upload, Link2, ExternalLink,
-  Copy, Check, AlignLeft, FileText, Disc3
+  Copy, Check, AlignLeft, FileText, Disc3, Sparkles, Loader2, Minimize2
 } from 'lucide-react';
 import { CustomSelect } from '../shared/CustomSelect';
 import CoverImage from '../shared/CoverImage';
 import { useFeedback } from '../../context/FeedbackContext';
+import { usePlayer, resolvePlayableTrack } from '../../context/PlayerContext';
 import { parseMusicLink, getEmbedHeight } from '../../utils/musicEmbeds';
 import { saveLocalAudio, getLocalAudioUrl, deleteLocalAudio, formatBytes } from '../../utils/localAudioStore';
+import { getYoutubeKey, findFirstYoutubeEmbed } from '../../api/youtube';
 import { LyricsPanel } from './LyricsPanel';
 import { YouTubeSyncEmbed } from './YouTubeSyncEmbed';
 
@@ -38,6 +40,7 @@ export function MusicDetail({ track, isOpen, onClose, onUpdate, onDelete }) {
   const [localAudio, setLocalAudio] = useState(null); // { url, name, size }
   const [showEmbed, setShowEmbed] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
+  const [findingYt, setFindingYt] = useState(false);
   const dirtyRef = useRef(false);
   const latestRef = useRef({});
   const prevTrackIdRef = useRef(null);
@@ -45,6 +48,7 @@ export function MusicDetail({ track, isOpen, onClose, onUpdate, onDelete }) {
   const localUrlRef = useRef(null);
   const ytControlRef = useRef(null);
   const { confirm, toast } = useFeedback();
+  const { playTrack, pauseGlobal, currentTrack: miniTrack, currentTime: miniTime, duration: miniDuration, isPlaying: miniPlaying, seekTo: miniSeek } = usePlayer();
 
   // Reset UI only when opening/switching to a different track
   useEffect(() => {
@@ -98,19 +102,27 @@ export function MusicDetail({ track, isOpen, onClose, onUpdate, onDelete }) {
     };
   }, [isOpen, track?.id, track?.hasLocalAudio]);
 
+  const isPlayingInMini = Boolean(miniTrack && miniTrack.id === track?.id);
   const parsedLink = useMemo(() => parseMusicLink(formData.externalUrl), [formData.externalUrl]);
   const activeAudioSrc = localAudio?.url || formData.previewUrl || '';
   const isLocalSource = Boolean(localAudio?.url);
   const isYouTubeEmbedActive = Boolean(showEmbed && parsedLink?.kind === 'youtube');
   const syncMode = isYouTubeEmbedActive
     ? 'youtube'
-    : showEmbed && parsedLink?.embedUrl
-      ? 'embed_nosync'
-      : isLocalSource
+    : isPlayingInMini && miniTrack.source === 'youtube'
+      ? 'youtube'
+      : isPlayingInMini && miniTrack.source === 'local'
         ? 'local'
-        : activeAudioSrc
-          ? 'preview'
-          : 'none';
+        : showEmbed && parsedLink?.embedUrl
+          ? 'embed_nosync'
+          : isLocalSource
+            ? 'local'
+            : activeAudioSrc
+              ? 'preview'
+              : 'none';
+  const effectiveTime = isYouTubeEmbedActive ? audioTime : isPlayingInMini ? miniTime : audioTime;
+  const effectiveDuration = isYouTubeEmbedActive ? audioDuration : isPlayingInMini ? miniDuration : audioDuration;
+  const effectivePlaying = isYouTubeEmbedActive ? isPlayingAudio : isPlayingInMini ? miniPlaying : isPlayingAudio;
   const canSeekLyrics = syncMode === 'youtube' || syncMode === 'local' || syncMode === 'preview';
 
   const flushAndClose = useCallback(() => {
@@ -163,14 +175,66 @@ export function MusicDetail({ track, isOpen, onClose, onUpdate, onDelete }) {
       el.pause();
       setIsPlayingAudio(false);
     } else {
+      pauseGlobal();
       el.volume = 0.75;
       el.play().then(() => setIsPlayingAudio(true)).catch(() => toast('Playback unavailable.', 'error'));
+    }
+  };
+
+  const handlePlayInMiniBar = async () => {
+    if (audioRef.current) audioRef.current.pause();
+    ytControlRef.current?.pause?.();
+    setIsPlayingAudio(false);
+    setShowEmbed(false);
+    const playable = resolvePlayableTrack({ ...latestRef.current, hasLocalAudio: formData.hasLocalAudio });
+    if (!playable) {
+      toast('Add a YouTube link or upload a local audio file first.', 'info');
+      return;
+    }
+    const ok = await playTrack(playable);
+    if (ok) toast('Playing in bottom-left mini player!');
+  };
+
+  const handleAutoFindYoutube = async () => {
+    if (!getYoutubeKey()) {
+      toast('Add a free YouTube API key in Settings first.', 'info');
+      return;
+    }
+    const q = `${formData.title} ${formData.artist}`.trim();
+    if (q.length < 2) return;
+    setFindingYt(true);
+    try {
+      const match = await findFirstYoutubeEmbed(`${q} official audio`);
+      if (match?.externalUrl) {
+        const patch = {
+          externalUrl: match.externalUrl,
+          coverUrl: formData.coverUrl || match.coverUrl,
+          platform: 'youtube_music',
+        };
+        setFormData((prev) => {
+          const next = { ...prev, ...patch };
+          latestRef.current = next;
+          return next;
+        });
+        await onUpdate(track.id, { ...latestRef.current, ...patch });
+        toast(`Saved YouTube embed: ${match.title}`);
+      } else {
+        toast('No embeddable YouTube video found.', 'info');
+      }
+    } catch (err) {
+      toast(err?.message || 'YouTube lookup failed.', 'error');
+    } finally {
+      setFindingYt(false);
     }
   };
 
   const handleSeek = (timeSec) => {
     if (isYouTubeEmbedActive && ytControlRef.current) {
       ytControlRef.current.seekTo(timeSec);
+      return;
+    }
+    if (isPlayingInMini && !isYouTubeEmbedActive) {
+      miniSeek(timeSec);
       return;
     }
     const el = audioRef.current;
@@ -297,6 +361,7 @@ export function MusicDetail({ track, isOpen, onClose, onUpdate, onDelete }) {
                   videoId={parsedLink.id}
                   title={formData.title}
                   onTimeUpdate={setAudioTime}
+                  onDurationChange={setAudioDuration}
                   onPlayingChange={setIsPlayingAudio}
                   controllerRef={ytControlRef}
                 />
@@ -397,6 +462,7 @@ export function MusicDetail({ track, isOpen, onClose, onUpdate, onDelete }) {
                     <button
                       type="button"
                       onClick={() => {
+                        pauseGlobal();
                         if (audioRef.current) audioRef.current.pause();
                         setIsPlayingAudio(false);
                         setAudioTime(0);
@@ -405,6 +471,18 @@ export function MusicDetail({ track, isOpen, onClose, onUpdate, onDelete }) {
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[var(--accent-primary)] text-white text-xs font-semibold hover:bg-[var(--accent-primary-hover)] transition-colors cursor-pointer shadow"
                     >
                       <Disc3 size={13} /> Embed Player
+                    </button>
+                  )}
+
+                  {(isLocalSource || parsedLink?.kind === 'youtube' || Boolean(formData.previewUrl)) && (
+                    <button
+                      type="button"
+                      data-sfx="none"
+                      onClick={handlePlayInMiniBar}
+                      title="Keep playing in bottom-left mini player while studying Notes"
+                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-full bg-black/45 hover:bg-black/65 border border-white/20 text-white text-xs backdrop-blur-xs transition-colors cursor-pointer"
+                    >
+                      <Minimize2 size={12} /> Mini Bar
                     </button>
                   )}
 
@@ -522,27 +600,51 @@ export function MusicDetail({ track, isOpen, onClose, onUpdate, onDelete }) {
                       </span>
                     )}
                   </div>
-                  <input
-                    type="url"
-                    value={formData.externalUrl || ''}
-                    onChange={(e) => {
-                      const val = e.target.value;
-                      const info = parseMusicLink(val);
-                      setFormData((prev) => {
-                        const next = {
-                          ...prev,
-                          externalUrl: val,
-                          platform: info?.platform || prev.platform,
-                        };
-                        latestRef.current = next;
-                        dirtyRef.current = true;
-                        return next;
-                      });
-                    }}
-                    onBlur={handleBlur}
-                    placeholder="Paste link for embedded full-song player…"
-                    className="w-full bg-[var(--bg-base)] border border-[var(--border-default)] rounded-lg px-3 py-1.5 text-xs text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-primary)]"
-                  />
+                  <div className="flex gap-2">
+                    <input
+                      type="url"
+                      value={formData.externalUrl || ''}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        const info = parseMusicLink(val);
+                        setFormData((prev) => {
+                          const next = {
+                            ...prev,
+                            externalUrl: val,
+                            platform: info?.platform || prev.platform,
+                          };
+                          latestRef.current = next;
+                          dirtyRef.current = true;
+                          return next;
+                        });
+                      }}
+                      onBlur={handleBlur}
+                      placeholder="Paste link for embedded full-song player…"
+                      className="flex-1 min-w-0 bg-[var(--bg-base)] border border-[var(--border-default)] rounded-lg px-3 py-1.5 text-xs text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-primary)]"
+                    />
+                    {getYoutubeKey() ? (
+                      <button
+                        type="button"
+                        onClick={handleAutoFindYoutube}
+                        disabled={findingYt}
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] text-[11px] font-medium text-[var(--accent-primary)] hover:border-[var(--accent-primary)] cursor-pointer shrink-0 disabled:opacity-50"
+                        title="Auto-find & save YouTube Music embed"
+                      >
+                        {findingYt ? <Loader2 size={11} className="animate-spin" /> : <Sparkles size={11} />}
+                        Find YT
+                      </button>
+                    ) : (
+                      <a
+                        href={`https://music.youtube.com/search?q=${encodeURIComponent(`${formData.title || ''} ${formData.artist || ''}`.trim())}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] text-[11px] font-medium text-[var(--text-secondary)] hover:text-[var(--accent-primary)] shrink-0"
+                        title="Search YouTube Music in new tab"
+                      >
+                        <ExternalLink size={11} /> YTM
+                      </a>
+                    )}
+                  </div>
                 </div>
 
                 <div className="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[var(--border-subtle)]">
@@ -599,12 +701,14 @@ export function MusicDetail({ track, isOpen, onClose, onUpdate, onDelete }) {
           ) : (
             <LyricsPanel
               track={formData}
-              currentTime={audioTime}
-              isPlaying={isPlayingAudio}
+              currentTime={effectiveTime}
+              duration={effectiveDuration}
+              isPlaying={effectivePlaying}
               canSeek={canSeekLyrics}
               syncMode={syncMode}
               hasYouTubeLink={parsedLink?.kind === 'youtube' && !showEmbed}
               onOpenYouTube={() => {
+                pauseGlobal();
                 if (audioRef.current) audioRef.current.pause();
                 setIsPlayingAudio(false);
                 setAudioTime(0);

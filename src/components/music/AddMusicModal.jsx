@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { Search, Loader2, Music, Edit3, Link2, Upload, X, CheckCircle2 } from 'lucide-react';
+import { Search, Loader2, Music, Edit3, Link2, Upload, X, CheckCircle2, Sparkles } from 'lucide-react';
 import Modal from '../shared/Modal';
 import { CustomSelect } from '../shared/CustomSelect';
 import CoverImage from '../shared/CoverImage';
@@ -7,6 +7,7 @@ import { useFeedback } from '../../context/FeedbackContext';
 import { parseMusicLink } from '../../utils/musicEmbeds';
 import { validateLocalAudioFile, formatBytes } from '../../utils/localAudioStore';
 import { searchLyricsOptions } from '../../api/lrclib';
+import { getYoutubeKey, findFirstYoutubeEmbed } from '../../api/youtube';
 
 function normalizeTitle(str) {
   return (str || '')
@@ -66,6 +67,7 @@ export function AddMusicModal({ isOpen, onClose, onAdd }) {
   const [isSearching, setIsSearching] = useState(false);
   const [pendingFile, setPendingFile] = useState(null);
   const [isSaving, setIsSaving] = useState(false);
+  const [findingYt, setFindingYt] = useState(false);
 
   const [formData, setFormData] = useState({
     title: '',
@@ -244,23 +246,70 @@ export function AddMusicModal({ isOpen, onClose, onAdd }) {
     }));
   };
 
+  const handleAutoFindYoutube = async () => {
+    if (!getYoutubeKey()) {
+      toast('Add a free YouTube API key in Settings first.', 'info');
+      return;
+    }
+    const q = `${formData.title} ${formData.artist}`.trim();
+    if (q.length < 2) return;
+    setFindingYt(true);
+    try {
+      const match = await findFirstYoutubeEmbed(`${q} official audio`);
+      if (match?.externalUrl) {
+        setFormData((prev) => ({
+          ...prev,
+          externalUrl: match.externalUrl,
+          coverUrl: prev.coverUrl || match.coverUrl,
+          platform: 'youtube_music',
+        }));
+        toast(`Found YouTube embed: ${match.title}`);
+      } else {
+        toast('No embeddable YouTube video found.', 'info');
+      }
+    } catch (err) {
+      toast(err?.message || 'YouTube lookup failed.', 'error');
+    } finally {
+      setFindingYt(false);
+    }
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!formData.title.trim() || !formData.artist.trim() || isSaving) return;
     setIsSaving(true);
     try {
+      let resolvedUrl = formData.externalUrl.trim();
+      let resolvedCover = formData.coverUrl.trim();
+      let resolvedPlatform = formData.platform;
+
+      // Auto-find and save a YouTube Music embed once when a YouTube API key is configured
+      if (!resolvedUrl && !pendingFile && getYoutubeKey()) {
+        try {
+          const match = await findFirstYoutubeEmbed(`${formData.title.trim()} ${formData.artist.trim()} official audio`);
+          if (match?.externalUrl) {
+            resolvedUrl = match.externalUrl;
+            resolvedCover = resolvedCover || match.coverUrl || '';
+            resolvedPlatform = 'youtube_music';
+          }
+        } catch {
+          // Non-fatal: still save track without embed
+        }
+      }
+
       await onAdd(
         {
           ...formData,
           title: formData.title.trim(),
           artist: formData.artist.trim(),
           album: formData.album.trim(),
-          coverUrl: formData.coverUrl.trim(),
-          externalUrl: formData.externalUrl.trim(),
+          coverUrl: resolvedCover,
+          externalUrl: resolvedUrl,
+          platform: resolvedPlatform,
         },
         pendingFile
       );
-      toast(`Added "${formData.title.trim()}"!`);
+      toast(resolvedUrl && !formData.externalUrl.trim() ? `Added "${formData.title.trim()}" with YouTube embed!` : `Added "${formData.title.trim()}"!`);
       onClose();
     } catch (err) {
       toast(err?.message || 'Failed to save track.', 'error');
@@ -421,13 +470,32 @@ export function AddMusicModal({ isOpen, onClose, onAdd }) {
                     </span>
                   )}
                 </div>
-                <input
-                  type="url"
-                  value={formData.externalUrl}
-                  onChange={(e) => handleLinkChange(e.target.value)}
-                  placeholder="https://music.youtube.com/watch?v=... or open.spotify.com/track/..."
-                  className="w-full bg-[var(--bg-base)] border border-[var(--border-default)] rounded-lg px-3 py-2 text-xs text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-primary)]"
-                />
+                <div className="flex gap-2">
+                  <input
+                    type="url"
+                    value={formData.externalUrl}
+                    onChange={(e) => handleLinkChange(e.target.value)}
+                    placeholder="https://music.youtube.com/watch?v=... or open.spotify.com/track/..."
+                    className="flex-1 min-w-0 bg-[var(--bg-base)] border border-[var(--border-default)] rounded-lg px-3 py-2 text-xs text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-primary)]"
+                  />
+                  {getYoutubeKey() && (
+                    <button
+                      type="button"
+                      onClick={handleAutoFindYoutube}
+                      disabled={findingYt || !formData.title.trim()}
+                      className="inline-flex items-center gap-1 px-2.5 py-2 rounded-lg border border-[var(--border-default)] bg-[var(--bg-surface)] text-[11px] font-medium text-[var(--accent-primary)] hover:border-[var(--accent-primary)] cursor-pointer shrink-0 disabled:opacity-50"
+                      title="Auto-find YouTube Music embed"
+                    >
+                      {findingYt ? <Loader2 size={12} className="animate-spin" /> : <Sparkles size={12} />}
+                      Find YT
+                    </button>
+                  )}
+                </div>
+                {getYoutubeKey() && !formData.externalUrl.trim() && !pendingFile && (
+                  <p className="text-[10px] text-[var(--text-muted)] mt-1">
+                    Leave blank to auto-find and save a YouTube Music embed on Save.
+                  </p>
+                )}
               </div>
 
               <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-[var(--border-subtle)]">

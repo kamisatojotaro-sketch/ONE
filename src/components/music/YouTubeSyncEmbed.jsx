@@ -1,43 +1,23 @@
 import React, { useEffect, useRef } from 'react';
+import { loadYouTubeIframeApi } from '../../utils/ytIframeApi';
 
-let ytApiPromise = null;
-
-function loadYouTubeIframeApi() {
-  if (typeof window === 'undefined') return Promise.reject(new Error('No window'));
-  if (window.YT?.Player) return Promise.resolve(window.YT);
-  if (ytApiPromise) return ytApiPromise;
-
-  ytApiPromise = new Promise((resolve, reject) => {
-    const prevReady = window.onYouTubeIframeAPIReady;
-    window.onYouTubeIframeAPIReady = () => {
-      if (typeof prevReady === 'function') prevReady();
-      resolve(window.YT);
-    };
-
-    const existing = document.querySelector('script[src*="youtube.com/iframe_api"]');
-    if (!existing) {
-      const tag = document.createElement('script');
-      tag.src = 'https://www.youtube.com/iframe_api';
-      tag.async = true;
-      tag.onerror = () => {
-        ytApiPromise = null;
-        reject(new Error('Failed to load YouTube IFrame API'));
-      };
-      document.head.appendChild(tag);
-    }
-  });
-
-  return ytApiPromise;
-}
-
-export function YouTubeSyncEmbed({ videoId, title, onTimeUpdate, onPlayingChange, controllerRef }) {
+export function YouTubeSyncEmbed({
+  videoId,
+  title,
+  onTimeUpdate,
+  onDurationChange,
+  onPlayingChange,
+  controllerRef,
+}) {
   const hostRef = useRef(null);
   const playerRef = useRef(null);
   const timerRef = useRef(null);
   const onTimeRef = useRef(onTimeUpdate);
+  const onDurRef = useRef(onDurationChange);
   const onPlayRef = useRef(onPlayingChange);
 
   onTimeRef.current = onTimeUpdate;
+  onDurRef.current = onDurationChange;
   onPlayRef.current = onPlayingChange;
 
   useEffect(() => {
@@ -49,14 +29,22 @@ export function YouTubeSyncEmbed({ videoId, title, onTimeUpdate, onPlayingChange
       }
     };
 
-    const startTimer = () => {
-      stopTimer();
-      timerRef.current = setInterval(() => {
-        const p = playerRef.current;
-        if (!p || typeof p.getCurrentTime !== 'function') return;
+    const reportNow = () => {
+      const p = playerRef.current;
+      if (!p) return;
+      if (typeof p.getCurrentTime === 'function') {
         const t = p.getCurrentTime();
         if (Number.isFinite(t)) onTimeRef.current?.(t);
-      }, 200);
+      }
+      if (typeof p.getDuration === 'function') {
+        const d = p.getDuration();
+        if (Number.isFinite(d) && d > 0) onDurRef.current?.(d);
+      }
+    };
+
+    const startTimer = () => {
+      stopTimer();
+      timerRef.current = setInterval(reportNow, 150);
     };
 
     loadYouTubeIframeApi()
@@ -68,17 +56,19 @@ export function YouTubeSyncEmbed({ videoId, title, onTimeUpdate, onPlayingChange
 
         playerRef.current = new YT.Player(mountNode, {
           videoId,
-          host: 'https://www.youtube-nocookie.com',
           width: '100%',
           height: '210',
           playerVars: {
             rel: 0,
             playsinline: 1,
+            enablejsapi: 1,
             origin: window.location.origin,
           },
           events: {
-            onReady: () => {
+            onReady: (ev) => {
               if (cancelled) return;
+              const d = ev.target?.getDuration?.();
+              if (Number.isFinite(d) && d > 0) onDurRef.current?.(d);
               if (controllerRef) {
                 controllerRef.current = {
                   seekTo: (sec) => {
@@ -97,26 +87,21 @@ export function YouTubeSyncEmbed({ videoId, title, onTimeUpdate, onPlayingChange
             },
             onStateChange: (event) => {
               if (cancelled) return;
-              // 1 = PLAYING, 2 = PAUSED, 0 = ENDED, 3 = BUFFERING
+              reportNow();
               if (event.data === YT.PlayerState.PLAYING) {
                 onPlayRef.current?.(true);
                 startTimer();
               } else {
                 onPlayRef.current?.(false);
                 stopTimer();
-                if (typeof playerRef.current?.getCurrentTime === 'function') {
-                  const t = playerRef.current.getCurrentTime();
-                  if (Number.isFinite(t)) onTimeRef.current?.(t);
-                }
               }
             },
           },
         });
       })
       .catch(() => {
-        // Fallback plain iframe if script blocked
         if (cancelled || !hostRef.current) return;
-        hostRef.current.innerHTML = `<iframe title="${(title || 'YouTube').replace(/"/g, '')}" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?rel=0" width="100%" height="210" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" style="border:0;border-radius:12px;"></iframe>`;
+        hostRef.current.innerHTML = `<iframe title="${(title || 'YouTube').replace(/"/g, '')}" src="https://www.youtube.com/embed/${encodeURIComponent(videoId)}?rel=0" width="100%" height="210" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" style="border:0;border-radius:12px;"></iframe>`;
       });
 
     return () => {
@@ -128,7 +113,7 @@ export function YouTubeSyncEmbed({ videoId, title, onTimeUpdate, onPlayingChange
       }
       playerRef.current = null;
     };
-  }, [videoId, title, controllerRef]);
+  }, [videoId, controllerRef]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
     <div

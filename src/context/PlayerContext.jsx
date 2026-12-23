@@ -1,0 +1,320 @@
+import React, { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
+import { parseMusicLink } from '../utils/musicEmbeds';
+import { getLocalAudioUrl } from '../utils/localAudioStore';
+
+const PREF_KEY = 'one_music_player_v1';
+
+function loadVolumePref() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(PREF_KEY) || '{}');
+    return typeof raw.volume === 'number' ? Math.min(1, Math.max(0, raw.volume)) : 0.75;
+  } catch {
+    return 0.75;
+  }
+}
+
+export function resolvePlayableTrack(raw) {
+  if (!raw) return null;
+  if (raw.source === 'youtube' && raw.videoId) {
+    return {
+      ...raw,
+      id: raw.id || `yt-${raw.videoId}`,
+      source: 'youtube',
+    };
+  }
+  if (raw.hasLocalAudio) {
+    return { ...raw, source: 'local' };
+  }
+  const parsed = parseMusicLink(raw.externalUrl);
+  if (parsed?.kind === 'youtube' && parsed.id) {
+    return {
+      ...raw,
+      source: 'youtube',
+      videoId: parsed.id,
+      coverUrl: raw.coverUrl || `https://i.ytimg.com/vi/${parsed.id}/hqdefault.jpg`,
+    };
+  }
+  if (raw.previewUrl) {
+    return { ...raw, source: 'preview' };
+  }
+  return null;
+}
+
+const PlayerContext = createContext(null);
+
+export function PlayerProvider({ children }) {
+  const [currentTrack, setCurrentTrack] = useState(null);
+  const [queue, setQueue] = useState([]);
+  const [volume, setVolumeState] = useState(loadVolumePref);
+  const [muted, setMuted] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [isBuffering, setIsBuffering] = useState(false);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+  const [error, setError] = useState('');
+  const [videoVisible, setVideoVisible] = useState(true);
+
+  const audioRef = useRef(null);
+  const localUrlRef = useRef(null);
+  const ytControllerRef = useRef(null); // Registered by FloatingMiniPlayer's persistent YT.Player
+  const currentTrackRef = useRef(null);
+  const queueRef = useRef([]);
+
+  currentTrackRef.current = currentTrack;
+  queueRef.current = queue;
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(PREF_KEY, JSON.stringify({ volume }));
+    } catch {
+      // Ignore storage errors.
+    }
+  }, [volume]);
+
+  const revokeLocalUrl = useCallback(() => {
+    if (localUrlRef.current) {
+      URL.revokeObjectURL(localUrlRef.current);
+      localUrlRef.current = null;
+    }
+  }, []);
+
+  useEffect(() => {
+    if (audioRef.current) {
+      audioRef.current.volume = muted ? 0 : volume;
+    }
+    if (ytControllerRef.current?.setVolume) {
+      ytControllerRef.current.setVolume(muted ? 0 : Math.round(volume * 100));
+    }
+  }, [volume, muted]);
+
+  useEffect(() => () => revokeLocalUrl(), [revokeLocalUrl]);
+
+  const stopAudioEl = useCallback(() => {
+    const el = audioRef.current;
+    if (el) {
+      el.pause();
+      el.removeAttribute('src');
+      el.load();
+    }
+  }, []);
+
+  const setVolume = useCallback((v) => {
+    const clamped = Math.min(1, Math.max(0, v));
+    setMuted(false);
+    setVolumeState(clamped);
+  }, []);
+
+  const toggleMute = useCallback(() => setMuted((m) => !m), []);
+
+  const playTrack = useCallback(async (rawTrack, queueList) => {
+    const resolved = resolvePlayableTrack(rawTrack);
+    if (!resolved) {
+      setError('This track has no YouTube link, local file, or preview.');
+      return false;
+    }
+
+    if (Array.isArray(queueList) && queueList.length > 0) {
+      const cleanQueue = queueList.map(resolvePlayableTrack).filter(Boolean);
+      setQueue(cleanQueue);
+      queueRef.current = cleanQueue;
+    }
+
+    setError('');
+    setCurrentTime(0);
+    setDuration(0);
+    setIsBuffering(true);
+
+    if (resolved.source === 'youtube') {
+      stopAudioEl();
+      revokeLocalUrl();
+      setCurrentTrack(resolved);
+      // FloatingMiniPlayer mounts/updates the single YT.Player with autoplay
+      setIsPlaying(true);
+      setIsBuffering(false);
+      return true;
+    }
+
+    // Local audio or 30s preview via persistent <audio>
+    ytControllerRef.current?.pause?.();
+    let src = resolved.previewUrl || '';
+    if (resolved.source === 'local') {
+      const loaded = await getLocalAudioUrl(resolved.id);
+      if (!loaded?.url) {
+        setIsBuffering(false);
+        setIsPlaying(false);
+        setError('Local audio file missing on this device.');
+        return false;
+      }
+      revokeLocalUrl();
+      localUrlRef.current = loaded.url;
+      src = loaded.url;
+    } else {
+      revokeLocalUrl();
+    }
+
+    setCurrentTrack(resolved);
+    const el = audioRef.current;
+    if (!el || !src) return false;
+    try {
+      el.src = src;
+      el.volume = muted ? 0 : volume;
+      await el.play();
+      setIsPlaying(true);
+      return true;
+    } catch {
+      setIsPlaying(false);
+      setError('Could not play audio stream.');
+      return false;
+    } finally {
+      setIsBuffering(false);
+    }
+  }, [muted, volume, revokeLocalUrl, stopAudioEl]);
+
+  const togglePlay = useCallback(async () => {
+    const track = currentTrackRef.current;
+    if (!track) return;
+    if (track.source === 'youtube') {
+      if (isPlaying) {
+        ytControllerRef.current?.pause?.();
+        setIsPlaying(false);
+      } else {
+        ytControllerRef.current?.play?.();
+        setIsPlaying(true);
+      }
+      return;
+    }
+
+    const el = audioRef.current;
+    if (!el) return;
+    if (isPlaying) {
+      el.pause();
+      setIsPlaying(false);
+    } else {
+      try {
+        el.volume = muted ? 0 : volume;
+        await el.play();
+        setIsPlaying(true);
+      } catch {
+        setError('Could not resume playback.');
+      }
+    }
+  }, [isPlaying, muted, volume]);
+
+  const pauseGlobal = useCallback(() => {
+    const track = currentTrackRef.current;
+    if (track?.source === 'youtube') {
+      ytControllerRef.current?.pause?.();
+    }
+    if (audioRef.current) {
+      audioRef.current.pause();
+    }
+    setIsPlaying(false);
+  }, []);
+
+  const seekTo = useCallback((sec) => {
+    const safe = Math.max(0, sec);
+    const track = currentTrackRef.current;
+    if (!track) return;
+    if (track.source === 'youtube') {
+      ytControllerRef.current?.seekTo?.(safe);
+      setCurrentTime(safe);
+      return;
+    }
+    const el = audioRef.current;
+    if (el) {
+      el.currentTime = Math.min(el.duration || safe, safe);
+      setCurrentTime(el.currentTime);
+    }
+  }, []);
+
+  const stepTrack = useCallback((delta) => {
+    const list = queueRef.current;
+    const cur = currentTrackRef.current;
+    if (!list.length || !cur) return;
+    const idx = list.findIndex((t) => t.id === cur.id);
+    const nextIdx = ((idx >= 0 ? idx : 0) + delta + list.length) % list.length;
+    playTrack(list[nextIdx]);
+  }, [playTrack]);
+
+  const dismissPlayer = useCallback(() => {
+    ytControllerRef.current?.pause?.();
+    stopAudioEl();
+    revokeLocalUrl();
+    setCurrentTrack(null);
+    setIsPlaying(false);
+    setIsBuffering(false);
+    setCurrentTime(0);
+    setDuration(0);
+    setError('');
+  }, [stopAudioEl, revokeLocalUrl]);
+
+  const value = {
+    currentTrack,
+    queue,
+    volume,
+    muted,
+    isPlaying,
+    isBuffering,
+    currentTime,
+    duration,
+    error,
+    videoVisible,
+    setVideoVisible,
+    setVolume,
+    toggleMute,
+    playTrack,
+    togglePlay,
+    pauseGlobal,
+    seekTo,
+    playNext: () => stepTrack(1),
+    playPrev: () => stepTrack(-1),
+    dismissPlayer,
+    ytControllerRef,
+    reportYtState: ({ playing, buffering, time, dur, err }) => {
+      if (playing !== undefined) setIsPlaying(playing);
+      if (buffering !== undefined) setIsBuffering(buffering);
+      if (time !== undefined && Number.isFinite(time)) setCurrentTime(time);
+      if (dur !== undefined && Number.isFinite(dur) && dur > 0) setDuration(dur);
+      if (err !== undefined) setError(err);
+    },
+  };
+
+  return (
+    <PlayerContext.Provider value={value}>
+      {/* Single persistent HTML5 audio element for local uploads & previews */}
+      <audio
+        ref={audioRef}
+        preload="none"
+        onWaiting={() => setIsBuffering(true)}
+        onPlaying={() => {
+          setIsBuffering(false);
+          setIsPlaying(true);
+          setError('');
+        }}
+        onPause={() => setIsPlaying(false)}
+        onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
+        onLoadedMetadata={(e) => setDuration(e.currentTarget.duration || 0)}
+        onEnded={() => {
+          if (queueRef.current.length > 1) {
+            stepTrack(1);
+          } else {
+            setIsPlaying(false);
+            setCurrentTime(0);
+          }
+        }}
+        onError={() => {
+          setIsBuffering(false);
+          setIsPlaying(false);
+          setError('Could not play audio.');
+        }}
+      />
+      {children}
+    </PlayerContext.Provider>
+  );
+}
+
+export function usePlayer() {
+  const ctx = useContext(PlayerContext);
+  if (!ctx) throw new Error('usePlayer must be used inside PlayerProvider');
+  return ctx;
+}

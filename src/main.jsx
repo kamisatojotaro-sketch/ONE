@@ -7,7 +7,7 @@ import App from './App.jsx'
 import { ThemeProvider } from './context/ThemeContext.jsx'
 import { TimerProvider } from './context/TimerContext.jsx'
 import { FeedbackProvider } from './context/FeedbackContext.jsx'
-import { RadioProvider } from './context/RadioContext.jsx'
+import { PlayerProvider } from './context/PlayerContext.jsx'
 import ErrorBoundary from './components/shared/ErrorBoundary.jsx'
 
 // Global window error listener for unhandled script errors
@@ -71,9 +71,9 @@ createRoot(document.getElementById('root')).render(
         <ThemeProvider>
           <TimerProvider>
             <FeedbackProvider>
-              <RadioProvider>
+              <PlayerProvider>
                 <App />
-              </RadioProvider>
+              </PlayerProvider>
             </FeedbackProvider>
           </TimerProvider>
         </ThemeProvider>

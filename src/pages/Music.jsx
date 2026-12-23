@@ -1,13 +1,13 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Music, Plus, Search, Filter, Radio } from 'lucide-react';
+import { Music, Plus, Search, Filter, Play } from 'lucide-react';
 import { useMusic } from '../hooks/useMusic';
 import { useFeedback } from '../context/FeedbackContext';
 import { MusicCard } from '../components/music/MusicCard';
 import { AddMusicModal } from '../components/music/AddMusicModal';
 import { MusicDetail } from '../components/music/MusicDetail';
 import { MusicStats } from '../components/music/MusicStats';
-import { RadioBar } from '../components/music/RadioBar';
+import { QuickPlayBar } from '../components/music/QuickPlayBar';
 import { CustomSelect } from '../components/shared/CustomSelect';
 import { saveLocalAudio } from '../utils/localAudioStore';
 
@@ -18,7 +18,7 @@ export default function MusicPage() {
   const { toast } = useFeedback();
   const [searchParams, setSearchParams] = useSearchParams();
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
-  const [showRadio, setShowRadio] = useState(false);
+  const [showQuickPlay, setShowQuickPlay] = useState(false);
   const [selectedTrack, setSelectedTrack] = useState(null);
 
   const [filter, setFilter] = useState('All');
@@ -121,14 +121,14 @@ export default function MusicPage() {
         <div className="flex items-center gap-2.5">
           <button
             type="button"
-            onClick={() => setShowRadio((v) => !v)}
+            onClick={() => setShowQuickPlay((v) => !v)}
             className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-sm font-medium border transition-colors cursor-pointer ${
-              showRadio
+              showQuickPlay
                 ? 'bg-[var(--bg-elevated)] border-[var(--accent-primary)] text-[var(--accent-primary)]'
                 : 'bg-[var(--bg-surface)] border-[var(--border-default)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
             }`}
           >
-            <Radio size={16} /> Study Radio
+            <Play size={15} /> Quick Play
           </button>
           <button
             onClick={() => setIsAddModalOpen(true)}
@@ -139,7 +139,13 @@ export default function MusicPage() {
         </div>
       </div>
 
-      {showRadio && <RadioBar onClose={() => setShowRadio(false)} />}
+      {showQuickPlay && (
+        <QuickPlayBar
+          tracks={tracks}
+          onSaveTrack={(data) => handleAddTrack(data, null)}
+          onClose={() => setShowQuickPlay(false)}
+        />
+      )}
 
       <MusicStats tracks={tracks} />
 
