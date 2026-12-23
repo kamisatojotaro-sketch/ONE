@@ -4,12 +4,13 @@ import { Link } from 'react-router-dom';
 import {
   Play, Pause, SkipBack, SkipForward, Volume2, VolumeX,
   Loader2, X, Minus, Maximize2, Video, VideoOff,
-  ListMusic, GripHorizontal, GripVertical, Music, Trash2, ChevronUp, ChevronDown
+  ListMusic, AlignLeft, GripHorizontal, GripVertical, Music, Trash2, ChevronUp, ChevronDown
 } from 'lucide-react';
 import { usePlayer } from '../../context/PlayerContext';
 import { loadYouTubeIframeApi } from '../../utils/ytIframeApi';
 import CoverImage from '../shared/CoverImage';
 import { WaveformSeekBar } from './WaveformSeekBar';
+import { LyricsPanel } from './LyricsPanel';
 
 function fmtTime(sec) {
   if (!Number.isFinite(sec) || sec < 0) return '0:00';
@@ -51,6 +52,7 @@ export function FloatingMiniPlayer() {
   } = usePlayer();
 
   const [showQueue, setShowQueue] = useState(false);
+  const [showLyrics, setShowLyrics] = useState(false);
   const [dragging, setDragging] = useState(false);
   const [queueDrag, setQueueDrag] = useState(null); // { fromIdx, overIdx } | null
   const [isMobile, setIsMobile] = useState(() =>
@@ -320,26 +322,32 @@ export function FloatingMiniPlayer() {
     return () => mq.removeEventListener?.('change', onChange);
   }, []);
 
-  // Reset queue UI if player is dismissed
+  // Reset queue & lyrics UI if player is dismissed
   useEffect(() => {
     if (!currentTrack) {
       setShowQueue(false);
+      setShowLyrics(false);
       queueDragRef.current = null;
       setQueueDrag(null);
     }
   }, [currentTrack]);
 
-  // Scroll the active track into view when opening the queue and close on Escape
+  // Scroll the active track into view when opening the queue and close panels on Escape
   useEffect(() => {
-    if (!showQueue || !currentTrack) return undefined;
-    const activeEl = queueListRef.current?.querySelector('[data-queue-current="true"]');
-    activeEl?.scrollIntoView({ block: 'nearest' });
+    if ((!showQueue && !showLyrics) || !currentTrack) return undefined;
+    if (showQueue) {
+      const activeEl = queueListRef.current?.querySelector('[data-queue-current="true"]');
+      activeEl?.scrollIntoView({ block: 'nearest' });
+    }
     const onKey = (e) => {
-      if (e.key === 'Escape') setShowQueue(false);
+      if (e.key === 'Escape') {
+        setShowQueue(false);
+        setShowLyrics(false);
+      }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [showQueue, currentTrack]);
+  }, [showQueue, showLyrics, currentTrack]);
 
   // Pointer-based queue reordering (works on both touchscreens and mouse; HTML5 DnD does not fire on mobile)
   useEffect(() => {
@@ -436,6 +444,16 @@ export function FloatingMiniPlayer() {
     : 'bottom-[68px] left-3 right-20 md:bottom-[76px] md:left-4 md:right-auto';
 
   const queueOpenDown = Boolean(position && position.y < 220);
+  const panelAlignClass =
+    position && typeof window !== 'undefined' && window.innerWidth - position.x < 400
+      ? 'right-0'
+      : 'left-0';
+  const lyricsSyncMode =
+    currentTrack.source === 'youtube'
+      ? 'youtube'
+      : currentTrack.source === 'local'
+        ? 'local'
+        : 'preview';
 
   const queuePanelContent = showQueue ? (
     <div
@@ -445,7 +463,7 @@ export function FloatingMiniPlayer() {
       className={
         isMobile
           ? 'fixed inset-x-3 bottom-[calc(4rem+env(safe-area-inset-bottom)+0.5rem)] max-h-[62dvh] rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-2xl p-3 flex flex-col gap-2 z-[60]'
-          : `absolute left-0 ${queueOpenDown ? 'top-full mt-2' : 'bottom-full mb-2'} w-80 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-2xl p-2.5 max-h-72 flex flex-col gap-2 z-50`
+          : `absolute ${panelAlignClass} ${queueOpenDown ? 'top-full mt-2' : 'bottom-full mb-2'} w-80 rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-2xl p-2.5 max-h-72 flex flex-col gap-2 z-50`
       }
     >
       <div className="flex items-center justify-between gap-2 px-1 shrink-0">
@@ -576,13 +594,55 @@ export function FloatingMiniPlayer() {
     </div>
   ) : null;
 
+  const lyricsPanelContent = showLyrics ? (
+    <div
+      role="dialog"
+      aria-label="Synced lyrics"
+      onPointerDown={(e) => e.stopPropagation()}
+      className={
+        isMobile
+          ? 'fixed inset-x-3 bottom-[calc(4rem+env(safe-area-inset-bottom)+0.5rem)] h-[65dvh] max-h-[68dvh] rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-2xl p-3 flex flex-col gap-2 z-[60] overflow-hidden'
+          : `absolute ${panelAlignClass} ${queueOpenDown ? 'top-full mt-2' : 'bottom-full mb-2'} w-80 sm:w-96 h-[400px] max-h-[70vh] rounded-2xl bg-[var(--bg-surface)] border border-[var(--border-default)] shadow-2xl p-3 flex flex-col gap-2 z-50 overflow-hidden`
+      }
+    >
+      <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-[var(--border-subtle)] shrink-0">
+        <div className="min-w-0 flex items-center gap-1.5">
+          <AlignLeft size={13} className="text-[var(--accent-primary)] shrink-0" />
+          <span className="font-serif text-xs font-semibold text-[var(--text-primary)] truncate">
+            {currentTrack.title}
+          </span>
+        </div>
+        <button
+          type="button"
+          data-sfx="close"
+          onClick={() => setShowLyrics(false)}
+          aria-label="Close lyrics"
+          className="p-1.5 md:p-1 rounded-full text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] cursor-pointer shrink-0 touch-manipulation"
+        >
+          <X size={14} />
+        </button>
+      </div>
+      <div className="flex-1 min-h-0 flex flex-col overflow-hidden">
+        <LyricsPanel
+          track={currentTrack}
+          currentTime={currentTime}
+          duration={duration}
+          isPlaying={isPlaying}
+          canSeek={duration > 0}
+          syncMode={lyricsSyncMode}
+          onSeek={seekTo}
+        />
+      </div>
+    </div>
+  ) : null;
+
   return (
     <div
       ref={boxRef}
       style={posStyle}
       role="region"
       aria-label="Floating music mini player"
-      className={`fixed ${defaultAnchorClass} ${minimized ? 'w-auto max-w-[230px]' : 'md:w-60'} z-40 rounded-2xl bg-[var(--bg-surface)]/95 backdrop-blur-md border border-[var(--border-default)] shadow-xl select-none ${dragging ? 'opacity-90 cursor-grabbing' : ''}`}
+      className={`fixed ${defaultAnchorClass} ${minimized ? 'w-auto max-w-[230px]' : 'md:w-64'} z-40 rounded-2xl bg-[var(--bg-surface)]/95 backdrop-blur-md border border-[var(--border-default)] shadow-xl select-none ${dragging ? 'opacity-90 cursor-grabbing' : ''}`}
     >
       {/* Persistent YouTube iframe host — kept at real 240×135 viewport size (never 1px/offscreen)
           so browsers & YouTube don't stall BUFFERING when video is hidden or minimized */}
@@ -678,7 +738,7 @@ export function FloatingMiniPlayer() {
               <button
                 type="button"
                 data-sfx="none"
-                onClick={() => { setShowQueue(false); setMinimized(true); }}
+                onClick={() => { setShowQueue(false); setShowLyrics(false); setMinimized(true); }}
                 aria-label="Minimise player"
                 title="Minimise"
                 className="p-1 rounded-full text-[var(--text-muted)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)] cursor-pointer"
@@ -722,18 +782,26 @@ export function FloatingMiniPlayer() {
               )}
             </button>
 
-            <Link to="/music" className="min-w-0 flex-1 group">
-              <div className="font-serif text-xs font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] truncate transition-colors leading-tight">
-                {currentTrack.title}
-              </div>
-              <div className="text-[10px] text-[var(--text-muted)] truncate leading-tight">
-                {error ? (
-                  <span className="text-red-400">{error}</span>
-                ) : (
-                  currentTrack.artist || sourceLabel
-                )}
-              </div>
-            </Link>
+            <div className="min-w-0 flex-1">
+              <Link to="/music" className="block group">
+                <div className="font-serif text-xs font-semibold text-[var(--text-primary)] group-hover:text-[var(--accent-primary)] truncate transition-colors leading-tight">
+                  {currentTrack.title}
+                </div>
+              </Link>
+              {error ? (
+                <div className="text-[10px] text-red-400 truncate leading-tight">{error}</div>
+              ) : currentTrack.artist ? (
+                <Link
+                  to={`/music?artist=${encodeURIComponent(currentTrack.artist)}`}
+                  title={`View ${currentTrack.artist}'s discography`}
+                  className="block text-[10px] text-[var(--text-muted)] hover:text-[var(--accent-primary)] hover:underline truncate leading-tight"
+                >
+                  {currentTrack.artist}
+                </Link>
+              ) : (
+                <div className="text-[10px] text-[var(--text-muted)] truncate leading-tight">{sourceLabel}</div>
+              )}
+            </div>
           </div>
 
           {/* Waveform Seek Bar — always visible (don't hide while duration is loading) */}
@@ -776,10 +844,13 @@ export function FloatingMiniPlayer() {
               <button
                 type="button"
                 data-sfx="none"
-                onClick={() => setShowQueue((q) => !q)}
+                onClick={() => {
+                  setShowLyrics(false);
+                  setShowQueue((q) => !q);
+                }}
                 aria-label="Toggle queue"
                 title={`Queue (${queue.length})`}
-                className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[10px] cursor-pointer transition-colors ${
+                className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded-full text-[10px] cursor-pointer transition-colors touch-manipulation ${
                   showQueue
                     ? 'bg-[var(--accent-primary)]/15 text-[var(--accent-primary)]'
                     : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]'
@@ -787,6 +858,24 @@ export function FloatingMiniPlayer() {
               >
                 <ListMusic size={12} />
                 {queue.length > 0 && <span className="font-mono">{queue.length}</span>}
+              </button>
+              <button
+                type="button"
+                data-sfx="none"
+                onClick={() => {
+                  setShowQueue(false);
+                  setShowLyrics((l) => !l);
+                }}
+                aria-label="Toggle lyrics"
+                aria-pressed={showLyrics}
+                title="Synced lyrics"
+                className={`inline-flex items-center gap-0.5 p-1 rounded-full text-[10px] cursor-pointer transition-colors touch-manipulation ${
+                  showLyrics
+                    ? 'bg-[var(--accent-primary)]/15 text-[var(--accent-primary)]'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-elevated)]'
+                }`}
+              >
+                <AlignLeft size={12} />
               </button>
             </div>
 
@@ -813,18 +902,19 @@ export function FloatingMiniPlayer() {
             </div>
           </div>
 
-          {/* Queue Popover (desktop inline; mobile viewport-portaled bottom sheet with touch drag + arrows) */}
+          {/* Queue & Lyrics Popovers (desktop inline; mobile viewport-portaled bottom sheets) */}
           {showQueue && !isMobile && queuePanelContent}
+          {showLyrics && !isMobile && lyricsPanelContent}
         </div>
       )}
-      {showQueue && isMobile && typeof document !== 'undefined' && createPortal(
+      {(showQueue || showLyrics) && isMobile && typeof document !== 'undefined' && createPortal(
         <>
           <div
             aria-hidden="true"
-            onClick={() => setShowQueue(false)}
+            onClick={() => { setShowQueue(false); setShowLyrics(false); }}
             className="fixed inset-0 bg-black/45 backdrop-blur-[1px] z-[55]"
           />
-          {queuePanelContent}
+          {showQueue ? queuePanelContent : lyricsPanelContent}
         </>,
         document.body
       )}

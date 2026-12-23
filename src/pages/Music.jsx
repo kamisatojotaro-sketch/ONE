@@ -1,6 +1,6 @@
 import React, { useState, useMemo, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { Music, Plus, Search, Filter, Play, Upload, ListMusic, Trash2, X, CheckSquare } from 'lucide-react';
+import { Music, Plus, Search, Filter, Play, Upload, ListMusic, Trash2, X, CheckSquare, Mic2 } from 'lucide-react';
 import { useMusic } from '../hooks/useMusic';
 import { useFeedback } from '../context/FeedbackContext';
 import { usePlayer, resolvePlayableTrack } from '../context/PlayerContext';
@@ -8,6 +8,7 @@ import { MusicCard } from '../components/music/MusicCard';
 import { AddMusicModal } from '../components/music/AddMusicModal';
 import { ImportPlaylistModal } from '../components/music/ImportPlaylistModal';
 import { AddToPlaylistModal } from '../components/music/AddToPlaylistModal';
+import { ArtistDiscographyModal } from '../components/music/ArtistDiscographyModal';
 import { MusicDetail } from '../components/music/MusicDetail';
 import { MusicStats } from '../components/music/MusicStats';
 import { QuickPlayBar } from '../components/music/QuickPlayBar';
@@ -37,6 +38,11 @@ export default function MusicPage() {
   const [isImportOpen, setIsImportOpen] = useState(false);
   const [showQuickPlay, setShowQuickPlay] = useState(false);
   const [selectedTrack, setSelectedTrack] = useState(null);
+  const [artistModalState, setArtistModalState] = useState({ open: false, artist: '', hintTrack: null });
+
+  const openArtistDiscography = (artistName = '', hintTrack = null) => {
+    setArtistModalState({ open: true, artist: (artistName || '').trim(), hintTrack });
+  };
 
   const [customPlaylists, setCustomPlaylists] = useState(loadCustomPlaylists);
   const [creatingPlaylist, setCreatingPlaylist] = useState(false);
@@ -57,8 +63,16 @@ export default function MusicPage() {
     }
   }, [customPlaylists]);
 
-  // Deep-link support: /music?add=1 or /music?open=<id>
+  // Deep-link support: /music?add=1, /music?open=<id>, or /music?artist=<name>
   useEffect(() => {
+    const artistParam = searchParams.get('artist');
+    if (artistParam) {
+      openArtistDiscography(artistParam, null);
+      const next = new URLSearchParams(searchParams);
+      next.delete('artist');
+      setSearchParams(next, { replace: true });
+      return;
+    }
     if (searchParams.get('add') === '1') {
       setIsAddModalOpen(true);
       const next = new URLSearchParams(searchParams);
@@ -299,6 +313,13 @@ export default function MusicPage() {
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
+            onClick={() => openArtistDiscography('', null)}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-full text-xs sm:text-sm font-medium border border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--accent-primary)] transition-colors cursor-pointer touch-manipulation"
+          >
+            <Mic2 size={14} /> Artists
+          </button>
+          <button
+            type="button"
             onClick={() => setIsImportOpen(true)}
             className="inline-flex items-center gap-1.5 px-3.5 py-2 sm:px-4 sm:py-2.5 rounded-full text-xs sm:text-sm font-medium border border-[var(--border-default)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:border-[var(--accent-primary)] transition-colors cursor-pointer touch-manipulation"
           >
@@ -332,7 +353,7 @@ export default function MusicPage() {
         />
       )}
 
-      <MusicStats tracks={tracks} onOpenTrack={setSelectedTrack} />
+      <MusicStats tracks={tracks} onOpenTrack={setSelectedTrack} onArtistClick={(name) => openArtistDiscography(name, null)} />
 
       {/* Playlist Strip (create, filter, add songs, delete, or play playlist) */}
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
@@ -489,6 +510,19 @@ export default function MusicPage() {
         </div>
       </div>
 
+      {/* Quick shortcut to search artist discography when typing in the search bar */}
+      {searchQuery.trim().length >= 2 && (
+        <div className="-mt-5 mb-5 flex justify-end px-1">
+          <button
+            type="button"
+            onClick={() => openArtistDiscography(searchQuery.trim(), null)}
+            className="inline-flex items-center gap-1.5 text-xs text-[var(--accent-primary)] hover:underline cursor-pointer touch-manipulation"
+          >
+            <Mic2 size={12} /> Search full discography for &ldquo;{searchQuery.trim()}&rdquo;
+          </button>
+        </div>
+      )}
+
       {/* Bulk Selection Action Bar */}
       {selectedIds.size > 0 && (
         <div className="mb-4 sticky top-2 z-30 flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-[var(--bg-surface)]/95 backdrop-blur-md border border-[var(--accent-primary)]/50 shadow-lg">
@@ -535,6 +569,7 @@ export default function MusicPage() {
               onClick={setSelectedTrack}
               onPlay={handlePlayCard}
               onAddToQueue={handleQueueCard}
+              onArtistClick={openArtistDiscography}
               isCurrentPlaying={Boolean(currentTrack?.id === track.id && isPlaying)}
               isSelected={selectedIds.has(track.id)}
               onToggleSelect={toggleSelectTrack}
@@ -563,9 +598,20 @@ export default function MusicPage() {
               <Plus size={15} /> Add Songs to Playlist
             </button>
           ) : (searchQuery || filter !== 'All') ? (
-            <button onClick={() => { setFilter('All'); setSearchQuery(''); }} className="text-[var(--accent-primary)] hover:underline cursor-pointer">
-              Clear filters
-            </button>
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              {searchQuery.trim().length >= 2 && (
+                <button
+                  type="button"
+                  onClick={() => openArtistDiscography(searchQuery.trim(), null)}
+                  className="inline-flex items-center gap-1.5 bg-[var(--accent-primary)] text-white px-5 py-2 rounded-full text-sm shadow-sm hover:-translate-y-0.5 transition-transform cursor-pointer"
+                >
+                  <Mic2 size={14} /> Search artist &ldquo;{searchQuery.trim()}&rdquo;
+                </button>
+              )}
+              <button onClick={() => { setFilter('All'); setSearchQuery(''); }} className="text-[var(--accent-primary)] hover:underline cursor-pointer">
+                Clear filters
+              </button>
+            </div>
           ) : (
             <button onClick={() => setIsAddModalOpen(true)} className="bg-[var(--accent-primary)] text-white px-6 py-2 rounded-full shadow-sm hover:-translate-y-0.5 transition-transform cursor-pointer">
               Add your first track
@@ -609,12 +655,26 @@ export default function MusicPage() {
         onAddNewTrack={(data) => handleAddTrack(data, null)}
       />
       
+      <ArtistDiscographyModal
+        isOpen={artistModalState.open}
+        onClose={() => setArtistModalState((s) => ({ ...s, open: false }))}
+        initialArtist={artistModalState.artist}
+        hintTrack={artistModalState.hintTrack}
+        tracks={tracks}
+        playlists={playlistNames}
+        defaultPlaylist={playlistFilter !== 'ALL' ? playlistFilter : ''}
+        onAddTrack={handleAddTrack}
+        onAddTracksBulk={addTracksBulk}
+        onOpenLibraryTrack={setSelectedTrack}
+      />
+
       <MusicDetail 
         track={selectedTrack ? (tracks.find((t) => t.id === selectedTrack.id) || selectedTrack) : null}
         isOpen={!!selectedTrack} 
         onClose={() => setSelectedTrack(null)}
         onUpdate={updateTrack}
         onDelete={deleteTrack}
+        onArtistClick={openArtistDiscography}
         playlists={playlistNames}
       />
     </div>

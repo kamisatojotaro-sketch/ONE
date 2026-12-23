@@ -32,7 +32,7 @@ function formatTime(sec) {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 }
 
-export function MusicDetail({ track, isOpen, onClose, onUpdate, onDelete, playlists = [] }) {
+export function MusicDetail({ track, isOpen, onClose, onUpdate, onDelete, onArtistClick, playlists = [] }) {
   const [formData, setFormData] = useState({});
   const [rightTab, setRightTab] = useState('details'); // 'details' | 'lyrics'
   const [isPlayingAudio, setIsPlayingAudio] = useState(false);
@@ -433,7 +433,22 @@ export function MusicDetail({ track, isOpen, onClose, onUpdate, onDelete, playli
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent flex flex-col justify-end p-5 sm:p-6">
                 <h2 className="font-serif text-2xl sm:text-3xl text-white font-medium mb-1 drop-shadow-lg leading-tight">{formData.title}</h2>
-                <p className="text-white/90 text-sm sm:text-base mb-0.5 drop-shadow-md">{formData.artist}</p>
+                {onArtistClick && formData.artist ? (
+                  <button
+                    type="button"
+                    data-sfx="none"
+                    onClick={() => {
+                      flushAndClose();
+                      onArtistClick(formData.artist, formData);
+                    }}
+                    title={`View ${formData.artist}'s discography`}
+                    className="text-white/90 hover:text-[var(--accent-primary)] hover:underline text-sm sm:text-base mb-0.5 drop-shadow-md text-left w-fit cursor-pointer"
+                  >
+                    {formData.artist}
+                  </button>
+                ) : (
+                  <p className="text-white/90 text-sm sm:text-base mb-0.5 drop-shadow-md">{formData.artist}</p>
+                )}
                 {formData.album && (
                   <p className="text-white/70 text-xs sm:text-sm font-serif italic drop-shadow-md">{formData.album}</p>
                 )}

@@ -69,6 +69,7 @@ export function PlayerProvider({ children }) {
   const ytControllerRef = useRef(null);
   const currentTrackRef = useRef(null);
   const queueRef = useRef([]);
+  const mediaHandlersRef = useRef({});
 
   currentTrackRef.current = currentTrack;
   queueRef.current = queue;
@@ -317,6 +318,113 @@ export function PlayerProvider({ children }) {
     setError('');
     setMinimized(false);
   }, [stopAudioEl, revokeLocalUrl]);
+
+  // Keep latest callbacks accessible to Media Session handlers without re-registering every frame
+  mediaHandlersRef.current = {
+    play: async () => {
+      const track = currentTrackRef.current;
+      if (!track) return;
+      if (track.source === 'youtube') {
+        ytControllerRef.current?.play?.();
+        setIsPlaying(true);
+        return;
+      }
+      const el = audioRef.current;
+      if (!el) return;
+      try {
+        el.volume = muted ? 0 : volume;
+        await el.play();
+        setIsPlaying(true);
+      } catch {
+        setError('Could not resume playback.');
+      }
+    },
+    pause: () => pauseGlobal(),
+    prev: () => stepTrack(-1),
+    next: () => stepTrack(1),
+    seek: (time) => seekTo(time),
+    stop: () => dismissPlayer(),
+  };
+
+  // Standard W3C Media Session API: enables OS/lock-screen controls and reliable
+  // background playback for HTML5 local audio & previews on mobile browsers.
+  useEffect(() => {
+    if (typeof navigator === 'undefined' || !('mediaSession' in navigator)) return undefined;
+    const ms = navigator.mediaSession;
+
+    if (!currentTrack) {
+      try {
+        ms.metadata = null;
+        ms.playbackState = 'none';
+      } catch { /* ignore */ }
+      return undefined;
+    }
+
+    if (typeof MediaMetadata !== 'undefined') {
+      const artwork =
+        currentTrack.coverUrl && /^https?:\/\//i.test(currentTrack.coverUrl)
+          ? [{ src: currentTrack.coverUrl }]
+          : [];
+      try {
+        ms.metadata = new MediaMetadata({
+          title: currentTrack.title || 'Untitled',
+          artist: currentTrack.artist || '',
+          album: currentTrack.album || '',
+          artwork,
+        });
+      } catch { /* ignore */ }
+    }
+
+    const bind = (action, handler) => {
+      try { ms.setActionHandler(action, handler); } catch { /* unsupported action */ }
+    };
+
+    bind('play', () => mediaHandlersRef.current.play?.());
+    bind('pause', () => mediaHandlersRef.current.pause?.());
+    bind('previoustrack', () => mediaHandlersRef.current.prev?.());
+    bind('nexttrack', () => mediaHandlersRef.current.next?.());
+    bind('stop', () => mediaHandlersRef.current.stop?.());
+    bind('seekto', (details) => {
+      if (typeof details?.seekTime === 'number') {
+        mediaHandlersRef.current.seek?.(details.seekTime);
+      }
+    });
+
+    return () => {
+      ['play', 'pause', 'previoustrack', 'nexttrack', 'stop', 'seekto'].forEach((action) => {
+        try { ms.setActionHandler(action, null); } catch { /* ignore */ }
+      });
+    };
+  }, [currentTrack?.id, currentTrack?.title, currentTrack?.artist, currentTrack?.album, currentTrack?.coverUrl]);
+
+  useEffect(() => {
+    if (typeof navigator === 'undefined' || !('mediaSession' in navigator)) return;
+    try {
+      navigator.mediaSession.playbackState = currentTrack
+        ? (isPlaying ? 'playing' : 'paused')
+        : 'none';
+    } catch { /* ignore */ }
+  }, [currentTrack, isPlaying]);
+
+  const roundedPos = Math.floor(currentTime || 0);
+  useEffect(() => {
+    if (
+      typeof navigator === 'undefined' ||
+      !('mediaSession' in navigator) ||
+      typeof navigator.mediaSession.setPositionState !== 'function' ||
+      !currentTrack ||
+      !(duration > 0)
+    ) {
+      return;
+    }
+    try {
+      navigator.mediaSession.setPositionState({
+        duration,
+        playbackRate: 1,
+        position: Math.min(duration, Math.max(0, roundedPos)),
+      });
+    } catch { /* ignore */ }
+  }, [currentTrack, roundedPos, duration]);
 
   const value = {
     currentTrack,

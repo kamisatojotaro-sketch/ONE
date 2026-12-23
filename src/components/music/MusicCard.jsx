@@ -33,6 +33,7 @@ export function MusicCard({
   onClick,
   onPlay,
   onAddToQueue,
+  onArtistClick,
   isCurrentPlaying = false,
   isSelected = false,
   onToggleSelect,
@@ -84,9 +85,24 @@ export function MusicCard({
             </span>
           </div>
 
-          <div className="text-sm text-[var(--text-secondary)] truncate mt-1">
-            {track.artist}
-          </div>
+          {onArtistClick && track.artist ? (
+            <button
+              type="button"
+              data-sfx="none"
+              onClick={(e) => {
+                e.stopPropagation();
+                onArtistClick(track.artist, track);
+              }}
+              title={`View ${track.artist}'s discography`}
+              className="text-sm text-[var(--text-secondary)] hover:text-[var(--accent-primary)] hover:underline truncate mt-1 text-left w-fit max-w-full cursor-pointer touch-manipulation"
+            >
+              {track.artist}
+            </button>
+          ) : (
+            <div className="text-sm text-[var(--text-secondary)] truncate mt-1">
+              {track.artist}
+            </div>
+          )}
 
           <div className="text-xs text-[var(--text-muted)] italic font-serif truncate mt-0.5">
             {track.album || 'Single'}

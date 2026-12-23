@@ -14,7 +14,7 @@ const PLATFORM_META = {
   other: { label: 'Other', color: 'var(--text-muted)' },
 };
 
-export function MusicStats({ tracks, onOpenTrack }) {
+export function MusicStats({ tracks, onOpenTrack, onArtistClick }) {
   const [expanded, setExpanded] = useState(false);
 
   const stats = useMemo(() => {
@@ -241,7 +241,18 @@ export function MusicStats({ tracks, onOpenTrack }) {
                   return (
                     <div key={a.name} className="space-y-1">
                       <div className="flex items-center justify-between text-xs gap-2">
-                        <span className="font-serif text-[var(--text-primary)] truncate">{a.name}</span>
+                        {onArtistClick ? (
+                          <button
+                            type="button"
+                            onClick={() => onArtistClick(a.name)}
+                            title={`View ${a.name}'s discography`}
+                            className="font-serif text-[var(--text-primary)] hover:text-[var(--accent-primary)] hover:underline truncate text-left cursor-pointer"
+                          >
+                            {a.name}
+                          </button>
+                        ) : (
+                          <span className="font-serif text-[var(--text-primary)] truncate">{a.name}</span>
+                        )}
                         <span className="font-mono text-[11px] text-[var(--text-muted)] shrink-0">
                           {stats.sortByPlays ? `${a.plays} plays · ${a.tracks}t` : `${a.tracks} track${a.tracks === 1 ? '' : 's'}`}
                         </span>
