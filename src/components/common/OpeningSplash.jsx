@@ -1,24 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
+import { Volume2 } from 'lucide-react';
 
-const STORAGE_KEY = 'one_opening_seen_v1';
 const AUDIO_SRC = '/one-intro.wav';
-
-function hasSeenOpening() {
-  if (typeof window === 'undefined') return true;
-  try {
-    return window.localStorage.getItem(STORAGE_KEY) === '1';
-  } catch {
-    return false;
-  }
-}
-
-function markOpeningSeen() {
-  try {
-    window.localStorage.setItem(STORAGE_KEY, '1');
-  } catch {
-    // Ignore storage errors (private mode / quota).
-  }
-}
 
 function findVisibleBrandLogo() {
   const candidates = document.querySelectorAll('[data-one-brand-logo]');
@@ -32,51 +15,55 @@ function findVisibleBrandLogo() {
 }
 
 export default function OpeningSplash() {
-  const [shouldRender, setShouldRender] = useState(() => !hasSeenOpening());
+  const [shouldRender, setShouldRender] = useState(true);
   // Phases: 'enter' -> 'reveal' -> 'move' -> 'fade' -> 'done'
   const [phase, setPhase] = useState('enter');
   const [moveStyle, setMoveStyle] = useState(null);
+  const [soundBlocked, setSoundBlocked] = useState(false);
 
   const wordmarkRef = useRef(null);
   const audioRef = useRef(null);
+  const startedRef = useRef(false);
+
+  const playIntroAudio = () => {
+    const audio = audioRef.current;
+    if (!audio || startedRef.current) return;
+    audio.volume = 1.0;
+    try {
+      audio.currentTime = 0;
+    } catch {
+      // Ignore seek errors before metadata loads.
+    }
+    const playPromise = audio.play();
+    if (playPromise && typeof playPromise.then === 'function') {
+      playPromise
+        .then(() => {
+          startedRef.current = true;
+          setSoundBlocked(false);
+        })
+        .catch(() => {
+          // Browser blocked unmuted autoplay until first user gesture.
+          setSoundBlocked(true);
+        });
+    } else {
+      startedRef.current = true;
+      setSoundBlocked(false);
+    }
+  };
 
   useEffect(() => {
     if (!shouldRender) return undefined;
-
-    markOpeningSeen();
 
     const timers = [];
     const prefersReduced =
       typeof window !== 'undefined' &&
       window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
 
-    // Prepare and play opening sound (gracefully ignore browser autoplay blocks).
-    const audio = new Audio(AUDIO_SRC);
-    audio.preload = 'auto';
-    audio.volume = 0.85;
-    audioRef.current = audio;
-
-    let unlocked = false;
-    const tryPlayAudio = () => {
-      if (unlocked) return;
-      const playPromise = audio.play();
-      if (playPromise && typeof playPromise.then === 'function') {
-        playPromise
-          .then(() => {
-            unlocked = true;
-          })
-          .catch(() => {
-            // Autoplay blocked until first user interaction; keep visual animation running.
-          });
-      } else {
-        unlocked = true;
-      }
-    };
-
-    tryPlayAudio();
+    // Attempt autoplay immediately on mount.
+    playIntroAudio();
 
     const handleFirstGesture = () => {
-      tryPlayAudio();
+      playIntroAudio();
     };
     window.addEventListener('pointerdown', handleFirstGesture, { once: true, passive: true });
     window.addEventListener('keydown', handleFirstGesture, { once: true, passive: true });
@@ -141,6 +128,10 @@ export default function OpeningSplash() {
       timers.forEach((t) => clearTimeout(t));
       window.removeEventListener('pointerdown', handleFirstGesture);
       window.removeEventListener('keydown', handleFirstGesture);
+      if (audioRef.current) {
+        audioRef.current.pause();
+      }
+      startedRef.current = false;
     };
   }, [shouldRender]);
 
@@ -155,6 +146,7 @@ export default function OpeningSplash() {
     <div
       data-opening-splash
       data-phase={phase}
+      onClick={playIntroAudio}
       aria-hidden="true"
       className="fixed inset-0 z-[9999] flex items-center justify-center overflow-hidden select-none"
       style={{
@@ -166,6 +158,14 @@ export default function OpeningSplash() {
           : 'background-color 2300ms cubic-bezier(0.22, 1, 0.36, 1)',
       }}
     >
+      {/* Hidden native audio element for reliable mobile & desktop playback */}
+      <audio
+        ref={audioRef}
+        src={AUDIO_SRC}
+        preload="auto"
+        playsInline
+      />
+
       {/* Subtle ambient green glow behind the centered wordmark */}
       <div
         className="pointer-events-none absolute inset-0"
@@ -204,6 +204,16 @@ export default function OpeningSplash() {
           .
         </span>
       </div>
+
+      {/* Subtle hint shown ONLY if browser autoplay policy blocks sound */}
+      {soundBlocked && phase === 'reveal' && (
+        <div
+          className="absolute bottom-10 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-3.5 py-1.5 rounded-full border border-[#8B9F7E]/40 bg-[#2A3325]/80 text-[#E8E0D4]/85 text-[11px] font-mono tracking-wide backdrop-blur-sm animate-pulse"
+        >
+          <Volume2 size={13} className="text-[#8B9F7E]" />
+          <span>Tap for sound</span>
+        </div>
+      )}
     </div>
   );
 }
