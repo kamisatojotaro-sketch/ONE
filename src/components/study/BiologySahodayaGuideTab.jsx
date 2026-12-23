@@ -19,7 +19,7 @@ import {
 import { BIOLOGY_SAHODAYA_SECTIONS, BIOLOGY_MCQ_TRAPS } from '../../data/biologySahodayaGuideData';
 import { VisualEquationsList } from './ChemistrySahodayaVisuals';
 import { BiologyItemVisualDiagram } from './BiologySahodayaVisuals';
-import { KeywordDisclaimerBar } from './KeywordText';
+import { KeywordText, ComparisonTable, KeywordDisclaimerBar, KEYWORD_DISCLAIMER } from './KeywordText';
 
 const STORAGE_KEY = 'bio-sahodaya-guide-completed-v1';
 
@@ -303,6 +303,35 @@ export default function BiologySahodayaGuideTab({ onJumpToChapter, onBackToNotes
     }
     .pdf-steps { margin: 0; padding-left: 16px; }
     .pdf-steps li { margin-bottom: 3px; font-size: 10.5px; color: #1F2937; }
+    .kw-mark { background: #FEF08A; color: #1F2937; font-weight: 700; padding: 0 3px; border-radius: 3px; }
+    .pdf-asked {
+      font-size: 10.2px;
+      color: #475569;
+      background: #F6F8F3;
+      border-left: 3px solid #6B7F5E;
+      padding: 4px 8px;
+      margin: 4px 0 6px 0;
+      font-style: italic;
+    }
+    .pdf-comp-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 6px 0;
+      font-size: 10px;
+    }
+    .pdf-comp-table th, .pdf-comp-table td {
+      border: 1px solid #94A3B8;
+      padding: 5px 7px;
+      vertical-align: top;
+      text-align: left;
+    }
+    .pdf-comp-table th {
+      background: #EFF3EB;
+      font-weight: 700;
+      text-align: center;
+      color: #1A2418;
+    }
+    .pdf-comp-aspect { font-weight: 700; background: #F8FAF6; width: 22%; }
     .pdf-visual { margin: 6px 0; break-inside: avoid; }
     .pdf-visual > div { border: 1px solid #D4DFC8; border-radius: 8px; padding: 6px 8px; background: #FCFDFB; }
     .pdf-visual > div > div:first-child { display: flex; justify-content: space-between; align-items: center; font-size: 9px; font-weight: 700; color: #4A5D3F; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; font-family: monospace; }
@@ -627,22 +656,73 @@ export default function BiologySahodayaGuideTab({ onJumpToChapter, onBackToNotes
                           </button>
                         </div>
 
+                        {/* Exact Board Phrasing ("How it will be asked") */}
+                        {item.askedAs && (
+                          <div className="px-3.5 py-2 rounded-lg bg-[var(--bg-elevated)]/65 border-l-3 border-[var(--accent-primary)] text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
+                            <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-[var(--accent-primary)] mr-2">
+                              How it will be asked:
+                            </span>
+                            <span className="italic text-[var(--text-primary)]/95">“{item.askedAs}”</span>
+                          </div>
+                        )}
+
                         {/* Plain-English Explanation */}
                         {item.simpleExplain && (
                           <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed pl-3 border-l-2 border-[var(--accent-primary)]/50">
-                            {item.simpleExplain}
+                            <KeywordText text={item.simpleExplain} />
                           </p>
                         )}
 
                         {/* Custom Visual Concept Diagram (SVG) */}
                         <BiologyItemVisualDiagram itemId={item.id} />
 
+                        {/* Clean Comparison Table for "Differentiate" questions */}
+                        {item.comparisonTable && (
+                          <div className="space-y-1.5">
+                            <div className="text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--accent-primary)]">
+                              Comparison Table
+                            </div>
+                            <ComparisonTable table={item.comparisonTable} />
+                          </div>
+                        )}
+
+                        {/* Point-wise Exam Answer (matched to marks) */}
+                        {item.answerPoints && item.answerPoints.length > 0 && (
+                          <div className="p-3.5 sm:p-4 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-default)] space-y-2.5">
+                            <div className="flex items-center justify-between gap-2 flex-wrap">
+                              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--accent-primary)]">
+                                {item.answerLabel || `Answer (${item.answerPoints.length} Key Points)`}
+                              </span>
+                              {item.marksTag && (
+                                <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-[var(--bg-surface)] text-[var(--text-secondary)] border border-[var(--border-subtle)]">
+                                  {item.marksTag}
+                                </span>
+                              )}
+                            </div>
+                            <ol className="space-y-2">
+                              {item.answerPoints.map((pt, pIdx) => (
+                                <li
+                                  key={pIdx}
+                                  className="flex items-start gap-2.5 text-xs sm:text-sm text-[var(--text-primary)]/95 leading-relaxed"
+                                >
+                                  <span className="inline-flex items-center justify-center w-5 h-5 rounded-md bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[10px] font-mono font-bold text-[var(--accent-primary)] shrink-0 mt-0.5">
+                                    {pIdx + 1}
+                                  </span>
+                                  <span className="flex-1">
+                                    <KeywordText text={pt} />
+                                  </span>
+                                </li>
+                              ))}
+                            </ol>
+                          </div>
+                        )}
+
                         {/* Universal Step-by-Step Playbook */}
                         {item.howToSolve && item.howToSolve.length > 0 && (
                           <div className="p-3.5 sm:p-4 rounded-xl bg-[var(--bg-elevated)] border border-[var(--border-default)] space-y-2">
                             <div className="flex items-center gap-1.5 text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--accent-primary)]">
                               <Compass size={12} className="shrink-0" />
-                              <span>How to Solve ANY Question Like This</span>
+                              <span>{item.howToSolveLabel || 'How to Solve ANY Question Like This'}</span>
                             </div>
                             <ol className="space-y-2">
                               {item.howToSolve.map((step, sIdx) => (
@@ -653,7 +733,9 @@ export default function BiologySahodayaGuideTab({ onJumpToChapter, onBackToNotes
                                   <span className="inline-flex items-center justify-center w-5 h-5 rounded-md bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-[10px] font-mono font-bold text-[var(--accent-primary)] shrink-0 mt-0.5">
                                     {sIdx + 1}
                                   </span>
-                                  <span className="flex-1">{step}</span>
+                                  <span className="flex-1">
+                                    <KeywordText text={step} />
+                                  </span>
                                 </li>
                               ))}
                             </ol>
@@ -672,7 +754,9 @@ export default function BiologySahodayaGuideTab({ onJumpToChapter, onBackToNotes
                                 className="flex items-start gap-2 text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed"
                               >
                                 <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-primary)] shrink-0 mt-2" />
-                                <span className="flex-1 text-[var(--text-primary)]/90">{pt}</span>
+                                <span className="flex-1 text-[var(--text-primary)]/90">
+                                  <KeywordText text={pt} />
+                                </span>
                               </li>
                             ))}
                           </ul>
@@ -703,7 +787,7 @@ export default function BiologySahodayaGuideTab({ onJumpToChapter, onBackToNotes
                                     <span className="hidden group-open:inline">Hide Answer</span>
                                   </summary>
                                   <div className="mt-2 p-2.5 rounded-lg bg-[var(--bg-surface)] border border-[var(--border-subtle)] text-xs text-[var(--text-secondary)] leading-relaxed whitespace-pre-line">
-                                    {item.sampleQuestion.answer}
+                                    <KeywordText text={item.sampleQuestion.answer} />
                                   </div>
                                 </details>
                               </div>
@@ -1111,6 +1195,9 @@ export default function BiologySahodayaGuideTab({ onJumpToChapter, onBackToNotes
             <div>
               <div className="meta">Class 12 Biology (044) • Sahodaya &amp; CBSE Exam Playbook</div>
               <h1>{pdfJob.title}</h1>
+              <div style={{ fontSize: '9.5px', color: '#475569', marginTop: '3px' }}>
+                {KEYWORD_DISCLAIMER}
+              </div>
             </div>
             <div className="meta">{pdfJob.includeAnswers ? 'With Solutions' : 'Practice Worksheet'}</div>
           </div>
@@ -1133,18 +1220,51 @@ export default function BiologySahodayaGuideTab({ onJumpToChapter, onBackToNotes
                         {item.isBackup ? ' (Backup)' : ''}
                       </div>
 
-                      {item.simpleExplain && <p className="pdf-explain">{item.simpleExplain}</p>}
+                      {item.askedAs && (
+                        <div className="pdf-asked">
+                          <strong>How it will be asked:</strong> “{item.askedAs}”
+                        </div>
+                      )}
+
+                      {item.simpleExplain && (
+                        <p className="pdf-explain">
+                          <KeywordText text={item.simpleExplain} />
+                        </p>
+                      )}
 
                       <div className="pdf-visual">
                         <BiologyItemVisualDiagram itemId={item.id} />
                       </div>
 
+                      {item.comparisonTable && (
+                        <ComparisonTable table={item.comparisonTable} pdfMode />
+                      )}
+
+                      {item.answerPoints && item.answerPoints.length > 0 && (
+                        <div className="pdf-box">
+                          <div className="pdf-box-label">
+                            {item.answerLabel || `Answer (${item.answerPoints.length} Key Points)`}
+                          </div>
+                          <ol className="pdf-steps">
+                            {item.answerPoints.map((s, idx) => (
+                              <li key={idx}>
+                                <KeywordText text={s} />
+                              </li>
+                            ))}
+                          </ol>
+                        </div>
+                      )}
+
                       {item.howToSolve && item.howToSolve.length > 0 && (
                         <div className="pdf-box">
-                          <div className="pdf-box-label">How to Solve ANY Question Like This</div>
+                          <div className="pdf-box-label">
+                            {item.howToSolveLabel || 'How to Solve ANY Question Like This'}
+                          </div>
                           <ol className="pdf-steps">
                             {item.howToSolve.map((s, idx) => (
-                              <li key={idx}>{s}</li>
+                              <li key={idx}>
+                                <KeywordText text={s} />
+                              </li>
                             ))}
                           </ol>
                         </div>
