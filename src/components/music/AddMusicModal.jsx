@@ -6,6 +6,53 @@ import CoverImage from '../shared/CoverImage';
 import { useFeedback } from '../../context/FeedbackContext';
 import { parseMusicLink } from '../../utils/musicEmbeds';
 import { validateLocalAudioFile, formatBytes } from '../../utils/localAudioStore';
+import { searchLyricsOptions } from '../../api/lrclib';
+
+function normalizeTitle(str) {
+  return (str || '')
+    .toLowerCase()
+    .replace(/\s*[\[(].*?[\])]\s*/g, ' ')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim();
+}
+
+function dedupeLrclibTracks(list) {
+  const seen = new Set();
+  const clean = [];
+  // Prefer cleaner entries (without "Artist - " prefix or "[Official Music Video]")
+  const sorted = [...list].sort((a, b) => {
+    const aDirty = /official|music video|lyric|audio/i.test(a.trackName) || a.trackName.includes(' - ');
+    const bDirty = /official|music video|lyric|audio/i.test(b.trackName) || b.trackName.includes(' - ');
+    if (aDirty !== bDirty) return aDirty ? 1 : -1;
+    if ((a.parsedLines.length > 0) !== (b.parsedLines.length > 0)) {
+      return a.parsedLines.length > 0 ? -1 : 1;
+    }
+    return 0;
+  });
+
+  for (const item of sorted) {
+    const trackName = (item.trackName || '').trim();
+    const artistName = (item.artistName || '').trim();
+    if (!trackName || !artistName) continue;
+    const stripped = trackName.toLowerCase().startsWith(`${artistName.toLowerCase()} - `)
+      ? trackName.slice(artistName.length + 3).trim()
+      : trackName;
+    const key = `${normalizeTitle(stripped)}|${normalizeTitle(artistName)}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    clean.push({
+      source: 'lrclib',
+      id: `lrclib-${item.id || key}`,
+      trackName: stripped.replace(/\s*\[(?:official|music video|lyrics?|audio)[^\]]*\]\s*/gi, '').trim() || trackName,
+      artistName,
+      collectionName: item.albumName || '',
+      artworkUrl100: '',
+      previewUrl: '',
+      primaryGenreName: item.parsedLines.length > 0 ? 'Synced Lyrics' : '',
+    });
+  }
+  return clean.slice(0, 8);
+}
 
 const PLATFORMS = ['spotify', 'youtube_music', 'apple_music', 'soundcloud', 'local', 'other'];
 const STATUSES = ['listening', 'loved', 'on_repeat', 'archived'];
@@ -15,6 +62,7 @@ export function AddMusicModal({ isOpen, onClose, onAdd }) {
   const [mode, setMode] = useState('search'); // 'search' | 'manual'
   const [query, setQuery] = useState('');
   const [results, setResults] = useState([]);
+  const [resultNote, setResultNote] = useState('');
   const [isSearching, setIsSearching] = useState(false);
   const [pendingFile, setPendingFile] = useState(null);
   const [isSaving, setIsSaving] = useState(false);
@@ -39,6 +87,7 @@ export function AddMusicModal({ isOpen, onClose, onAdd }) {
       setMode('search');
       setQuery('');
       setResults([]);
+      setResultNote('');
       setPendingFile(null);
       setIsSaving(false);
       setFormData({
@@ -50,26 +99,66 @@ export function AddMusicModal({ isOpen, onClose, onAdd }) {
 
   const parsedLink = useMemo(() => parseMusicLink(formData.externalUrl), [formData.externalUrl]);
 
-  // Free zero-key iTunes Search API for instant metadata, cover art & 30s previews
+  const parsedQueryLink = useMemo(() => {
+    const q = query.trim();
+    if (!/^https?:\/\//i.test(q) && !/^(open\.spotify\.com|music\.youtube\.com|www\.youtube\.com|youtu\.be|soundcloud\.com)\//i.test(q)) {
+      return null;
+    }
+    return parseMusicLink(q);
+  }, [query]);
+
+  // Free zero-key search: iTunes Search first (cover art + 30s preview), then automatic
+  // LRCLIB fallback when iTunes is missing a track (e.g. regional/catalog gaps like Sub Urban - Cirque).
   useEffect(() => {
     if (!isOpen || mode !== 'search') return undefined;
     const trimmed = query.trim();
-    if (trimmed.length < 2) {
+    if (trimmed.length < 2 || parsedQueryLink) {
       setResults([]);
+      setResultNote('');
       return undefined;
     }
 
     const controller = new AbortController();
     const timer = setTimeout(async () => {
       setIsSearching(true);
+      setResultNote('');
       try {
         const res = await fetch(
           `https://itunes.apple.com/search?term=${encodeURIComponent(trimmed)}&entity=song&limit=8`,
           { signal: controller.signal }
         );
-        if (!res.ok) throw new Error('Search failed');
-        const data = await res.json();
-        setResults(data.results || []);
+        let itunesItems = [];
+        if (res.ok) {
+          const data = await res.json();
+          itunesItems = (data.results || []).map((item) => ({ ...item, source: 'itunes', id: `itunes-${item.trackId}` }));
+        }
+
+        // Fallback to LRCLIB when iTunes returns too few matches
+        if (itunesItems.length < 2) {
+          try {
+            const lrcRaw = await searchLyricsOptions(trimmed, controller.signal);
+            const lrcItems = dedupeLrclibTracks(lrcRaw);
+            const existing = new Set(
+              itunesItems.map((i) => `${normalizeTitle(i.trackName)}|${normalizeTitle(i.artistName)}`)
+            );
+            const extra = lrcItems.filter(
+              (i) => !existing.has(`${normalizeTitle(i.trackName)}|${normalizeTitle(i.artistName)}`)
+            );
+            if (extra.length > 0) {
+              setResults([...itunesItems, ...extra]);
+              setResultNote(
+                itunesItems.length === 0
+                  ? 'Not found on iTunes — showing matches from LRCLIB (paste a YouTube/Spotify link on the next step for playback).'
+                  : 'Also included matches from LRCLIB.'
+              );
+              return;
+            }
+          } catch (err) {
+            if (err.name === 'AbortError') return;
+          }
+        }
+
+        setResults(itunesItems);
       } catch (err) {
         if (err.name !== 'AbortError') {
           setResults([]);
@@ -83,7 +172,34 @@ export function AddMusicModal({ isOpen, onClose, onAdd }) {
       clearTimeout(timer);
       controller.abort();
     };
-  }, [query, mode, isOpen]);
+  }, [query, mode, isOpen, parsedQueryLink]);
+
+  const handleUsePastedLink = async (linkInfo, rawUrl) => {
+    let title = '';
+    let coverUrl = '';
+    if (linkInfo.kind === 'youtube' && linkInfo.id) {
+      coverUrl = `https://i.ytimg.com/vi/${linkInfo.id}/hqdefault.jpg`;
+    } else if (linkInfo.kind === 'spotify') {
+      try {
+        const res = await fetch(`https://open.spotify.com/oembed?url=${encodeURIComponent(linkInfo.openUrl)}`);
+        if (res.ok) {
+          const data = await res.json();
+          title = data.title || '';
+          coverUrl = data.thumbnail_url || '';
+        }
+      } catch {
+        // Ignore oEmbed errors.
+      }
+    }
+    setFormData((prev) => ({
+      ...prev,
+      title: title || prev.title,
+      coverUrl: coverUrl || prev.coverUrl,
+      externalUrl: rawUrl.trim(),
+      platform: linkInfo.platform || prev.platform,
+    }));
+    setMode('manual');
+  };
 
   const handlePickTrack = (item) => {
     const hiResCover = item.artworkUrl100
@@ -96,7 +212,8 @@ export function AddMusicModal({ isOpen, onClose, onAdd }) {
       album: item.collectionName || '',
       coverUrl: hiResCover,
       previewUrl: item.previewUrl || '',
-      genres: item.primaryGenreName ? [item.primaryGenreName] : [],
+      genres: item.primaryGenreName && item.primaryGenreName !== 'Synced Lyrics' ? [item.primaryGenreName] : [],
+      platform: item.source === 'lrclib' ? 'youtube_music' : prev.platform,
     }));
     setMode('manual');
   };
@@ -186,7 +303,7 @@ export function AddMusicModal({ isOpen, onClose, onAdd }) {
                 autoFocus
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search any song or artist (no API key needed)…"
+                placeholder="Search song/artist or paste a YouTube, Spotify, or SoundCloud link…"
                 className="w-full pl-10 pr-10 py-2.5 rounded-xl bg-[var(--bg-base)] border border-[var(--border-default)] text-sm text-[var(--text-primary)] outline-none focus:border-[var(--accent-primary)]"
               />
               {isSearching && (
@@ -194,43 +311,65 @@ export function AddMusicModal({ isOpen, onClose, onAdd }) {
               )}
             </div>
 
-            {results.length > 0 ? (
-              <div className="space-y-2 max-h-[340px] overflow-y-auto pr-1">
-                {results.map((item) => (
-                  <button
-                    key={item.trackId}
-                    type="button"
-                    data-sfx="open"
-                    onClick={() => handlePickTrack(item)}
-                    className="w-full flex items-center gap-3 p-2.5 rounded-xl bg-[var(--bg-base)] border border-[var(--border-subtle)] hover:border-[var(--accent-primary)] text-left transition-colors cursor-pointer"
-                  >
-                    <div className="w-12 h-12 rounded-lg overflow-hidden shrink-0 border border-[var(--border-default)] bg-[var(--bg-elevated)]">
-                      <CoverImage src={item.artworkUrl100} alt={item.trackName} fallbackIcon={Music} fallbackText="" iconSize={18} />
-                    </div>
-                    <div className="min-w-0 flex-1">
-                      <div className="font-serif text-sm font-semibold text-[var(--text-primary)] truncate">
-                        {item.trackName}
+            {parsedQueryLink ? (
+              <button
+                type="button"
+                data-sfx="open"
+                onClick={() => handleUsePastedLink(parsedQueryLink, query)}
+                className="w-full flex items-center justify-between gap-3 p-3.5 rounded-xl bg-[var(--bg-elevated)] border border-[var(--accent-primary)]/50 hover:border-[var(--accent-primary)] text-left transition-colors cursor-pointer"
+              >
+                <div className="min-w-0">
+                  <div className="font-serif text-sm font-semibold text-[var(--text-primary)]">
+                    Use {parsedQueryLink.label}
+                  </div>
+                  <div className="text-xs text-[var(--text-muted)] truncate">
+                    {query.trim()}
+                  </div>
+                </div>
+                <span className="text-xs font-medium text-[var(--accent-primary)] shrink-0">
+                  Continue →
+                </span>
+              </button>
+            ) : results.length > 0 ? (
+              <div className="space-y-2">
+                {resultNote && (
+                  <p className="text-[11px] text-[var(--text-muted)] px-1">{resultNote}</p>
+                )}
+                <div className="space-y-2 max-h-[340px] overflow-y-auto pr-1">
+                  {results.map((item) => (
+                    <button
+                      key={item.id || item.trackId}
+                      type="button"
+                      data-sfx="open"
+                      onClick={() => handlePickTrack(item)}
+                      className="w-full flex items-center gap-3 p-2.5 rounded-xl bg-[var(--bg-base)] border border-[var(--border-subtle)] hover:border-[var(--accent-primary)] text-left transition-colors cursor-pointer"
+                    >
+                      <div className="w-12 h-12 rounded-lg overflow-hidden shrink-0 border border-[var(--border-default)] bg-[var(--bg-elevated)]">
+                        <CoverImage src={item.artworkUrl100} alt={item.trackName} fallbackIcon={Music} fallbackText="" iconSize={18} />
                       </div>
-                      <div className="text-xs text-[var(--text-secondary)] truncate">
-                        {item.artistName}{item.collectionName ? ` · ${item.collectionName}` : ''}
+                      <div className="min-w-0 flex-1">
+                        <div className="font-serif text-sm font-semibold text-[var(--text-primary)] truncate">
+                          {item.trackName}
+                        </div>
+                        <div className="text-xs text-[var(--text-secondary)] truncate">
+                          {item.artistName}{item.collectionName ? ` · ${item.collectionName}` : ''}
+                        </div>
                       </div>
-                    </div>
-                    {item.primaryGenreName && (
                       <span className="hidden sm:inline text-[10px] px-2 py-0.5 rounded-full border border-[var(--border-default)] text-[var(--text-muted)] shrink-0">
-                        {item.primaryGenreName}
+                        {item.source === 'lrclib' ? 'LRCLIB' : (item.primaryGenreName || 'iTunes')}
                       </span>
-                    )}
-                  </button>
-                ))}
+                    </button>
+                  ))}
+                </div>
               </div>
             ) : (
               <div className="py-10 text-center text-xs text-[var(--text-muted)] font-serif italic space-y-1">
                 <p>
                   {query.trim().length >= 2 && !isSearching
-                    ? 'No tracks found — try another query or switch to Details / Link / File.'
-                    : 'Auto-fills cover art, album, genre & 30s preview via iTunes Search.'}
+                    ? 'No tracks found — try a shorter title, paste a YouTube/Spotify link, or switch to Details / Link / File.'
+                    : 'Searches iTunes first (cover art & 30s preview), then falls back to LRCLIB for missing tracks.'}
                 </p>
-                <p className="opacity-80">You can also paste a YouTube, Spotify, or SoundCloud link or attach a local audio file on the next tab.</p>
+                <p className="opacity-80">You can also paste a YouTube, Spotify, or SoundCloud link right into this box.</p>
               </div>
             )}
           </div>

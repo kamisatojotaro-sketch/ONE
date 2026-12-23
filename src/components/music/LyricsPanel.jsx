@@ -9,7 +9,16 @@ function formatTimestamp(sec) {
   return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 }
 
-export function LyricsPanel({ track, currentTime = 0, isPlaying = false, canSeek = false, onSeek }) {
+export function LyricsPanel({
+  track,
+  currentTime = 0,
+  isPlaying = false,
+  canSeek = false,
+  syncMode = 'none',
+  hasYouTubeLink = false,
+  onOpenYouTube,
+  onSeek,
+}) {
   const cacheKey = `${(track?.title || '').trim().toLowerCase()}|${(track?.artist || '').trim().toLowerCase()}`;
   const [lyrics, setLyrics] = useState(() => lyricsCache.get(cacheKey) || null);
   const [status, setStatus] = useState(() => (lyricsCache.has(cacheKey) ? 'ready' : 'idle')); // idle | loading | ready | missing | error
@@ -17,8 +26,13 @@ export function LyricsPanel({ track, currentTime = 0, isPlaying = false, canSeek
   const [searchText, setSearchText] = useState('');
   const [searchResults, setSearchResults] = useState([]);
   const [searching, setSearching] = useState(false);
+  const [offsetSec, setOffsetSec] = useState(0);
   const listRef = useRef(null);
   const activeLineRef = useRef(null);
+
+  useEffect(() => {
+    setOffsetSec(0);
+  }, [cacheKey]);
 
   useEffect(() => {
     if (!track?.title) return undefined;
@@ -50,10 +64,11 @@ export function LyricsPanel({ track, currentTime = 0, isPlaying = false, canSeek
   }, [cacheKey, track?.title, track?.artist, track?.album]);
 
   const parsedLines = lyrics?.parsedLines || [];
+  const adjustedTime = currentTime + offsetSec;
   let activeIdx = -1;
-  if (parsedLines.length > 0 && (isPlaying || currentTime > 0)) {
+  if (parsedLines.length > 0 && (syncMode === 'local' || syncMode === 'youtube') && (isPlaying || currentTime > 0)) {
     for (let i = 0; i < parsedLines.length; i++) {
-      if (currentTime >= parsedLines[i].time) activeIdx = i;
+      if (adjustedTime >= parsedLines[i].time) activeIdx = i;
       else break;
     }
   }
@@ -248,7 +263,7 @@ export function LyricsPanel({ track, currentTime = 0, isPlaying = false, canSeek
                   key={`${idx}-${line.time}`}
                   ref={isActive ? activeLineRef : undefined}
                   type="button"
-                  onClick={() => canSeek && onSeek?.(line.time)}
+                  onClick={() => canSeek && onSeek?.(Math.max(0, line.time - offsetSec))}
                   className={`w-full text-left flex items-baseline gap-3 px-2 py-1 rounded-lg transition-all ${
                     canSeek ? 'cursor-pointer hover:bg-[var(--bg-elevated)]' : 'cursor-default'
                   } ${
@@ -277,13 +292,66 @@ export function LyricsPanel({ track, currentTime = 0, isPlaying = false, canSeek
       </div>
 
       {status === 'ready' && (
-        <div className="text-[11px] text-[var(--text-muted)] flex items-center justify-between gap-2">
-          <span className="truncate">
-            {lyrics?.trackName} — {lyrics?.artistName}
-          </span>
-          {canSeek && parsedLines.length > 0 && (
-            <span className="shrink-0">Tap any line to jump</span>
+        <div className="space-y-1.5">
+          {(syncMode === 'local' || syncMode === 'youtube') && parsedLines.length > 0 && (
+            <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[var(--text-muted)]">
+              <span>Live sync · tap any line to jump</span>
+              <div className="flex items-center gap-1 font-mono">
+                <button
+                  type="button"
+                  onClick={() => setOffsetSec((o) => Math.round((o - 1) * 10) / 10)}
+                  className="px-1.5 py-0.5 rounded border border-[var(--border-default)] bg-[var(--bg-base)] hover:text-[var(--text-primary)] cursor-pointer"
+                  title="Delay lyrics by 1s"
+                >
+                  −1s
+                </button>
+                <span className="min-w-[34px] text-center">{offsetSec > 0 ? `+${offsetSec}s` : `${offsetSec}s`}</span>
+                <button
+                  type="button"
+                  onClick={() => setOffsetSec((o) => Math.round((o + 1) * 10) / 10)}
+                  className="px-1.5 py-0.5 rounded border border-[var(--border-default)] bg-[var(--bg-base)] hover:text-[var(--text-primary)] cursor-pointer"
+                  title="Advance lyrics by 1s"
+                >
+                  +1s
+                </button>
+              </div>
+            </div>
           )}
+
+          {syncMode === 'preview' && parsedLines.length > 0 && (
+            <p className="text-[11px] text-[var(--text-muted)]">
+              30s previews start mid-song, so timestamps won&apos;t match full lyrics.{' '}
+              {hasYouTubeLink ? (
+                <button type="button" onClick={onOpenYouTube} className="text-[var(--accent-primary)] hover:underline cursor-pointer">
+                  Open YouTube player to sync →
+                </button>
+              ) : (
+                'Add a YouTube link or local audio file for full sync.'
+              )}
+            </p>
+          )}
+
+          {syncMode === 'embed_nosync' && (
+            <p className="text-[11px] text-[var(--text-muted)]">
+              Spotify and SoundCloud embeds don&apos;t share timestamps with websites, so live sync &amp; tap-to-jump require a YouTube link or local file.
+            </p>
+          )}
+
+          {syncMode === 'none' && parsedLines.length > 0 && (
+            <p className="text-[11px] text-[var(--text-muted)]">
+              {hasYouTubeLink ? (
+                <button type="button" onClick={onOpenYouTube} className="text-[var(--accent-primary)] hover:underline cursor-pointer">
+                  Open YouTube player to sync &amp; tap-to-jump →
+                </button>
+              ) : (
+                'Attach a YouTube link or local audio file in Details to sync & tap-to-jump.'
+              )}
+            </p>
+          )}
+
+          <div className="text-[11px] text-[var(--text-muted)] truncate">
+            {lyrics?.trackName} — {lyrics?.artistName}
+          </div>
         </div>
       )}
     </div>

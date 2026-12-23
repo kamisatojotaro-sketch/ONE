@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Gamepad2, Film, Tv, NotebookPen, Music, Plus, Play, Clock } from 'lucide-react';
 import { useGames } from '../hooks/useGames';
@@ -5,8 +6,64 @@ import { useMovies } from '../hooks/useMovies';
 import { useAnime } from '../hooks/useAnime';
 import { useNotes } from '../hooks/useNotes';
 import { useMusic } from '../hooks/useMusic';
+import { NCERT_SYLLABUS, getSubjectSyllabus } from '../data/ncertSyllabus';
+import { getSectionTopicIds, isTopicCompleted } from '../utils/studyTopicTicks';
 import StatusBadge from '../components/shared/StatusBadge';
 import CoverImage from '../components/shared/CoverImage';
+
+function readStudyProgress() {
+  let completedSections = [];
+  let isCleanMode = false;
+  let lastSubject = null;
+
+  try {
+    const rawVersion = localStorage.getItem('one_notes_version_preference');
+    if (rawVersion === 'D') isCleanMode = true;
+    const rawSession = localStorage.getItem('one_study_session_v1');
+    if (rawSession) {
+      const parsed = JSON.parse(rawSession);
+      if (parsed?.notesVersion === 'D') isCleanMode = true;
+      else if (parsed?.notesVersion === 'NON_D') isCleanMode = false;
+      if (Array.isArray(parsed?.completedSections)) {
+        completedSections = parsed.completedSections;
+      }
+      if (parsed?.selectedSubject) lastSubject = parsed.selectedSubject;
+    }
+  } catch {
+    // Ignore storage read errors.
+  }
+
+  const completedSet = new Set(completedSections);
+  let total = 0;
+  let completed = 0;
+  let activeSubjects = 0;
+
+  Object.keys(NCERT_SYLLABUS).forEach((key) => {
+    const subject = getSubjectSyllabus(key, isCleanMode);
+    if (!subject) return;
+    let subjCompleted = 0;
+    subject.volumes?.forEach((vol) => {
+      vol.chapters?.forEach((ch) => {
+        ch.subchapters?.forEach((sub) => {
+          sub.sections?.forEach((sec) => {
+            const topicIds = getSectionTopicIds(sec, sub.id, ch.id, subject.id, isCleanMode);
+            topicIds.forEach((tId) => {
+              total++;
+              if (isTopicCompleted(tId, sec.id, completedSet)) {
+                completed++;
+                subjCompleted++;
+              }
+            });
+          });
+        });
+      });
+    });
+    if (subjCompleted > 0) activeSubjects++;
+  });
+
+  const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
+  return { pct, completed, total, activeSubjects, lastSubject };
+}
 
 export default function Home() {
   const navigate = useNavigate();
@@ -26,8 +83,8 @@ export default function Home() {
   const watchedMovies = safeMovies.filter((m) => m?.status === 'watched').length;
   const watchingMovies = safeMovies.filter((m) => m?.status === 'watching');
   const watchingAnime = safeAnime.filter((a) => a?.status === 'watching');
-  const pinnedNotes = safeNotes.filter((n) => n?.isPinned).length;
   const activeMusic = safeTracks.filter((t) => t?.status === 'on_repeat' || t?.status === 'listening');
+  const studyProgress = useMemo(() => readStudyProgress(), []);
 
   const currentlyActive = [
     ...playingGames.slice(0, 2).map((g) => ({
@@ -95,7 +152,16 @@ export default function Home() {
     },
     { label: 'Anime', count: safeAnime.length, subText: `${watchingAnime.length} watching`, icon: Tv, color: 'text-[#C75B3B]', bg: 'bg-[#C75B3B]/10', route: '/anime' },
     { label: 'Music', count: safeTracks.length, subText: `${activeMusic.length} on rotation`, icon: Music, color: 'text-[#6B7F5E]', bg: 'bg-[#6B7F5E]/10', route: '/music' },
-    { label: 'Notes', count: safeNotes.length, subText: `${pinnedNotes} pinned`, icon: NotebookPen, color: 'text-[#8A735E]', bg: 'bg-[#8A735E]/10', route: '/notes' },
+    {
+      label: 'Notes',
+      count: `${studyProgress.pct}%`,
+      subText: `${studyProgress.completed}/${studyProgress.total} topics`,
+      progressPct: studyProgress.pct,
+      icon: NotebookPen,
+      color: 'text-[#8A735E]',
+      bg: 'bg-[#8A735E]/10',
+      route: '/notes',
+    },
   ];
 
   return (
@@ -153,6 +219,14 @@ export default function Home() {
               <h3 className="text-2xl sm:text-3xl font-serif text-[var(--text-primary)] mb-0.5">{stat.count}</h3>
               <p className="text-sm font-medium text-[var(--text-secondary)] mb-0.5">{stat.label}</p>
               <p className="text-[11px] text-[var(--text-muted)] italic font-serif">{stat.subText}</p>
+              {typeof stat.progressPct === 'number' && (
+                <div className="w-full max-w-[110px] h-1 rounded-full bg-[var(--border-default)] overflow-hidden mt-2">
+                  <div
+                    className="h-full rounded-full bg-[var(--accent-primary)] transition-all duration-500"
+                    style={{ width: `${stat.progressPct}%` }}
+                  />
+                </div>
+              )}
             </button>
           );
         })}
